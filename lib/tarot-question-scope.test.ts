@@ -1,3 +1,4 @@
+import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
@@ -110,7 +111,7 @@ test("the tutorial keeps the real three-card positions and describes the five-po
   }
 });
 
-test("the immutable October 30 receipt survives while only its authored editions acquire the later interpretation-fit date", () => {
+test("the immutable October 30 receipt survives the later four-language spread-choice revision", () => {
   assert.equal(questionScopeRevision.updatedAt, "2026-10-30");
   assert.equal(interpretationFitRevision.updatedAt, "2026-11-07");
   const article = currentArticle();
@@ -120,13 +121,10 @@ test("the immutable October 30 receipt survives while only its authored editions
   assert.equal(entries.length, 4);
   assert.equal(new Set(entries.map(entry => entry.url)).size, 4);
   for (const locale of journalLocales) {
-    const edited = locale === "en" || locale === "zh";
-    const date: string = edited ? interpretationFitRevision.updatedAt : "2026-10-02";
+    const date: string = spreadChoiceRevision.updatedAt;
     const update = editorialUpdate(slug, locale);
-    if (edited) {
-      assert.equal(update?.updatedAt, date);
-      assert.ok(update?.note.trim());
-    } else assert.equal(update, undefined, `${locale}: unedited translation gained a revision`);
+    assert.equal(update?.updatedAt, date);
+    assert.ok(update?.note.trim());
     const metadata = journalMetadata(locale, article);
     const graph = metadata.openGraph;
     assert.equal(graph && "modifiedTime" in graph ? graph.modifiedTime : undefined, date, `${locale}: Open Graph date`);

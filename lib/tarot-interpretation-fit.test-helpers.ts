@@ -1,3 +1,4 @@
+import { beforeTarotSpreadChoice } from "@/lib/tarot-spread-choice.test-helpers";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -12,6 +13,7 @@ const digest = (value: string | Buffer) => createHash("sha256").update(value).di
 
 /** Strictly undo the one recorded addition before an older receipt is tested. */
 export function beforeInterpretationFit(copy: JournalTranslation, locale: ReportLocale): JournalTranslation {
+  if (copy.sections.some(section => section.id === "choose-spread")) copy = beforeTarotSpreadChoice(copy, locale);
   const old = previous[locale];
   if (locale !== "en" && locale !== "zh") {
     assert.deepEqual(copy, old, `${locale}: the unedited edition changed`);

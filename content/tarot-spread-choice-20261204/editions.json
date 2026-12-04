@@ -1,0 +1,138 @@
+{
+  "en": {
+    "description": "Choose a one-card, three-card or Celtic Cross tarot spread, then connect the cards to your question. Includes a relationship example and online drawing steps.",
+    "section": {
+      "id": "choose-spread",
+      "title": "Before drawing: one card, three cards or a Celtic Cross?",
+      "paragraphs": [
+        "Choose the smallest spread whose positions help you explore your question. One card offers a single focus; three cards connect a starting point, the present and a possible next step; the ten-card Celtic Cross separates more layers of a situation. More cards mean more relationships to interpret, not evidence of a more accurate prediction.",
+        "Use the same invented situation throughout this comparison: two enjoyable dates, fewer messages, and no discussion of another meeting. The question is “How can I clarify where this connection is going?” The table shows three ways to approach that one question. Choose one before drawing; this is not an instruction to keep drawing larger spreads until the answer feels reassuring.",
+        "For this example, three cards are a useful starting point because you want to connect what happened with a conversation you can initiate. Choose a single card if you only want a reminder before writing that message. Consider ten when you can explain why separating your approach, surroundings, hopes and concerns would help. If you cannot give the extra positions distinct jobs, stay with three; an unknown fact may need a conversation rather than another card.",
+        "If your real task is to compare two options, the tool also offers Two Paths with five positions. Neither the single-card nor the three-card preset automatically means “yes/no” or “option A/option B/winner.” Define the roles before turning over cards. The decision table here is our editorial exercise, not a rule shared by every tarot tradition.",
+        "Waite’s historical ten-card method in The Pictorial Key to the Tarot, Part III §7, uses a separately chosen significator. DestinyPixel’s Celtic Cross preset has ten dealt positions and does not add that extra card; its labels and order should be read on their own terms. The Celtic Cross guide compares the methods. Open the tarot table to see the current choices, then continue below for the full three-card example."
+      ],
+      "table": {
+        "headings": ["Spread and roles", "What it adds to this question", "What it cannot supply"],
+        "rows": [
+          ["Single · A focus for now", "One reminder for the message you are about to write: for example, noticing what you want to ask clearly.", "A timeline or the other person’s private thoughts."],
+          ["3 Cards · What brought you here / What is present / A possible next step", "Separate the earlier meetings, your current uncertainty and an invitation you could make. Read their connection instead of three isolated meanings.", "Confirmation that the invitation will be accepted."],
+          ["Celtic Cross · 10 cards", "Explore separate layers such as Your approach, Surroundings, and Hopes and concerns, if those distinctions matter to this situation.", "Missing facts about the other person. Potential outcome is a prompt to interpret, not a settled future."]
+        ]
+      },
+      "links": [
+        {"text": "Celtic Cross guide", "href": "/journal/how-to-read-celtic-cross"},
+        {"text": "Open the tarot table", "href": "/tarot"}
+      ],
+      "sources": [{"label": "A. E. Waite, Part III §7: the historical method and significator", "href": "https://sacred-texts.com/tarot/pkt/pkt0307.htm"}]
+    },
+    "drawingParagraph": "On a phone or computer, the current table shows a responsive curved fan of face-down cards. Tap or click a card to place it, or drag it to a position. A single tap places the card. You can shuffle first; if you draw before shuffling, the tool shuffles automatically before that first draw. The fan displays a selection from the remaining 78-card deck, not all 78 full card faces. AI does not choose your cards.",
+    "drawingSteps": [
+      "Choose 3 Cards before drawing and decide whether to include reversals. Read the three position labels; you can press Shuffle first.",
+      "Choose an empty position, then tap a face-down card in the fan or use Place on table. Fill all three positions. Dragging is optional.",
+      "Reveal the cards one at a time or use Reveal All. Tap an open card to see its name, orientation and short meaning.",
+      "Read each card with its position, then connect the sequence. Changing spreads clears the current table after confirmation when cards are present; save a reading you want to keep first."
+    ]
+  },
+  "zh": {
+    "description": "单张、三张还是凯尔特十字怎么选？用同一个感情问题比较牌阵，再跟着完整示例读懂牌位、正逆位和三张牌的联系，附在线抽牌步骤。",
+    "section": {
+      "id": "choose-spread",
+      "title": "抽牌前先选：一张、三张，还是凯尔特十字？",
+      "paragraphs": [
+        "选能把问题分清楚的最小牌阵就好。一张牌聚焦一个提醒；三张牌把来路、当下与可能的下一步连起来；十张凯尔特十字则把处境拆成更多层。牌多意味着需要理解的联系更多，不是预测更准确的证据。",
+        "先用同一个虚构情境比较：两次约会都很愉快，最近消息少了，还没谈过下一次见面。问题是“我能怎样弄清这段关系正在往哪里走？”下表给出围绕同一问题的三种读法。抽之前选一种即可，不是让你连续换更大的牌阵，直到出现安心的答案。",
+        "这个情境可以先用三张，因为你想把已经发生的事与自己能发起的对话连起来。如果只想在发消息前获得一个提醒，单张就够；如果确实需要分开看自己的应对、周围环境、希望与顾虑，再考虑十张。说不清新增牌位各自要做什么，就先用三张；缺少的信息有时需要沟通，不需要再多抽一张。",
+        "如果真正的问题是比较两个选择，工具另有五张牌的“二选一”。单张和三张预设都不自动等于“是或否”或“A／B／胜出者”。先定牌位，再翻牌。这张选择表是本站的编辑练习，不是所有塔罗传统共同遵守的规则。",
+        "韦特《塔罗图解钥匙》第三部分第七节的十张牌方法，另有预先选出的指示牌。本站凯尔特十字预设只发十个牌位，不额外加入指示牌；请按本站显示的名称和顺序阅读。凯尔特十字指南对照了两种方法。打开塔罗牌桌查看当前选项，再继续往下读完整的三张牌示例。"
+      ],
+      "table": {
+        "headings": ["牌阵与牌位", "能为这个问题补充什么", "不能替你确定什么"],
+        "rows": [
+          ["单张 · 此刻的关注点", "给准备发出的消息一个提醒，例如先注意自己究竟想问清什么。", "关系时间线，或对方没有说出口的想法。"],
+          ["三牌阵 · 走到这里的来路／当下的状态／可能的下一步", "分别看此前的见面、现在的不确定，以及自己能提出的邀请；把三张连起来读。", "不能确认对方一定会接受邀请。"],
+          ["凯尔特十字 · 十张牌", "当这些区分确实有用时，分开探索“你的应对方式”“周围环境”“希望与顾虑”等层次。", "不能补出对方的真实情况；“潜在结果”是待解释的提示，不是已经定下的未来。"]
+        ]
+      },
+      "links": [
+        {"text": "凯尔特十字指南", "href": "/journal/how-to-read-celtic-cross?locale=zh"},
+        {"text": "打开塔罗牌桌", "href": "/tarot?locale=zh"}
+      ],
+      "sources": [{"label": "A. E. Waite：第三部分第七节，历史方法与指示牌（英文原文）", "href": "https://sacred-texts.com/tarot/pkt/pkt0307.htm"}]
+    },
+    "drawingParagraph": "现在手机和电脑都会显示随屏幕调整的弧形背面牌扇。轻点或点击一张即可放到牌桌，也可以拖到牌位，轻点一次就能放牌。可以先点洗牌；如果尚未洗牌就抽第一张，工具会先自动洗牌。牌扇展示的是完整78张牌中剩余牌的一部分，不是把78张牌面全部铺开。AI不替你选牌。",
+    "drawingSteps": [
+      "抽牌前选“三牌阵”，决定是否加入逆位，先看清三个牌位；也可以先点“洗牌”。",
+      "点一个空牌位，再轻点牌扇中的背面牌，或点“放到牌桌”。依次填满三个位置，不必一定拖拽。",
+      "逐张翻开，或点“一键翻开全部”。再点已翻开的牌，查看名称、正逆位与简单牌义。",
+      "把每张牌放回牌位语境，再连成一句话。已有牌时，切换牌阵会在确认后清空当前牌桌；想保留这局，先保存记录。"
+    ]
+  },
+  "zh-TW": {
+    "description": "單張、三張還是凱爾特十字怎麼選？用同一個感情問題比較牌陣，再跟著完整範例讀懂牌位、正逆位和三張牌的聯繫，附線上抽牌步驟。",
+    "section": {
+      "id": "choose-spread",
+      "title": "抽牌前先選：一張、三張，還是凱爾特十字？",
+      "paragraphs": [
+        "選能把問題分清楚的最小牌陣就好。一張牌聚焦一個提醒；三張牌把來路、當下與可能的下一步連起來；十張凱爾特十字則把處境拆成更多層。牌多意味著需要理解的聯繫更多，不是預測更準確的證據。",
+        "先用同一個虛構情境比較：兩次約會都很愉快，最近訊息少了，還沒談過下一次見面。問題是「我能怎樣弄清這段關係正在往哪裡走？」下表給出圍繞同一問題的三種讀法。抽之前選一種即可，不是讓你連續換更大的牌陣，直到出現安心的答案。",
+        "這個情境可以先用三張，因為你想把已經發生的事與自己能發起的對話連起來。如果只想在傳訊息前獲得一個提醒，單張就夠；如果確實需要分開看自己的應對、周圍環境、希望與顧慮，再考慮十張。說不清新增牌位各自要做什麼，就先用三張；缺少的資訊有時需要溝通，不需要再多抽一張。",
+        "如果真正的問題是比較兩個選擇，工具另有五張牌的「二選一」。單張和三張預設都不自動等於「是或否」或「A／B／勝出者」。先定牌位，再翻牌。這張選擇表是本站的編輯練習，不是所有塔羅傳統共同遵守的規則。",
+        "韋特《塔羅圖解鑰匙》第三部分第七節的十張牌方法，另有預先選出的指示牌。本站凱爾特十字預設只發十個牌位，不額外加入指示牌；請按本站顯示的名稱和順序閱讀。凱爾特十字指南（簡體中文版）對照了兩種方法，目前尚無繁體版。開啟塔羅牌桌查看目前選項，再繼續往下讀完整的三張牌範例。"
+      ],
+      "table": {
+        "headings": ["牌陣與牌位", "能為這個問題補充什麼", "不能替你確定什麼"],
+        "rows": [
+          ["單張 · 此刻的關注點", "給準備傳出的訊息一個提醒，例如先注意自己究竟想問清什麼。", "關係時間線，或對方沒有說出口的想法。"],
+          ["三牌陣 · 走到這裡的來路／當下的狀態／可能的下一步", "分別看此前的見面、現在的不確定，以及自己能提出的邀請；把三張連起來讀。", "不能確認對方一定會接受邀請。"],
+          ["凱爾特十字 · 十張牌", "當這些區分確實有用時，分開探索「你的應對方式」「周圍環境」「希望與顧慮」等層次。", "不能補出對方的真實情況；「潛在結果」是待解釋的提示，不是已經定下的未來。"]
+        ]
+      },
+      "links": [
+        {"text": "凱爾特十字指南（簡體中文版）", "href": "/journal/how-to-read-celtic-cross?locale=zh"},
+        {"text": "開啟塔羅牌桌", "href": "/tarot?locale=zh-TW"}
+      ],
+      "sources": [{"label": "A. E. Waite：第三部分第七節，歷史方法與指示牌（英文原文）", "href": "https://sacred-texts.com/tarot/pkt/pkt0307.htm"}]
+    },
+    "drawingParagraph": "現在手機和電腦都會顯示隨螢幕調整的弧形背面牌扇。輕點或點擊一張即可放到牌桌，也可以拖到牌位，輕點一次就能放牌。可以先點洗牌；如果尚未洗牌就抽第一張，工具會先自動洗牌。牌扇展示的是完整78張牌中剩餘牌的一部分，不是把78張牌面全部鋪開。AI不替你選牌。",
+    "drawingSteps": [
+      "抽牌前選「三牌陣」，決定是否加入逆位，先看清三個牌位；也可以先點「洗牌」。",
+      "點一個空牌位，再輕點牌扇中的背面牌，或點「放到牌桌」。依次填滿三個位置，不必一定拖曳。",
+      "逐張翻開，或點「一鍵翻開全部」。再點已翻開的牌，查看名稱、正逆位與簡單牌義。",
+      "把每張牌放回牌位語境，再連成一句話。已有牌時，切換牌陣會在確認後清空目前牌桌；想保留這局，先儲存紀錄。"
+    ]
+  },
+  "ru": {
+    "description": "Одна карта, три или Кельтский крест: как выбрать расклад Таро, связать позиции с вопросом и прочитать карты на примере отношений. Инструкция для онлайн-стола.",
+    "section": {
+      "id": "choose-spread",
+      "title": "До вытягивания карт: одна, три или Кельтский крест?",
+      "paragraphs": [
+        "Выбирайте наименьший расклад, позиции которого помогают разобрать ваш вопрос. Одна карта даёт фокус; три связывают исходную точку, настоящее и возможный следующий шаг; Кельтский крест из десяти карт разделяет больше сторон ситуации. Больше карт — больше связей для толкования, а не доказательство более точного прогноза.",
+        "Сравним варианты на одной вымышленной ситуации: два приятных свидания, сообщений стало меньше, следующую встречу ещё не обсуждали. Вопрос: «Как мне прояснить, куда движется это знакомство?» Таблица предлагает три подхода к одному вопросу. Выберите один до вытягивания карт; не нужно переходить ко всё более крупным раскладам в поисках успокаивающего ответа.",
+        "Здесь можно начать с трёх карт: вы хотите связать то, что уже произошло, с разговором, который можете начать. Одной достаточно, если нужен лишь ориентир перед отправкой сообщения. Десять имеет смысл выбрать, когда полезно отдельно рассмотреть свой подход, окружение, надежды и тревоги. Если вы не можете объяснить, зачем нужны дополнительные позиции, останьтесь с тремя. Иногда недостающие сведения можно получить только в разговоре, а не с помощью ещё одной карты.",
+        "Для сравнения двух вариантов в инструменте есть отдельный расклад «Два пути» на пять карт. Одна или три карты автоматически не означают «да/нет» или «А/Б/победитель». Определите роли до открытия карт. Эта таблица — наше редакционное упражнение, а не общее правило всех традиций Таро.",
+        "В историческом методе Уэйта из The Pictorial Key to the Tarot, часть III, §7, перед десятью картами отдельно выбирается сигнификатор. В Кельтском кресте DestinyPixel десять позиций без этой дополнительной карты; учитывайте именно подписи и порядок нашего стола. Руководство по Кельтскому кресту на английском сравнивает методы; русской версии пока нет. Откройте стол Таро, чтобы увидеть доступные расклады, а затем продолжите подробный пример на три карты ниже."
+      ],
+      "table": {
+        "headings": ["Расклад и роли", "Что добавляет к этому вопросу", "Чего не устанавливает"],
+        "rows": [
+          ["Одна карта · Фокус настоящего", "Один ориентир перед сообщением: например, заметить, что именно вы хотите спросить ясно.", "Хронологию отношений или невысказанные мысли другого человека."],
+          ["Три карты · Что привело сюда / Что происходит сейчас / Возможный следующий шаг", "Разделить прошлые встречи, нынешнюю неопределённость и приглашение, которое вы можете предложить. Читать связь, а не три отдельных значения.", "Не подтверждает, что приглашение будет принято."],
+          ["Кельтский крест · 10 карт", "Отдельно рассмотреть позиции «Ваш подход», «Окружение» и «Надежды и тревоги», если это помогает разобрать ситуацию.", "Не восполняет сведения о другом человеке. «Возможный итог» — тема для толкования, а не решённое будущее."]
+        ]
+      },
+      "links": [
+        {"text": "Руководство по Кельтскому кресту на английском", "href": "/journal/how-to-read-celtic-cross"},
+        {"text": "Откройте стол Таро", "href": "/tarot?locale=ru"}
+      ],
+      "sources": [{"label": "А. Э. Уэйт, часть III, §7: исторический метод и сигнификатор (английский оригинал)", "href": "https://sacred-texts.com/tarot/pkt/pkt0307.htm"}]
+    },
+    "drawingParagraph": "На телефоне и компьютере текущий стол показывает адаптивный веер закрытых карт. Нажмите карту, чтобы положить её на стол, или перетащите в позицию. Для размещения достаточно одного нажатия. Можно сначала перемешать колоду. Если вы вытягиваете первую карту без этого, инструмент автоматически перемешивает колоду перед вытягиванием. Веер показывает часть оставшихся карт полной колоды из 78 карт, а не все 78 изображений сразу. ИИ не выбирает карты за вас.",
+    "drawingSteps": [
+      "До вытягивания выберите «Три карты» и решите, включать ли перевёрнутые карты. Прочитайте подписи позиций; можно сначала нажать кнопку перемешивания.",
+      "Выберите пустую позицию, затем нажмите закрытую карту в веере или кнопку размещения на столе. Заполните три позиции. Перетаскивание необязательно.",
+      "Открывайте карты по одной или нажмите «Открыть все карты». Нажмите открытую карту, чтобы увидеть название, ориентацию и краткое значение.",
+      "Прочитайте каждую карту в её позиции и свяжите последовательность. Если на столе уже есть карты, смена расклада очищает стол после подтверждения; сначала сохраните запись, которую хотите оставить."
+    ]
+  }
+}

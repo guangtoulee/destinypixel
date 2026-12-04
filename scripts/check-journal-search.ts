@@ -1,3 +1,4 @@
+import { editorialModifiedAt } from "../lib/editorial-updates";
 import assert from "node:assert/strict";
 import { journalArticles, journalArticleLocales, journalHref, journalLocales, journalLanguageTags } from "../lib/journal";
 
@@ -40,9 +41,10 @@ async function main() {
       const schema = schemas.find(s => s["@type"] === "Article" && s.inLanguage === journalLanguageTags[locale]);
       assert.ok(schema, `${path}: Article schema`);
       assert.equal(schema.datePublished, article.publishedAt, `${path}: original publication date`);
-      assert.equal(schema.dateModified, article.updatedAt, `${path}: actual revision date`);
+      const modifiedAt = editorialModifiedAt(article.slug, locale, article.updatedAt);
+      assert.equal(schema.dateModified, modifiedAt, `${path}: actual revision date`);
       const sitemapEntry = [...decode(sitemap).matchAll(/<url>([\s\S]*?)<\/url>/g)].find(m => m[1].includes(`<loc>${origin + path}</loc>`))?.[1];
-      assert.ok(sitemapEntry?.includes(`<lastmod>${article.updatedAt}`), `${path}: sitemap revision date`);
+      assert.ok(sitemapEntry?.includes(`<lastmod>${modifiedAt}`), `${path}: sitemap revision date`);
       assert.doesNotMatch(page.match(/<meta name="robots"[^>]*>/)?.[0] ?? "", /noindex/, `${path}: noindex`);
       console.log(`PASS ${path}`);
     }));

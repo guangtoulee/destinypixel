@@ -1,3 +1,4 @@
+import { withTarotSpreadChoice } from "@/lib/journal-tarot-spread-choice";
 import { birthInputArticle } from "@/lib/journal-birth-input";
 import type { Metadata } from "next";
 import { tarotEducationArticles } from "@/lib/journal-tarot-editorial";
@@ -338,7 +339,10 @@ export const journalArticles: JournalArticle[] = [{
 }, tarotSuitArticle, ...tarotMethodArticles, ...tarotEducationArticles, ...journalSources.map((article) => {
   const ru = pillarProfileRussian[article.slug] ?? (article.slug === moneyFortuneArticle.slug ? moneyFortuneRussian : article.slug === pamelaColmanSmithArticle.slug ? pamelaColmanSmithRussian : article.slug === threeCardTarotArticle.slug ? threeCardTarotRussian : article.slug === fiveElementsArticle.slug ? fiveElementsRussian : article.slug === loveFortuneArticle.slug ? loveFortuneRussian : searchGrowthRussian[article.slug] ?? journalRussian[article.slug]);
   if (!ru) throw new Error(`Missing Russian article: ${article.slug}`);
-  const translations = { ...article.translations, "zh-TW": article.traditionalTranslation ?? applyReplacements(traditionalTranslation(article.translations.zh), article.zhTwReplacements), ru };
+  let translations = { ...article.translations, "zh-TW": article.traditionalTranslation ?? applyReplacements(traditionalTranslation(article.translations.zh), article.zhTwReplacements), ru };
+  if (article.slug === threeCardTarotArticle.slug) {
+    translations = { en: withTarotSpreadChoice(translations.en, "en"), zh: withTarotSpreadChoice(translations.zh, "zh"), "zh-TW": withTarotSpreadChoice(translations["zh-TW"], "zh-TW"), ru: withTarotSpreadChoice(translations.ru, "ru") };
+  }
   return { ...article, updatedAt: article.updatedAt > "2026-09-14" ? article.updatedAt : "2026-09-14", translations: article.pillar ? { ...translations, en: withDayPillarPeople(translations.en, article.pillar, "en"), zh: withDayPillarPeople(translations.zh, article.pillar, "zh") } : translations };
 })];
 

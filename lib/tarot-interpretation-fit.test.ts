@@ -1,3 +1,5 @@
+import { beforeTarotSpreadChoice } from "@/lib/tarot-spread-choice.test-helpers";
+import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -22,7 +24,7 @@ const previous: Record<ReportLocale, JournalTranslation> = previousEditions;
 const article = () => {
   const result = getJournalArticle(slug);
   assert.ok(result);
-  return result;
+  return { ...result, translations: Object.fromEntries(journalLocales.map(locale => [locale, beforeTarotSpreadChoice(result.translations[locale], locale)])) as Record<ReportLocale, JournalTranslation> };
 };
 const digest = (raw: string | Buffer) => createHash("sha256").update(raw).digest("hex");
 
@@ -110,15 +112,15 @@ test("the fixed-card exercise keeps real position labels, distinct candidate che
   assert.deepEqual(shapes[0], shapes[1], "the two authored editions lost a paragraph, table cell or link");
 });
 
-test("only the authored pair gains November 7 dates while every established URL and discovery entry remains available", () => {
+test("historical content is preserved while the later four-language revision supplies current dates", () => {
   const guide = article();
   const entries = sitemap().filter(entry => new URL(entry.url).pathname === `/journal/${slug}`);
   assert.equal(entries.length, 4);
   assert.equal(new Set(entries.map(entry => entry.url)).size, 4);
   for (const locale of journalLocales) {
-    const changed = locale === "en" || locale === "zh", date = changed ? "2026-11-07" : "2026-10-02";
-    assert.equal(editorialUpdate(slug, locale)?.updatedAt, changed ? date : undefined);
-    if (changed) assert.ok(editorialUpdate(slug, locale)?.note.trim());
+    const date = spreadChoiceRevision.updatedAt;
+    assert.equal(editorialUpdate(slug, locale)?.updatedAt, date);
+    assert.ok(editorialUpdate(slug, locale)?.note.trim());
     const metadata = journalMetadata(locale, guide), graph = metadata.openGraph;
     assert.equal(metadata.alternates?.canonical, journalHref(locale, slug));
     assert.deepEqual(metadata.alternates?.languages, journalAlternates(slug));
