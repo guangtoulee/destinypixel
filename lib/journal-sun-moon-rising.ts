@@ -12,12 +12,12 @@ export const sunMoonRisingArticle: JournalSourceArticle = {
   slug: "sun-moon-rising-signs-explained",
   relatedSlug: "prepare-birth-date-time-place",
   publishedAt: "2026-10-16",
-  updatedAt: "2026-10-16",
+  updatedAt: "2026-12-08",
   zhTwReplacements: [["別隻看", "別只看"], ["合作伙伴", "合作夥伴"], ["鼠標", "滑鼠"], ["點擊", "點選"], ["註冊或登錄", "註冊或登入"], ["一起保存", "一起儲存"]],
   translations: {
     en: {
       title: "Sun, Moon and Rising Signs: How to Read Your Big Three Together",
-      description: "Understand Sun, Moon and rising signs with one worked example. Add houses and aspects, check birth-time limits, then explore your own free natal chart.",
+      description: "Read Sun, Moon and rising signs together, then use a twelve-house guide to understand placements, empty houses, the Ascendant and MC. Includes a worked example and free chart.",
       topic: "Reading your birth chart",
       introduction: "You know your Sun sign, but its description never quite sounds like you. A birth chart adds more than two extra labels: it gives you different questions to ask about the same experience. What do you want to build? What helps you feel settled? How do you approach an unfamiliar room? Start there, then bring the three answers together.",
       takeaway: "In modern astrological interpretation, the Sun concerns identity and direction, the Moon emotional needs and familiar responses, and the rising sign how you approach the world. Read their signs together, then add houses and actual aspect angles. They are symbolic prompts, not a validated personality test.",
@@ -38,8 +38,82 @@ export const sunMoonRisingArticle: JournalSourceArticle = {
         },
         {
           id: "add-houses", title: "3. Add the house: where does the theme show up?",
-          paragraphs: ["A sign adds a style to a planet’s theme; a house adds a life context. DestinyPixel uses Whole Sign houses: the entire rising sign is house one, then each following sign is the next house. The exact Ascendant degree remains a separate point inside that first house. This differs from house systems that begin house one at the exact Ascendant degree.", "With Leo rising in our invented example, Taurus is house ten and Aquarius house seven. We can therefore explore Alex’s Sun through work and public contribution, and the Moon through one-to-one relationships. The question becomes more concrete: how can Alex pursue a dependable contribution while asking a collaborator or partner for enough breathing room? This is a reading exercise, not a prediction of an occupation or marriage.", "An empty house means that none of the displayed bodies occupies it, not that the corresponding part of life is absent. When two sites show different house numbers, compare their house systems and inputs first. DestinyPixel displays the Midheaven separately; in Whole Sign houses it need not coincide with the start of house ten."],
-          sources: [{ label: "Astrodienst: house systems and chart angles", href: housesSource }, { label: "DestinyPixel: current natal-chart method", href: "/astrology" }],
+          paragraphs: ["A sign adds a style to a planet’s theme; a house adds a life context. DestinyPixel uses Whole Sign houses: the entire rising sign is house one, then each following sign is the next house. The exact Ascendant degree remains a separate point inside that first house. This differs from house systems that begin house one at the exact Ascendant degree.", "With Leo rising in our invented example, Taurus is house ten and Aquarius house seven. We can therefore explore Alex’s Sun through work and public contribution, and the Moon through one-to-one relationships. The question becomes more concrete: how can Alex pursue a dependable contribution while asking a collaborator or partner for enough breathing room? This is a reading exercise, not a prediction of an occupation or marriage.", "An empty house means that none of the displayed bodies occupies it, not that the corresponding part of life is absent. When two sites show different house numbers, compare their house systems and inputs first. DestinyPixel displays the Midheaven separately; in Whole Sign houses it need not coincide with the start of house ten.", "For this display, an empty house is normal: ten bodies are distributed across twelve houses, so at least two houses have none of them. Several bodies may share one house, leaving more empty. The Ascendant and MC are points, not extra planets filling gaps. An empty seventh house does not establish whether you will marry, and an empty tenth does not establish whether you will have a career. A crowded house is not a higher score.", "In Alex’s assigned example, the Ascendant is at 8° Leo, while house one begins at 0° Leo. A point and the beginning of a whole-sign house need not share a degree. Likewise, read the MC marker and house ten as separate entries; do not move a planet into house ten simply because it sits near the MC. Before comparing sites, check the same birth details and house system."],
+          sources: [{ label: "Astrodienst: house systems and chart angles", href: housesSource }, { label: "DestinyPixel: current natal-chart method", href: "/astrology" }, {"label": "Astrodienst: Whole Sign houses in the system overview", "href": "https://www.astro.com/faq/fq_fh_owhouse_e.htm"}],
+        },
+        {
+          "id": "twelve-house-guide",
+          "title": "Twelve houses at a glance: turn a label into a question",
+          "paragraphs": [
+            "The first column follows the house labels in our calculator. The second is an original reflection exercise, not a list of events the chart promises. These are brief modern symbolic themes, not an exhaustive account of every astrological tradition. Linda Reid’s introductory lesson distinguishes signs from houses and illustrates Placidus; our table accompanies the Whole Sign calculation used here, not her chart layout.",
+            "Read planet, sign and house in that order. In the example above, the Moon supplies a question about needs, Aquarius a possible style, and house seven a one-to-one setting. That seventh house contains Aquarius, not automatically Libra. If a house is empty, select its row in the chart’s Houses list, note the sign shown, and use the corresponding question below with an actual situation. You do not need to invent a missing planet or generate an AI reading to start."
+          ],
+          "table": {
+            "headings": [
+              "House · label in the tool",
+              "A question to try in a real situation"
+            ],
+            "rows": [
+              [
+                "1 · Self & first impressions",
+                "When I join a new group, what do I do before I know anyone?"
+              ],
+              [
+                "2 · Values & resources",
+                "Which things do I already have, and which do I actually use?"
+              ],
+              [
+                "3 · Learning & conversation",
+                "What would I ask again to check that I understood the message?"
+              ],
+              [
+                "4 · Home & roots",
+                "What makes a place feel like somewhere I can settle?"
+              ],
+              [
+                "5 · Creativity & pleasure",
+                "What would I enjoy making even if no one rated it?"
+              ],
+              [
+                "6 · Routines & daily work",
+                "Which repeated task needs a more workable routine?"
+              ],
+              [
+                "7 · Partnership & agreements",
+                "What have we both agreed to, and what have I only assumed?"
+              ],
+              [
+                "8 · Shared resources & intimacy",
+                "Before sharing something important, what needs a clear agreement?"
+              ],
+              [
+                "9 · Beliefs & exploration",
+                "What experience might lead me to reconsider a familiar assumption?"
+              ],
+              [
+                "10 · Calling & public life",
+                "What contribution do I want people to be able to rely on?"
+              ],
+              [
+                "11 · Friends & community",
+                "Which shared project would I like to take part in?"
+              ],
+              [
+                "12 · Solitude & inner life",
+                "What helps me spend time alone without turning it into another task?"
+              ]
+            ]
+          },
+          "sources": [
+            {
+              "label": "Linda Reid, Lesson 5: signs, houses and a Placidus example",
+              "href": "https://www.skyscript.co.uk/begin5.html"
+            },
+            {
+              "label": "DestinyPixel: explore the house list",
+              "href": "/astrology"
+            }
+          ]
         },
         {
           id: "read-aspects", title: "4. Read a line by its planets and angle, not its colour alone",
@@ -69,7 +143,7 @@ export const sunMoonRisingArticle: JournalSourceArticle = {
     },
     zh: {
       title: "太阳、月亮、上升星座怎么看？用一个例子读懂星盘三要素",
-      description: "为什么你不像自己的太阳星座？从一个虚构例子理解太阳、月亮和上升，再看宫位、相位与出生时间限制，动手读自己的免费星盘。",
+      description: "太阳、月亮、上升怎样一起看？用实例和十二宫对照读懂星体落宫、空宫、上升点与天顶的区别，再对照自己的免费星盘。",
       topic: "出生星盘入门",
       introduction: "知道自己是什么星座，却总觉得性格描述对不上？完整星盘提供的并不只是另外两个标签，而是观察同一件事的几个问题：你想做成什么，怎样才会安心，进入陌生场合时通常怎么开始。先分清这几件事，再把它们放进一个具体场景，星盘才不会只剩一串术语。",
       takeaway: "在现代占星解释中，太阳关注自我与方向，月亮关注情绪需求与习惯反应，上升关注面对世界的起手方式。先把三者一起读，再加上宫位和实际相位角度。这是一种象征性自我观察，不是经过验证的人格测验。",
@@ -90,8 +164,82 @@ export const sunMoonRisingArticle: JournalSourceArticle = {
         },
         {
           id: "add-houses", title: "3. 再看第几宫：这个主题出现在哪里？",
-          paragraphs: ["星座给天体主题添一种表达风格，宫位则给它一个生活场景。本站使用整宫制：上升所在的整个星座是第一宫，接下来的星座依次成为下一宫。上升点的精确度数仍单独保留在第一宫内。这与把上升精确度数作为第一宫起点的宫制不同。", "在这个上升狮子的虚构例子里，金牛是第十宫，水瓶是第七宫。于是可以把太阳主题放到工作与公共贡献里，把月亮主题放到一对一关系中，问题也就更具体：小安怎样在认真做好事情的同时，向合作伙伴或伴侣说明自己需要一点思考空间？这是读盘练习，不能由此推断职业或婚姻结果。", "空宫只是没有所显示的天体落入，并不代表相应的生活领域不存在。两个网站显示的宫位不同，先核对宫制和输入资料。本站天顶单独显示；在整宫制里，天顶不一定落在第十宫起点。"],
-          sources: [{ label: "Astrodienst：宫制与星盘角点", href: housesSource }, { label: "DestinyPixel：当前出生星盘方法", href: "/astrology?locale=zh" }],
+          paragraphs: ["星座给天体主题添一种表达风格，宫位则给它一个生活场景。本站使用整宫制：上升所在的整个星座是第一宫，接下来的星座依次成为下一宫。上升点的精确度数仍单独保留在第一宫内。这与把上升精确度数作为第一宫起点的宫制不同。", "在这个上升狮子的虚构例子里，金牛是第十宫，水瓶是第七宫。于是可以把太阳主题放到工作与公共贡献里，把月亮主题放到一对一关系中，问题也就更具体：小安怎样在认真做好事情的同时，向合作伙伴或伴侣说明自己需要一点思考空间？这是读盘练习，不能由此推断职业或婚姻结果。", "空宫只是没有所显示的天体落入，并不代表相应的生活领域不存在。两个网站显示的宫位不同，先核对宫制和输入资料。本站天顶单独显示；在整宫制里，天顶不一定落在第十宫起点。", "在本站的显示范围里，有空宫很正常：十颗星体放进十二个宫位，至少会有两宫没有这些星体；多颗落在同一宫，空宫还会更多。上升点和天顶是角点，不是用来填空的额外行星。空七宫不能说明你会不会结婚，空十宫不能说明你有没有事业；某宫星体多也不是这一领域得分更高。", "继续看小安的设定：上升点在狮子座8°，第一宫却从狮子座0°开始。一个角点与整宫制宫位的起点，不必是同一个度数。同样，要把天顶MC标记与第十宫分别记录；不能因为某颗星靠近MC，就自行把它改填到第十宫。拿不同网站比较时，先对齐出生资料和宫制。"],
+          sources: [{ label: "Astrodienst：宫制与星盘角点", href: housesSource }, { label: "DestinyPixel：当前出生星盘方法", href: "/astrology?locale=zh" }, {"label": "Astrodienst：宫制总览中的整宫制说明（英文）", "href": "https://www.astro.com/faq/fq_fh_owhouse_e.htm"}],
+        },
+        {
+          "id": "twelve-house-guide",
+          "title": "十二宫速查：把一个标签变成一个具体问题",
+          "paragraphs": [
+            "第一列沿用本站星盘的宫位名称，第二列是原创的自我观察练习，不是星盘承诺会发生的事件。这是一组简明的现代象征主题，并不穷尽各占星传统的宫义。Linda Reid的入门课区分星座和宫位，并用普拉西德宫制示范；这里的表配合本站整宫制计算使用，不照搬她的盘面分区。",
+            "按“星体—星座—宫位”的顺序读。上面的月亮提供关于需求的问题，水瓶提供一种可能的表达风格，第七宫再把它放到一对一关系中。这个例子第七宫是水瓶，并不会因为宫位编号是七就自动变成天秤。如果某宫为空，可以在星盘的“宫位”列表点开那一行，记下显示的星座，再用下表的问题核对一件实际经历；不必补出一颗不存在的星体，也不必先生成AI解读。"
+          ],
+          "table": {
+            "headings": [
+              "宫位 · 工具中的名称",
+              "放回实际情境，可以问什么"
+            ],
+            "rows": [
+              [
+                "1 · 自我与第一印象",
+                "刚加入一个陌生群体，还不认识大家时，我通常先做什么？"
+              ],
+              [
+                "2 · 价值与资源",
+                "我已经拥有的东西里，哪些是自己真正会用到的？"
+              ],
+              [
+                "3 · 学习与沟通",
+                "为了确认自己听懂了这句话，我会再问哪一点？"
+              ],
+              [
+                "4 · 家庭与根基",
+                "怎样的环境，会让我觉得可以安顿下来？"
+              ],
+              [
+                "5 · 创作与快乐",
+                "即使没人打分，我仍然愿意做什么？"
+              ],
+              [
+                "6 · 日常与工作习惯",
+                "哪件反复要做的小事，需要换一种更可行的安排？"
+              ],
+              [
+                "7 · 伴侣与契约",
+                "哪些是我们都同意的，哪些只是我以为对方同意？"
+              ],
+              [
+                "8 · 共享资源与亲密",
+                "共享一件重要的东西前，哪些约定需要先说清？"
+              ],
+              [
+                "9 · 信念与远行",
+                "什么经历可能让我重新考虑一个熟悉的想法？"
+              ],
+              [
+                "10 · 事业与公众角色",
+                "我希望别人可以信赖我做出的哪一种贡献？"
+              ],
+              [
+                "11 · 朋友与群体",
+                "哪一个共同项目，是我愿意参与的？"
+              ],
+              [
+                "12 · 独处与内在世界",
+                "什么能让我安静独处，而不是又给自己加一项任务？"
+              ]
+            ]
+          },
+          "sources": [
+            {
+              "label": "Linda Reid：入门课第五讲，星座、宫位与普拉西德示例（英文）",
+              "href": "https://www.skyscript.co.uk/begin5.html"
+            },
+            {
+              "label": "DestinyPixel：查看实际宫位列表",
+              "href": "/astrology?locale=zh"
+            }
+          ]
         },
         {
           id: "read-aspects", title: "4. 连线先认星体和角度，别只看红蓝颜色",
@@ -124,7 +272,7 @@ export const sunMoonRisingArticle: JournalSourceArticle = {
 
 export const sunMoonRisingRussian: JournalTranslation = {
   title: "Солнце, Луна и асцендент: как читать их вместе в натальной карте",
-  description: "Что означают Солнце, Луна и асцендент? Разберите один вымышленный пример, добавьте дома и аспекты, проверьте время рождения и изучите свою карту.",
+  description: "Как читать Солнце, Луну и асцендент вместе: пример, справочник двенадцати домов, пустые дома и отличие MC от десятого дома. Сверьте объяснение со своей картой.",
   topic: "Чтение натальной карты",
   introduction: "Вы знаете свой солнечный знак, но описание не очень на вас похоже? Натальная карта предлагает больше, чем ещё два ярлыка. Она позволяет задать разные вопросы об одной ситуации: что вы хотите создать, что помогает успокоиться и как вы начинаете общение в незнакомой обстановке. Сначала разделите эти вопросы, а затем соедините ответы.",
   takeaway: "В современной астрологической интерпретации Солнце связано с самоощущением и направлением, Луна — с эмоциональными потребностями и привычными реакциями, асцендент — с подходом к миру. Сначала читайте их вместе, затем добавляйте дома и реальные углы аспектов. Это символическое упражнение, а не проверенный тест личности.",
@@ -145,8 +293,82 @@ export const sunMoonRisingRussian: JournalTranslation = {
     },
     {
       id: "add-houses", title: "3. Добавьте дом: в какой области проявляется тема?",
-      paragraphs: ["Знак добавляет стиль к теме планеты, а дом — жизненную область. DestinyPixel использует полнознаковую систему: весь восходящий знак становится первым домом, следующий знак — вторым и так далее. Точный градус асцендента остаётся отдельной точкой внутри первого дома. Это отличается от систем, где первый дом начинается с точного градуса асцендента.", "В нашем вымышленном примере с восходящим Львом Телец занимает десятый дом, Водолей — седьмой. Поэтому солнечную тему можно исследовать через работу и общественный вклад, а лунную — через отношения один на один. Вопрос становится конкретнее: как Алекс может добиваться надёжного результата и одновременно просить коллегу или партнёра о пространстве для размышления? Это упражнение, а не предсказание профессии или брака.", "Пустой дом означает лишь отсутствие в нём отображаемых небесных тел, а не отсутствие соответствующей области жизни. Если два сайта показывают разные дома, сначала сравните системы домов и исходные данные. Середина неба здесь отмечается отдельно: в полнознаковой системе она не обязана совпадать с началом десятого дома."],
-      sources: [{ label: "Astrodienst: системы домов и угловые точки", href: housesSource }, { label: "DestinyPixel: метод построения натальной карты", href: "/astrology?locale=ru" }],
+      paragraphs: ["Знак добавляет стиль к теме планеты, а дом — жизненную область. DestinyPixel использует полнознаковую систему: весь восходящий знак становится первым домом, следующий знак — вторым и так далее. Точный градус асцендента остаётся отдельной точкой внутри первого дома. Это отличается от систем, где первый дом начинается с точного градуса асцендента.", "В нашем вымышленном примере с восходящим Львом Телец занимает десятый дом, Водолей — седьмой. Поэтому солнечную тему можно исследовать через работу и общественный вклад, а лунную — через отношения один на один. Вопрос становится конкретнее: как Алекс может добиваться надёжного результата и одновременно просить коллегу или партнёра о пространстве для размышления? Это упражнение, а не предсказание профессии или брака.", "Пустой дом означает лишь отсутствие в нём отображаемых небесных тел, а не отсутствие соответствующей области жизни. Если два сайта показывают разные дома, сначала сравните системы домов и исходные данные. Середина неба здесь отмечается отдельно: в полнознаковой системе она не обязана совпадать с началом десятого дома.", "В этом отображении пустые дома неизбежны: десять небесных тел распределены по двенадцати домам, поэтому как минимум два дома не содержат ни одного из них. Несколько тел могут находиться в одном доме, оставляя больше пустых. Асцендент и MC — точки, а не дополнительные планеты для заполнения пробелов. Пустой седьмой дом не определяет, вступите ли вы в брак, а пустой десятый — будет ли у вас карьера. Много планет в доме не означает более высокий балл.", "В заданном примере Алекса асцендент находится в 8° Льва, но первый дом начинается с 0° Льва. Точка и начало полнознакового дома не обязаны совпадать по градусу. Так же отдельно записывайте положение MC и десятого дома: близость планеты к MC не повод самостоятельно переносить её в десятый дом. При сравнении сайтов сначала согласуйте исходные данные и систему домов."],
+      sources: [{ label: "Astrodienst: системы домов и угловые точки", href: housesSource }, { label: "DestinyPixel: метод построения натальной карты", href: "/astrology?locale=ru" }, {"label": "Astrodienst: полнознаковые дома в обзоре систем (на английском)", "href": "https://www.astro.com/faq/fq_fh_owhouse_e.htm"}],
+    },
+    {
+      "id": "twelve-house-guide",
+      "title": "Двенадцать домов: от подписи к конкретному вопросу",
+      "paragraphs": [
+        "Первая колонка повторяет названия домов в нашем калькуляторе. Вторая — авторское упражнение для наблюдения за собой, а не перечень обещанных событий. Это краткие современные символические темы, не полный словарь всех астрологических традиций. Вводный урок Линды Рид различает знаки и дома и показывает систему Плацидуса; наша таблица сопровождает используемый здесь полнознаковый расчёт, а не расположение домов на её рисунке.",
+        "Читайте по порядку: небесное тело, знак, дом. В примере выше Луна задаёт вопрос о потребностях, Водолей предлагает возможный стиль, а седьмой дом помещает тему в отношения один на один. Здесь в седьмом доме Водолей, а не автоматически Весы. Если дом пуст, выберите его строку в списке домов карты, запишите указанный знак и соотнесите вопрос ниже с реальной ситуацией. Для начала не нужно придумывать отсутствующую планету или заказывать разбор ИИ."
+      ],
+      "table": {
+        "headings": [
+          "Дом · название в инструменте",
+          "Вопрос о реальной ситуации"
+        ],
+        "rows": [
+          [
+            "1 · Личность и первое впечатление",
+            "Что я делаю первым, оказавшись среди незнакомых людей?"
+          ],
+          [
+            "2 · Ценности и ресурсы",
+            "Какими из уже имеющихся вещей я действительно пользуюсь?"
+          ],
+          [
+            "3 · Учёба и общение",
+            "О чём я переспросил бы, чтобы проверить, верно ли понял сообщение?"
+          ],
+          [
+            "4 · Дом и корни",
+            "Какая обстановка помогает мне почувствовать себя на своём месте?"
+          ],
+          [
+            "5 · Творчество и удовольствие",
+            "Что мне приятно создавать, даже если никто не будет оценивать?"
+          ],
+          [
+            "6 · Режим и ежедневная работа",
+            "Какую повторяющуюся задачу стоит организовать удобнее?"
+          ],
+          [
+            "7 · Партнёрство и договорённости",
+            "О чём мы договорились оба, а что я только предположил?"
+          ],
+          [
+            "8 · Общие ресурсы и близость",
+            "Что нужно ясно обсудить, прежде чем делиться чем-то важным?"
+          ],
+          [
+            "9 · Убеждения и открытия",
+            "Какой опыт мог бы побудить меня пересмотреть привычное мнение?"
+          ],
+          [
+            "10 · Призвание и публичная жизнь",
+            "На какой мой вклад другим людям хотелось бы полагаться?"
+          ],
+          [
+            "11 · Друзья и сообщество",
+            "В каком общем проекте мне хочется участвовать?"
+          ],
+          [
+            "12 · Уединение и внутренний мир",
+            "Что помогает побыть наедине с собой, не превращая это в очередную задачу?"
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "label": "Линда Рид, урок 5: знаки, дома и пример Плацидуса (на английском)",
+          "href": "https://www.skyscript.co.uk/begin5.html"
+        },
+        {
+          "label": "DestinyPixel: список домов карты",
+          "href": "/astrology?locale=ru"
+        }
+      ]
     },
     {
       id: "read-aspects", title: "4. Сначала планеты и угол, потом цвет линии",
