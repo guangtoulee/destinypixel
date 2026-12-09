@@ -1,10 +1,10 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-08T19:41:14.335Z",
+  "updatedAt": "2026-12-09T13:22:19.744Z",
   "sourceSummary": {
     "community": 1513,
-    "publicX": 630,
-    "total": 2143
+    "publicX": 631,
+    "total": 2144
   },
   "items": [
     {
@@ -1454,7 +1454,7 @@
       "authorName": "Chetaslua",
       "authorHandle": "@chetaslua",
       "createdAt": "2026-12-03T19:15:26.000Z",
-      "importedAt": "2026-12-08T19:41:14.293Z",
+      "importedAt": "2026-12-09T13:22:19.710Z",
       "tags": [
         "Seedance",
         "视频"
@@ -1474,13 +1474,13 @@
       "contentType": "video",
       "category": "视频叙事",
       "metrics": {
-        "likes": 1895,
+        "likes": 1923,
         "reposts": 118,
-        "replies": 152,
-        "quotes": 45,
-        "bookmarks": 1306,
-        "views": 177435,
-        "score": 8822
+        "replies": 154,
+        "quotes": 46,
+        "bookmarks": 1315,
+        "views": 186377,
+        "score": 8928
       },
       "complianceNote": "Discovered through public social search; original X author and post linked.",
       "rawText": "AI video companies are scared of how fast LLMs are getting at video with code. so now they're making their models super cheap Seedance 2.5 vs Claude Opus writing code for Blender on Same Prompt watch the bottom chick • close-up: black cap, hooked beak • later: cap gone, beak shrinks • last shot: owl ears a video model gives you a video that can not be recreated or edited the top chick can't change. it's one 3D model why code wins: • same character every frame • want a change? edit one number, not reroll and pray • you keep the whole world for sequels and games"
@@ -21845,6 +21845,53 @@
       "rawText": "HER NAKED LEGS SLIDE DOWN A GLASS WATER SLIDE 50 STORIES ABOVE THE CITY. SHE YELLS “THIS IS INSANE”. 15M VIEWS. 1.5M LIKES → just her legs at the edge of a transparent platform high over a night megacity → She pushes off into a glowing blue water chute → Skyscrapers and street lights ripping past on both sides → Full scream mid-drop: “This is insane!” → Lands hard in a rooftop pool No face. No clothes from the waist down. Just speed, water, and the city falling away underneath. The slide holds weight, the water looks wet, the scream hits at the right moment, and the city has real depth instead of looking like a wallpaper. A shot like this used to need a closed set and a stunt team. These first-person drop ai-clips are quietly stacking numbers right now. One clear action, one satisfying landing, easy to watch on mute. The accounts that stay in this lane (clean thrill, same POV, no extra chaos) keep getting the views and pretty serious money. You can make versions of this with Grok Bot + Picsart: Shot Planner writes the exact sequence and locks the POV (legs only, no face). Look Keeper generates the starting frame and slide references in Picsart (GPT Image or Flux). You approve them before anything else. Credit Controller quotes the cost, then generates the drop with Seedance 2.5 or Kling using the locked references. Nothing renders until you confirm. Assembler cuts the sequence, adds the scream and water sound, and checks it against your last 25–30 clips. Quality Killer kills anything that feels templated. One brief, locked POV, cost check before spend. No crew. Below is the full setup with the agent stack and prompts What would you drop her down next?"
     },
     {
+      "id": "x-public-2130520314580787556",
+      "title": "Your entire AI video workflow, under one roof. @capcutapp brings together leading models like Ha",
+      "description": "Your entire AI video workflow, under one roof. @capcutapp brings together leading models like HappyWan, Seedance 2.5, Google Veo 3.1, PixVerse, Kling and GPT Image 2.6. From generating visuals to building scenes and poli",
+      "prompt": "Your entire AI video workflow, under one roof. @capcutapp brings together leading models like HappyWan, Seedance 2.5, Google Veo 3.1, PixVerse, Kling and GPT Image 2.6. From generating visuals to building scenes and polishing the final edit, Video Studio, AI Lab and Omni Agent make the creative process feel seamless. Less time jumping between tools. More time bringing ideas to life. AI filmmaking just got a lot more streamlined.",
+      "negativePrompt": "保留原作者方法与归属；复刻时避免水印、低清、畸变、主体漂移和无关文字。",
+      "sourceUrl": "https://x.com/MelinaVale14/status/2130520314580787556",
+      "sourceType": "x",
+      "authorName": "Melina Vale",
+      "authorHandle": "@MelinaVale14",
+      "createdAt": "2026-12-09T04:30:00.000Z",
+      "importedAt": "2026-12-09T13:22:19.711Z",
+      "tags": [
+        "GPT Image 2",
+        "Seedance",
+        "Veo",
+        "Kling",
+        "视频"
+      ],
+      "modelHints": [
+        "GPT Image 2",
+        "Seedance",
+        "Veo",
+        "Kling"
+      ],
+      "style": "实时 AI 视频案例",
+      "lighting": "查看原帖媒体与作者说明",
+      "camera": "按原帖镜头流程执行",
+      "palette": "查看原帖媒体",
+      "mood": "公开社区实时讨论",
+      "composition": "查看原帖媒体与工作流",
+      "aspectRatio": "auto",
+      "language": "en",
+      "contentType": "video",
+      "category": "视频叙事",
+      "metrics": {
+        "likes": 167,
+        "reposts": 9,
+        "replies": 41,
+        "quotes": 0,
+        "bookmarks": 1,
+        "views": 32364,
+        "score": 479
+      },
+      "complianceNote": "Discovered through public social search; original X author and post linked.",
+      "rawText": "Your entire AI video workflow, under one roof. @capcutapp brings together leading models like HappyWan, Seedance 2.5, Google Veo 3.1, PixVerse, Kling and GPT Image 2.6. From generating visuals to building scenes and polishing the final edit, Video Studio, AI Lab and Omni Agent make the creative process feel seamless. Less time jumping between tools. More time bringing ideas to life. AI filmmaking just got a lot more streamlined."
+    },
+    {
       "id": "x-public-2095559375028900064",
       "title": "EVERYONE SAYS AI CANNOT UNDERSTAND PHYSICAL TRANSFORMATION i asked Seedance 2.5 for a circus mag",
       "description": "EVERYONE SAYS AI CANNOT UNDERSTAND PHYSICAL TRANSFORMATION i asked Seedance 2.5 for a circus magician pulling a red cloth that turns into a staircase. one sentence. hit generate. went to walk the dog. 00:00 – a magician ",
@@ -26642,7 +26689,7 @@
       "authorName": "のぞむ*AIイラスト",
       "authorHandle": "@ArtistaNozomu",
       "createdAt": "2026-11-25T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.959Z",
+      "importedAt": "2026-12-09T13:22:16.940Z",
       "tags": [
         "人像"
       ],
@@ -26683,7 +26730,7 @@
       "authorName": "Anissa",
       "authorHandle": "@SimplyAnnisa",
       "createdAt": "2026-11-25T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.960Z",
+      "importedAt": "2026-12-09T13:22:16.941Z",
       "tags": [
         "人像"
       ],
@@ -26724,7 +26771,7 @@
       "authorName": "APIMart-智能体",
       "authorHandle": "@7xdgap",
       "createdAt": "2026-11-25T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.941Z",
       "tags": [
         "人像",
         "摄影"
@@ -26766,7 +26813,7 @@
       "authorName": "Taaruk",
       "authorHandle": "@Taaruk_",
       "createdAt": "2026-11-22T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "平面设计",
@@ -26809,7 +26856,7 @@
       "authorName": "Rubi",
       "authorHandle": "@AIwithRubii",
       "createdAt": "2026-11-21T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像",
@@ -26852,7 +26899,7 @@
       "authorName": "liana",
       "authorHandle": "@Lianaalane",
       "createdAt": "2026-11-21T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "人像",
         "摄影"
@@ -26894,7 +26941,7 @@
       "authorName": "いがぐりメタボ",
       "authorHandle": "@Kmsbdd0GXBOcrXQ",
       "createdAt": "2026-11-20T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "人像"
       ],
@@ -26935,7 +26982,7 @@
       "authorName": "Smiling Khan",
       "authorHandle": "@AIwithkhan",
       "createdAt": "2026-11-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像"
@@ -26977,7 +27024,7 @@
       "authorName": "Ayesha",
       "authorHandle": "@AyeshaEvie",
       "createdAt": "2026-11-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像"
@@ -27019,7 +27066,7 @@
       "authorName": "Aiza",
       "authorHandle": "@AizaAi12",
       "createdAt": "2026-11-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像",
@@ -27062,7 +27109,7 @@
       "authorName": "Tree.ai",
       "authorHandle": "@dreamchyzw",
       "createdAt": "2026-11-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.943Z",
       "tags": [
         "人像"
       ],
@@ -27103,7 +27150,7 @@
       "authorName": "なかやま",
       "authorHandle": "@yudetamago__san",
       "createdAt": "2026-11-18T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "人像",
         "摄影"
@@ -27145,7 +27192,7 @@
       "authorName": "我叫聂磊",
       "authorHandle": "@zhy2024806",
       "createdAt": "2026-11-18T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "摄影"
@@ -27187,7 +27234,7 @@
       "authorName": "Cosmic Cowboy",
       "authorHandle": "@CosmicCowboyCDN",
       "createdAt": "2026-11-18T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.943Z",
       "tags": [
         "人像"
       ],
@@ -27228,7 +27275,7 @@
       "authorName": "Rubi",
       "authorHandle": "@AIwithRubii",
       "createdAt": "2026-11-18T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.943Z",
       "tags": [
         "GPT Image 2",
         "人像",
@@ -27358,7 +27405,7 @@
       "authorName": "いがぐりメタボ",
       "authorHandle": "@Kmsbdd0GXBOcrXQ",
       "createdAt": "2026-11-17T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "人像",
         "摄影"
@@ -27400,7 +27447,7 @@
       "authorName": "Wareen AI 💟",
       "authorHandle": "@Wareenaa",
       "createdAt": "2026-11-17T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像"
@@ -27566,7 +27613,7 @@
       "authorName": "Smiling Khan",
       "authorHandle": "@AIwithkhan",
       "createdAt": "2026-11-15T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像",
@@ -27610,7 +27657,7 @@
       "authorName": "Candy",
       "authorHandle": "@CandyTravelight",
       "createdAt": "2026-11-15T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.961Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2"
       ],
@@ -27771,7 +27818,7 @@
       "authorName": "Toudaiji",
       "authorHandle": "@ISoBZrpOBM85706",
       "createdAt": "2026-11-14T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [],
       "modelHints": [
         "GPT Image 2"
@@ -27936,7 +27983,7 @@
       "authorName": "ゆきと",
       "authorHandle": "@bakupso2",
       "createdAt": "2026-11-13T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "人像"
       ],
@@ -28099,7 +28146,7 @@
       "authorName": "降月@十師団物語",
       "authorHandle": "@ten_division_kz",
       "createdAt": "2026-11-10T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "人像"
       ],
@@ -28140,7 +28187,7 @@
       "authorName": "沧瑶",
       "authorHandle": "@CryY666666",
       "createdAt": "2026-11-10T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像",
@@ -28183,7 +28230,7 @@
       "authorName": "沧瑶",
       "authorHandle": "@CryY666666",
       "createdAt": "2026-11-10T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.962Z",
+      "importedAt": "2026-12-09T13:22:16.942Z",
       "tags": [
         "GPT Image 2",
         "人像",
@@ -89915,7 +89962,7 @@
       "authorName": "wory＠ホッピング中",
       "authorHandle": "@wory37303852",
       "createdAt": "2026-04-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.967Z",
+      "importedAt": "2026-12-09T13:22:16.947Z",
       "tags": [
         "产品",
         "平面设计",
@@ -89958,7 +90005,7 @@
       "authorName": "皮皮特",
       "authorHandle": "@mm_zzm44854",
       "createdAt": "2026-04-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.967Z",
+      "importedAt": "2026-12-09T13:22:16.947Z",
       "tags": [
         "平面设计"
       ],
@@ -89999,7 +90046,7 @@
       "authorName": "やまもん",
       "authorHandle": "@yammamon",
       "createdAt": "2026-04-19T12:00:00.000Z",
-      "importedAt": "2026-12-08T19:41:11.967Z",
+      "importedAt": "2026-12-09T13:22:16.947Z",
       "tags": [
         "平面设计"
       ],
