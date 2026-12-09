@@ -33,10 +33,10 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: 0.35, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       >
-        <p><span /> DESTINY CORE / 命运中枢</p>
-        <h1>你的时间<br />正在发光</h1>
+        <p><span /> INTERACTIVE ART / 艺术演示</p>
+        <h1>示例星环<br />正在发光</h1>
         <div className="xp-core-index">
-          <span>MAP ID</span>
+          <span>固定示例 · 不排盘</span>
           <b>{profile.id}</b>
         </div>
       </motion.section>
@@ -51,7 +51,7 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
       >
         <header>
           <div>
-            <small>ACTIVE NODE / {cycle.decade}</small>
+            <small>故事阶段 / {profile.cycles.indexOf(cycle) + 1}</small>
             <h2>{cycle.label}</h2>
           </div>
           <b>{cycle.stemBranch}</b>
@@ -66,7 +66,7 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
           {cycle.keywords.map((keyword) => <li key={keyword}>{keyword}</li>)}
         </ul>
         <footer>
-          <span>PSYCHOLOGICAL SIGNAL</span>
+          <span>动画强度</span>
           <b>{Math.round(cycle.intensity * 100).toString().padStart(2, "0")}%</b>
         </footer>
       </motion.aside>
@@ -77,7 +77,7 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.65, duration: 0.6 }}
       >
-        <small>ELEMENTAL SIGNATURE</small>
+        <small>五行灵感 · 场景配色</small>
         <div>
           {elementLabels.map(([key, label]) => (
             <span key={key} title={`${label} ${profile.elements[key]}%`}>
@@ -88,14 +88,14 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
         </div>
       </motion.div>
 
-      <nav className="xp-cycle-rail" aria-label="十年大运节点">
+      <nav className="xp-cycle-rail" aria-label="故事阶段">
         {profile.cycles.map((item, index) => (
           <button
             key={item.id}
             type="button"
             className={item.id === cycle.id ? "active" : ""}
             onClick={() => onSelect(item)}
-            aria-label={`${item.decade} ${item.label}`}
+            aria-label={`阶段 ${index + 1}：${item.label}`}
             aria-current={item.id === cycle.id ? "step" : undefined}
           >
             <i />
@@ -104,8 +104,8 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
         ))}
       </nav>
 
-      <button type="button" className="xp-reset-button" onClick={onReset} aria-label="重新校准">
-        <span>重新校准</span>
+      <button type="button" className="xp-reset-button" onClick={onReset} aria-label="返回演示首页">
+        <span>返回首页</span>
         <i aria-hidden="true">↺</i>
       </button>
     </motion.div>
