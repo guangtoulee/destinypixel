@@ -124,7 +124,7 @@ test("sitemap modification dates describe content rather than request time", () 
 });
 
 test("the metaphysics sitemap excludes experiments while Prompt keeps its own inventory", () => {
-  const unrelated = ["/ultra", "/prompt", "/juben", "/daoyan", "/image", "/english", "/danci"];
+  const unrelated = ["/ultra", "/xingpan", "/prompt", "/juben", "/daoyan", "/image", "/english", "/danci"];
   for (const entry of sitemap()) {
     const path = new URL(entry.url).pathname;
     assert.ok(!unrelated.some((prefix) => path === prefix || path.startsWith(`${prefix}/`)), path);

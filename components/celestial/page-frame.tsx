@@ -9,7 +9,7 @@ import {
 import { absoluteUrl } from "@/lib/seo";
 import { journalLanguageTags } from "@/lib/journal-locales";
 import { CelestialSearchContent } from "./search-content";
-import { celestialContentUpdatedAt } from "@/lib/celestial/search-content";
+import { celestialContentUpdatedAt, celestialSearchContent } from "@/lib/celestial/search-content";
 import SectionReading from "@/components/section-reading";
 import SiteFunctionLinks from "@/components/site-function-links";
 import { topicCopy } from "@/lib/topic-journeys";
@@ -35,6 +35,10 @@ export function CelestialPageFrame({
     description = astro ? c.astroDescription : c.tarotDescription;
   const tableCopy = tarotWorkspaceCopy(locale);
   const url = absoluteUrl(celestialHref(path, locale));
+  const allFaqs = [
+    ...celestialSearchContent(kind, locale).faqs,
+    ...(astro ? c.astroFaqs : c.tarotFaqs),
+  ];
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -59,6 +63,19 @@ export function CelestialPageFrame({
         dateModified: celestialContentUpdatedAt,
         mainEntity: { "@id": `${url}#tool` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        inLanguage: journalLanguageTags[locale],
+        mainEntity: allFaqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
       },
       {
         "@type": "BreadcrumbList",
@@ -189,7 +206,7 @@ export function CelestialPageFrame({
             <a href={celestialHref("/compatibility", locale)}>
               {locale.startsWith("zh")
                 ? locale === "zh-TW"
-                  ? "感情適配"
+                  ? "八字合盤"
                   : "感情适配"
                 : locale === "ru"
                   ? "Совместимость"

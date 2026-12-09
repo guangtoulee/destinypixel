@@ -362,7 +362,15 @@ export default function SpiritualSticksExperience({
   const router = useRouter();
   const [changingLanguage, startLanguageChange] = useTransition();
   const locale = initialLocale;
-  const localized = <T,>(value: T): T => locale === "zh-TW" ? JSON.parse(toTraditional(JSON.stringify(value))) : value;
+  const localized = <T,>(value: T): T =>
+    locale === "zh-TW"
+      ? JSON.parse(
+          toTraditional(JSON.stringify(value))
+            .replaceAll("在線", "線上")
+            .replaceAll("登錄", "登入")
+            .replaceAll("賬號", "帳號"),
+        )
+      : value;
   const [selectedType, setSelectedType] = useState<StickType>(initialType);
   const [topicIndex, setTopicIndex] = useState(defaultTopicIndex[initialType]);
   const [question, setQuestion] = useState("");

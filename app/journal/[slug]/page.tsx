@@ -21,6 +21,7 @@ import DayPillarPeople from "@/components/day-pillar-people";
 import TarotEditorialCards from "@/components/tarot-editorial-cards";
 import TarotEditorialLinks from "@/components/tarot-editorial-links";
 import TarotMethodLinks from "@/components/tarot-method-links";
+import CompatibilityQuickBridge from "@/components/compatibility-quick-bridge";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import { dayPillarCycle, pillarName, pillarArticleHref, pillarCardHref, pillarCrossLinkCopy, pillarLibraryHref, pillarLibraryCopy, pillarEditionLabel } from "@/lib/day-pillar-library";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -124,6 +125,12 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
           <div className={`${styles.articleBody}${tarotGuide ? ` ${learn.prose}` : ""}`}>
             {article.kind === "education" && <TarotEditorialCards slug={article.slug} locale={locale} />}
             {copy.takeaway && <div className={styles.takeaway}><span>{ui.takeaway}</span><p>{copy.takeaway}</p></div>}
+            {["compatibility-without-birth-time", "bazi-vs-chinese-zodiac-compatibility", "five-elements-relationship-compatibility"].includes(article.slug) && (
+              <CompatibilityQuickBridge
+                locale={locale}
+                defaultUnknownTime={article.slug === "compatibility-without-birth-time"}
+              />
+            )}
             {copy.sections.map((section) => <section className={styles.section} id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {section.bodyMarkdown && <div className={styles.markdown} data-editorial-section={section.id}><Markdown skipHtml>{section.bodyMarkdown}</Markdown></div>}

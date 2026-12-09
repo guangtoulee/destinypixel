@@ -37,5 +37,13 @@ const ru: typeof en = {
   method: "Если хотя бы одно время неизвестно, режим по датам поровну учитывает связь элементов дня и нормализованные доли доступных столпов. Отсутствующие столпы исключены; возможные знаки показаны без оценки аспектов. Полный метод ниже применяется только с двумя указанными временами.",
 };
 export function compatibilityTimeCopy(locale: ReportLocale) {
-  return locale === "zh-TW" ? JSON.parse(toTraditional(JSON.stringify(zh))) as typeof en : ({ en, zh, ru })[locale];
+  if (locale === "zh-TW") {
+    const base = JSON.parse(toTraditional(JSON.stringify(zh))) as typeof en;
+    return {
+      ...base,
+      description:
+        "免費八字合盤與星盤配對，不知道出生時間也能測！比較雙方六十日柱動物與五行互動；補齊出生時間後可結合西方星盤查看性格、溝通與感情契合度。",
+    };
+  }
+  return ({ en, zh, ru })[locale];
 }

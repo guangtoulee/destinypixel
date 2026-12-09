@@ -2,7 +2,7 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import { toTraditional } from "@/lib/journal-locales";
 
 // Public, server-rendered instructions. Keep these separate from private readings.
-export const celestialContentUpdatedAt = "2026-09-29";
+export const celestialContentUpdatedAt = "2026-12-09";
 export type CelestialKind = "astrology" | "tarot";
 type SearchContent = {
   title: string; intro: string; stepsTitle: string; steps: string[];
@@ -151,7 +151,14 @@ const ru: Record<CelestialKind, SearchContent> = {
 
 function traditional(value: SearchContent): SearchContent {
   // These objects contain only UI copy and ASCII paths; preserve paths verbatim.
-  return JSON.parse(toTraditional(JSON.stringify(value))) as SearchContent;
+  const raw = toTraditional(JSON.stringify(value))
+    .replaceAll("在線", "線上")
+    .replaceAll("不登錄", "免登入")
+    .replaceAll("登錄", "登入")
+    .replaceAll("賬號", "帳號")
+    .replaceAll("信息", "資訊")
+    .replaceAll("交互圖", "互動星盤圖");
+  return JSON.parse(raw) as SearchContent;
 }
 const zhTW = { astrology: traditional(zh.astrology), tarot: traditional(zh.tarot) };
 export function celestialSearchContent(kind: CelestialKind, locale: ReportLocale): SearchContent {

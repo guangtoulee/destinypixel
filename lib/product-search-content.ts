@@ -305,7 +305,13 @@ const productCopy: Record<SearchProduct, Record<ContentLocale, ProductSearchCopy
 export function getProductSearchContent(product: SearchProduct, locale: ReportLocale): ProductSearchCopy {
   const source = productCopy[product][locale === "zh-TW" ? "zh" : locale];
   const localized: ProductSearchCopy = locale === "zh-TW"
-    ? JSON.parse(toTraditional(JSON.stringify(source))) as ProductSearchCopy
+    ? JSON.parse(
+        toTraditional(JSON.stringify(source))
+          .replaceAll("在線", "線上")
+          .replaceAll("登錄", "登入")
+          .replaceAll("賬號", "帳號")
+          .replaceAll("信息", "資訊"),
+      ) as ProductSearchCopy
     : source;
 
   return {

@@ -10,7 +10,10 @@ import { signName, type CompatibilityCopy } from "@/lib/compatibility/copy";
 import type { CompatibilityResult, PersonInput } from "@/lib/compatibility/model";
 import type { PairReading } from "@/lib/compatibility/ai";
 import { destinySupportHref } from "@/lib/support-contact";
+import { takeBirthDate } from "@/lib/birth-date-handoff";
+import { takeCompatibilityHandoff } from "@/lib/compatibility/handoff";
 import CompatibilityBazi from "./compatibility-bazi";
+import CompatibilityKeepsake from "./compatibility-keepsake";
 import { baziCopy } from "@/lib/compatibility/bazi-copy";
 import { CompatibilityRequestError, requestCompatibilityCalculation } from "@/lib/compatibility/request";
 import { trackToolEvent } from "@/lib/analytics";
@@ -30,7 +33,26 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
   const latest = useRef(0);
   const submitting = useRef(false);
   const [today, setToday] = useState("2100-12-31");
-  useEffect(() => { setToday(new Date().toISOString().slice(0, 10)); return () => requestRef.current?.abort(); }, []);
+  useEffect(() => {
+    setToday(new Date().toISOString().slice(0, 10));
+    const pairHandoff = takeCompatibilityHandoff(window.sessionStorage);
+    if (pairHandoff) {
+      setUnknown([pairHandoff.unknown0, pairHandoff.unknown1]);
+      if (formRef.current) {
+        const d0 = formRef.current.elements.namedItem("date0") as HTMLInputElement | null;
+        const d1 = formRef.current.elements.namedItem("date1") as HTMLInputElement | null;
+        if (d0 && pairHandoff.date0) d0.value = pairHandoff.date0;
+        if (d1 && pairHandoff.date1) d1.value = pairHandoff.date1;
+      }
+    } else {
+      const singleBirth = takeBirthDate(window.sessionStorage);
+      if (singleBirth && formRef.current) {
+        const d0 = formRef.current.elements.namedItem("date0") as HTMLInputElement | null;
+        if (d0) d0.value = singleBirth;
+      }
+    }
+    return () => requestRef.current?.abort();
+  }, []);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
@@ -83,7 +105,7 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
       {error && <p className={styles.error} role="alert">{error}</p>}
       <p className={styles.privacy}>{c.privacy} <a href={`/privacy?locale=${locale.startsWith("zh") ? "zh" : "en"}`}>{c.privacyLink}</a></p>
     </form>
-    {result && <section ref={resultRef} className={styles.results} aria-labelledby="connection-result"><div className={styles.scorePanel}><div><span className={styles.eyebrow}>{c.result}</span><h2 id="connection-result">{c.score}</h2><p>{result.mode === "date-only" ? t.note : c.scoreNote}</p></div><div className={styles.scoreCircle}><strong>{result.score}</strong><span>/ 100</span></div></div>
+    {result && <section ref={resultRef} className={styles.results} aria-labelledby="connection-result"><div className={styles.scorePanel}><div><span className={styles.eyebrow}>{c.result}</span><h2 id="connection-result">{c.score}</h2><p>{result.mode === "date-only" ? t.note : c.scoreNote}</p><div style={{ marginTop: "16px" }}><CompatibilityKeepsake result={result} reading={reading} locale={locale} copy={c} /></div></div><div className={styles.scoreCircle}><strong>{result.score}</strong><span>/ 100</span></div></div>
       <div className={styles.dimensions}>{result.dimensions.map((d, i) => <div key={d.id}><span>{result.mode === "date-only" ? t.dimensions[i] : c.dimensions[i]}</span><strong>{d.score}</strong><div className={styles.bar}><i style={{ width: `${d.score}%` }} /></div></div>)}</div>
       <aside className={styles.dataNotice}><strong>{result.mode === "date-only" ? t.dateOnly : t.full}</strong>{result.mode === "date-only" && <p>{t.basis}</p>}</aside><div className={styles.animalHeading}><span className={styles.eyebrow}>{b.character}</span><h2>{b.heading}</h2><p>{b.intro}</p></div>
       <div className={styles.animalPair}>{result.people.map((p, i) => <article key={i}>

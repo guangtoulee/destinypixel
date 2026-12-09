@@ -1,6 +1,7 @@
 import SectionReading from "@/components/section-reading";
 import type { Metadata } from "next";
 import { ProductSearchContent } from "@/components/product-search-content";
+import { getProductSearchContent } from "@/lib/product-search-content";
 import { journalLanguageTags } from "@/lib/journal-locales";
 import SpiritualSticksExperience from "@/components/spiritual-sticks-experience";
 import { normalizeReportLocale } from "@/lib/report-i18n";
@@ -35,12 +36,33 @@ export default async function SticksPage({
   const params = await searchParams;
   const locale = normalizeReportLocale(params?.locale ?? "en");
   const metadata = makePageMetadata({ ...routeSeo.sticks, locale });
+  const searchCopy = getProductSearchContent("sticks", locale);
+  const pageUrl = absoluteUrl(canonicalPagePath("/sticks", locale));
   const schema = {
-    "@context": "https://schema.org", "@type": "WebApplication",
-    name: (metadata.title as { absolute: string }).absolute,
-    description: metadata.description, url: absoluteUrl(canonicalPagePath("/sticks", locale)),
-    inLanguage: journalLanguageTags[locale], applicationCategory: "LifestyleApplication", operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${pageUrl}#tool`,
+        name: (metadata.title as { absolute: string }).absolute,
+        description: metadata.description,
+        url: pageUrl,
+        inLanguage: journalLanguageTags[locale],
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Web",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        inLanguage: journalLanguageTags[locale],
+        mainEntity: searchCopy.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
+    ],
   };
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

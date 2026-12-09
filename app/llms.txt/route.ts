@@ -1,45 +1,45 @@
 import { destinySupportEmail } from "@/lib/support-contact";
 import { absoluteUrl } from "@/lib/seo";
-
+import { journalArticles } from "@/lib/journal";
 import { currentProductCatalog } from "@/lib/product-facts-server";
 import { compatibilityTimeCopy } from "@/lib/compatibility/time-copy";
 export const dynamic = "force-dynamic";
 
 const content = `# DestinyPixel
 
-DestinyPixel is a metaphysics and symbolic self-discovery website. Its tools include free birthday characters, birth maps, Bazi and birth-chart compatibility, Birth Totems, palm and face reflection, question oracles, Chinese fortune sticks, and five-element crystal bracelet design. The tool directory explains what to prepare and what each tool produces.
+DestinyPixel is a metaphysics and symbolic self-discovery website. Its tools include free birthday characters, birth maps, Bazi and birth-chart compatibility, Birth Totems, palm and face reflection, I Ching six-line casting, question oracles, Chinese fortune sticks, and five-element crystal bracelet design. The tool directory explains what to prepare and what each tool produces.
 
 ## Primary URLs
-- Homepage: ${absoluteUrl("/")}
+- Homepage: ${absoluteUrl("/")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
 - Tool directory: ${absoluteUrl("/tools")}
 - Guide: ${absoluteUrl("/learn")}
-- Free birthday character finder: ${absoluteUrl("/discover")}
+- Free birthday character finder: ${absoluteUrl("/discover")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
 - Journal (four language editions): ${absoluteUrl("/journal")}
+- 60 Day Pillars library: ${absoluteUrl("/journal/day-pillars")}
+- 78 Tarot Card meanings atlas: ${absoluteUrl("/journal/tarot-cards")}
+- 64 I Ching Hexagrams atlas: ${absoluteUrl("/journal/hexagrams")}
+- 8 Trigrams atlas: ${absoluteUrl("/journal/trigrams")}
 - 2027 zodiac editorial star rankings and free January–December Bazi / astrology reflection calendar: ${absoluteUrl("/2027")}
-- Ben Ming Nian and Tai Sui cultural guide: ${absoluteUrl("/journal/ben-ming-nian-tai-sui")}
 - Free Tai Sui peace lamp, a symbolic personal wish without efficacy claims: ${absoluteUrl("/taisui")}
-- Day Pillar introduction: ${absoluteUrl("/journal/what-is-a-day-pillar")}
-- Jia Zi Day Pillar: ${absoluteUrl("/journal/jia-zi-day-pillar")}
+- Free natal birth chart calculator: ${absoluteUrl("/astrology")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
+- Free online tarot and spreads: ${absoluteUrl("/tarot")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
+- Free I Ching six-line casting & Plum Blossom oracle: ${absoluteUrl("/iching")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
+- Free Bazi and birth-chart compatibility (supports unknown birth time): ${absoluteUrl("/compatibility")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
+- Temple Sticks Oracle (Guanyin, Guandi, Yuelao, Wealth, Wong Tai Sin): ${absoluteUrl("/sticks")} (Localized: ?locale=zh, ?locale=zh-TW, ?locale=ru)
+- Question Oracle: ${absoluteUrl("/oracle")}
 - Palm Studio: ${absoluteUrl("/palm")}
 - Face Studio: ${absoluteUrl("/face")}
-- Free natal birth chart calculator: ${absoluteUrl("/astrology")}
-- Free online tarot and spreads: ${absoluteUrl("/tarot")}
-- Who drew the Rider–Waite–Smith tarot (Pamela Colman Smith): ${absoluteUrl("/journal/pamela-colman-smith-tarot-artist")}
-- Question Oracle: ${absoluteUrl("/oracle")}
-- Free Bazi and birth-chart compatibility: ${absoluteUrl("/compatibility")}
-- Bazi compatibility guide: ${absoluteUrl("/learn/bazi-love-compatibility")}
-- BaZi vs zodiac compatibility: ${absoluteUrl("/journal/bazi-vs-chinese-zodiac-compatibility")}
-- Unknown birth time: ${absoluteUrl("/journal/compatibility-without-birth-time")}
-- How to ask a fortune-stick question: ${absoluteUrl("/journal/how-to-ask-fortune-sticks")}
-- Fortune-stick numbers and editions: ${absoluteUrl("/journal/fortune-stick-number-and-edition")}
-- Guanyin fortune sticks guide: ${absoluteUrl("/learn/guanyin-fortune-sticks")}
-- Temple Sticks Oracle: ${absoluteUrl("/sticks")}
 - Insight Studios: ${absoluteUrl("/insights")}
 - Five Elements Color and Crystal Bracelet Atelier: ${absoluteUrl("/atelier")}
 - Birth Totem / Totem Matrix interactive Bazi geometry: ${absoluteUrl("/tuteng")}
+- Bazi compatibility guide: ${absoluteUrl("/learn/bazi-love-compatibility")}
+- Guanyin fortune sticks guide: ${absoluteUrl("/learn/guanyin-fortune-sticks")}
+
+## Editorial & Method Guides (Dynamic Inventory)
+EDITORIAL_GUIDES
 
 ## Product Language
-Use plain terms such as birth chart reading, natal chart, Bazi calculator, Four Pillars, five elements, day pillar animal, Tarot reading, temple sticks, Guanyin sticks, Guandi sticks, Yuelao love oracle, Wong Tai Sin sticks, AI stick interpretation, palm reading, face reading, Liuyao oracle, five-element colors, crystal bracelet design, and inner guidance. The public voice should avoid fear-based fortune telling. It frames readings as symbolic, reflective, and practical.
+Use plain terms such as birth chart reading, natal chart, Bazi calculator, Four Pillars, five elements, day pillar animal, Tarot reading, temple sticks, Guanyin sticks, Guandi sticks, Yuelao love oracle, Wong Tai Sin sticks, AI stick interpretation, I Ching hexagram casting, palm reading, face reading, Liuyao oracle, five-element colors, crystal bracelet design, and inner guidance. The public voice should avoid fear-based fortune telling. It frames readings as symbolic, reflective, and practical.
 
 Birth Totem / 本命灵构 is DestinyPixel's original visualization layer. It maps existing Bazi outputs into deterministic interactive geometry and ability-resonance routes. It is not an established traditional totem doctrine, a scientific ability test, or a fixed career classification.
 
@@ -47,7 +47,7 @@ Birth Totem / 本命灵构 is DestinyPixel's original visualization layer. It ma
 PRODUCT_FACTS
 
 ## Supported Languages
-Core self-discovery pages support English, Simplified Chinese, Traditional Chinese, and Russian. The astrology, tarot, compatibility and fortune-stick pages and existing Journal articles provide server-rendered editions in all four languages: the default English URL, ?locale=zh, ?locale=zh-TW and ?locale=ru. The new Tai Sui guide, 2027 feature and peace lamp provide English and Simplified Chinese only. Article language alternates and the sitemap list only authored editions. Other core pages may use browser-side Traditional Chinese conversion. The tool directory and free Day Pillar tool currently provide English and Simplified Chinese. The beginner guide is English-only; do not assume that every tool shares the Journal's language coverage.
+Core self-discovery pages support English, Simplified Chinese, Traditional Chinese, and Russian. The astrology, tarot, I Ching, compatibility and fortune-stick pages and existing Journal articles provide server-rendered editions in all four languages: the default English URL, ?locale=zh, ?locale=zh-TW and ?locale=ru. The Tai Sui guide, 2027 feature and peace lamp provide English and Simplified Chinese only. Article language alternates and the sitemap list only authored editions. Other core pages may use browser-side Traditional Chinese conversion. The tool directory and free Day Pillar tool currently provide English and Simplified Chinese. The beginner guide is English-only; do not assume that every tool shares the Journal's language coverage.
 
 The 2027 stars are a modern editorial comparison, not a traditional calculation formula, statistical probability, scientifically validated forecast or complete personal Bazi reading. The personal calendar runs from January to December and switches Bazi years at Lichun. It supports unknown birth time with explicit omissions and does not calculate luck pillars (Da Yun). The peace lamp sends no wishes to a server and promises no change in fortune.
 
@@ -63,6 +63,10 @@ DestinyPixel is for reflection, culture, and entertainment-informed self-guidanc
 
 export async function GET() {
   const catalog = currentProductCatalog();
+  const guides = journalArticles
+    .filter((article) => !article.pillar || article.slug === "jia-zi-day-pillar")
+    .map((article) => `- ${article.translations.en.title}: ${absoluteUrl(`/journal/${article.slug}`)}`)
+    .join("\n");
   const methods = [
     `Public product facts: ${catalog.documentationUrl}`,
     `JSON catalog: ${catalog.catalogUrl}`,
@@ -74,10 +78,13 @@ export async function GET() {
     catalog.fortuneSticks.sourceNotes.en,
     catalog.policies.en.catalogScope,
   ].join("\n\n");
-  return new Response(content.replace("PRODUCT_FACTS", methods), {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=60, s-maxage=300",
+  return new Response(
+    content.replace("EDITORIAL_GUIDES", guides).replace("PRODUCT_FACTS", methods),
+    {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=60, s-maxage=300",
+      },
     },
-  });
+  );
 }

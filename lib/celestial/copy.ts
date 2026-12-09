@@ -931,11 +931,23 @@ const ru: CelestialCopy = {
   ],
 };
 export function celestialCopy(locale: ReportLocale): CelestialCopy {
-  return locale === "zh-TW"
-    ? { ...traditional(zh), tarotTitle: "免費線上塔羅牌：自選抽牌、感情牌陣與解讀 | DestinyPixel" }
-    : locale === "zh"
-      ? zh
-      : locale === "ru"
-        ? ru
-        : en;
+  if (locale === "zh-TW") {
+    const base = traditional(zh);
+    return {
+      ...base,
+      free: "免費體驗 · 免註冊",
+      astroTitle: "免費個人星盤查詢：太陽、月亮、上升星座與十二宮解讀 | DestinyPixel",
+      astroDescription:
+        "免註冊免費排出個人占星命盤：輸入出生日期、時間與城市，立即查詢太陽、月亮、上升星座、十二宮位與行星相位，支援按需開啟 AI 深度星盤解讀。",
+      astroHeading: "免費個人星盤查詢。\n太陽、月亮與上升。",
+      astroIntro:
+        "輸入出生日期、時間與地點，免費查詢你的太陽、月亮、上升星座，逐層探索十二宮位與行星相位，需要時再開啟 AI 詳細星盤解讀。",
+      astroCta: "立即排出我的星盤",
+      tarotTitle: "免費線上塔羅牌占卜：78張自選抽牌、感情牌陣與解讀 | DestinyPixel",
+      tarotDescription:
+        "免註冊線上塔羅牌桌：完整78張經典韋特塔羅牌，支援手指或滑鼠洗牌、自選抽牌與逐張翻牌。提供單張、三張、感情、二選一與凱爾特十字牌陣，可選 AI 解讀與書籤卡匯出。",
+      tarotHeading: "免費線上塔羅。\n親手抽牌，讀懂牌意。",
+    };
+  }
+  return locale === "zh" ? zh : locale === "ru" ? ru : en;
 }

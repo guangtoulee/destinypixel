@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import CompatibilityExperience from "@/components/compatibility-experience";
 import { ConnectionVisual } from "@/components/compatibility-home";
 import { ProductSearchContent } from "@/components/product-search-content";
+import { getProductSearchContent } from "@/lib/product-search-content";
 import SectionReading from "@/components/section-reading";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import {
@@ -43,16 +44,37 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function CompatibilityPage({ searchParams }: Props) {
   const locale = normalizeReportLocale((await searchParams)?.locale || "en");
   const c = compatibilityCopy(locale);
+  const searchCopy = getProductSearchContent("compatibility", locale);
+  const pageUrl = absoluteUrl(compatibilityHref(locale));
+  const faqItems = [
+    ...c.faqs.map((f) => ({ q: f.q, a: f.a })),
+    ...searchCopy.faqs.map((f) => ({ q: f.question, a: f.answer })),
+  ];
   const schema = {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: c.title,
-    description: c.description,
-    url: absoluteUrl(compatibilityHref(locale)),
-    inLanguage: journalLanguageTags[locale],
-    applicationCategory: "LifestyleApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${pageUrl}#tool`,
+        name: c.title,
+        description: c.description,
+        url: pageUrl,
+        inLanguage: journalLanguageTags[locale],
+        applicationCategory: "LifestyleApplication",
+        operatingSystem: "Web",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        inLanguage: journalLanguageTags[locale],
+        mainEntity: faqItems.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
   };
 
   return (

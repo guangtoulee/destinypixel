@@ -27,7 +27,6 @@ const publicRoutes = [
   { path: routeSeo.sticks.path, priority: 0.71, changeFrequency: "weekly" as const },
   { path: routeSeo.atelier.path, priority: 0.73, changeFrequency: "weekly" as const },
   { path: routeSeo.tuteng.path, priority: 0.88, changeFrequency: "monthly" as const },
-  { path: "/xingpan", priority: 0.86, changeFrequency: "monthly" as const },
 ];
 
 function safeJournalRoutes(): MetadataRoute.Sitemap {

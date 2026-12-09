@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "DestinyPixel 赛博命理实验：将中国八字、六十甲子与西方星盘转译为可交互的三维粒子命运图谱。",
   alternates: { canonical: "/xingpan" },
+  robots: { index: false, follow: true },
   openGraph: {
     type: "website",
     url: "/xingpan",
