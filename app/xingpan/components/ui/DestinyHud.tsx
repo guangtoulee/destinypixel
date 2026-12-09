@@ -6,6 +6,7 @@ import type { DestinyCycle, DestinyProfile } from "../../types";
 type DestinyHudProps = {
   profile: DestinyProfile;
   cycle: DestinyCycle;
+  staticDemo: boolean;
   onSelect: (cycle: DestinyCycle) => void;
   onReset: () => void;
 };
@@ -18,7 +19,7 @@ const elementLabels = [
   ["water", "水"],
 ] as const;
 
-export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProps) {
+export function DestinyHud({ profile, cycle, staticDemo, onSelect, onReset }: DestinyHudProps) {
   return (
     <motion.div
       className="xp-core-interface"
@@ -36,7 +37,7 @@ export function DestinyHud({ profile, cycle, onSelect, onReset }: DestinyHudProp
         <p><span /> INTERACTIVE ART / 艺术演示</p>
         <h1>示例星环<br />正在发光</h1>
         <div className="xp-core-index">
-          <span>固定示例 · 不排盘</span>
+          <span>{staticDemo ? "静态示例 · 不排盘" : "固定示例 · 不排盘"}</span>
           <b>{profile.id}</b>
         </div>
       </motion.section>

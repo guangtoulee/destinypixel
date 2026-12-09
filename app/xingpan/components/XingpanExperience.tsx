@@ -27,6 +27,7 @@ type ExperienceStyle = CSSProperties & {
 
 export default function XingpanExperience() {
   const [phase, setPhase] = useState<ScenePhase>("void");
+  const [staticDemo, setStaticDemo] = useState(false);
   const profile = sampleDestinyProfile;
   const [selectedCycleId, setSelectedCycleId] = useState(sampleDestinyProfile.cycles[2].id);
   const [compact, setCompact] = useState(false);
@@ -47,6 +48,17 @@ export default function XingpanExperience() {
     const timer = window.setTimeout(() => setBooted(true), 680);
     return () => window.clearTimeout(timer);
   }, []);
+
+  // The animated camera normally signals completion after roughly three seconds.
+  // If WebGL cannot deliver that signal, make the example readable anyway.
+  useEffect(() => {
+    if (phase !== "warp") return;
+    const timeout = window.setTimeout(() => {
+      setStaticDemo(true);
+      setPhase("core");
+    }, 4800);
+    return () => window.clearTimeout(timeout);
+  }, [phase]);
 
   const selectedCycle = useMemo(
     () => profile.cycles.find((cycle) => cycle.id === selectedCycleId) ?? profile.cycles[0],
@@ -78,6 +90,7 @@ export default function XingpanExperience() {
   const handleReset = useCallback(() => {
     transition.current = 0;
     pointer.current.set(0, 0);
+    setStaticDemo(false);
     setPhase("void");
   }, []);
 
@@ -96,17 +109,19 @@ export default function XingpanExperience() {
       onPointerLeave={() => pointer.current.set(0, 0)}
     >
       <div className="xp-noise" aria-hidden="true" />
-      <DestinyCanvas
-        phase={phase}
-        profile={profile}
-        pointer={pointer}
-        transition={transition}
-        selectedCycleId={selectedCycleId}
-        onSelectCycle={handleSelectCycle}
-        onCoreEntered={handleCoreEntered}
-        compact={compact}
-        reducedMotion={prefersReducedMotion}
-      />
+      {!staticDemo && (
+        <DestinyCanvas
+          phase={phase}
+          profile={profile}
+          pointer={pointer}
+          transition={transition}
+          selectedCycleId={selectedCycleId}
+          onSelectCycle={handleSelectCycle}
+          onCoreEntered={handleCoreEntered}
+          compact={compact}
+          reducedMotion={prefersReducedMotion}
+        />
+      )}
 
       <SystemChrome phase={phase} />
 
@@ -140,6 +155,7 @@ export default function XingpanExperience() {
               key="destiny-hud"
               profile={profile}
               cycle={selectedCycle}
+              staticDemo={staticDemo}
               onSelect={handleSelectCycle}
               onReset={handleReset}
             />
@@ -150,7 +166,7 @@ export default function XingpanExperience() {
       <p className="xp-sr-only" aria-live="polite">
         {phase === "void" && "互动艺术演示，不排盘。"}
         {phase === "warp" && "正在载入三维艺术示例。"}
-        {phase === "core" && `艺术示例已载入，当前故事阶段：${selectedCycle.label}。`}
+        {phase === "core" && `艺术示例已载入，当前故事阶段：${selectedCycle.label}。${staticDemo ? "此处显示静态示例。" : ""}`}
       </p>
 
       <AnimatePresence>
