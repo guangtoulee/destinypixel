@@ -11,12 +11,8 @@ import {
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
-import {
-  createDestinyProfile,
-  sampleBirth,
-  sampleDestinyProfile,
-} from "../data/destiny-profile";
-import type { BirthInput, DestinyCycle, DestinyProfile, ScenePhase } from "../types";
+import { sampleDestinyProfile } from "../data/destiny-profile";
+import type { DestinyCycle, ScenePhase } from "../types";
 import { DestinyCanvas } from "./DestinyCanvas";
 import { BirthConsole } from "./ui/BirthConsole";
 import { DestinyHud } from "./ui/DestinyHud";
@@ -31,8 +27,8 @@ type ExperienceStyle = CSSProperties & {
 
 export default function XingpanExperience() {
   const [phase, setPhase] = useState<ScenePhase>("void");
-  const [birth, setBirth] = useState<BirthInput>(sampleBirth);
-  const [profile, setProfile] = useState<DestinyProfile>(sampleDestinyProfile);
+  const [staticDemo, setStaticDemo] = useState(false);
+  const profile = sampleDestinyProfile;
   const [selectedCycleId, setSelectedCycleId] = useState(sampleDestinyProfile.cycles[2].id);
   const [compact, setCompact] = useState(false);
   const [booted, setBooted] = useState(false);
@@ -53,6 +49,17 @@ export default function XingpanExperience() {
     return () => window.clearTimeout(timer);
   }, []);
 
+  // The animated camera normally signals completion after roughly three seconds.
+  // If WebGL cannot deliver that signal, make the example readable anyway.
+  useEffect(() => {
+    if (phase !== "warp") return;
+    const timeout = window.setTimeout(() => {
+      setStaticDemo(true);
+      setPhase("core");
+    }, 4800);
+    return () => window.clearTimeout(timeout);
+  }, [phase]);
+
   const selectedCycle = useMemo(
     () => profile.cycles.find((cycle) => cycle.id === selectedCycleId) ?? profile.cycles[0],
     [profile, selectedCycleId],
@@ -67,12 +74,10 @@ export default function XingpanExperience() {
   }, []);
 
   const handleGenerate = useCallback(() => {
-    const nextProfile = createDestinyProfile(birth);
-    setProfile(nextProfile);
-    setSelectedCycleId(nextProfile.cycles[2].id);
+    setSelectedCycleId(sampleDestinyProfile.cycles[2].id);
     transition.current = 0;
     setPhase("warp");
-  }, [birth]);
+  }, []);
 
   const handleCoreEntered = useCallback(() => {
     setPhase("core");
@@ -85,6 +90,7 @@ export default function XingpanExperience() {
   const handleReset = useCallback(() => {
     transition.current = 0;
     pointer.current.set(0, 0);
+    setStaticDemo(false);
     setPhase("void");
   }, []);
 
@@ -103,17 +109,19 @@ export default function XingpanExperience() {
       onPointerLeave={() => pointer.current.set(0, 0)}
     >
       <div className="xp-noise" aria-hidden="true" />
-      <DestinyCanvas
-        phase={phase}
-        profile={profile}
-        pointer={pointer}
-        transition={transition}
-        selectedCycleId={selectedCycleId}
-        onSelectCycle={handleSelectCycle}
-        onCoreEntered={handleCoreEntered}
-        compact={compact}
-        reducedMotion={prefersReducedMotion}
-      />
+      {!staticDemo && (
+        <DestinyCanvas
+          phase={phase}
+          profile={profile}
+          pointer={pointer}
+          transition={transition}
+          selectedCycleId={selectedCycleId}
+          onSelectCycle={handleSelectCycle}
+          onCoreEntered={handleCoreEntered}
+          compact={compact}
+          reducedMotion={prefersReducedMotion}
+        />
+      )}
 
       <SystemChrome phase={phase} />
 
@@ -122,8 +130,6 @@ export default function XingpanExperience() {
           {phase === "void" ? (
             <BirthConsole
               key="birth-console"
-              value={birth}
-              onChange={setBirth}
               onSubmit={handleGenerate}
             />
           ) : null}
@@ -140,7 +146,7 @@ export default function XingpanExperience() {
               <small>DISASSEMBLING LINEAR TIME</small>
               <h1>穿过时间的<br />事件视界</h1>
               <div><i /><i /><i /><i /></div>
-              <p>八字坐标 × 星盘相位 × 生命周期</p>
+              <p>示例星环 × 粒子场景 × 故事阶段</p>
             </motion.section>
           ) : null}
 
@@ -149,6 +155,7 @@ export default function XingpanExperience() {
               key="destiny-hud"
               profile={profile}
               cycle={selectedCycle}
+              staticDemo={staticDemo}
               onSelect={handleSelectCycle}
               onReset={handleReset}
             />
@@ -157,9 +164,9 @@ export default function XingpanExperience() {
       </div>
 
       <p className="xp-sr-only" aria-live="polite">
-        {phase === "void" && "等待输入出生信息。"}
-        {phase === "warp" && "正在生成命运可视化。"}
-        {phase === "core" && `命运中枢已生成，当前节点：${selectedCycle.label}。`}
+        {phase === "void" && "互动艺术演示，不排盘。"}
+        {phase === "warp" && "正在载入三维艺术示例。"}
+        {phase === "core" && `艺术示例已载入，当前故事阶段：${selectedCycle.label}。${staticDemo ? "此处显示静态示例。" : ""}`}
       </p>
 
       <AnimatePresence>

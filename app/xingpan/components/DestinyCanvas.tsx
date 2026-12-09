@@ -127,7 +127,7 @@ function WebGLFallback() {
   return (
     <div className="xp-webgl-fallback" role="status">
       <span>GPU SIGNAL LOST</span>
-      <p>当前设备无法启动 3D 命运场。请开启浏览器硬件加速后重试。</p>
+      <p>当前设备无法播放 3D 场景，仍可查看静态示例。</p>
     </div>
   );
 }
