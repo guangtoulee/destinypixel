@@ -1,0 +1,108 @@
+{
+  "baseCommit": "f9c57bd8b4340aaba8fbdded3f41e8f35dfb46af",
+  "updatedAt": "2026-12-11",
+  "articles": {
+    "tarot-emperor": {
+      "notes": {
+        "zh": "新增从石座与护甲出发的正逆位练习：让规则说清负责的人、例外和收尾。",
+        "zh-TW": "補一段從石座與盔甲出發的正逆位練習：把責任、例外及交代方式說清楚。",
+        "en": "Adds a reading exercise about responsibility, exceptions, and follow-through, grounded in the stone throne and armor."
+      }
+    },
+    "tarot-empress": {
+      "notes": {
+        "zh": "新增从谷物与水出发的练习，先分清支持成长的条件，以及照料的成本由谁承担。",
+        "zh-TW": "從穀物與水出發，補上辨認成長的條件與照料成本的正逆位練習。",
+        "en": "Adds an exercise that reads the grain and water as a prompt to check how growth is supported and who is doing the work."
+      }
+    },
+    "tarot-high-priestess": {
+      "notes": {
+        "zh": "从半遮卷轴出发，区分做决定所需的信息与他人有权保留的私人细节。",
+        "zh-TW": "從半遮卷軸出發，分清做決定所需的資訊與他人有權保留的私事。",
+        "en": "Adds a scroll-based exercise about distinguishing information needed for a decision from private details you need not uncover."
+      }
+    },
+    "tarot-magician": {
+      "notes": {
+        "zh": "补写从手势和桌上器物出发的交接练习：让别人试用方法，找出靠本人临场补救的环节。",
+        "zh-TW": "從手勢和桌上器物補上交接練習：請別人試用，找出還需要本人臨場補救的地方。",
+        "en": "Adds a handover exercise based on the gestures and tools: ask someone else to try the method and see where it still depends on you."
+      }
+    }
+  },
+  "records": {
+    "content/tarot/zh/emperor.json": {
+      "previousFileSha256": "b582391a6353c580bdcc3e0a8c01c6428678ce272fb98adc366ba0efd36cc9a2",
+      "previousArticleMarkdownSha256": "431f1ef6ad4955d8c8dde9abda7313e05ca1bf195c95709e50b20afb825d65bf",
+      "fileSha256": "bea1aaf952ce3939dec82f3e1604470413369de04846af300c07e9bbbf6abdf6",
+      "articleMarkdownSha256": "abe93bb7f5a7290df0697de480288ade5449235d78f34d0872ece27e53416883"
+    },
+    "content/tarot/zh-TW/emperor.json": {
+      "previousFileSha256": "ad026a86de06ec2812728db2abd0948d8072891dc5f2e7533f8551ebca301ae2",
+      "previousArticleMarkdownSha256": "10f77b0cb1a93dc80e7b938c3d70976535e8d06e9a945928e581e2e4595dbd60",
+      "fileSha256": "f63291d61041643b91358fdd9fb797cd6d209e8317cb59f89ae569029e04be07",
+      "articleMarkdownSha256": "a618589da9352be91662b9a7152feb6ed795c629576b17faf195e03d80d7709b"
+    },
+    "content/tarot/en/emperor.json": {
+      "previousFileSha256": "f794312805c868e5012eb5d01c4e62221c469877715d0a56bc69e554517411b2",
+      "previousArticleMarkdownSha256": "7b933300742e7be1c2901ab282b17cf8b6741429dd389dc2ca27ad47eb6887d0",
+      "fileSha256": "c20367d853b82f6c20990d8d5d2487a9899c1c4f13a1ecfc2b0992303fa34e47",
+      "articleMarkdownSha256": "58cfcda02d80d0bce06e0e9655b4a90f315ecaa2a5792e63fd08b593f653def9"
+    },
+    "content/tarot/zh/empress.json": {
+      "previousFileSha256": "c2a8774bdcf5755b7b21d720c7b934a275c25cadf236b23656ce163e4a1976b4",
+      "previousArticleMarkdownSha256": "25c7fdad543612faca459803f0fe402545732d6e163a376cf221de4131c89a49",
+      "fileSha256": "ad7f06123c92f1f6ca975ea940e563325059438c5fbb843e575a691f407f7db2",
+      "articleMarkdownSha256": "3c22126c701dadb7178cc539153c9d6cdcf8d17b2983c40bcd4ca62885d92f49"
+    },
+    "content/tarot/zh-TW/empress.json": {
+      "previousFileSha256": "dd10efe4407749816c964201c5a6d38f0e45afc5eaa8d389f73a3ff8de62e798",
+      "previousArticleMarkdownSha256": "197c67ebe6c8d3a7d5796ae3727562cf299bebd25533ca53066c48ff12e0633f",
+      "fileSha256": "e5355cd2808295aa05e246c786559b3c74ec48b58e28bd77c026bb094f59c511",
+      "articleMarkdownSha256": "bb9f363145e6a6e0fed289c5c3020aa217e1c125e72b59fd9a9c5d255414eaf2"
+    },
+    "content/tarot/en/empress.json": {
+      "previousFileSha256": "dfe6dc86f47cd8a2285740fce002d1ea04f0aee01bfc3023e068dbd877c88a10",
+      "previousArticleMarkdownSha256": "620a984b39d9d1acee0fe9819b4219c39641dc5a58c9dafff6516d6d067fdcb1",
+      "fileSha256": "6ab09d7e36dfe57f816fe6fbe2d35a788b1ae163636abc3926a65dc3a409c1a4",
+      "articleMarkdownSha256": "2ce505aca29cd80081ebfac2646d59c196aa48f82e8383100870f12a244e7e38"
+    },
+    "content/tarot/zh/high-priestess.json": {
+      "previousFileSha256": "253abb94f30f39a5015f9e28930500a274791eb6a0bbd817d9b15ccbc764d1e7",
+      "previousArticleMarkdownSha256": "6c58359ebe6615f4d2dc5d3fc320c3b8e73db8aa2b2ad25cb995dc03c3ea935f",
+      "fileSha256": "1dfb5c4f0f9e0817e3753e13f5a9f9c4d7c5520012b71c59e521bcd4e42ad934",
+      "articleMarkdownSha256": "f71ef608ff75e8b4cbac9d1477f724ed8b8c64aeaa8ea5ac21520e4d166f1180"
+    },
+    "content/tarot/zh-TW/high-priestess.json": {
+      "previousFileSha256": "42d5983b85fec14466b0bfb2caa32dd3fc09fe17d59f84605c2b612a5e6aafd1",
+      "previousArticleMarkdownSha256": "cd193a8e80cad0571bf4b7f8411b5da1acf2c87a982ee3de653d35891ec1afa7",
+      "fileSha256": "93b5fb2908c45064679d900253b3d6bdfb0739ac5a6819b97a72ec79af81067b",
+      "articleMarkdownSha256": "17de4cafbc29d723a18db912acc6ffc23bd2c04d6643767f1ab8eec30d3d7a12"
+    },
+    "content/tarot/en/high-priestess.json": {
+      "previousFileSha256": "89411e4a418aed493a12793687b7b6930df1eabafb3b3b5fe70ab0c2d1ee5438",
+      "previousArticleMarkdownSha256": "6202659862ff080323f8536913430603e9af596e92e9d020e528839173505671",
+      "fileSha256": "ac6f09beefea1c3c5e3b97d6b45b83d3b9d985e7ede5ca24a207e52acfa47b3c",
+      "articleMarkdownSha256": "38c296c0219a680a33b35130889d3fcd4b2255f4a12db844290f3dfea3aa75e6"
+    },
+    "content/tarot/zh/magician.json": {
+      "previousFileSha256": "03188f01f825148ffdaeeb1fb7cfde31fff12fa7da8335b5e7d77fb0a463a7a3",
+      "previousArticleMarkdownSha256": "01e75c009589abfdff91e37381c74ff04b184899a00734809732f17d27c37347",
+      "fileSha256": "85d99a12b9d531fdf71e2a78736d0c2b6873b08a3405480b83fa80094c18ca12",
+      "articleMarkdownSha256": "7ff595f41715de5c1f70dd0e8f4a85971e51af1183d0967fd35129ee51fb2949"
+    },
+    "content/tarot/zh-TW/magician.json": {
+      "previousFileSha256": "d65552f3af38a70affbbe299caa9aa2e69421ffc43aadd2b7723aaa54e92fdab",
+      "previousArticleMarkdownSha256": "f733be774ec39fcb4b728c4e35d1497b5efda75e29829cd205d89c2f747bc1ca",
+      "fileSha256": "56dfacca6df89dd9547bd9a685033656e8ab885091a47fdfd2093ac5ae870094",
+      "articleMarkdownSha256": "84950d9c819ebaa0463cece7c769c1e53d5f1806f1e40476a540440ba8f4685c"
+    },
+    "content/tarot/en/magician.json": {
+      "previousFileSha256": "2a1804056b2907a121c1307c9f9738579be2e3c2c5367b1c00f83c000b7b13c9",
+      "previousArticleMarkdownSha256": "ee6c3ad57d18af3890fe7cfe0df4fbbe415f64c48b4a8ee50bb9c8d280c22c80",
+      "fileSha256": "03fa92067d5b6ce75df67b2cec0a2ee3512938c083968d46a8d5575de94a93df",
+      "articleMarkdownSha256": "d67150edf3be810a74ba85d283e276d0c91a520e0e51c36b450300d56f479740"
+    }
+  }
+}

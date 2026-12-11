@@ -32,6 +32,7 @@ import twoPentaclesPlayRevision from "@/content/two-pentacles-play-20261110/revi
 import wheelRevision from "@/content/wheel-update-20261110/revisions.json";
 import hermitRevision from "@/content/hermit-update-20261111/revisions.json";
 import strengthRevision from "@/content/strength-update-20261112/revisions.json";
+import readingPracticeBatch2 from "@/content/tarot-reading-practice-batch2-20261211/revisions.json";
 import readingPracticeRevision from "@/content/tarot-reading-practice-20261211/revisions.json";
 import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
 import { editorialModifiedAt, editorialUpdate } from "./editorial-updates";
@@ -77,7 +78,9 @@ const isTowerZh = (slug: string, locale: ReportLocale) => slug === "tarot-tower"
 const isJudgementZh = (slug: string, locale: ReportLocale) => slug === "tarot-judgement" && locale === "zh";
 const isMoonZh = (slug: string, locale: ReportLocale) => slug === "tarot-moon" && locale === "zh";
 const isSunZh = (slug: string, locale: ReportLocale) => slug === "tarot-sun" && locale === "zh";
-const practiceSlugs = ["tarot-lovers", "tarot-hierophant"];
+const practiceBatch1Slugs = ["tarot-lovers", "tarot-hierophant"];
+const practiceBatch2Slugs = ["tarot-emperor", "tarot-empress", "tarot-high-priestess", "tarot-magician"];
+const practiceSlugs = [...practiceBatch1Slugs, ...practiceBatch2Slugs];
 const practiceLocales: ReportLocale[] = ["en", "zh", "zh-TW"];
 const isReadingPractice = (slug: string, locale: ReportLocale) => practiceSlugs.includes(slug) && practiceLocales.includes(locale);
 const isRevised = (slug: string, locale: ReportLocale) => isReadingPractice(slug, locale) || slug === "how-to-read-three-card-tarot" || isChariotZh(slug, locale) || isStrengthZh(slug, locale) || isHermitZh(slug, locale) || isWheelZh(slug, locale) || isJusticeZh(slug, locale) || isDeathZh(slug, locale) || isWorldZh(slug, locale) || isTemperanceZh(slug, locale) || isDevilZh(slug, locale) || isTowerZh(slug, locale) || isJudgementZh(slug, locale) || slug === "tarot-queen-of-swords" || (slug === "tarot-two-of-pentacles" || slug === "tarot-two-of-swords" || slug === "tarot-king-of-pentacles" || slug === "tarot-seven-of-cups" || slug === "tarot-eight-of-swords" || slug === "how-to-read-three-card-tarot" || slug === "tarot-star" || slug === "tarot-hanged-man" || revisedSlugs.includes(slug)) && revisedLocales.includes(locale);
@@ -304,8 +307,10 @@ test("revision registries apply only to their actually edited language editions"
   assert.deepEqual(Object.keys(chariotRevision.articles["tarot-chariot"].notes), ["zh"]);
   assert.ok(chariotRevision.articles["tarot-chariot"].notes.zh.trim());
   assert.equal(readingPracticeRevision.updatedAt, "2026-12-11");
-  assert.deepEqual(Object.keys(readingPracticeRevision.articles).sort(), [...practiceSlugs].sort());
-  for (const entry of Object.values(readingPracticeRevision.articles)) {
+  assert.deepEqual(Object.keys(readingPracticeRevision.articles).sort(), [...practiceBatch1Slugs].sort());
+  assert.equal(readingPracticeBatch2.updatedAt, "2026-12-11");
+  assert.deepEqual(Object.keys(readingPracticeBatch2.articles).sort(), [...practiceBatch2Slugs].sort());
+  for (const entry of [...Object.values(readingPracticeRevision.articles), ...Object.values(readingPracticeBatch2.articles)]) {
     assert.deepEqual(Object.keys(entry.notes).sort(), [...practiceLocales].sort());
   }
   const knownSlugs = new Set([...journalArticles.map(article => article.slug), "day-pillars", ...hexagramIds, ...tarotLearningIds.map(tarotLearningSlug)]);
