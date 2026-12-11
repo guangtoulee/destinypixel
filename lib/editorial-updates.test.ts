@@ -32,6 +32,7 @@ import twoPentaclesPlayRevision from "@/content/two-pentacles-play-20261110/revi
 import wheelRevision from "@/content/wheel-update-20261110/revisions.json";
 import hermitRevision from "@/content/hermit-update-20261111/revisions.json";
 import strengthRevision from "@/content/strength-update-20261112/revisions.json";
+import readingPracticeRevision from "@/content/tarot-reading-practice-20261211/revisions.json";
 import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
 import { editorialModifiedAt, editorialUpdate } from "./editorial-updates";
 import { hexagramMetadata, hexagramModifiedAt } from "./hexagram-learning/metadata";
@@ -76,8 +77,11 @@ const isTowerZh = (slug: string, locale: ReportLocale) => slug === "tarot-tower"
 const isJudgementZh = (slug: string, locale: ReportLocale) => slug === "tarot-judgement" && locale === "zh";
 const isMoonZh = (slug: string, locale: ReportLocale) => slug === "tarot-moon" && locale === "zh";
 const isSunZh = (slug: string, locale: ReportLocale) => slug === "tarot-sun" && locale === "zh";
-const isRevised = (slug: string, locale: ReportLocale) => slug === "how-to-read-three-card-tarot" || isChariotZh(slug, locale) || isStrengthZh(slug, locale) || isHermitZh(slug, locale) || isWheelZh(slug, locale) || isJusticeZh(slug, locale) || isDeathZh(slug, locale) || isWorldZh(slug, locale) || isTemperanceZh(slug, locale) || isDevilZh(slug, locale) || isTowerZh(slug, locale) || isJudgementZh(slug, locale) || slug === "tarot-queen-of-swords" || (slug === "tarot-two-of-pentacles" || slug === "tarot-two-of-swords" || slug === "tarot-king-of-pentacles" || slug === "tarot-seven-of-cups" || slug === "tarot-eight-of-swords" || slug === "how-to-read-three-card-tarot" || slug === "tarot-star" || slug === "tarot-hanged-man" || revisedSlugs.includes(slug)) && revisedLocales.includes(locale);
-const expectedDate = (slug: string, locale: ReportLocale, previous: string) => slug === "how-to-read-three-card-tarot" ? "2026-12-04" : isChariotZh(slug, locale) ? "2026-11-13" : isStrengthZh(slug, locale) ? "2026-11-12" : isHermitZh(slug, locale) ? "2026-11-11" : slug === "tarot-two-of-pentacles" && revisedLocales.includes(locale) ? "2026-11-10" : isWheelZh(slug, locale) ? "2026-11-10" : isJusticeZh(slug, locale) ? "2026-11-09" : isHangedManPollackZh(slug, locale) ? "2026-11-08" : isDeathZh(slug, locale) ? "2026-11-07" : isWorldZh(slug, locale) ? "2026-11-06" : isTemperanceZh(slug, locale) ? "2026-11-05" : isDevilZh(slug, locale) || isTowerZh(slug, locale) ? "2026-11-04" : isJudgementZh(slug, locale) || isMoonZh(slug, locale) || isSunZh(slug, locale) ? "2026-11-03" : slug === "tarot-queen-of-swords" ? "2026-10-23" : !isRevised(slug, locale) ? previous : slug === "tarot-two-of-swords" ? "2026-11-06" : slug === "tarot-king-of-pentacles" ? "2026-11-05" : slug === "tarot-seven-of-cups" ? "2026-11-03" : slug === "tarot-eight-of-swords" ? "2026-11-02" : slug === "how-to-read-three-card-tarot" ? "2026-11-07" : slug === "tarot-star" ? "2026-10-25" : slug === "tarot-hanged-man" ? "2026-10-24" : secondRevisionSlugs.includes(slug) ? "2026-10-12" : "2026-10-11";
+const practiceSlugs = ["tarot-lovers", "tarot-hierophant"];
+const practiceLocales: ReportLocale[] = ["en", "zh", "zh-TW"];
+const isReadingPractice = (slug: string, locale: ReportLocale) => practiceSlugs.includes(slug) && practiceLocales.includes(locale);
+const isRevised = (slug: string, locale: ReportLocale) => isReadingPractice(slug, locale) || slug === "how-to-read-three-card-tarot" || isChariotZh(slug, locale) || isStrengthZh(slug, locale) || isHermitZh(slug, locale) || isWheelZh(slug, locale) || isJusticeZh(slug, locale) || isDeathZh(slug, locale) || isWorldZh(slug, locale) || isTemperanceZh(slug, locale) || isDevilZh(slug, locale) || isTowerZh(slug, locale) || isJudgementZh(slug, locale) || slug === "tarot-queen-of-swords" || (slug === "tarot-two-of-pentacles" || slug === "tarot-two-of-swords" || slug === "tarot-king-of-pentacles" || slug === "tarot-seven-of-cups" || slug === "tarot-eight-of-swords" || slug === "how-to-read-three-card-tarot" || slug === "tarot-star" || slug === "tarot-hanged-man" || revisedSlugs.includes(slug)) && revisedLocales.includes(locale);
+const expectedDate = (slug: string, locale: ReportLocale, previous: string) => isReadingPractice(slug, locale) ? "2026-12-11" : slug === "how-to-read-three-card-tarot" ? "2026-12-04" : isChariotZh(slug, locale) ? "2026-11-13" : isStrengthZh(slug, locale) ? "2026-11-12" : isHermitZh(slug, locale) ? "2026-11-11" : slug === "tarot-two-of-pentacles" && revisedLocales.includes(locale) ? "2026-11-10" : isWheelZh(slug, locale) ? "2026-11-10" : isJusticeZh(slug, locale) ? "2026-11-09" : isHangedManPollackZh(slug, locale) ? "2026-11-08" : isDeathZh(slug, locale) ? "2026-11-07" : isWorldZh(slug, locale) ? "2026-11-06" : isTemperanceZh(slug, locale) ? "2026-11-05" : isDevilZh(slug, locale) || isTowerZh(slug, locale) ? "2026-11-04" : isJudgementZh(slug, locale) || isMoonZh(slug, locale) || isSunZh(slug, locale) ? "2026-11-03" : slug === "tarot-queen-of-swords" ? "2026-10-23" : !isRevised(slug, locale) ? previous : slug === "tarot-two-of-swords" ? "2026-11-06" : slug === "tarot-king-of-pentacles" ? "2026-11-05" : slug === "tarot-seven-of-cups" ? "2026-11-03" : slug === "tarot-eight-of-swords" ? "2026-11-02" : slug === "how-to-read-three-card-tarot" ? "2026-11-07" : slug === "tarot-star" ? "2026-10-25" : slug === "tarot-hanged-man" ? "2026-10-24" : secondRevisionSlugs.includes(slug) ? "2026-10-12" : "2026-10-11";
 const modifiedTime = (metadata: Metadata) => metadata.openGraph && "modifiedTime" in metadata.openGraph ? metadata.openGraph.modifiedTime : undefined;
 
 // Membership independently checked against `git archive 179c14e1f6d5bf19a244adeaef84d13ba79ce4b1`:
@@ -107,6 +111,7 @@ const laterPublicEntries = new Map([
 ]);
 const laterJournalUrls = new Set(laterArticles.flatMap(article => journalArticleLocales(article).map(locale => absoluteUrl(journalHref(locale, article.slug)))));
 const afterFirstDates = new Map([
+  ...practiceSlugs.flatMap(slug => practiceLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), "2026-10-08"] as const)),
   ...journalLocales.map(locale => [absoluteUrl(journalHref(locale)), "2026-10-09"] as const),
   ...Object.entries(laterSharedJournalDates).flatMap(([slug, dates]) => journalLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), dates.previous] as const)),
   ...journalLocales.map(locale => [absoluteUrl(journalHref(locale, "tarot-queen-of-swords")), "2026-10-08"] as const),
@@ -285,6 +290,11 @@ test("revision registries apply only to their actually edited language editions"
   assert.deepEqual(Object.keys(chariotRevision.articles), ["tarot-chariot"]);
   assert.deepEqual(Object.keys(chariotRevision.articles["tarot-chariot"].notes), ["zh"]);
   assert.ok(chariotRevision.articles["tarot-chariot"].notes.zh.trim());
+  assert.equal(readingPracticeRevision.updatedAt, "2026-12-11");
+  assert.deepEqual(Object.keys(readingPracticeRevision.articles).sort(), [...practiceSlugs].sort());
+  for (const entry of Object.values(readingPracticeRevision.articles)) {
+    assert.deepEqual(Object.keys(entry.notes).sort(), [...practiceLocales].sort());
+  }
   const knownSlugs = new Set([...journalArticles.map(article => article.slug), "day-pillars", ...hexagramIds, ...tarotLearningIds.map(tarotLearningSlug)]);
   for (const slug of [...knownSlugs, "missing", "__proto__", "constructor", "toString"]) {
     for (const locale of journalLocales) {

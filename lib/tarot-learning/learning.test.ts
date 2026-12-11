@@ -33,6 +33,7 @@ import twoPentaclesPlayRevision from "@/content/two-pentacles-play-20261110/revi
 import wheelRevision from "@/content/wheel-update-20261110/revisions.json";
 import hermitRevision from "@/content/hermit-update-20261111/revisions.json";
 import strengthRevision from "@/content/strength-update-20261112/revisions.json";
+import readingPracticeRevision from "@/content/tarot-reading-practice-20261211/revisions.json";
 import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
 
 test("every real cast ID resolves to the complete correct-language article without aliases or fallback",async()=>{
@@ -63,6 +64,7 @@ test("every real cast ID resolves to the complete correct-language article witho
  const hermitRecords:Record<string,{previousFileSha256:string;previousArticleMarkdownSha256:string;fileSha256:string;articleMarkdownSha256:string}>=hermitRevision.records;
  const strengthRecords:Record<string,{previousFileSha256:string;previousArticleMarkdownSha256:string;fileSha256:string;articleMarkdownSha256:string}>=strengthRevision.records;
  const chariotRecords:Record<string,{previousFileSha256:string;previousArticleMarkdownSha256:string;fileSha256:string;articleMarkdownSha256:string}>=chariotRevision.records;
+ const readingPracticeRecords: Record<string, { previousFileSha256: string; previousArticleMarkdownSha256: string; fileSha256: string; articleMarkdownSha256: string }> = readingPracticeRevision.records;
  const depthRecords:Record<string,{recordSha256:string}>=depthManifest.editions;
  assert.deepEqual(Object.keys(queenRecords).sort(),journalLocales.map(locale=>`content/tarot/${locale}/queen-of-swords.json`).sort());
  assert.deepEqual(Object.keys(hangedManRecords).sort(),["en","zh"].map(locale=>`content/tarot/${locale}/hanged-man.json`));
@@ -86,6 +88,7 @@ test("every real cast ID resolves to the complete correct-language article witho
  assert.deepEqual(Object.keys(hermitRecords),["content/tarot/zh/hermit.json"]);
  assert.deepEqual(Object.keys(strengthRecords),["content/tarot/zh/strength.json"]);
  assert.deepEqual(Object.keys(chariotRecords),["content/tarot/zh/chariot.json"]);
+ assert.deepEqual(Object.keys(readingPracticeRecords).sort(), ["en", "zh", "zh-TW"].flatMap(locale => ["hierophant", "lovers"].map(card => `content/tarot/${locale}/${card}.json`)).sort());
  assert.deepEqual(Object.keys(linkRecords).sort(),[...linkPaths].sort());
  const digest=(raw:string|Buffer)=>createHash("sha256").update(raw).digest("hex");
  for(const locale of journalLocales){
@@ -1031,6 +1034,23 @@ test("every real cast ID resolves to the complete correct-language article witho
     assert.equal(article.articleMarkdown.includes("Pollack"),false,`${path}: unedited Chariot edition gained the Pollack supplement`);
     assert.equal(article.updatedAt,priorDate);
     assert.equal(digest(readFileSync(path)),depthRecords[key].recordSha256,`${path}: unedited Chariot edition changed`);
+   }
+   if (Object.hasOwn(readingPracticeRecords, path)) {
+    const record = readingPracticeRecords[path];
+    const previousRaw = readFileSync(`content/tarot-reading-practice-20261211/previous/${path}`);
+    const previous = JSON.parse(previousRaw.toString());
+    assert.equal(digest(previousRaw), record.previousFileSha256);
+    assert.equal(digest(previous.articleMarkdown), approvedHash);
+    assert.equal(record.previousArticleMarkdownSha256, approvedHash);
+    assert.equal(digest(readFileSync(path)), record.fileSha256);
+    const practice = article.sections.find(section => section.id === "practice-reading-choice");
+    assert.ok(practice);
+    assert.equal(practice.role, "practice");
+    assert.equal(article.updatedAt, readingPracticeRevision.updatedAt);
+    assert.equal(tarotLearningMetadata(locale, id).alternates?.canonical, tarotLearningHref(id, locale));
+    assert.equal(tarotLearningSitemap().find(entry => entry.url.endsWith(tarotLearningHref(id, locale)!))?.lastModified, readingPracticeRevision.updatedAt);
+    assert.deepEqual(article.sections.map(section => section.id).filter(sectionId => sectionId !== practice.id), previous.sections.map((section: { id: string }) => section.id));
+    approvedHash = record.articleMarkdownSha256;
    }
    assert.equal(digest(article.articleMarkdown),approvedHash,path);
    assert.equal(tarotLearningId(tarotLearningSlug(id)),id);
