@@ -14,7 +14,7 @@ type Entry = { slug: string; relatedSlug: string; sources: { label: string; href
 const entries: Entry[] = [
   {
     slug: "compatibility-without-birth-time", relatedSlug: "bazi-vs-chinese-zodiac-compatibility",
-    sources: [{ label: "IANA · Time Zone Database / 时区资料 / База часовых поясов", href: "https://www.iana.org/time-zones" }, { label: "DestinyPixel · Birth details / 出生资料 / Данные рождения", href: "/journal/prepare-birth-date-time-place" }, { label: "DestinyPixel product facts", href: "/product-facts" }],
+    sources: [{ label: "IANA · Time Zone Database / 时区资料 / База часовых поясов", href: "https://www.iana.org/time-zones" }, { label: "DestinyPixel · Birth details / 出生资料 / Данные рождения", href: "/journal/prepare-birth-date-time-place" }, { label: "DestinyPixel product facts", href: "/product-facts" }, { label: "DestinyPixel compatibility calculator", href: "/compatibility" }],
     ...birthTimeArticle,
   },
   {
@@ -170,7 +170,12 @@ function translation(entry: Entry, locale: "en" | "zh" | "ru"): JournalTranslati
 }
 
 export const searchGrowthArticles: JournalSourceArticle[] = [...entries.map(entry => ({
-  slug: entry.slug, relatedSlug: entry.relatedSlug, publishedAt: "2026-09-20", updatedAt: entry.slug === "compatibility-without-birth-time" ? "2026-11-03" : entry.slug === "how-to-ask-fortune-sticks" ? "2026-11-13" : "2026-09-20",
+  slug: entry.slug, relatedSlug: entry.relatedSlug, publishedAt: "2026-09-20", updatedAt: entry.slug === "compatibility-without-birth-time" ? "2026-12-11" : entry.slug === "how-to-ask-fortune-sticks" ? "2026-11-13" : "2026-09-20",
   translations: { en: translation(entry, "en"), zh: translation(entry, "zh") },
+  ...(entry.slug === "compatibility-without-birth-time" ? { zhTwReplacements: [
+    ["標籤頁", "分頁"], ["默認", "預設"], ["賬戶", "帳戶"], ["存儲", "儲存"],
+    ["登錄", "登入"], ["內置", "內建"], ["信息", "資訊"], ["運行", "執行"],
+    ["鏈接", "連結"], ["支持", "支援"],
+  ] as [string, string][] } : {}),
 })), baziCompatibilityArticle, fortuneStickEditionsArticle, sunMoonRisingArticle];
 export const searchGrowthRussian: Record<string, JournalTranslation> = { ...Object.fromEntries(entries.map(entry => [entry.slug, translation(entry, "ru")])), [fortuneStickEditionsArticle.slug]: fortuneStickEditionsRussian, [baziCompatibilityArticle.slug]: baziCompatibilityRussian, [sunMoonRisingArticle.slug]: sunMoonRisingRussian };

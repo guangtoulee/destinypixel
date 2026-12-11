@@ -93,9 +93,11 @@ const historicalJournalSlugs = new Set([
 ]);
 const historicalArticles = journalArticles.filter(article => historicalJournalSlugs.has(article.slug));
 const laterArticles = journalArticles.filter(article => !historicalJournalSlugs.has(article.slug));
-// These two existing articles received later shared-date revisions. Restore only
+// These existing articles received later shared-date revisions. Restore only
 // their old updatedAt for the historical hash; assert their real current dates below.
 const laterSharedJournalDates: Record<string, { previous: string; current: string }> = {
+  // Freeze the pre-12/11 value at a1927f7b; pre-existing receipt drift is not repaired here.
+  "compatibility-without-birth-time": { previous: "2026-11-03", current: "2026-12-11" },
   "bazi-vs-chinese-zodiac-compatibility": { previous: "2026-09-20", current: "2026-10-13" },
   "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-10-20" },
 };

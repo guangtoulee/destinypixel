@@ -5,7 +5,7 @@ type Edition = { title: string; description: string; topic: string; introduction
 export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
   "en": {
     "title": "BaZi compatibility without birth time: a free calculator guide",
-    "description": "Use the free BaZi compatibility calculator when one birth time is unknown. Follow a worked example, read missing pillars, and check AI and saving limits.",
+    "description": "Use the free BaZi compatibility calculator with one unknown birth time. Check birthday prefill, missing pillars, and what a downloadable PNG card preserves.",
     "topic": "Birth time optional",
     "introduction": "You know both birthdays, but only one birth time. DestinyPixel’s free BaZi compatibility calculator lets you mark either time as unknown; no registration or payment is required. Keep the time you do know. This guide follows a fictional pair from the form to the result, showing how to read a limited date-based comparison without mistaking it for a complete natal chart.",
     "takeaway": "Enter both dates and supported cities; mark each unknown time separately. No noon is inserted. Missing hour pillars and uncertain solar-term pillars stay empty.",
@@ -17,7 +17,9 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
       ],
       [
         "How do I fill in the form?",
-        "Enter each person’s Gregorian date and supported birth city. Use the local clock time from a birth record, or select the unknown-time checkbox. One or both times may be missing. The city still determines historical time-zone rules and the actual span of that date. Do not substitute your current city or a different supported city to pass the form. You do not need to upload a certificate, names or private messages. If a relative remembers a range, preserve that uncertainty: the current form supports a recorded time or unknown time, not interval rectification."
+        "Enter each person’s Gregorian date and supported birth city. Use the local clock time from a birth record, or select the unknown-time checkbox. One or both times may be missing. The city still determines historical time-zone rules and the actual span of that date. Do not substitute your current city or a different supported city to pass the form. You do not need to upload a certificate, names or private messages. If a relative remembers a range, preserve that uncertainty: the current form supports a recorded time or unknown time, not interval rectification.",
+        "The birthday shortcut near the top of this article only prepares the calculator; it does not run the comparison. Its one unknown-time checkbox sets both people to the same starting state. On this guide it starts checked. If only Person B’s time is unknown, keep that box checked, enter both dates and continue. On the calculator, uncheck unknown time for Person A and enter A’s recorded local time; leave B marked unknown. Choose both birth cities and review the two people separately before submitting. If both times are known, clear the shortcut’s checkbox and enter each real time on the calculator. An unchecked box does not supply a time for you.",
+        "The shortcut carries valid dates into the calculator in the same browser tab; birthdays are not added to the address. This temporary handoff is accepted for up to 15 minutes and is removed when the calculator reads it. It is not an account record. If the browser blocks temporary storage or the dates do not appear, enter them directly in the calculator. Do not add birth details to a URL to work around this."
       ],
       [
         "Worked example: one recorded time, one unknown",
@@ -42,9 +44,11 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
         "For an unknown time, the Sun, Moon, Mercury, Venus and Mars are sampled hourly through the real local day, including both boundaries and daylight-saving changes. A crossing can show more than one possible sign. These are approximate sampled possibilities, not confirmed natal positions; a short crossing between samples could be missed. No exact degrees, cross-chart aspects, rising sign or houses are inferred. These possibilities are displayed separately and never enter the date-based score. A partner with a supplied time retains their clearly labelled calculated positions."
       ],
       [
-        "If AI is unavailable, can I still read or save the result?",
+        "Can I save a PNG card if the AI reading is unavailable?",
         "Yes, you can still read the calculated score, portraits and comparison when only the AI explanation is unavailable or its free limit has been reached. That message does not mean the birth-time calculation failed. If no result appears and the form itself shows an error, check the dates, cities, permission and any time not marked unknown; follow a wait message before trying again. Repeatedly submitting will not reveal a missing hour.",
-        "This compatibility tool currently has no account-save or shareable-report feature. Signing in will not place this couple reading in your saved records. If you want to revisit the conversation, keep your own private note or screenshot with both people’s agreement; bookmarking the tool only keeps its address. The separate natal-chart and Tarot tools offer account saving, but that does not apply here. The product facts page lists the current differences."
+        "Once the calculated result is visible, use its PNG card button to open a preview, then choose “Download PNG.” No account is needed for this image. It is drawn in your browser from the displayed result, so an unavailable AI reading does not prevent the card from being made. On a device that supports file sharing, the share control can open the system share sheet; downloading remains a separate option. Opening the preview alone does not save a file.",
+        "The image includes both original animal portraits, day pillars and elements, the overall index, theme scores and a conversation starter. A person with a supplied birth time can also have their calculated Sun sign shown; the card does not choose a definite Sun sign for the unknown-time person. The conversation starter uses the available AI question, or a built-in prompt when there is no AI text. Raw birthdays and birth cities are not printed. The card still reveals parts of a personal comparison, so review the preview and agree with the other person before sharing it. It is not the full reading, proof of compatibility or a way to recover missing birth data.",
+        "A downloaded PNG can be reopened without rerunning AI, but it cannot restore the complete result or all of the AI text. This couple tool still has no account-save or shareable-report link: signing in does not add it to saved records, and bookmarking the calculator only saves the tool address. If you need the full discussion later, keep a private note or screenshot with both people’s agreement before leaving. Separate natal-chart and Tarot tools offer account saving; the product facts page explains those differences."
       ],
       [
         "What changes if I find the time later?",
@@ -62,7 +66,7 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
   },
   "zh": {
     "title": "不知道出生时辰也能合盘吗？免费八字配对实例教程",
-    "description": "一方不知道出生时辰，免费八字合盘怎么填、怎么看？用虚构实例说明已知资料与缺失时柱、五行对比，以及 AI 解读和记录保存的实际范围。",
+    "description": "一方不知道出生时辰，免费八字合盘怎么填、怎么看？用虚构实例说明生日快捷带入、缺失时柱，并区分 PNG 图鉴卡与完整解读保存。",
     "topic": "出生时辰可选填",
     "introduction": "双方生日都知道，却只有一个人记得出生时间。DestinyPixel 的免费八字配对可以分别勾选时辰未知，无需注册或付费；已知的时间照常保留。这篇指南用一组虚构资料，从填写表单走到阅读结果，说明日期版能够比较什么，也避免把缺少时辰的相处图谱当成完整星盘。",
     "takeaway": "填写双方公历生日与支持的出生城市，分别标记未知时辰。不默认按午时算；缺失时柱和节气交界无法确定的柱都会留空。",
@@ -74,7 +78,9 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
       ],
       [
         "表单具体怎么填？",
-        "每个人分别填公历生日与出生城市。有记录就填当地钟表时间，没有就勾选时辰未知；一方未知、双方未知都可以。城市仍用于历史时区与当天实际范围，不是现在居住的城市，也不要为通过表单而随意换成其他城市。无需上传出生证明、姓名或私密聊天记录。亲属只记得一个时间范围时，先保留范围，不要编出精确分钟。当前支持已知时刻或未知时辰，不提供时间区间校正。"
+        "每个人分别填公历生日与出生城市。有记录就填当地钟表时间，没有就勾选时辰未知；一方未知、双方未知都可以。城市仍用于历史时区与当天实际范围，不是现在居住的城市，也不要为通过表单而随意换成其他城市。无需上传出生证明、姓名或私密聊天记录。亲属只记得一个时间范围时，先保留范围，不要编出精确分钟。当前支持已知时刻或未知时辰，不提供时间区间校正。",
+        "本文上方的生日快捷入口只负责带入资料，不会直接开始计算。它只有一个“时辰未知”勾选，会让双方先采用同样的初始状态；在这篇指南中默认勾选。如果只有第二人不知道时间，保留勾选、填好双方生日并继续；进入合盘页后，取消第一人的未知时辰勾选，填入第一人的真实当地时间，第二人仍保持未知。再分别选择出生城市，核对两人的资料后提交。如果双方时间都知道，可以先取消快捷入口的勾选，再到合盘页分别填写真实时间。取消勾选本身不会替你填好时间。",
+        "快捷入口会在同一个浏览器标签页中临时带入有效生日，不把生日放进网址。这份临时资料只在 15 分钟内接受带入，合盘页读取后即移除，并不是账户记录。如果浏览器限制临时存储，或跳转后没有出现日期，直接在合盘页重新填写即可，不要把出生资料拼进网址来传递。"
       ],
       [
         "操作实例：一个时间已知，另一个未知",
@@ -99,9 +105,11 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
         "未知时间时，对出生地实际一天逐小时取样，并检查两端，兼顾夏令时变化。太阳、月亮、水星、金星或火星若经过星座边界，可能显示不止一种。这是近似可能范围，不是已确认的本命位置；取样间短暂越界仍可能遗漏。不据此推断精确度数、双方相位、上升或宫位，也不计入日期版分数。另一方时间已知时，其行星位置会单独标明依据。"
       ],
       [
-        "AI 没出来还能看吗？登录能保存吗？",
+        "AI 没出来也能保存 PNG 图鉴卡吗？",
         "如果只是 AI 解读暂时不可用或达到免费限额，已计算的评分、动物画像和对比仍可阅读；这不等于出生资料计算失败。如果完全没有结果，而表单显示错误，再检查生日、城市、同意选项和未勾选未知的时间；遇到等待提示，稍后再试。反复提交也不会找回一个原本缺失的时辰。",
-        "当前合盘工具没有账户保存或可分享的报告功能，登录后也不会把这份双人结果加入历史记录。想回顾讨论，可以在双方同意下自行留一份私密笔记或截图；收藏工具网址只会保存入口。独立星盘和塔罗工具有账户保存，但合盘不沿用这项功能。产品事实页列出了各工具当前的区别。"
+        "计算结果出现后，可以点结果旁的 PNG 图鉴卡按钮，先预览，再点“保存高清 PNG”。生成这张图片无需登录；它由浏览器根据当前结果绘制，AI 暂时不可用也不影响生成。在支持文件分享的设备上，分享按钮可以打开系统分享面板，下载图片则是另一个独立选项。仅打开预览，不等于图片已经保存。",
+        "图片会展示双方原创动物画像、日柱与五行、总分、各主题分数，以及一个聊天话题。已填写时间者还可能显示计算所得的太阳星座；未知时辰者不会在卡上被指定一个确定的太阳星座。聊天话题优先使用已生成的 AI 提问，没有 AI 文字时使用内置提示。图片不印原始生日和出生城市，但仍包含两人的个人对比信息，分享前应一起确认预览内容。它不是完整解读、关系契合的证明，也不能用来找回缺失时辰。",
+        "下载后的 PNG 可以离线重看，无需重新运行 AI，但不能从图片恢复完整结果或全部 AI 文字。当前合盘仍没有账户记录保存或可分享的报告链接；登录不会把这次双人结果加入历史，收藏网址也只保存工具入口。如果要保留完整讨论，请在离开页面前，经双方同意自行留私密笔记或截图。独立星盘和塔罗工具提供账户保存，产品事实页说明了这些区别。"
       ],
       [
         "找到出生时间后，会不会变结果？",
@@ -119,7 +127,7 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
   },
   "ru": {
     "title": "Совместимость Ба-цзы без времени рождения: бесплатный расчёт",
-    "description": "Как пользоваться бесплатным калькулятором Ба-цзы, если один час неизвестен: пример ввода, чтение столпов, ограничения ИИ и сохранения результата.",
+    "description": "Бесплатная совместимость Ба-цзы без одного времени рождения: перенос дат, отсутствующие столпы и сохранение PNG-карточки вместо полного отчёта.",
     "topic": "Время необязательно",
     "introduction": "Вы знаете обе даты, но время рождения только одного человека. Бесплатный калькулятор совместимости Ба-цзы DestinyPixel позволяет отдельно отметить неизвестное время; регистрация и оплата не нужны. Известное время оставьте. На вымышленном примере пройдём от формы до результата и разберём, как читать сравнение по датам, не принимая его за полную натальную карту.",
     "takeaway": "Укажите даты и поддерживаемые города; неизвестное время отметьте отдельно. Полдень не подставляется. Час и неопределённые столпы на границе сезона исключаются.",
@@ -131,7 +139,9 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
       ],
       [
         "Как заполнить форму?",
-        "Для каждого нужны григорианская дата и город рождения. Введите местное время из записи или отметьте его отсутствие. Это работает для одного или обоих людей. Город определяет исторический часовой пояс и реальные границы суток; нынешний город его не заменяет. Не выбирайте другой город ради прохождения формы. Документы, имена и личные сообщения загружать не нужно. Известный диапазон не превращайте в выдуманную минуту: форма поддерживает точное время либо его отсутствие, не ректификацию интервала."
+        "Для каждого нужны григорианская дата и город рождения. Введите местное время из записи или отметьте его отсутствие. Это работает для одного или обоих людей. Город определяет исторический часовой пояс и реальные границы суток; нынешний город его не заменяет. Не выбирайте другой город ради прохождения формы. Документы, имена и личные сообщения загружать не нужно. Известный диапазон не превращайте в выдуманную минуту: форма поддерживает точное время либо его отсутствие, не ректификацию интервала.",
+        "Блок дат в начале статьи лишь подготавливает калькулятор, а не запускает расчёт. Его единственная отметка неизвестного времени задаёт одинаковое начальное состояние для обоих людей; в этой статье она включена по умолчанию. Если неизвестно только время Б, оставьте отметку, введите обе даты и перейдите к калькулятору. Там снимите отметку у А и укажите его настоящее местное время; у Б оставьте её включённой. Выберите оба города рождения и отдельно проверьте данные каждого перед отправкой. Если известны оба времени, снимите отметку в блоке дат и впишите оба времени в калькуляторе. Снятая отметка сама по себе не заполняет время.",
+        "Даты временно переносятся в калькулятор в той же вкладке браузера и не добавляются в адрес страницы. Данные переноса принимаются в течение 15 минут и удаляются после чтения калькулятором; это не запись в аккаунте. Если браузер запрещает временное хранение или даты не появились, введите их непосредственно в калькуляторе. Не добавляйте данные рождения в URL ради переноса."
       ],
       [
         "Пример: одно время известно, другое — нет",
@@ -156,9 +166,11 @@ export const birthTimeArticle: Record<"en" | "zh" | "ru", Edition> = {
         "Для неизвестного времени Солнце, Луна, Меркурий, Венера и Марс проверяются почасово по реальным местным суткам, включая границы и перевод часов. При переходе возможны два знака. Это приблизительная выборка, не подтверждённые натальные положения; короткий переход между точками может быть пропущен. Точные градусы, аспекты, асцендент и дома не выводятся. Возможные знаки не входят в индекс. Для партнёра с известным временем положения отмечены отдельно."
       ],
       [
-        "Если ИИ недоступен, можно ли прочитать и сохранить результат?",
+        "Можно ли сохранить PNG-карточку, если ИИ недоступен?",
         "Да, рассчитанный индекс, образы и сравнение остаются доступными, если недоступна только интерпретация ИИ или исчерпан её бесплатный лимит. Это сообщение не означает, что расчёт карты не удался. Если результата вообще нет, а ошибку показывает форма, проверьте даты, города, согласие и время, которое не отмечено неизвестным. При просьбе подождать повторите позже. Повторные отправки не восстановят неизвестный час.",
-        "В инструменте совместимости сейчас нет сохранения в аккаунт или отдельной ссылки на отчёт. Вход в аккаунт не добавит этот результат пары в историю. Для возвращения к разговору можно с согласия обоих оставить личную заметку или снимок экрана; закладка сохраняет только адрес инструмента. Отдельные инструменты натальной карты и Таро поддерживают сохранение в аккаунт, но здесь эта функция не действует. Актуальные различия перечислены на странице фактов о продуктах."
+        "Когда рассчитанный результат появился, откройте его PNG-карточку кнопкой сохранения, проверьте предпросмотр и нажмите «Скачать PNG». Аккаунт для этой картинки не нужен. Браузер рисует её по текущему результату, поэтому недоступность ИИ не мешает созданию карточки. На устройстве с поддержкой обмена файлами кнопка «Поделиться» может открыть системное меню; скачивание — отдельный вариант. Открытый предпросмотр ещё не означает, что файл сохранён.",
+        "В изображение входят два авторских образа животных, столпы и элементы дня, общий индекс, оценки по темам и вопрос для разговора. Для человека с указанным временем может также отображаться рассчитанный знак Солнца; при неизвестном времени карточка не выбирает один определённый солнечный знак. Вопрос берётся из готового текста ИИ, а если его нет — из встроенной подсказки. Исходные даты и города рождения не печатаются. Однако картинка всё равно раскрывает часть личного сравнения: проверьте её вместе и согласуйте отправку. Это не полный отчёт, не доказательство совместимости и не способ восстановить неизвестный час.",
+        "Скачанный PNG можно открыть без повторного обращения к ИИ, но он не восстанавливает полный результат и весь текст интерпретации. В инструменте пары по-прежнему нет сохранения в аккаунт или отдельной ссылки на отчёт: вход не добавит результат в историю, а закладка сохранит лишь адрес калькулятора. Если нужен весь разговор, до ухода со страницы оставьте личную заметку или снимок экрана с согласия обоих. У отдельных инструментов натальной карты и Таро есть сохранение в аккаунт; различия описаны на странице фактов о продуктах."
       ],
       [
         "Если время найдётся позже?",
