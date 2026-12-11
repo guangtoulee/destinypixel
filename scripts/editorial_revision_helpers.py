@@ -42,6 +42,11 @@ WORLD_DIR = ROOT / "content/world-update-20261106"
 WORLD_PATHS = frozenset({"content/tarot/zh/world.json"})
 DEATH_DIR = ROOT / "content/death-update-20261107"
 DEATH_PATHS = frozenset({"content/tarot/zh/death.json"})
+DEATH_LINK_RECEIPT = ROOT / "content/tarot-link-maintenance-20261019.json"
+DEATH_LINK_PATHS = frozenset(f"content/tarot/{locale}/death.json" for locale in ("en", "zh", "zh-TW", "ru"))
+QUEEN_SWORDS_DIR = ROOT / "content/queen-swords-update-20261023"
+QUEEN_SWORDS_PATHS = frozenset(f"content/tarot/{locale}/queen-of-swords.json" for locale in ("en", "zh", "zh-TW", "ru"))
+
 HANGED_MAN_POLLACK_DIR = ROOT / "content/hanged-man-update-20261108"
 HANGED_MAN_POLLACK_PATHS = frozenset({"content/tarot/zh/hanged-man.json"})
 JUSTICE_DIR = ROOT / "content/justice-update-20261109"
@@ -121,7 +126,50 @@ def validate_sample_record(path):
     return current, previous
 
 
+
+def historical_queen_swords_bytes(path):
+    """Validate both hashed editions; the archive check concerns the earlier one."""
+    key = sample_key(path)
+    registry = read(QUEEN_SWORDS_DIR / "revisions.json")
+    assert set(registry["records"]) == QUEEN_SWORDS_PATHS
+    entry = registry["records"][key]
+    previous = (QUEEN_SWORDS_DIR / "previous" / key).read_bytes()
+    current = Path(path).read_bytes()
+    assert sha(previous) == entry["previousFileSha256"], key
+    assert sha(json.loads(previous)["articleMarkdown"]) == entry["previousArticleMarkdownSha256"], key
+    assert sha(current) == entry["fileSha256"], key
+    assert sha(json.loads(current)["articleMarkdown"]) == entry["articleMarkdownSha256"], key
+    return previous
+
+
+def historical_death_bytes(path):
+    """Undo only the two documented URL repairs in memory, never in the live text."""
+    key = sample_key(path)
+    ledger = read(DEATH_LINK_RECEIPT)
+    assert set(ledger["records"]) == DEATH_LINK_PATHS
+    if key in DEATH_PATHS:
+        validate_death_record(path)
+        maintained = (DEATH_DIR / "previous" / key).read_bytes()
+    else:
+        maintained = Path(path).read_bytes()
+    entry = ledger["records"][key]
+    assert sha(json.loads(maintained)["articleMarkdown"]) == entry["articleMarkdownSha256"], key
+    raw = maintained
+    repairs = ledger["urlReplacements"]
+    assert len(repairs) == 2
+    for repair in repairs:
+        before, after = repair["from"].encode(), repair["to"].encode()
+        assert before not in raw and raw.count(after) == 4, key
+        raw = raw.replace(after, before)
+    assert sha(json.loads(raw)["articleMarkdown"]) == entry["previousArticleMarkdownSha256"], key
+    return raw
+
+
 def historical_bytes(path):
+    if sample_key(path) in QUEEN_SWORDS_PATHS:
+        return historical_queen_swords_bytes(path)
+    if sample_key(path) in DEATH_LINK_PATHS:
+        return historical_death_bytes(path)
     if sample_key(path) in CHARIOT_PATHS:
         validate_chariot_pollack_record(path)
         return (CHARIOT_DIR / "previous" / sample_key(path)).read_bytes()
@@ -164,9 +212,6 @@ def historical_bytes(path):
     if sample_key(path) in WORLD_PATHS:
         validate_world_record(path)
         return (WORLD_DIR / "previous" / sample_key(path)).read_bytes()
-    if sample_key(path) in DEATH_PATHS:
-        validate_death_record(path)
-        return (DEATH_DIR / "previous" / sample_key(path)).read_bytes()
     if sample_key(path) in EIGHT_SWORDS_PATHS:
         validate_eight_swords_record(path)
         return (EIGHT_SWORDS_DIR / "previous" / sample_key(path)).read_bytes()
