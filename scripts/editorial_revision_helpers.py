@@ -62,12 +62,18 @@ STRENGTH_PATHS = frozenset({"content/tarot/zh/strength.json"})
 CHARIOT_DIR = ROOT / "content/chariot-update-20261113"
 CHARIOT_PATHS = frozenset({"content/tarot/zh/chariot.json"})
 READING_PRACTICE_DIR = ROOT / "content/tarot-reading-practice-20261211"
-READING_PRACTICE_PATHS = frozenset(
+READING_PRACTICE_BATCH1_PATHS = frozenset(
     f"content/tarot/{locale}/{card}.json"
     for locale in ("en", "zh", "zh-TW")
     for card in ("lovers", "hierophant")
 )
-
+READING_PRACTICE_BATCH2_DIR = ROOT / "content/tarot-reading-practice-batch2-20261211"
+READING_PRACTICE_BATCH2_PATHS = frozenset(
+    f"content/tarot/{locale}/{card}.json"
+    for locale in ("en", "zh", "zh-TW")
+    for card in ("emperor", "empress", "high-priestess", "magician")
+)
+READING_PRACTICE_PATHS = READING_PRACTICE_BATCH1_PATHS | READING_PRACTICE_BATCH2_PATHS
 
 
 def sha(raw):
@@ -137,13 +143,18 @@ def validate_sample_record(path):
 def validate_reading_practice_record(path):
     """Approve only the additional practice and the corresponding modification date."""
     key = sample_key(path)
-    registry = read(READING_PRACTICE_DIR / "revisions.json")
-    assert set(registry["records"]) == READING_PRACTICE_PATHS
+    if key in READING_PRACTICE_BATCH1_PATHS:
+        archive, expected_paths = READING_PRACTICE_DIR, READING_PRACTICE_BATCH1_PATHS
+    else:
+        assert key in READING_PRACTICE_BATCH2_PATHS
+        archive, expected_paths = READING_PRACTICE_BATCH2_DIR, READING_PRACTICE_BATCH2_PATHS
+    registry = read(archive / "revisions.json")
+    assert set(registry["records"]) == expected_paths
     assert registry["updatedAt"] == "2026-12-11"
     _, _, locale, filename = key.split("/")
     assert registry["articles"][f"tarot-{Path(filename).stem}"]["notes"][locale].strip()
     receipt = registry["records"][key]
-    previous_raw = (READING_PRACTICE_DIR / "previous" / key).read_bytes()
+    previous_raw = (archive / "previous" / key).read_bytes()
     current_raw = Path(path).read_bytes()
     previous, current = json.loads(previous_raw), json.loads(current_raw)
     assert sha(current_raw) == receipt["fileSha256"]
@@ -1971,11 +1982,12 @@ def validate_strength_pollack_record(path):
         assert all(section["id"] != "depth-sequence" for section in unedited_article["sections"])
     base = registry["baseCommit"]
     # chariot.json received its own 2026-11-13 supplement after this Strength receipt.
-    # Wheel, Hermit and Magician remain the files from the Strength base. The Strength article is not rewritten.
+    # For a documented later Magician revision, compare its hash-validated prior edition.
     for frozen in ("content/tarot/zh/wheel.json", "content/tarot/zh/hermit.json", "content/tarot/zh/magician.json"):
-        live = (ROOT / frozen).read_bytes()
+        path = ROOT / frozen
+        comparable = validate_reading_practice_record(path)[1] if frozen in READING_PRACTICE_PATHS else path.read_bytes()
         committed = subprocess.check_output(["git", "show", f"{base}:{frozen}"], cwd=ROOT)
-        assert live == committed, f"{frozen} differs from the starting commit"
+        assert comparable == committed, f"{frozen} differs from the starting commit"
     try:
         import jsonschema
     except ImportError:
