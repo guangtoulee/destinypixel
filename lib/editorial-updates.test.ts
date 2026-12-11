@@ -100,8 +100,11 @@ const laterArticles = journalArticles.filter(article => !historicalJournalSlugs.
 // These existing articles received later shared-date revisions. Restore only
 // their old updatedAt for the historical hash; assert their real current dates below.
 const laterSharedJournalDates: Record<string, { previous: string; current: string }> = {
-  // Freeze the pre-12/11 value at a1927f7b; pre-existing receipt drift is not repaired here.
-  "compatibility-without-birth-time": { previous: "2026-11-03", current: "2026-12-11" },
+  "compatibility-without-birth-time": { previous: "2026-09-30", current: "2026-12-11" },
+  "how-to-ask-fortune-sticks": { previous: "2026-09-20", current: "2026-11-13" },
+  "fortune-stick-number-and-edition": { previous: "2026-10-09", current: "2026-11-10" },
+  "prepare-birth-date-time-place": { previous: "2026-09-14", current: "2026-11-06" },
+  "five-element-bracelet-design": { previous: "2026-09-16", current: "2026-10-30" },
   "bazi-vs-chinese-zodiac-compatibility": { previous: "2026-09-20", current: "2026-10-13" },
   "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-10-20" },
 };
@@ -110,8 +113,18 @@ const laterPublicEntries = new Map([
   [absoluteUrl("/taisui"), "2026-10-21"], [absoluteUrl("/taisui?locale=zh"), "2026-10-21"],
 ]);
 const laterJournalUrls = new Set(laterArticles.flatMap(article => journalArticleLocales(article).map(locale => absoluteUrl(journalHref(locale, article.slug)))));
+const retiredHistoricalEntry = absoluteUrl("/xingpan");
+const laterCelestialDates = new Map(
+  ["/astrology", "/tarot"].flatMap(path =>
+    journalLocales.map(locale => [
+      absoluteUrl(locale === "en" ? path : `${path}?locale=${locale}`),
+      { previous: "2026-09-29", current: "2026-12-09" },
+    ] as const),
+  ),
+);
 const afterFirstDates = new Map([
   ...practiceSlugs.flatMap(slug => practiceLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), "2026-10-08"] as const)),
+  ...[...laterCelestialDates].map(([url, dates]) => [url, dates.previous] as const),
   ...journalLocales.map(locale => [absoluteUrl(journalHref(locale)), "2026-10-09"] as const),
   ...Object.entries(laterSharedJournalDates).flatMap(([slug, dates]) => journalLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), dates.previous] as const)),
   ...journalLocales.map(locale => [absoluteUrl(journalHref(locale, "tarot-queen-of-swords")), "2026-10-08"] as const),
@@ -143,7 +156,7 @@ const afterFirstDates = new Map([
 // other URL/date still participates in the original, unchanged receipt hashes.
 const secondBaselineArticles: Record<string, Record<ReportLocale, { dateModified: string }>> = secondBatchPreviousEditions.articles;
 const beforeSecondDates = new Map(secondRevisionSlugs.flatMap(slug => revisedLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), slug === "day-pillars" ? "2026-10-11" : secondBaselineArticles[slug][locale].dateModified] as const)));
-const firstBatchSitemap = () => sitemap()
+const firstBatchSitemap = () => [...sitemap(), { url: retiredHistoricalEntry }]
   .filter(entry => !laterPublicEntries.has(entry.url) && !laterJournalUrls.has(entry.url))
   .map(entry => {
     const previous = beforeSecondDates.get(entry.url) ?? afterFirstDates.get(entry.url);
@@ -338,6 +351,8 @@ test("the original 75 journal date receipt stays intact while current editions u
   const baselineDates = historicalArticles.map(article => [article.slug, article.publishedAt, laterSharedJournalDates[article.slug]?.previous ?? article.updatedAt]).sort(([a], [b]) => a.localeCompare(b));
   assert.equal(digest(baselineDates), baselineJournalDateHash, "shared article dates changed instead of applying an edition-specific revision");
   const entries = new Map(sitemap().map(entry => [entry.url, entry.lastModified ?? null]));
+  assert.equal(entries.has(retiredHistoricalEntry), false, "the noindex Xingpan demo must stay out of the current sitemap");
+  for (const [url, dates] of laterCelestialDates) assert.equal(entries.get(url), dates.current, `${url}: current entry date`);
   for (const [url, date] of laterPublicEntries) assert.equal(entries.get(url), date, `${url}: current later route`);
   for (const [slug, dates] of Object.entries(laterSharedJournalDates)) {
     assert.equal(journalArticles.find(article => article.slug === slug)?.updatedAt, dates.current, `${slug}: current shared revision`);
