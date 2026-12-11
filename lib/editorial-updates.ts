@@ -1,3 +1,4 @@
+import tarotReadingPracticeRevision from "@/content/tarot-reading-practice-20261211/revisions.json";
 import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
 import twoPentaclesPlayRevision from "@/content/two-pentacles-play-20261110/revisions.json";
 import interpretationFitRevision from "@/content/three-card-interpretation-fit-20261107/revisions.json";
@@ -29,7 +30,7 @@ import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
 import type { ReportLocale } from "@/lib/report-i18n";
 
 type Revision = { notes: Partial<Record<ReportLocale, string>> };
-const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
+const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
 
 /** A date applies only to the language actually edited in this revision. */
 export function editorialUpdate(slug: string, locale: ReportLocale) {

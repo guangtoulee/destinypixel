@@ -1,0 +1,58 @@
+{
+  "baseCommit": "1e9308b45ece72e52dd43e5cfcf202f5f7e9a4f6",
+  "updatedAt": "2026-12-11",
+  "articles": {
+    "tarot-lovers": {
+      "notes": {
+        "zh": "补一段从人物视线出发的正逆位练习，分清个人意愿、对对方的猜测和双方明确的约定。",
+        "zh-TW": "補一段從人物視線出發的正逆位練習，分清自己的意願、對對方的猜測和雙方說好的事。",
+        "en": "Adds an upright and reversed practice that distinguishes your own willingness, assumptions about another person, and an explicit agreement."
+      }
+    },
+    "tarot-hierophant": {
+      "notes": {
+        "zh": "补一段从两位听讲者和钥匙出发的练习：向老师请教一处失误，再分清规则的目的和可调整的做法。",
+        "zh-TW": "補一段從聽講者與鑰匙出發的練習：請老師指出一處失誤，再分清規則的目的與可以調整的做法。",
+        "en": "Adds a practice based on the learners and the keys: ask for a worked mistake, then distinguish the purpose of a rule from a method you may be able to change."
+      }
+    }
+  },
+  "records": {
+    "content/tarot/zh/lovers.json": {
+      "previousFileSha256": "bad77cda43f465aa12b538379248ae2e0a1ad4da3df8c3c8824b4ec3043659f9",
+      "previousArticleMarkdownSha256": "fd6a39317961368e15dc60020a4ebd4e91b14ca40994d881526bdfb9bfea3c9f",
+      "fileSha256": "3514a88bb5a11eb7eb7127de962bdbc477805b71210ad8d0d80b0bb8a1e2dd76",
+      "articleMarkdownSha256": "9918653555eb72bcefae353eb4bed51144de9ffd4bcf3800869a6e2048b8854f"
+    },
+    "content/tarot/zh-TW/lovers.json": {
+      "previousFileSha256": "da13212c5a12146fb035ac5e282076e163beb7171237e4d204deee7744495fd0",
+      "previousArticleMarkdownSha256": "974ec484ae8fa4c91e0b8d34c5a266a1c0c8d9c1c22d9f061e4289b049fda5cb",
+      "fileSha256": "b41f3ca155ee2cc77872a9ddc606fc79ce30aa975c05e2070270a1bbe8e93847",
+      "articleMarkdownSha256": "d2d713a98d86cedf822b4f9b2254fcddba65a8a246c6119e52394de9eb04eee6"
+    },
+    "content/tarot/en/lovers.json": {
+      "previousFileSha256": "bdc4da49bd8c56e259333663aee693849b53e7947623c4c53b4adaf28fb98f31",
+      "previousArticleMarkdownSha256": "5c603ef35cd05030821ba291f35ae9acad5e58bdf8a75d73e503a60421389de2",
+      "fileSha256": "fff18fe7355983850417a81203ff70adbd16dcd63c8293bb58b5cec543f4fc6a",
+      "articleMarkdownSha256": "714eb102ad6062a2e59682d7e3bb355e4f7de881fcc38953a15b63b24da18123"
+    },
+    "content/tarot/zh/hierophant.json": {
+      "previousFileSha256": "c7a37d170658f02b8c7221a9e08c0c43407626e33088109e24eba8496e5645e3",
+      "previousArticleMarkdownSha256": "3308765936bc99617e511ffc96db8fc079b39eb875cdb4d2c6e5be032e0dc014",
+      "fileSha256": "5d0dd6541e5896ef097540447aef94ef2e2407e39392387686da803c078dc801",
+      "articleMarkdownSha256": "e9f8b14ce6b51b8ea4bd40bf43091a0f95b5d4d12c7a49cd0041f6caedb89efb"
+    },
+    "content/tarot/zh-TW/hierophant.json": {
+      "previousFileSha256": "df00fae6675f9ba65fad98d9fdd28fdea0b915a58da95122a3c1f450438f982f",
+      "previousArticleMarkdownSha256": "86120f8a0569461e7c5159f7611882c5742d84b9693cf1ea1dab39159de069bc",
+      "fileSha256": "01965035a139ad175951869726a0d189d340803fea7b267a20ee28e743e1e1e5",
+      "articleMarkdownSha256": "82deb64f8891d7e388f18331098efef0dcb68e8031f9ecd914f564cded74a14d"
+    },
+    "content/tarot/en/hierophant.json": {
+      "previousFileSha256": "d63167800a2b43e6550a80a6ec43ea2d089eb85149bd7d0070703c99d89519ad",
+      "previousArticleMarkdownSha256": "473dde92a8ca619df319c0729901c46ebd130e7221ee3d5917b73af8edc006eb",
+      "fileSha256": "d2de026983d24772db567f953269622becc3007142f6c9fedf596e54abd6f6bb",
+      "articleMarkdownSha256": "90ede9788db7ab71425e6442b7c44b26ca4e8fa16f9e7a34ecd0a6369af7f256"
+    }
+  }
+}

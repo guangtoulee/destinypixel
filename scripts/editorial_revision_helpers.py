@@ -61,6 +61,13 @@ STRENGTH_DIR = ROOT / "content/strength-update-20261112"
 STRENGTH_PATHS = frozenset({"content/tarot/zh/strength.json"})
 CHARIOT_DIR = ROOT / "content/chariot-update-20261113"
 CHARIOT_PATHS = frozenset({"content/tarot/zh/chariot.json"})
+READING_PRACTICE_DIR = ROOT / "content/tarot-reading-practice-20261211"
+READING_PRACTICE_PATHS = frozenset(
+    f"content/tarot/{locale}/{card}.json"
+    for locale in ("en", "zh", "zh-TW")
+    for card in ("lovers", "hierophant")
+)
+
 
 
 def sha(raw):
@@ -127,6 +134,38 @@ def validate_sample_record(path):
 
 
 
+def validate_reading_practice_record(path):
+    """Approve only the additional practice and the corresponding modification date."""
+    key = sample_key(path)
+    registry = read(READING_PRACTICE_DIR / "revisions.json")
+    assert set(registry["records"]) == READING_PRACTICE_PATHS
+    assert registry["updatedAt"] == "2026-12-11"
+    _, _, locale, filename = key.split("/")
+    assert registry["articles"][f"tarot-{Path(filename).stem}"]["notes"][locale].strip()
+    receipt = registry["records"][key]
+    previous_raw = (READING_PRACTICE_DIR / "previous" / key).read_bytes()
+    current_raw = Path(path).read_bytes()
+    previous, current = json.loads(previous_raw), json.loads(current_raw)
+    assert sha(current_raw) == receipt["fileSha256"]
+    assert sha(previous_raw) == receipt["previousFileSha256"]
+    assert sha(current["articleMarkdown"]) == receipt["articleMarkdownSha256"]
+    assert sha(previous["articleMarkdown"]) == receipt["previousArticleMarkdownSha256"]
+    restored = json.loads(current_raw)
+    indices = [i for i, s in enumerate(restored["sections"]) if s["id"] == "practice-reading-choice"]
+    assert len(indices) == 1
+    index = indices[0]
+    section = restored["sections"].pop(index)
+    assert section["role"] == "practice" and len(section["bodyMarkdown"].split("\n\n")) == 2
+    assert restored["sections"][index]["id"] == "section-06"
+    block = f"## {section['title']}\n\n{section['bodyMarkdown']}\n\n"
+    assert restored["articleMarkdown"].count(block) == 1
+    restored["articleMarkdown"] = restored["articleMarkdown"].replace(block, "", 1)
+    assert restored["updatedAt"] == registry["updatedAt"]
+    restored["updatedAt"] = previous["updatedAt"]
+    assert restored == previous, f"Existing article content or metadata changed: {key}"
+    return current, previous_raw
+
+
 def historical_queen_swords_bytes(path):
     """Validate both hashed editions; the archive check concerns the earlier one."""
     key = sample_key(path)
@@ -166,6 +205,9 @@ def historical_death_bytes(path):
 
 
 def historical_bytes(path):
+    if sample_key(path) in READING_PRACTICE_PATHS:
+        _, previous_raw = validate_reading_practice_record(path)
+        return previous_raw
     if sample_key(path) in QUEEN_SWORDS_PATHS:
         return historical_queen_swords_bytes(path)
     if sample_key(path) in DEATH_LINK_PATHS:
@@ -234,6 +276,9 @@ def historical_record(path):
 
 
 def approved_markdown_sha(path, legacy_hash):
+    if sample_key(path) in READING_PRACTICE_PATHS:
+        current, _ = validate_reading_practice_record(path)
+        return sha(current["articleMarkdown"])
     if sample_key(path) in CHARIOT_PATHS:
         current, _ = validate_chariot_pollack_record(path)
         return sha(current["articleMarkdown"])
@@ -1717,7 +1762,8 @@ def validate_chariot_pollack_record(path):
         assert "Pollack" not in unedited_article["articleMarkdown"]
         assert "chariot-pollack-2010" not in {source.get("sourceId") for source in unedited_article["sources"]}
         assert all(section["id"] != "depth-sequence" for section in unedited_article["sections"])
-    changed = subprocess.check_output(["git", "diff", "--name-only", registry["baseCommit"], "--", "content/tarot"], cwd=ROOT).decode().split()
+    # Inspect the historical release rather than unrelated future article edits.
+    changed = subprocess.check_output(["git", "diff", "--name-only", registry["baseCommit"], "cc017f6840c59aceb205dbfe3de21a851a587b03", "--", "content/tarot"], cwd=ROOT).decode().split()
     assert changed == ["content/tarot/zh/chariot.json"], changed
     try:
         import jsonschema
