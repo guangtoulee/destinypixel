@@ -547,6 +547,8 @@ function HeroMotionShowcase({
 }) {
   const copy = getCopy(locale);
   const frameRef = useRef<HTMLDivElement>(null);
+  const pauseState = useState(false);
+  const [controlSlot, setControlSlot] = useState<HTMLSpanElement | null>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const galleryLabel = { en: "Motion gallery", zh: "动态画廊", "zh-TW": "動態畫廊", ru: "Живая галерея" }[locale];
   const active = pillars[example ?? matched?.pillar ?? archetypeMotion[0].pillar];
@@ -601,9 +603,10 @@ function HeroMotionShowcase({
         >
           <div className={styles.showcaseHeaderBar}>
             <span className={styles.showcaseEdition}>{showingResult ? copy.dateBadge : copy.motionBadge}</span>
-            <span className={styles.showcaseCycleNo}>
+            <span className={styles.showcaseCycleNo} style={{ marginLeft: "auto", whiteSpace: "nowrap" }}>
               No.{String(active.cycleIndex).padStart(2, "0")} / 60
             </span>
+            {motion && <span ref={setControlSlot} style={{ flex: "none", width: 44, height: 44 }} />}
           </div>
 
           <div
@@ -630,6 +633,8 @@ function HeroMotionShowcase({
               <ArchetypeMotionPlayer
                 key={motion.slug}
                 className={styles.showcasePlayer}
+                pauseState={pauseState}
+                controlSlot={controlSlot}
                 src={archetypeVideoPath(motion.slug)}
                 poster={archetypePosterPath(motion.slug)}
                 label={`${active.pillar} · ${active.name}`}

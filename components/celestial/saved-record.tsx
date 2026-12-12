@@ -1,4 +1,5 @@
 "use client";
+import NextImage from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ReportLocale } from "@/lib/report-i18n";
 import type { CelestialSnapshot, CelestialRecordSummary } from "@/lib/celestial/records";
@@ -58,7 +59,7 @@ export function SavedCelestialRecord({id,locale:initialLocale}: {id:string;local
       <div className={s.table.mode==="free"?"cel-saved-free":`cel-saved-spread tarot-slots tarot-slots-${s.table.spread}`} data-spread={s.table.spread}>
         {s.table.cards.map(card=>{const info=tarotCards(locale).find(c=>c.id===card.id)!;const visible=card.revealed||flipped.has(card.id);return <article key={card.id} className={s.table.mode==="free"?"cel-saved-free-card":`tarot-slot tarot-slot-${card.slot}`} data-slot={card.slot} style={s.table.mode==="free"?{left:`min(${card.x}%, calc(100% - var(--saved-card-width)))`,top:`min(${card.y}%, calc(100% - var(--saved-card-height)))`,transform:`rotate(${card.rotation}deg)`}:s.table.spread!=="celtic"?{gridColumn:card.slot+1}:undefined}>
           <button type="button" className="tarot-slot-card" onClick={()=>visible?setDialogSlot(card.slot):setFlipped(old=>new Set([...old,card.id]))} aria-label={visible?`${info.name} · ${copy.viewCard}`:c.flip}>
-            {visible?<img src={info.image} alt={info.name} loading="lazy" style={{transform:card.reversed?"rotate(180deg)":undefined}}/>:<CardBack/>}
+            {visible?<NextImage width={560} height={960} unoptimized src={info.image} alt={info.name} loading="lazy" style={{transform:card.reversed?"rotate(180deg)":undefined}}/>:<CardBack/>}
           </button><p className="cel-small">{card.slot+1} · {s.table.mode==="spread"?copy.positions[s.table.spread][card.slot]:""}<br/>{visible?`${info.name} · ${card.reversed?copy.reversed:copy.upright}`:c.emptyCard}</p>
         </article>;})}
       </div>

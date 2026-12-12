@@ -204,3 +204,13 @@
 /* Replace the legacy animated grid on this shell alone. */
 .white-site.insight-site, .white-site.insight-site::after { animation: none !important; }
 .white-site.insight-site::before, .white-site.insight-site::after { content: none; }
+
+.insight-site .insight-header { background: #faf7f0ed; border-color: var(--study-line); }
+.insight-site .white-brand { color: var(--study-ink); gap: 7px; }
+.insight-site .white-brand svg { width: 35px; height: 35px; }
+.insight-site .white-language button[aria-pressed=true] { color: #fff7e6; background: var(--study-ink); }
+@media (max-width: 460px) {
+  .insight-site .white-header__inner { gap: 8px; flex-wrap: wrap; }
+  .insight-site .white-brand { font-size: 16px; }
+  .insight-site .white-brand svg { width: 27px; height: 27px; }
+}

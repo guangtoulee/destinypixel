@@ -1,4 +1,5 @@
 "use client";
+import NextImage from "next/image";
 
 import { useState } from "react";
 import { toTraditional } from "@/lib/journal-locales";
@@ -20,14 +21,14 @@ export default function ArchetypeMotionGallery({locale}:{locale:ReportLocale}) {
  return <section id="motion" className={styles.gallery} aria-labelledby="motion-title">
    <div className="white-container">
      <div className={styles.stage}>
-       <img className={styles.ambience} src={archetypePosterPath(item.slug)} alt="" aria-hidden="true" loading="lazy" width={720} height={960}/>
+       <NextImage sizes="360px" className={styles.ambience} src={archetypePosterPath(item.slug)} alt="" aria-hidden="true" loading="lazy" width={720} height={960}/>
        <div className={styles.intro}><p className={styles.eyebrow}><Sparkles size={14}/>{text.eyebrow}</p><h2 id="motion-title">{text.title}</h2><p className={styles.body}>{text.body}</p><a className={styles.action} href={locale==="en"?"/discover":`/discover?locale=${locale}`}>{text.action}<ArrowRight size={16}/></a></div>
        <div className={styles.showcase} data-landscape={item.landscape}>
          <ArchetypeMotionPlayer key={item.slug} src={archetypeVideoPath(item.slug)} poster={archetypePosterPath(item.slug)} label={localText(item.name[lang])} playLabel={text.play} pauseLabel={text.pause}/>
          <p className={styles.caption} aria-live="polite">{localText(item.name[lang])}</p>
        </div>
      </div>
-     <div className={styles.selector} role="group" aria-label={text.hint}>{archetypeMotion.map((clip,i)=><button key={clip.slug} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}><img src={archetypePosterPath(clip.slug)} alt="" loading="lazy" width={72} height={96}/><span>{localText(clip.name[lang])}</span><span className={styles.index}>0{i+1}</span></button>)}</div>
+     <div className={styles.selector} role="group" aria-label={text.hint}>{archetypeMotion.map((clip,i)=><button key={clip.slug} type="button" aria-pressed={selected===i} onClick={()=>setSelected(i)}><NextImage sizes="36px" src={archetypePosterPath(clip.slug)} alt="" loading="lazy" width={72} height={96}/><span>{localText(clip.name[lang])}</span><span className={styles.index}>0{i+1}</span></button>)}</div>
    </div>
  </section>;
 }

@@ -1,4 +1,5 @@
 "use client";
+import NextImage from "next/image";
 
 import dynamic from "next/dynamic";
 import {
@@ -659,7 +660,9 @@ export default function TarotExperience({
             <CardBack />
           </span>
           <span className="tarot-side tarot-face">
-            <img
+            <NextImage
+              unoptimized
+              loading="eager"
               src={meta.image}
               width={560}
               height={960}

@@ -12,7 +12,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   ArrowLeft,
-  ArrowRight,
   Check,
   Download,
   Gem,
@@ -316,15 +315,17 @@ export default function AtelierExperience({
     window.localStorage.setItem("destinypixel-locale", locale);
   }, [locale]);
 
-  useEffect(() => {
-    if (fitOptions.includes(beadCount)) return;
-
-    setBeadCount(getDefaultCount(gender, beadSize));
-  }, [beadCount, beadSize, fitOptions, gender]);
-
-  useEffect(() => {
-    setBeadIds((current) => current.slice(0, beadCount));
-  }, [beadCount]);
+  // Resize the preview, tray and fit count together, without an intermediate
+  // frame showing the old number of stones at the newly selected diameter.
+  function changeFit(nextGender: GenderStyle, nextSize: number, count = beadCount) {
+    const nextCount = getFitOptions(nextGender, nextSize).includes(count)
+      ? count
+      : getDefaultCount(nextGender, nextSize);
+    setGender(nextGender);
+    setBeadSize(nextSize);
+    setBeadCount(nextCount);
+    setBeadIds(current => current.length > nextCount ? current.slice(0, nextCount) : current);
+  }
 
   function changeLocale(nextLocale: ReportLocale) {
     const url = new URL(window.location.href);
@@ -533,10 +534,10 @@ export default function AtelierExperience({
             <div>
               <span>{copy.gender}</span>
               <div className="atelier-segments">
-                <button type="button" data-active={gender === "female"} onClick={() => setGender("female")}>
+                <button type="button" aria-pressed={gender === "female"} data-active={gender === "female"} onClick={() => changeFit("female", beadSize)}>
                   {copy.female}
                 </button>
-                <button type="button" data-active={gender === "male"} onClick={() => setGender("male")}>
+                <button type="button" aria-pressed={gender === "male"} data-active={gender === "male"} onClick={() => changeFit("male", beadSize)}>
                   {copy.male}
                 </button>
               </div>
@@ -550,7 +551,8 @@ export default function AtelierExperience({
                     type="button"
                     key={size}
                     data-active={beadSize === size}
-                    onClick={() => setBeadSize(size)}
+                    aria-pressed={beadSize === size}
+                    onClick={() => changeFit(gender, size)}
                   >
                     <i style={{ width: size * 1.25, height: size * 1.25 }} />
                     <strong>{size}mm</strong>
@@ -571,7 +573,8 @@ export default function AtelierExperience({
                     type="button"
                     key={count}
                     data-active={beadCount === count}
-                    onClick={() => setBeadCount(count)}
+                    aria-pressed={beadCount === count}
+                    onClick={() => changeFit(gender, beadSize, count)}
                   >
                     {count}
                   </button>

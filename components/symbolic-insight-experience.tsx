@@ -6,7 +6,10 @@ import { kingWenFromCast,hexagramSymbol } from "@/lib/hexagram-learning/identity
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
 import { hexagramCopy } from "@/lib/hexagram-learning/copy";
 
-import { ChangeEvent, FormEvent, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { AstrolabeEmblem } from "./v2/site-chrome";
+import { sectionHref } from "@/lib/section-journeys";
+import { ChangeEvent, FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import {
   BookOpenText,
   CalendarDays,
@@ -31,7 +34,6 @@ import {
 } from "@/lib/ai/insights";
 import {
   contentLocale,
-  normalizeReportLocale,
   reportLanguageOptions,
   type ContentLocale,
   type ReportLocale,
@@ -1083,24 +1085,19 @@ export default function SymbolicInsightExperience({
 
   useEffect(() => {
     setDocumentLocale(locale);
-    window.localStorage.setItem("destinypixel-locale", locale);
+    try {
+      window.localStorage.setItem("destinypixel-locale", locale);
+    } catch {
+      // The locale in the URL works when storage is disabled.
+    }
   }, [locale]);
 
-  useEffect(() => {
-    setOracle((current) =>
-      current.questionTime
-        ? current
-        : { ...current, questionTime: formatDateTimeLocal(new Date()) },
-    );
-
-    const storedLocale = normalizeReportLocale(
-      window.localStorage.getItem("destinypixel-locale") ?? initialLocale,
-    );
-
-    if (storedLocale !== locale) {
-      setLocale(storedLocale);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Use the visitor's clock when they open the question form. Never overwrite
+  // an entered time if they come back from the palm or face tab.
+  const initializeQuestionTime = useCallback((input: HTMLInputElement | null) => {
+    if (!input) return;
+    const localTime = formatDateTimeLocal(new Date());
+    setOracle(current => current.questionTime ? current : { ...current, questionTime: localTime });
   }, []);
 
   useEffect(() => {
@@ -1200,12 +1197,12 @@ export default function SymbolicInsightExperience({
     <main className="white-site insight-site">
       <header className="white-header insight-header">
         <div className="white-container white-header__inner">
-          <a className="white-brand" href="/">
-            <span aria-hidden="true" />
+          <Link className="white-brand" href={sectionHref("/", locale)}>
+            <AstrolabeEmblem />
             DestinyPixel
-          </a>
+          </Link>
           <nav className="white-nav" aria-label="Insight navigation">
-            <a href="/">{copy.nav.home}</a>
+            <Link href={sectionHref("/", locale)}>{copy.nav.home}</Link>
           </nav>
           <div className="white-language" aria-label="Language selector">
             {reportLanguageOptions.map((option) => (
@@ -1213,6 +1210,7 @@ export default function SymbolicInsightExperience({
                 key={option.value}
                 type="button"
                 data-active={locale === option.value}
+                aria-pressed={locale === option.value}
                 onClick={() => changeLocale(option.value)}
               >
                 {languageLabel(option.value)}
@@ -1408,6 +1406,7 @@ export default function SymbolicInsightExperience({
                     <span>{copy.fields.questionTime}</span>
                     <input
                       type="datetime-local"
+                      ref={initializeQuestionTime}
                       value={oracle.questionTime}
                       required
                       onChange={(event) =>

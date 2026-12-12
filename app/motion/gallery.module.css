@@ -129,6 +129,15 @@
 .action {width:fit-content;max-width:100%;padding:13px 20px;background:linear-gradient(110deg,#ffe8bc,#edc388);color:#262036;font-weight:600;font-size:14px;}
 .action:hover {background:#fff2d6;}
 .action svg {flex:none;}
+.actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.actions button {
+  display:flex;align-items:center;gap:7px;justify-content:center;
+  font-size:14px;min-height:46px;padding:10px 16px;
+  border-radius:28px;color:#ffe7bf;
+  background:#0d182780;border:1px solid #eac89175;
+}
+.actions button:hover {background:#39384e;border-color:var(--gold);}
+.actions button[aria-pressed=true] {color:#171f34;background:#ffdfab;border-color:#ffdfab;}
 .library {margin:34px 0 62px;}
 .controls {flex-wrap:wrap;gap:12px; margin-bottom:26px; padding-bottom:21px;border-bottom:1px solid var(--rule);}
 .controls label,.controls select,.toggle {
@@ -138,6 +147,10 @@
   min-height:46px;
   font-size:14px;
 }
+.count {display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 auto 0 0;color:#5d5364;font-size:14px;}
+.count svg {color:#8c6535;}
+.count strong {font:500 22px var(--serif);font-variant-numeric:tabular-nums;color:var(--indigo);margin-inline-start:3px;}
+.count span + span {padding-inline-start:12px;border-inline-start:1px solid var(--rule);}
 .toggle {padding:3px;gap:2px;margin-right:auto;}
 .toggle button {min-height:40px;border-radius:24px;padding-inline:18px;justify-content:center;}
 .toggle button[aria-pressed=true] {background:var(--indigo);color:#fff4e3;}
@@ -193,12 +206,12 @@
   .heading h1 {font-size:20px;}
   .heading a {font-size:13px;}
   .stage {--height:clamp(245px,min(42svh,90vw),395px);grid-template-columns:1fr;padding:22px 6px 20px;border-radius:22px;}
-  .reel {height:auto;grid-template-columns:1fr;gap:0;padding:0 12px 62px;}
+  /* Anchor touch controls at the same height for both portrait and landscape films. */
+  .reel {height:calc(var(--height) + 62px);grid-template: minmax(0,1fr) / minmax(0,1fr);gap:0;padding:0 12px 62px;}
+  .frame[data-landscape=true] {width:min(100%,calc(var(--height) * 16 / 9));}
   .reel .arrow {position:absolute;bottom:0;}
   .reel .arrow:first-child {right:calc(50% + 64px);}
   .reel .arrow:last-child {left:calc(50% + 64px);}
-  .reel:not(:has(.play)) .arrow:first-child {right:calc(50% + 5px);}
-  .reel:not(:has(.play)) .arrow:last-child {left:calc(50% + 5px);}
   .reel::before {width:min(88%,370px);}
   .arrow {background:#0d142c5e;border-color:transparent;}
   .play {top:auto;bottom:0;right:50%;transform:translateX(50%);width:114px;padding-inline:4px;font-size:12px;}
@@ -209,9 +222,13 @@
   .identity,.edition {justify-content:center;font-size:12px;}
   .identity strong {font-size:18px;}
   .quote {font-size:16px;margin:12px 0 16px;line-height:1.5;}
-  .action {margin:auto;font-size:13px;padding:10px 16px;}
+  .actions {justify-content:center;}
+  .actions .action,.actions button {font-size:13px;padding:10px 14px;min-height:44px;}
   .library {margin-block:22px 36px;}
   .controls {display:grid;grid-template-columns:minmax(0,1fr) auto;margin-bottom:18px;padding-bottom:16px;}
+  .count {grid-column:1/-1;margin:0;min-height:38px;gap:9px;font-size:13px;}
+  .count strong {font-size:20px;}
+  .count span + span {margin-inline-start:auto;padding-inline-start:0;border:none;}
   .toggle {grid-column:1/-1;margin:0;}
   .toggle button {flex:1; font-size:14px;}
   .controls label {grid-column:1;grid-row:2;}
@@ -232,4 +249,69 @@
   .toggle button {padding-inline:5px; font-size:13px;}
   .heading h1 {font-size:18px;}
   .controls label, .controls select {grid-column:1/-1;grid-row:auto;}
+}
+
+/* Keep playback running when the same stage becomes a distraction-free viewer. */
+.stage[data-expanded=true] {
+  --safe: calc(env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));
+  --height: min(calc((100vw - 48px) * 4 / 3),calc(100dvh - 205px - var(--safe)));
+  position:fixed;
+  inset:0;
+  height:100dvh;
+  padding:max(12px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom));
+  z-index:1000;
+  align-content:center;
+  grid-template-columns:minmax(0,1fr);
+  border-radius:0;border:0;
+  overflow:hidden auto;
+  overscroll-behavior:contain;
+}
+.stage[data-expanded=true] .quote,
+.stage[data-expanded=true] .identity,
+.stage[data-expanded=true] .edition span {display:none;}
+.stage[data-expanded=true] .caption {display:contents;}
+.stage[data-expanded=true] .caption > div:first-child {
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  min-width:0;padding:10px 6px 0;
+}
+.stage[data-expanded=true] .caption h2 {
+  font-size:clamp(18px,4vw,25px);margin:0;text-align:center;
+}
+.stage[data-expanded=true] .edition {
+  font-size:12px;flex:none;gap:4px;letter-spacing:normal;
+}
+.stage[data-expanded=true] .actions {
+  grid-row:1;
+  width:min(100%,max(320px,calc(var(--height) * .75)));
+  justify-self:center;
+  padding-bottom:18px;
+  justify-content:space-between;
+}
+.actions button:only-child {margin-left:auto;}
+.stage[data-expanded=true] .reel {
+  width:min(100%,max(270px,calc(var(--height) * .75 + 28px)));
+  justify-self:center;
+  height:calc(var(--height) + 62px);
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+  gap:0;
+  padding:0 12px 62px;
+}
+.stage[data-expanded=true] .reel .arrow {position:absolute;bottom:0;}
+.stage[data-expanded=true] .reel .arrow:first-child {right:calc(50% + 64px);}
+.stage[data-expanded=true] .reel .arrow:last-child {left:calc(50% + 64px);}
+.stage[data-expanded=true] .play {
+  top:auto;bottom:0;right:50%;transform:translateX(50%);
+  width:114px;padding-inline:4px;font-size:12px;
+}
+.stage[data-expanded=true] .play span {display:inline;}
+@media (max-height:540px) and (min-width:510px) {
+  .stage[data-expanded=true] {
+    --height: calc(100dvh - 110px - var(--safe));
+    grid-template-columns:minmax(0,1fr) 165px;
+    padding-inline:max(18px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-right));
+  }
+  .stage[data-expanded=true] .caption {display:grid;gap:20px;align-content:center;padding:0;}
+  .stage[data-expanded=true] .caption > div:first-child,
+  .stage[data-expanded=true] .actions {flex-direction:column;padding:0;gap:10px;}
+  .stage[data-expanded=true] .actions button {margin:auto;}
 }

@@ -9,6 +9,9 @@ import {
   ChevronRight,
   Film,
   ImageIcon,
+  ListVideo,
+  Maximize2,
+  Minimize2,
   Search,
   Sparkle,
 } from "lucide-react";
@@ -17,6 +20,7 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import type { Portrait } from "./catalog";
 import type { Labels } from "./copy";
 import Artwork from "./portrait";
+import { galleryFilter, nextFilm, selectionForFilter } from "./filters";
 import styles from "./gallery.module.css";
 
 type Props = {
@@ -32,12 +36,6 @@ function path(base: string, locale: ReportLocale, slug?: string) {
   if (slug) params.set("pillar", slug);
   return params.size ? `${base}?${params}` : base;
 }
-function normalized(text: string) {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\p{M}\s_-]/gu, "");
-}
 export default function Gallery({
   locale,
   cards,
@@ -52,22 +50,25 @@ export default function Gallery({
   const [term, setTerm] = useState("");
   const [element, setElement] = useState("");
   const [paused, setPaused] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [sequence, setSequence] = useState(false);
+  const expandButton = useRef<HTMLButtonElement>(null);
   const stage = useRef<HTMLElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
-  const editions = useMemo(() => cards.filter((card) => card.motion), [cards]);
-  const query = normalized(term);
-  const matches = useMemo(
-    () =>
-      (films ? editions : cards).filter(
-        (card) =>
-          (element === "" || card.stemElement === Number(element)) &&
-          (!query || normalized(card.keywords).includes(query)),
-      ),
-    [cards, editions, films, element, query],
+  const { matches, totalFilms, complete } = useMemo(
+    () => galleryFilter(cards, term, element, films),
+    [cards, term, element, films],
   );
+  function applyFilter(nextFilms: boolean, nextElement: string) {
+    setFilms(nextFilms);
+    setElement(nextElement);
+    const next = galleryFilter(cards, term, nextElement, nextFilms);
+    setSlug(selectionForFilter(next.matches, slug));
+  }
   // Filtering thumbnails should not start a new MP4 request for every keystroke.
   const selected = cards.find((card) => card.slug === slug) ?? cards[0];
   const position = matches.indexOf(selected);
+  const next = nextFilm(matches, selected.slug);
   const canMove = matches.length > 1 || (matches.length === 1 && position < 0);
   const move = useCallback(
     (delta: number) => {
@@ -93,6 +94,45 @@ export default function Gallery({
         window.history.replaceState(null, "", href);
     }
   }, [initial, locale, selected.slug]);
+  useEffect(() => {
+    if (!expanded || !stage.current) return;
+    // Keep the same video mounted, including on phones without element fullscreen.
+    const restore: HTMLElement[] = [];
+    let node: HTMLElement = stage.current;
+    while (node.parentElement && node !== document.body) {
+      for (const sibling of node.parentElement.children) {
+        if (
+          sibling instanceof HTMLElement &&
+          sibling !== node &&
+          !sibling.inert
+        ) {
+          sibling.inert = true;
+          restore.push(sibling);
+        }
+      }
+      node = node.parentElement;
+    }
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = "hidden";
+    const button = expandButton.current;
+    button?.focus({ preventScroll: true });
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      setSequence(false);
+      setExpanded(false);
+    }
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("keydown", escape);
+      root.style.overflow = before;
+      restore.forEach((sibling) => {
+        sibling.inert = false;
+      });
+      button?.focus({ preventScroll: true });
+    };
+  }, [expanded]);
   useEffect(() => {
     function key(event: KeyboardEvent) {
       if (
@@ -166,6 +206,9 @@ export default function Gallery({
         </div>
         <section
           className={styles.stage}
+          data-expanded={expanded}
+          role={expanded ? "dialog" : undefined}
+          aria-modal={expanded || undefined}
           ref={stage}
           tabIndex={-1}
           aria-label={c.switch}
@@ -206,6 +249,7 @@ export default function Gallery({
               labels={c}
               paused={paused}
               onPause={setPaused}
+              onAdvance={sequence && next ? () => setSlug(next) : undefined}
             />
             <button
               type="button"
@@ -217,60 +261,110 @@ export default function Gallery({
               <ChevronRight aria-hidden size={23} />
             </button>
           </div>
-          <div className={styles.caption} aria-live="polite" aria-atomic>
-            <p className={styles.edition}>
-              {selected.motion ? (
-                <Film size={15} aria-hidden />
+          <div className={styles.caption}>
+            <div aria-live="polite" aria-atomic>
+              <p className={styles.edition}>
+                {selected.motion ? (
+                  <Film size={15} aria-hidden />
+                ) : (
+                  <ImageIcon size={15} aria-hidden />
+                )}
+                {selected.motion ? c.film : c.still}
+                <span />
+                <b>{String(selected.number).padStart(2, "0")}</b> /{" "}
+                {cards.length}
+              </p>
+              <h2>{selected.name}</h2>
+              <p className={styles.identity}>
+                <strong>{selected.pillar}</strong> {selected.pronunciation}{" "}
+                <span>·</span> {selected.master}
+              </p>
+              <p className={styles.quote}>{selected.headline}</p>
+            </div>
+            <div className={styles.actions}>
+              {expanded ? (
+                next && (
+                  <button
+                    type="button"
+                    aria-pressed={sequence}
+                    onClick={() => {
+                      if (!sequence) setPaused(false);
+                      setSequence(!sequence);
+                    }}
+                  >
+                    <ListVideo size={18} aria-hidden />
+                    {c.advance}
+                  </button>
+                )
               ) : (
-                <ImageIcon size={15} aria-hidden />
+                <a
+                  className={styles.action}
+                  href={path("/discover", locale, selected.slug)}
+                >
+                  {c.detail} <ArrowUpRight size={17} aria-hidden />
+                </a>
               )}
-              {selected.motion ? c.film : c.still}
-              <span />
-              <b>{String(selected.number).padStart(2, "0")}</b> / {cards.length}
-            </p>
-            <h2>{selected.name}</h2>
-            <p className={styles.identity}>
-              <strong>{selected.pillar}</strong> {selected.pronunciation}{" "}
-              <span>·</span> {selected.master}
-            </p>
-            <p className={styles.quote}>{selected.headline}</p>
-            <a
-              className={styles.action}
-              href={path("/discover", locale, selected.slug)}
-            >
-              {c.detail} <ArrowUpRight size={17} aria-hidden />
-            </a>
+              <button
+                ref={expandButton}
+                type="button"
+                aria-expanded={expanded}
+                onClick={() => {
+                  setSequence(false);
+                  setExpanded(!expanded);
+                }}
+              >
+                {expanded ? (
+                  <>
+                    <Minimize2 size={16} aria-hidden />
+                    {c.close}
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 size={16} aria-hidden />
+                    {c.expand}
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </section>
         <section className={styles.library} aria-label={c.browse}>
           <div className={styles.controls}>
-            <div role="group" aria-label={c.browse} className={styles.toggle}>
-              <button
-                type="button"
-                aria-pressed={films}
-                disabled={!editions.length}
-                onClick={() => {
-                  setFilms(true);
-                  if (!selected.motion && editions.length)
-                    setSlug(editions[0].slug);
-                }}
-              >
-                {c.film}
-                <small>{editions.length}</small>
-              </button>
-              <button
-                type="button"
-                aria-pressed={!films}
-                onClick={() => setFilms(false)}
-              >
-                {c.all}
-                <small>{cards.length}</small>
-              </button>
-            </div>
+            {complete ? (
+              <p className={styles.count} role="status">
+                <Film size={17} aria-hidden />
+                <span>
+                  {c.total} <strong>{cards.length}</strong>
+                </span>
+                <span>
+                  {c.results} <strong>{matches.length}</strong>
+                </span>
+              </p>
+            ) : (
+              <div role="group" aria-label={c.browse} className={styles.toggle}>
+                <button
+                  type="button"
+                  aria-pressed={films}
+                  disabled={!totalFilms}
+                  onClick={() => applyFilter(true, element)}
+                >
+                  {c.film}
+                  <small>{totalFilms}</small>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={!films}
+                  onClick={() => applyFilter(false, element)}
+                >
+                  {c.all}
+                  <small>{cards.length}</small>
+                </button>
+              </div>
+            )}
             <select
               aria-label={c.elements}
               value={element}
-              onChange={(event) => setElement(event.target.value)}
+              onChange={(event) => applyFilter(films, event.target.value)}
             >
               <option value="">{c.every}</option>
               {elements.map((name, index) => (
@@ -286,9 +380,14 @@ export default function Gallery({
                 placeholder={c.search}
                 value={term}
                 aria-label={c.search}
-                onChange={(event) => {
-                  if (!term && event.target.value) setFilms(false);
-                  setTerm(event.target.value);
+                onChange={(event) => setTerm(event.target.value)}
+                onKeyDown={(event) => {
+                  if (
+                    event.key === "Enter" &&
+                    !event.nativeEvent.isComposing &&
+                    matches[0]
+                  )
+                    choose(matches[0]);
                 }}
               />
             </label>
