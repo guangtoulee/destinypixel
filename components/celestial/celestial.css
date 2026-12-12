@@ -1828,3 +1828,14 @@ body:has(.cel-page) {min-width:0;}
 
 .tarot-learning-link { display:inline-flex;align-items:center;min-height:44px;margin-top:12px;color:var(--cel-violet);font-size:14px;text-decoration:underline;text-underline-offset:3px; }
 .tarot-learning-link:focus-visible { outline:3px solid #9874af;outline-offset:3px;border-radius:4px; }
+
+.cel-astrology-page .cel-hero {align-items:stretch;padding-block:32px;gap:4%}
+.cel-astrology-page .cel-hero-copy {flex:1;min-width:0}
+.cel-orbit-free {color:#796852;font-size:12px;display:inline-block;margin:9px 0 9px 14px}
+.cel-astrology-page button.cel-orbit-open {display:flex;width:fit-content;margin:14px auto 0;color:#f6d79d;background:#111e30;border:1px solid #514658;align-items:center;gap:9px;font-size:14px;padding:11px 20px;border-radius:30px;box-shadow:0 5px 15px #17284522}
+.cel-astrology-page button.cel-orbit-open:hover {background:#273d52}
+.cel-astrology-page .cel-orbit-error {text-align:center;margin:8px auto;color:#8d3646}
+@media(max-width:740px){
+  .cel-astrology-page .cel-hero {gap:20px;padding-block:18px}
+  .cel-orbit-free {font-size:10px}
+}

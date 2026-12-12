@@ -1,8 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { orbitLanguage } from "@/components/orbit/language";
+import type { OrbitData } from "@/lib/celestial/orbit-data";
 import { ArrowUpRight, Orbit, Sparkles } from "lucide-react";
 import { cities } from "@/lib/geo/cities";
 import {
+  parseNatalInput,
   planetSymbols,
   signSymbols,
   type NatalChart,
@@ -15,6 +19,8 @@ import { ChartWheel, type ChartSelection } from "./chart-wheel";
 import { SaveCelestialRecord } from "./save-record";
 import { NatalReadingPanel } from "./natal-reading-panel";
 
+const ChartDialog = dynamic(() => import("@/components/orbit/chart-dialog"), { ssr: false });
+
 const chartGuideLabels: Record<ReportLocale, string> = {
   en: "Read your Sun, Moon and rising signs together",
   zh: "太阳、月亮和上升星座怎么看？",
@@ -26,11 +32,17 @@ export default function AstrologyExperience({
   locale,
   copy: c,
   demo,
+  enterOrbit = false,
 }: {
   locale: ReportLocale;
   copy: CelestialCopy;
   demo: NatalChart;
+  enterOrbit?: boolean;
 }) {
+  const [orbit, setOrbit] = useState<OrbitData | null>(null);
+  const [opening, setOpening] = useState(false);
+  const [orbitError, setOrbitError] = useState(false);
+  const orbitText = orbitLanguage(locale);
   const [chart, setChart] = useState(demo),
     [isDemo, setDemo] = useState(true),
     [city, setCity] = useState(""),
@@ -59,6 +71,21 @@ export default function AstrologyExperience({
   );
   const position = (n: number) =>
     `${c.signs[Math.floor(n / 30)]} ${(n % 30).toFixed(2)}°`;
+  async function openOrbit(current: NatalChart, submitted: Record<string, unknown>) {
+    const rev = revision.current;
+    setOpening(true);
+    setOrbitError(false);
+    try {
+      const { buildOrbitData } = await import("@/lib/celestial/orbit-data");
+      if (rev === revision.current) {
+        setOrbit(buildOrbitData(current, parseNatalInput(submitted).input));
+      }
+    } catch {
+      if (rev === revision.current) setOrbitError(true);
+    } finally {
+      if (rev === revision.current) setOpening(false);
+    }
+  }
   async function calculate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -76,6 +103,9 @@ export default function AstrologyExperience({
     const abort = new AbortController();
     formController.current = abort;
     revision.current++;
+    setOrbit(null);
+    setOrbitError(false);
+    setOpening(false);
     setBusy(true);
     setAiBusy(false);
     setError("");
@@ -93,6 +123,7 @@ export default function AstrologyExperience({
       if (!response.ok) {
         throw new Error(String(body.code || "INVALID_INPUT"));
       }
+      if (abort.signal.aborted) return;
       setChart(body.chart);
       setDemo(false);
       input.current = payload;
@@ -101,7 +132,8 @@ export default function AstrologyExperience({
       setPinned(null);
       setPreview(null);
       trackToolEvent("tool_success", "astrology");
-      results.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      results.current?.scrollIntoView({ behavior: enterOrbit ? "instant" : "smooth", block: "start" });
+      if (enterOrbit) void openOrbit(body.chart, payload);
     } catch (e) {
       if (abort.signal.aborted) return;
       const code = e instanceof Error ? e.message : "";
@@ -240,7 +272,7 @@ export default function AstrologyExperience({
           )}
           <p className="cel-small cel-muted">{c.exactTime}</p>
           <button className="cel-button" disabled={busy}>
-            {busy ? c.loading : c.calculate}
+            {busy ? c.loading : enterOrbit ? orbitText.create : c.calculate}
             <ArrowUpRight size={18} />
           </button>
           {error && (
@@ -255,6 +287,20 @@ export default function AstrologyExperience({
             <span className="cel-status-dot" />
             {isDemo ? c.example : c.result}
           </div>
+          {!isDemo && (
+            <button type="button" className="cel-orbit-open" disabled={busy || opening}
+              onClick={() => input.current && openOrbit(chart, input.current)}>
+              <Orbit size={18} /> {opening ? c.loading : orbitText.open} <ArrowUpRight size={16} />
+            </button>
+          )}
+          {orbitError && <p className="cel-orbit-error" role="alert">{c.error}</p>}
+          {orbit && <ChartDialog data={orbit} names={c.planetNames} signs={c.signs} locale={locale}
+            onDismiss={() => setOrbit(null)}
+            onInspect={body => {
+              selectWheel({kind:"planet", body}, false);
+              setOrbit(null);
+              requestAnimationFrame(() => results.current?.querySelector(".cel-wheel-inspector")?.scrollIntoView({ block:"center" }));
+            }} />}
           <ChartWheel
             chart={chart}
             copy={c}

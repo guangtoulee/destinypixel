@@ -152,6 +152,14 @@
   padding: 2px 4px;
 }
 
+.realmTrack {
+  display: contents;
+}
+
+.menuToggle {
+  display: none;
+}
+
 .realmNav::-webkit-scrollbar {
   display: none;
 }
@@ -429,11 +437,27 @@
 
 @media (max-width: 760px) {
   .headerWrap {
-    padding: 10px 14px 0;
+    position: relative;
+    padding: 8px 12px 0;
+  }
+
+  .headerInner {
+    gap: 4px 6px;
+    padding: 7px 10px 4px;
+    border-radius: 16px;
+  }
+
+  .headerInner .brandLink {
+    gap: 5px;
+  }
+
+  .headerInner .emblemSvg {
+    width: 23px;
+    height: 23px;
   }
 
   .brandWordmark {
-    font-size: 17px;
+    font-size: 16px;
   }
 
   .brandSub {
@@ -448,6 +472,83 @@
     font-size: 11px;
   }
 
+  .localeSlot > div a {
+    min-width: 40px;
+    min-height: 36px;
+  }
+
+  nav.menu {
+    display: block;
+    width: 100%;
+    padding: 2px 0 0;
+    overflow: visible;
+  }
+
+  .menu .menuToggle {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border: 0;
+    padding: 3px 1px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tarot-chrome-text, #382848);
+    background: transparent;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .menuAction {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+    padding: 6px 9px;
+    border: 1px solid var(--tarot-chrome-pill-border, #decee3);
+    border-radius: 999px;
+    background: var(--tarot-chrome-pill-bg, #f4eff7);
+    color: var(--tarot-chrome-text, #503960);
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .menuToggle[aria-expanded="true"] .menuAction svg:last-child {
+    transform: rotate(180deg);
+  }
+
+  .menu .menuLinks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 4px 0 8px;
+    overflow: visible;
+  }
+
+  .menuToggle[aria-expanded="false"] + .menuLinks {
+    display: none;
+  }
+
+  .menu .menuLinks a {
+    justify-content: center;
+    min-height: 44px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .menu .realmPill:not([aria-current]) {
+    border: 1px solid rgba(108, 81, 131, 0.14);
+    background: rgba(255, 253, 251, 0.68);
+  }
+
   .dockNav {
     border-radius: 16px;
     padding: 6px 8px;
@@ -460,6 +561,27 @@
   .footerGrid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+}
+
+@media (max-width: 760px) and (scripting: none) {
+  .menu .menuToggle {
+    display: none;
+  }
+
+  .menuToggle[aria-expanded="false"] + .menuLinks {
+    display: grid;
+  }
+}
+
+@media (max-width: 360px) {
+  .headerInner .emblemSvg,
+  .menuLinks .realmGlyph {
+    display: none;
+  }
+
+  .headerInner .brandWordmark {
+    font-size: 14px;
   }
 }
 

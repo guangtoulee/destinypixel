@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown, LayoutGrid } from "lucide-react";
 import { destinySupportHref } from "@/lib/support-contact";
 import { toTraditional } from "@/lib/journal-locales";
 import { sectionHref } from "@/lib/section-journeys";
@@ -31,6 +32,8 @@ const navLabels = {
     subtitle: "Celestial Manuscript",
     navAria: "DestinyPixel realms",
     langAria: "Language",
+    home: "Home",
+    directory: "Directory",
     more: "All tools",
     learn: "How it works",
     facts: "Pricing & methods",
@@ -47,7 +50,7 @@ const navLabels = {
       sticks: "Fortune Sticks",
       astrology: "Birth Chart",
       iching: "I Ching",
-      compatibility: "Synastry",
+      compatibility: "Compatibility",
       tuteng: "Birth Totem",
       journal: "Journal",
     },
@@ -56,6 +59,8 @@ const navLabels = {
     subtitle: "东方星历 · 问事观心",
     navAria: "DestinyPixel 核心领域导航",
     langAria: "切换语言",
+    home: "首页",
+    directory: "工具目录",
     more: "全部工具",
     learn: "使用指南",
     facts: "价格与计算说明",
@@ -81,6 +86,8 @@ const navLabels = {
     subtitle: "Небесный манускрипт",
     navAria: "Разделы DestinyPixel",
     langAria: "Язык",
+    home: "Главная",
+    directory: "Каталог",
     more: "Все инструменты",
     learn: "Руководство",
     facts: "Методы и цены",
@@ -227,6 +234,70 @@ const localeShortLabels: Record<ReportLocale, string> = {
   ru: "RU",
 };
 
+/** A single link list for each header, in normal document flow even when expanded. */
+export function RealmMenu({
+  locale,
+  current,
+  celestial,
+}: {
+  locale: ReportLocale;
+  current?: string;
+  celestial?: { heading: string; bar: string; kicker: string; track: string; pill: string };
+}) {
+  const copy = getV2ChromeCopy(locale);
+  const items = getV2RealmItems(locale);
+  const active = items.find(item => item.key === current);
+  const label = active?.label ?? (current === "tools" ? copy.directory : copy.home);
+  const [open, setOpen] = useState(false);
+  const linksId = useId();
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  return (
+    <nav
+      className={`${celestial?.bar ?? styles.realmNav} ${styles.menu}`}
+      aria-label={celestial?.heading ?? copy.navAria}
+      data-realms-bar={celestial ? true : undefined}
+      onKeyDown={event => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }}
+    >
+      {celestial && <span className={celestial.kicker} aria-hidden="true">{celestial.heading}</span>}
+      <button
+        ref={toggle}
+        className={styles.menuToggle}
+        type="button"
+        data-realm-toggle
+        aria-expanded={open}
+        aria-controls={linksId}
+        onClick={() => setOpen(value => !value)}
+      >
+        <span>{label}</span>
+        <span className={styles.menuAction}>
+          <LayoutGrid size={15} aria-hidden="true" />
+          {copy.more}
+          <ChevronDown size={16} aria-hidden="true" />
+        </span>
+      </button>
+      <div id={linksId} className={`${celestial?.track ?? styles.realmTrack} ${styles.menuLinks}`}>
+        {items.map(item => (
+          <a
+            key={item.key}
+            className={celestial?.pill ?? styles.realmPill}
+            href={sectionHref(item.path, locale)}
+            aria-current={current === item.key ? "page" : undefined}
+          >
+            {!celestial && <span className={styles.realmGlyph} aria-hidden="true">{item.glyph}</span>}
+            <span>{item.label}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export function SiteHeaderV2({
   locale,
   current,
@@ -241,7 +312,6 @@ export function SiteHeaderV2({
   languageSlot?: ReactNode;
 }) {
   const copy = getV2ChromeCopy(locale);
-  const realms = getV2RealmItems(locale);
 
   return (
     <header className={styles.headerWrap} data-v2-header>
@@ -254,21 +324,7 @@ export function SiteHeaderV2({
           </span>
         </a>
 
-        <nav className={styles.realmNav} aria-label={copy.navAria}>
-          {realms.map(item => (
-            <a
-              key={item.key}
-              className={styles.realmPill}
-              href={sectionHref(item.path, locale)}
-              aria-current={current === item.key ? "page" : undefined}
-            >
-              <span className={styles.realmGlyph} aria-hidden="true">
-                {item.glyph}
-              </span>
-              <span>{item.label}</span>
-            </a>
-          ))}
-        </nav>
+        <RealmMenu locale={locale} current={current} />
 
         {languageSlot ? (
           <div className={styles.localeSlot}>{languageSlot}</div>

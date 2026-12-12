@@ -1,15 +1,14 @@
+import OrbitEntry from "@/components/orbit/entry";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import {
-  HeroMotionShowcase,
-  HomeQuickLauncher,
+  HomeHero,
   type PillarMiniPreview,
 } from "@/components/v2/home-hero-interactive";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import { getPillarDisplay } from "@/lib/bazi-totems";
 import { getDayPillarCards } from "@/lib/day-pillar-cards";
-import { dayPillarCycle } from "@/lib/day-pillar-library";
 import { homeOfferCopy, type HomeReportOffer } from "@/lib/home-offer";
 import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
 import type { ReportLocale } from "@/lib/report-i18n";
@@ -140,7 +139,7 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
     badge: "EAST–WEST SYMBOLIC OBSERVATORY",
     headline: "Begin with your birth date,\nor the question before you.",
     sublead:
-      "60 Chinese Day Pillar archetypes, tropical natal charts, a sunset Mountain-Lake Tarot table, temple fortune sticks, and three-coin I Ching—crafted for calm reflection.",
+      "Find your Day Pillar portrait by date of birth. Add a time and place to explore your BaZi alongside your natal chart. Have a question in mind? Try Tarot, temple sticks or the I Ching.",
     atlasLink: "Explore all 60 Day Pillar portraits",
     yearLink: "2027 · Free Year Ahead Guide",
     actsEyebrow: "THREE-ACT OBSERVATORY",
@@ -195,7 +194,7 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             kicker: "Sunset Mountain-Lake Table",
             title: "Tarot Sanctuary & 78-Card Atlas",
             desc: "Draw from a fluid 78-card curved ribbon over a twilight lake—Single, Three-Card, Love, Career, or Free Table—and save a tall keepsake bookmark.",
-            meta: "60fps ribbon · Waite & Pollack notes",
+            meta: "78 cards · Waite & Pollack notes",
             cta: "Enter Tarot table",
           },
           {
@@ -203,8 +202,8 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             path: "/sticks",
             kicker: "Five Temple Traditions",
             title: "Spiritual Fortune Sticks",
-            desc: "Shake the bamboo cylinder for Guanyin, Yuelao, Guandi, Mazu, or Caishen—or look up a slip number you drew at a shrine.",
-            meta: "100 slips · Classical verse & plain note",
+            desc: "Choose Guanyin, Guandi, Yuelao, the Five Wealth Gods or Wong Tai Sin. Draw a stick or look up a number from a temple visit.",
+            meta: "60 or 100 sticks per set · Number lookup",
             cta: "Draw or look up a stick",
           },
           {
@@ -229,8 +228,8 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             path: "/compatibility",
             kicker: "Dual-System Synastry",
             title: "Relationship Compatibility",
-            desc: "Place two birth charts together across BaZi Day Masters and Western planetary aspects to name attraction and friction.",
-            meta: "Two dates · Free full comparison",
+            desc: "Compare your BaZi Day Masters and Five Elements. If you know both birth times, the reading also compares planetary aspects.",
+            meta: "Both birth dates and cities · Free",
             cta: "Compare two charts",
           },
           {
@@ -258,9 +257,9 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
   },
   zh: {
     badge: "东方星历 · 中西命理与问事观星台",
-    headline: "从出生那一刻的气质开始，\n或带着眼前的一桩心事落座。",
+    headline: "从你的生日，\n或此刻的心事开始。",
     sublead:
-      "将六十甲子日柱意象、西方回归星盘、暮色山湖塔罗桌、五系古庙灵签与周易六爻收入同一卷现代星历。安静推演，只作映照，不下判决。",
+      "输入生日，看看你的日柱意象。知道出生时间和地点，还能把八字与星盘放在一起看。心里有件事，也可以抽塔罗、求签或起卦。",
     atlasLink: "浏览全部六十甲子意象图鉴",
     yearLink: "2027 丁未流年免费手册",
     actsEyebrow: "三幕观星动线 · THREE-ACT OBSERVATORY",
@@ -315,7 +314,7 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             kicker: "暮色山湖动态牌桌",
             title: "山湖塔罗 · 78 张弧形牌阵与牌义典籍",
             desc: "在保留夕照山湖的静谧牌桌上，体验丝滑的 78 张弧形扇面抽牌；支持单张、三张、感情、事业与自由摆牌，并可生成书签长图珍藏。",
-            meta: "60fps 扇形抽牌 · 韦特与经典源注",
+            meta: "扇形抽牌 · 韦特与经典源注",
             cta: "进入山湖牌桌",
           },
           {
@@ -323,8 +322,8 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             path: "/sticks",
             kicker: "五系古庙签诗与解签",
             title: "灵签问事 · 摇签与签号直查",
-            desc: "收录观音百签、月老、关帝、妈祖与财神灵签。可诚心摇签求问，也可直接输入你在庙里抽到的签号查阅古诗与白话解析。",
-            meta: "五系签谱 · 抽签与签号速查同屏",
+            desc: "选观音、关帝、月老、五路财神或黄大仙灵签。可以摇签，也可以按庙里抽到的签号查解。",
+            meta: "每套 60 或 100 签 · 支持查签号",
             cta: "诚心求签 / 查签号",
           },
           {
@@ -349,8 +348,8 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             path: "/compatibility",
             kicker: "八字日主 × 星盘相位合参",
             title: "中西双系关系合盘",
-            desc: "同时对比两人的八字五行互补与西方星盘行星引力，坦诚呈现默契来源、磨合课题与沟通支点。",
-            meta: "双人生日 · 免费完整合盘对照",
+            desc: "不知道出生时间，也能比较两人的八字日主和五行。填全双方的出生时间，还能对照星盘相位。",
+            meta: "双方生日和出生城市 · 免费",
             cta: "测算双人合盘",
           },
           {
@@ -380,7 +379,7 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
     badge: "ВОСТОЧНО-ЗАПАДНАЯ СИМВОЛИЧЕСКАЯ ОБСЕРВАТОРИЯ",
     headline: "Начните с даты рождения\nили с вопроса, который важен сейчас.",
     sublead:
-      "60 архетипов столпа дня Бацзы, тропическая натальная карта, стол Таро у горного озера, храмовые жребии и гексаграммы И цзин — пространство спокойного самоанализа.",
+      "Узнайте образ своего столпа дня по дате рождения. Если знаете время и место рождения, сопоставьте Бацзы и натальную карту. А с конкретным вопросом можно обратиться к Таро, храмовому жребию или И цзин.",
     atlasLink: "Все 60 образов столпа дня",
     yearLink: "Гид на 2027 год (EN)",
     actsEyebrow: "ТРИ ЗАЛА ОБСЕРВАТОРИИ",
@@ -435,7 +434,7 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             kicker: "Сумеречный стол у озера",
             title: "Таро горного озера · 78 карт",
             desc: "Тяните карты из плавной веерной дуги на фоне закатных гор, открывайте расклады и сохраняйте памятную закладку.",
-            meta: "60fps веер · Традиция Уэйта",
+            meta: "78 карт · Традиция Уэйта",
             cta: "Войти в зал Таро",
           },
           {
@@ -443,8 +442,8 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             path: "/sticks",
             kicker: "Пять храмовых традиций",
             title: "Храмовые жребии",
-            desc: "Встряхните бамбуковый цилиндр Гуаньинь, Юэлао или Гуаньди либо найдите толкование по номеру жребия.",
-            meta: "100 жребиев · Стихи и разбор",
+            desc: "Выберите традицию Гуаньинь, Гуаньди, Юэлао, Пяти богов богатства или Вонг Тай Сина. Вытяните жребий или найдите его по номеру.",
+            meta: "60 или 100 жребиев · Поиск по номеру",
             cta: "Вытянуть или найти №",
           },
           {
@@ -469,8 +468,8 @@ const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
             path: "/compatibility",
             kicker: "Двойная синастрия",
             title: "Совместимость в отношениях",
-            desc: "Соедините столпы Бацзы и западные аспекты двух людей, чтобы увидеть точки притяжения и бережного диалога.",
-            meta: "Две даты · Полный разбор бесплатно",
+            desc: "Сравните элементы дня и баланс пяти стихий по Бацзы. Если известно время рождения обоих, вы также увидите аспекты между планетами двух карт.",
+            meta: "Даты и города рождения обоих · Бесплатно",
             cta: "Сравнить две карты",
           },
           {
@@ -527,7 +526,6 @@ export default function HomeGateway({
   const cards = getDayPillarCards(locale);
   const snippetLimit = locale === "zh" || locale === "zh-TW" ? 56 : 112;
   const previews: Record<string, PillarMiniPreview> = {};
-  const pillarMeta: Record<string, { master: string; animal: string; cycleIndex: number }> = {};
 
   cards.forEach((card, index) => {
     const display = getPillarDisplay(card.pillar, locale);
@@ -535,6 +533,7 @@ export default function HomeGateway({
     const animal = locale === "zh-TW" ? toTraditional(display.animal) : display.animal;
     previews[card.pillar] = {
       pillar: card.pillar,
+      cycleIndex: index + 1,
       slug: card.slug,
       name: card.name,
       image: card.image,
@@ -542,23 +541,6 @@ export default function HomeGateway({
       animal,
       snippet: shortenSnippet(card.essence, snippetLimit),
     };
-    pillarMeta[card.pillar] = {
-      master,
-      animal,
-      cycleIndex: index + 1,
-    };
-  });
-
-  // Ensure any pillar in dayPillarCycle has fallback metadata
-  dayPillarCycle.forEach((pillar, idx) => {
-    if (!pillarMeta[pillar]) {
-      const display = getPillarDisplay(pillar, locale);
-      pillarMeta[pillar] = {
-        master: locale === "zh-TW" ? toTraditional(display.stemMeaning) : display.stemMeaning,
-        animal: locale === "zh-TW" ? toTraditional(display.animal) : display.animal,
-        cycleIndex: idx + 1,
-      };
-    }
   });
 
   const yearHref = locale === "zh" || locale === "zh-TW" ? "/2027?locale=zh" : "/2027";
@@ -568,37 +550,36 @@ export default function HomeGateway({
       <AmbientAstrolabe tone="parchment" />
       <SiteHeaderV2 locale={locale} basePath="/" />
 
-      <section className={styles.hero}>
-        <div className={styles.heroCopyCol}>
+      <HomeHero
+        locale={locale}
+        pillars={previews}
+        intro={<>
           <p className={styles.eyebrowPill}>
             <span className={styles.eyebrowDot} aria-hidden="true" />
             <span>{v2.badge}</span>
           </p>
           <h1 className={styles.heroHeadline}>{v2.headline}</h1>
           <p className={styles.lead}>{v2.sublead}</p>
-
-          <HomeQuickLauncher locale={locale} pillars={Object.values(previews)} />
-
-          <div className={styles.heroSecondaryLinks}>
-            <a className={styles.inlineAtlasLink} href={sectionHref("/journal/day-pillars", locale)}>
-              <span>{v2.atlasLink}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a
-              className={styles.inlineAtlasLink}
-              href={yearHref}
-              hrefLang={yearHref.includes("locale=zh") ? "zh-Hans" : "en"}
-              data-analytics-tool="year_2027"
-              data-analytics-location="home"
-            >
-              <span>{v2.yearLink}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+        </>}
+      >
+        <div className={styles.heroSecondaryLinks}>
+          <a className={styles.inlineAtlasLink} href={sectionHref("/journal/day-pillars", locale)}>
+            <span>{v2.atlasLink}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            className={styles.inlineAtlasLink}
+            href={yearHref}
+            hrefLang={yearHref.includes("locale=zh") ? "zh-Hans" : "en"}
+            data-analytics-tool="year_2027"
+            data-analytics-location="home"
+          >
+            <span>{v2.yearLink}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
-
-        <HeroMotionShowcase locale={locale} pillarMeta={pillarMeta} />
-      </section>
+      </HomeHero>
+      <OrbitEntry locale={locale} />
 
       <section className={styles.observatorySection} aria-labelledby="observatory-heading">
         <div className={styles.observatoryHeader}>

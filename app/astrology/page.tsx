@@ -9,7 +9,7 @@ import { calculateNatalChart } from "@/lib/celestial/astrology";
 import { cities } from "@/lib/geo/cities";
 import { CelestialPageFrame } from "@/components/celestial/page-frame";
 import AstrologyExperience from "@/components/celestial/astrology-experience";
-type Props = { searchParams?: Promise<{ locale?: string }> };
+type Props = { searchParams?: Promise<{ locale?: string; view?: string }> };
 export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
@@ -38,7 +38,8 @@ export async function generateMetadata({
   };
 }
 export default async function AstrologyPage({ searchParams }: Props) {
-  const locale = normalizeReportLocale((await searchParams)?.locale || "en"),
+  const params = await searchParams;
+  const locale = normalizeReportLocale(params?.locale || "en"),
     copy = celestialCopy(locale),
     demo = calculateNatalChart({
       name: "",
@@ -50,7 +51,7 @@ export default async function AstrologyPage({ searchParams }: Props) {
     });
   return (
     <CelestialPageFrame kind="astrology" locale={locale}>
-      <AstrologyExperience locale={locale} copy={copy} demo={demo} />
+      <AstrologyExperience locale={locale} copy={copy} demo={demo} enterOrbit={params?.view==="orbit"} />
     </CelestialPageFrame>
   );
 }

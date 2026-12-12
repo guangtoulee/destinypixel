@@ -1,3 +1,4 @@
+import OrbitEntry from "@/components/orbit/entry";
 import { tarotLearningHref } from "@/lib/tarot-learning/paths";
 import { tarotLearningCopy } from "@/lib/tarot-learning/copy";
 import type { ReactNode } from "react";
@@ -138,8 +139,9 @@ export function CelestialPageFrame({
                 <span aria-hidden="true">↓</span>
               </a>
             )}
+            {astro && <span className="cel-orbit-free">{c.free}</span>}
           </div>
-          <div className="cel-hero-aside">{astro ? c.free : tableCopy.note}</div>
+          {astro ? <OrbitEntry locale={locale} compact /> : <div className="cel-hero-aside">{tableCopy.note}</div>}
         </section>
         <div id="topic-tool" className="cel-topic-tool" tabIndex={-1}>
           {children}

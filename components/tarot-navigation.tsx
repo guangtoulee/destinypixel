@@ -5,85 +5,7 @@ import { journalLanguageTags } from "@/lib/journal-locales";
 import { tarotWorkspaceCopy } from "@/lib/tarot-workspace-copy";
 import styles from "./tarot-navigation.module.css";
 import { TarotDocumentLanguage } from "./tarot-document-language";
-
-type RealmItem = {
-  key: string;
-  path: string;
-  labels: Record<ReportLocale, string>;
-};
-
-const REALM_ITEMS: readonly RealmItem[] = [
-  {
-    key: "discover",
-    path: "/discover",
-    labels: {
-      en: "Day Pillars",
-      zh: "六十日柱",
-      "zh-TW": "六十日柱",
-      ru: "Столпы дня",
-    },
-  },
-  {
-    key: "tarot",
-    path: "/tarot",
-    labels: {
-      en: "Tarot",
-      zh: "山湖塔罗",
-      "zh-TW": "山湖塔羅",
-      ru: "Таро",
-    },
-  },
-  {
-    key: "sticks",
-    path: "/sticks",
-    labels: {
-      en: "Fortune Sticks",
-      zh: "灵签问事",
-      "zh-TW": "靈籤問事",
-      ru: "Жребий",
-    },
-  },
-  {
-    key: "astrology",
-    path: "/astrology",
-    labels: {
-      en: "Birth Chart",
-      zh: "本命星盘",
-      "zh-TW": "本命星盤",
-      ru: "Натальная карта",
-    },
-  },
-  {
-    key: "iching",
-    path: "/iching",
-    labels: {
-      en: "I Ching",
-      zh: "易经六爻",
-      "zh-TW": "易經六爻",
-      ru: "И цзин",
-    },
-  },
-  {
-    key: "compatibility",
-    path: "/compatibility",
-    labels: {
-      en: "Compatibility",
-      zh: "关系合盘",
-      "zh-TW": "關係合盤",
-      ru: "Совместимость",
-    },
-  },
-  {
-    key: "journal",
-    path: "/journal",
-    labels: {
-      en: "Journal",
-      zh: "深度专栏",
-      "zh-TW": "深度專欄",
-      ru: "Статьи",
-    },
-  },
-];
+import { RealmMenu } from "./v2/site-chrome";
 
 const REALMS_HEADING: Record<ReportLocale, string> = {
   en: "Realms",
@@ -98,12 +20,6 @@ const LOCALE_LABELS: Record<ReportLocale, string> = {
   "zh-TW": "繁",
   ru: "RU",
 };
-
-function isActiveRealm(currentPath: string, itemPath: string): boolean {
-  if (currentPath === itemPath) return true;
-  if (itemPath === "/journal" && currentPath.startsWith("/journal")) return true;
-  return false;
-}
 
 export function TarotHeader({
   locale,
@@ -151,26 +67,17 @@ export function TarotHeader({
         </div>
       </div>
 
-      <nav className={styles.realmsBar} aria-label={realmsLabel} data-realms-bar>
-        <span className={styles.realmsKicker} aria-hidden="true">
-          {realmsLabel}
-        </span>
-        <div className={styles.realmsTrack}>
-          {REALM_ITEMS.map((item) => {
-            const active = isActiveRealm(path, item.path);
-            return (
-              <a
-                key={item.key}
-                href={celestialHref(item.path, locale)}
-                className={styles.realmPill}
-                aria-current={active ? "page" : undefined}
-              >
-                {item.labels[locale]}
-              </a>
-            );
-          })}
-        </div>
-      </nav>
+      <RealmMenu
+        locale={locale}
+        current={path.split("/")[1]}
+        celestial={{
+          heading: realmsLabel,
+          bar: styles.realmsBar,
+          kicker: styles.realmsKicker,
+          track: styles.realmsTrack,
+          pill: styles.realmPill,
+        }}
+      />
     </header>
   );
 }

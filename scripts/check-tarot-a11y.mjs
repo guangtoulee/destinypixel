@@ -56,6 +56,11 @@ async function tabTo(page, locator) {
 }
 
 async function keyboardNavigate(page, locator, route, locale) {
+  const toggle = page.locator('[data-realm-toggle][aria-expanded="false"]');
+  if (!(await locator.isVisible()) && await toggle.isVisible()) {
+    await tabTo(page, toggle);
+    await page.keyboard.press("Enter");
+  }
   await tabTo(page, locator);
   await Promise.all([
     page.waitForURL(url => url.pathname === route && (url.searchParams.get("locale") || "en") === locale),

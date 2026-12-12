@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useRef, useState, type FormEvent, type PointerEvent, type ReactNode } from "react";
 import { ArrowRight, CalendarDays, Compass, ShieldCheck, Sparkles } from "lucide-react";
 import ArchetypeMotionPlayer from "@/components/archetype-motion-player";
 import { archetypeMotion, archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
@@ -12,9 +12,11 @@ import { toTraditional } from "@/lib/journal-locales";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { sectionHref } from "@/lib/section-journeys";
 import styles from "@/components/section-journeys.module.css";
+import hero from "./home-hero.module.css";
 
 export type PillarMiniPreview = {
   pillar: string;
+  cycleIndex: number;
   slug: string;
   name: string;
   image: string;
@@ -85,7 +87,9 @@ const launcherCopy = {
       },
     ],
     recommendedBadge: "Suggested",
-    motionBadge: "LIVING ARCHETYPE EDITION",
+    motionBadge: "Animated example",
+    dateBadge: "Selected date",
+    returnToDate: "Back to result",
     motionInspect: "Read portrait",
     playLabel: "Play card animation",
     pauseLabel: "Pause card animation",
@@ -137,8 +141,8 @@ const launcherCopy = {
         path: "/sticks",
         glyph: "◈",
         title: "灵签小殿",
-        meta: "观音 · 月老 · 关帝 · 查签号",
-        desc: "五大传统签系在线诚心求签，亦支持直接输入线下抽到的签号查解。",
+        meta: "观音 · 月老 · 关帝等五系",
+        desc: "摇签问事，或输入在庙里抽到的签号查解。",
       },
       {
         key: "iching" as const,
@@ -150,7 +154,9 @@ const launcherCopy = {
       },
     ],
     recommendedBadge: "契合此问",
-    motionBadge: "动态典藏意象 · 五选一",
+    motionBadge: "动态意象 · 示例",
+    dateBadge: "所选日期的日柱意象",
+    returnToDate: "返回查询结果",
     motionInspect: "查看此柱详解",
     playLabel: "播放意象动画",
     pauseLabel: "暂停意象动画",
@@ -215,7 +221,9 @@ const launcherCopy = {
       },
     ],
     recommendedBadge: "Рекомендуем",
-    motionBadge: "ОЖИВШИЕ ОБРАЗЫ ДНЯ",
+    motionBadge: "Пример анимации",
+    dateBadge: "Выбранная дата",
+    returnToDate: "К результату",
     motionInspect: "Читать портрет",
     playLabel: "Включить анимацию",
     pauseLabel: "Пауза анимации",
@@ -235,32 +243,39 @@ function localTodayIso() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 }
 
-export function HomeQuickLauncher({
+export function HomeHero({
   locale,
   pillars,
+  intro,
+  children,
 }: {
   locale: ReportLocale;
-  pillars: PillarMiniPreview[];
+  pillars: Record<string, PillarMiniPreview>;
+  intro: ReactNode;
+  children: ReactNode;
 }) {
   const copy = getCopy(locale);
   const [mode, setMode] = useState<"birth" | "ask">("birth");
   const [dateValue, setDateValue] = useState("");
   const [matched, setMatched] = useState<PillarMiniPreview | null>(null);
+  const [example, setExample] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [intention, setIntention] = useState<IntentionKey>("clarity");
   const calcRequestId = useRef(0);
 
   async function evaluateDate(rawDate: string, trackStart = false) {
+    // Even a cleared or partial date must invalidate an in-flight calculation.
+    const reqId = ++calcRequestId.current;
     setDateValue(rawDate);
     setError("");
-    if (!rawDate) {
-      setMatched(null);
+    if (rawDate !== dateValue) setMatched(null);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) {
+      setBusy(false);
+      if (trackStart) setError(copy.invalidDate);
       return;
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(rawDate)) return;
 
-    const reqId = ++calcRequestId.current;
     setBusy(true);
     if (trackStart) trackToolEvent("tool_start", "day_pillar");
 
@@ -274,13 +289,14 @@ export function HomeQuickLauncher({
         trackToolEvent("tool_error", "day_pillar");
         return;
       }
-      const found = pillars.find(item => item.pillar === result.pillar) ?? null;
+      const found = pillars[result.pillar];
       if (!found) {
         setMatched(null);
         setError(copy.invalidDate);
         return;
       }
       setMatched(found);
+      setExample(null);
       trackToolEvent("tool_success", "day_pillar");
     } catch {
       if (calcRequestId.current === reqId) {
@@ -317,7 +333,7 @@ export function HomeQuickLauncher({
   const discoverBase = discoveryHref(locale);
   const activeIntention = copy.intentions[intention];
 
-  return (
+  const launcher = (
     <div className={styles.launcherShell}>
       <div className={styles.launcherTabs} role="tablist" aria-label={copy.modeAria}>
         <button
@@ -375,7 +391,8 @@ export function HomeQuickLauncher({
                 min="1800-01-01"
                 max="2100-12-31"
                 value={dateValue}
-                onFocus={() => {
+                onFocus={event => {
+                  event.currentTarget.max = localTodayIso();
                   void import("@/lib/day-pillar");
                 }}
                 onChange={event => {
@@ -404,6 +421,7 @@ export function HomeQuickLauncher({
             <div className={styles.miniPreviewCard} aria-live="polite">
               <div className={styles.miniPreviewThumb}>
                 <Image
+                  key={matched.slug}
                   src={matched.image}
                   alt={`${matched.pillar} · ${matched.name}`}
                   width={96}
@@ -485,30 +503,44 @@ export function HomeQuickLauncher({
       )}
     </div>
   );
+
+  return (
+    <section className={styles.hero}>
+      <div className={styles.heroCopyCol}>
+        {intro}
+        {launcher}
+        {children}
+      </div>
+      <HeroMotionShowcase
+        locale={locale}
+        pillars={pillars}
+        matched={mode === "birth" ? matched : null}
+        example={example}
+        onExample={setExample}
+      />
+    </section>
+  );
 }
 
-export function HeroMotionShowcase({
+function HeroMotionShowcase({
   locale,
-  pillarMeta,
+  pillars,
+  matched,
+  example,
+  onExample,
 }: {
   locale: ReportLocale;
-  pillarMeta: Record<string, { master: string; animal: string; cycleIndex: number }>;
+  pillars: Record<string, PillarMiniPreview>;
+  matched: PillarMiniPreview | null;
+  example: string | null;
+  onExample: (pillar: string | null) => void;
 }) {
   const copy = getCopy(locale);
-  const [activeIndex, setActiveIndex] = useState(0);
   const frameRef = useRef<HTMLDivElement>(null);
-
-  const active = archetypeMotion[activeIndex] ?? archetypeMotion[0];
-  const localizedName = (item: (typeof archetypeMotion)[number]) =>
-    locale === "zh-TW"
-      ? toTraditional(item.name.zh)
-      : locale === "zh"
-        ? item.name.zh
-        : locale === "ru"
-          ? item.name.ru
-          : item.name.en;
-
-  const meta = pillarMeta[active.pillar];
+  // Only the five exact motion editions can play. The other 55 keep their own artwork.
+  const active = pillars[example ?? matched?.pillar ?? archetypeMotion[0].pillar];
+  const motion = archetypeMotion.find(item => item.pillar === active.pillar);
+  const showingResult = matched?.pillar === active.pillar;
   const discoverBase = discoveryHref(locale);
   const activeInspectHref = `${discoverBase}${locale === "en" ? "?" : "&"}pillar=${active.slug}`;
 
@@ -539,7 +571,7 @@ export function HeroMotionShowcase({
   }
 
   return (
-    <div className={styles.showcaseColumn}>
+    <div className={`${styles.showcaseColumn} ${hero.showcase}`}>
       <div
         className={styles.showcasePerspective}
         onPointerMove={handlePointerMove}
@@ -548,39 +580,52 @@ export function HeroMotionShowcase({
         <div
           ref={frameRef}
           className={styles.showcaseFrame}
-          data-landscape={active.landscape}
+          data-landscape={motion?.landscape ?? false}
         >
           <div className={styles.showcaseHeaderBar}>
-            <span className={styles.showcaseEdition}>{copy.motionBadge}</span>
+            <span className={styles.showcaseEdition}>{showingResult ? copy.dateBadge : copy.motionBadge}</span>
             <span className={styles.showcaseCycleNo}>
-              No.{String(meta?.cycleIndex ?? 40).padStart(2, "0")} / 60
+              No.{String(active.cycleIndex).padStart(2, "0")} / 60
             </span>
           </div>
 
-          <div className={styles.showcaseMediaStage} data-landscape={active.landscape}>
-            <ArchetypeMotionPlayer
-              key={active.slug}
-              className={styles.showcasePlayer}
-              src={archetypeVideoPath(active.slug)}
-              poster={archetypePosterPath(active.slug)}
-              label={`${active.pillar} · ${localizedName(active)}`}
-              playLabel={copy.playLabel}
-              pauseLabel={copy.pauseLabel}
-            />
+          <div
+            className={`${styles.showcaseMediaStage} ${hero.media}`}
+            data-landscape={motion?.landscape ?? false}
+            style={motion?.landscape ? { backgroundImage: `url(${archetypePosterPath(motion.slug)})` } : undefined}
+          >
+            {motion ? (
+              <ArchetypeMotionPlayer
+                key={motion.slug}
+                className={styles.showcasePlayer}
+                src={archetypeVideoPath(motion.slug)}
+                poster={archetypePosterPath(motion.slug)}
+                label={`${active.pillar} · ${active.name}`}
+                playLabel={copy.playLabel}
+                pauseLabel={copy.pauseLabel}
+              />
+            ) : (
+              <Image
+                key={active.slug}
+                className={hero.portrait}
+                src={active.image}
+                alt={`${active.pillar} · ${active.name}`}
+                fill
+                sizes="(max-width: 440px) 92vw, 382px"
+              />
+            )}
             <div className={styles.holographicFoil} aria-hidden="true" />
           </div>
 
-          <div className={styles.showcaseCaptionBar}>
+          <div className={`${styles.showcaseCaptionBar} ${hero.caption}`}>
             <div>
               <div className={styles.showcaseTitleRow}>
                 <span className={styles.showcasePillarSeal}>{active.pillar}</span>
-                <strong>{localizedName(active)}</strong>
+                <strong>{active.name}</strong>
               </div>
-              {meta ? (
-                <p className={styles.showcaseSubMeta}>
-                  {meta.master} · {meta.animal}
-                </p>
-              ) : null}
+              <p className={styles.showcaseSubMeta}>
+                {active.master} · {active.animal}
+              </p>
             </div>
             <a className={styles.showcaseInspectLink} href={activeInspectHref}>
               <span>{copy.motionInspect}</span>
@@ -590,18 +635,20 @@ export function HeroMotionShowcase({
         </div>
       </div>
 
-      <div className={styles.motionPillStrip} role="group" aria-label={copy.switcherAria}>
-        {archetypeMotion.map((item, idx) => {
-          const selected = idx === activeIndex;
+      <div className={`${styles.motionPillStrip} ${hero.gallery}`} role="group" aria-label={copy.switcherAria}>
+        {archetypeMotion.map(item => {
+          const selected = item.pillar === active.pillar;
+          const name = pillars[item.pillar].name;
           return (
             <button
               key={item.slug}
               type="button"
               className={styles.motionThumbPill}
               aria-pressed={selected}
-              onClick={() => setActiveIndex(idx)}
+              aria-label={`${item.pillar} · ${name}`}
+              onClick={() => onExample(item.pillar)}
             >
-              <img
+              <Image
                 src={archetypePosterPath(item.slug)}
                 alt=""
                 width={34}
@@ -610,12 +657,17 @@ export function HeroMotionShowcase({
               />
               <span className={styles.motionThumbText}>
                 <strong>{item.pillar}</strong>
-                <small>{localizedName(item)}</small>
+                <small>{name}</small>
               </span>
             </button>
           );
         })}
       </div>
+      {matched && !showingResult && (
+        <button type="button" className={hero.back} onClick={() => onExample(null)}>
+          <span aria-hidden="true">↩</span> {copy.returnToDate} · {matched.pillar} {matched.name}
+        </button>
+      )}
     </div>
   );
 }

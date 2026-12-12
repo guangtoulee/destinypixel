@@ -1,0 +1,92 @@
+.portrait {
+  object-fit: cover;
+}
+
+/* The wide Rooster film stays uncropped in the same frame as the four portraits. */
+.showcase .media[data-landscape="true"] {
+  aspect-ratio: 3 / 4;
+  background-position: center;
+  background-size: cover;
+}
+
+.media[data-landscape="true"] > div:first-child {
+  background: rgba(22, 15, 35, 0.5);
+  backdrop-filter: blur(22px);
+}
+
+.media[data-landscape="true"] img,
+.media[data-landscape="true"] video {
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait {
+    animation: arrive 320ms ease-out;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0.35;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.caption > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.caption > div span {
+  flex: none;
+}
+
+.back {
+  min-height: 44px;
+  padding: 8px 16px;
+  color: #573b80;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 999px;
+  background: #f3edf8;
+  border: 1px solid #d7cae6;
+}
+
+.back:hover {
+  background: #eaddf7;
+}
+
+.showcase .gallery {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.gallery button {
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 2px;
+  border-radius: 14px;
+}
+
+.gallery small {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .caption > a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 385px) {
+  .showcase .caption {
+    flex-wrap: wrap;
+  }
+}
