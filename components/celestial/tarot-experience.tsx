@@ -43,6 +43,7 @@ import { CardBack } from "./card-back";
 import { BottomDeck, type DeckDropPoint } from "./bottom-deck";
 import { TarotCardDialog } from "./tarot-card-dialog";
 import { ReadingPanel } from "./reading-panel";
+import { TarotTableLight } from "./tarot-scene";
 import { TarotKeepsake } from "./tarot-keepsake";
 import { tarotWorkspaceCopy } from "@/lib/tarot-workspace-copy";
 
@@ -652,23 +653,26 @@ export default function TarotExperience({
   const face = (card: DrawnCard) => {
     const meta = cards.find((item) => item.id === card.id)!;
     return (
-      <span className={`tarot-flipper ${card.revealed ? "is-revealed" : ""}`}>
-        <span className="tarot-side tarot-back">
-          <CardBack />
+      <>
+        <span className={`tarot-flipper ${card.revealed ? "is-revealed" : ""}`}>
+          <span className="tarot-side tarot-back">
+            <CardBack />
+          </span>
+          <span className="tarot-side tarot-face">
+            <img
+              src={meta.image}
+              width={560}
+              height={960}
+              alt={card.revealed ? meta.name : ""}
+              draggable={false}
+              style={{
+                transform: card.reversed ? "rotate(180deg)" : undefined,
+              }}
+            />
+          </span>
         </span>
-        <span className="tarot-side tarot-face">
-          <img
-            src={meta.image}
-            width={560}
-            height={960}
-            alt={card.revealed ? meta.name : ""}
-            draggable={false}
-            style={{
-              transform: card.reversed ? "rotate(180deg)" : undefined,
-            }}
-          />
-        </span>
-      </span>
+        {card.revealed && <span aria-hidden="true" className="tarot-lake-ripple" />}
+      </>
     );
   };
 
@@ -856,6 +860,7 @@ export default function TarotExperience({
         </div>
 
         <div className="tarot-play-surface">
+          <TarotTableLight />
           {table.mode === "spread" && deck}
           <div
             className={`tarot-table ${incoming !== null ? "is-receiving" : ""} ${table.mode === "free" ? "tarot-free" : ""} tarot-spread-${table.spread}`}

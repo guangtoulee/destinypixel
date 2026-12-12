@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { orbitLanguage } from "@/components/orbit/language";
+import { takeBirthDate } from "@/lib/birth-date-handoff";
 import type { OrbitData } from "@/lib/celestial/orbit-data";
 import { ArrowUpRight, Orbit, Sparkles } from "lucide-react";
 import { cities } from "@/lib/geo/cities";
@@ -43,6 +44,14 @@ export default function AstrologyExperience({
   const [opening, setOpening] = useState(false);
   const [orbitError, setOrbitError] = useState(false);
   const orbitText = orbitLanguage(locale);
+  const birthDate = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!enterOrbit || new URLSearchParams(window.location.search).get("from") !== "portrait") return;
+    try {
+      const date = takeBirthDate(window.sessionStorage, Date.now(), "orbit");
+      if (birthDate.current && !birthDate.current.value && date) birthDate.current.value = date;
+    } catch { /* The form also works without session storage. */ }
+  }, [enterOrbit]);
   const [chart, setChart] = useState(demo),
     [isDemo, setDemo] = useState(true),
     [city, setCity] = useState(""),
@@ -205,6 +214,7 @@ export default function AstrologyExperience({
               {c.date}
               <input
                 type="date"
+                ref={birthDate}
                 name="date"
                 required
                 min="1800-01-01"

@@ -2,6 +2,9 @@ import type { ReportLocale } from "@/lib/report-i18n";
 
 const en = {
   name: "Star Loom",
+  wallpaper: "Save artwork",
+  carry: "Use this date for Star Loom",
+  collection: "My collection",
   demo: "Example chart",
   personal: "Your chart",
   four: "Four Pillars",
@@ -40,6 +43,9 @@ const en = {
 };
 const zh: typeof en = {
   name: "星命仪",
+  wallpaper: "保存壁纸",
+  carry: "带入生日绘制星命仪",
+  collection: "我的收藏",
   demo: "示例命盘",
   personal: "我的命盘",
   four: "八字四柱",
@@ -80,6 +86,9 @@ const tw: typeof en = {
   ...zh,
   house: "宮",
   name: "星命儀",
+  wallpaper: "儲存桌布",
+  carry: "帶入生日繪製星命儀",
+  collection: "我的收藏",
   demo: "範例命盤",
   personal: "我的命盤",
   layers: ["年柱", "月柱", "日柱", "時柱"],
@@ -111,6 +120,9 @@ const tw: typeof en = {
 };
 const ru: typeof en = {
   name: "Звёздный круг",
+  wallpaper: "Сохранить рисунок",
+  carry: "Перенести дату в Звёздный круг",
+  collection: "Моя коллекция",
   demo: "Пример карты",
   personal: "Моя карта",
   four: "Четыре столпа",

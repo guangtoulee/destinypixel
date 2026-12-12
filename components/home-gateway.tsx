@@ -1,12 +1,12 @@
 import OrbitEntry from "@/components/orbit/entry";
+import { orbitLanguage } from "@/components/orbit/language";
 import type { ReactNode } from "react";
-import Image from "next/image";
+import ObservatoryPlate from "@/components/v2/observatory-plate";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import {
   HomeHero,
   type PillarMiniPreview,
 } from "@/components/v2/home-hero-interactive";
-import { getPillarImagePath } from "@/lib/archetype-assets";
 import { getPillarDisplay } from "@/lib/bazi-totems";
 import { getDayPillarCards } from "@/lib/day-pillar-cards";
 import { homeOfferCopy, type HomeReportOffer } from "@/lib/home-offer";
@@ -577,6 +577,9 @@ export default function HomeGateway({
             <span>{v2.yearLink}</span>
             <span aria-hidden="true">↗</span>
           </a>
+          <a className={styles.inlineAtlasLink} href={sectionHref("/collection",locale)}>
+            <span>{orbitLanguage(locale).collection}</span><span aria-hidden="true">↗</span>
+          </a>
         </div>
       </HomeHero>
       <OrbitEntry locale={locale} />
@@ -614,97 +617,7 @@ export default function HomeGateway({
                       data-featured={isFeatured || undefined}
                       data-home-path={card.key}
                     >
-                      <div className={styles.bentoArtwork} aria-hidden="true">
-                        {card.key === "discover" ? (
-                          <div className={styles.artDiscover}>
-                            <Image
-                              src={getPillarImagePath("丙午")}
-                              alt=""
-                              width={120}
-                              height={160}
-                              sizes="120px"
-                            />
-                            <div className={styles.ganzhiOrbit}>
-                              <span>甲子</span>
-                              <span>丙午</span>
-                              <span>癸卯</span>
-                              <span>庚戌</span>
-                            </div>
-                          </div>
-                        ) : card.key === "astrology" ? (
-                          <svg viewBox="0 0 180 110" className={styles.artSvg}>
-                            <circle cx="90" cy="55" r="44" stroke="currentColor" strokeWidth="1" opacity="0.55" />
-                            <circle cx="90" cy="55" r="30" stroke="currentColor" strokeWidth="0.9" strokeDasharray="3 4" />
-                            <line x1="34" y1="55" x2="146" y2="55" stroke="currentColor" strokeWidth="0.75" opacity="0.4" />
-                            <line x1="90" y1="7" x2="90" y2="103" stroke="currentColor" strokeWidth="0.75" opacity="0.4" />
-                            <polygon points="90,23 117,71 63,71" fill="none" stroke="#c59449" strokeWidth="1.15" />
-                            <circle cx="90" cy="23" r="3.5" fill="#c59449" />
-                            <circle cx="117" cy="71" r="3" fill="#6f4f9b" />
-                            <circle cx="63" cy="71" r="3" fill="#6f4f9b" />
-                          </svg>
-                        ) : card.key === "tuteng" ? (
-                          <svg viewBox="0 0 180 110" className={styles.artSvg}>
-                            <polygon points="90,11 126,28 134,67 109,97 71,97 46,67 54,28" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.55" />
-                            <polygon points="90,21 118,55 90,89 62,55" fill="none" stroke="#c59449" strokeWidth="1.2" />
-                            <circle cx="90" cy="55" r="14" fill="none" stroke="#6f4f9b" strokeWidth="1.1" />
-                            <circle cx="90" cy="55" r="3.5" fill="#c59449" />
-                          </svg>
-                        ) : card.key === "tarot" ? (
-                          <div className={styles.artTarotFan}>
-                            <span className={styles.tarotMiniCard} data-pos="left">☽</span>
-                            <span className={styles.tarotMiniCard} data-pos="center">✦</span>
-                            <span className={styles.tarotMiniCard} data-pos="right">☉</span>
-                          </div>
-                        ) : card.key === "sticks" ? (
-                          <div className={styles.artSticks}>
-                            <Image
-                              src="/shrine/oracle-vessel-20260917.webp"
-                              alt=""
-                              width={92}
-                              height={116}
-                              sizes="92px"
-                            />
-                          </div>
-                        ) : card.key === "iching" ? (
-                          <div className={styles.artHexagram}>
-                            <i data-line="yang" />
-                            <i data-line="yin" />
-                            <i data-line="moving" />
-                            <i data-line="yang" />
-                            <i data-line="yin" />
-                            <i data-line="yang" />
-                          </div>
-                        ) : card.key === "compatibility" ? (
-                          <div className={styles.artSynastry}>
-                            <Image
-                              src={getPillarImagePath("乙卯")}
-                              alt=""
-                              width={72}
-                              height={96}
-                              sizes="72px"
-                            />
-                            <span className={styles.synastryRing}>∞</span>
-                            <Image
-                              src={getPillarImagePath("庚戌")}
-                              alt=""
-                              width={72}
-                              height={96}
-                              sizes="72px"
-                            />
-                          </div>
-                        ) : card.key === "year2027" ? (
-                          <div className={styles.artYearBadge}>
-                            <span>丁未</span>
-                            <strong>2027</strong>
-                          </div>
-                        ) : (
-                          <div className={styles.artJournal}>
-                            <span>LX · LXXVIII · LXIV</span>
-                            <small>MANUSCRIPT FOLIOS</small>
-                          </div>
-                        )}
-                      </div>
-
+                      <ObservatoryPlate room={card.key} />
                       <div className={styles.bentoContent}>
                         <p className={styles.bentoKicker}>{card.kicker}</p>
                         <h4>{card.title}</h4>

@@ -2,9 +2,11 @@
 
 import Image from "next/image";
 import { useRef, useState, type FormEvent, type PointerEvent, type ReactNode } from "react";
-import { ArrowRight, CalendarDays, Compass, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, CalendarDays, Compass, Film, ShieldCheck, Sparkles } from "lucide-react";
 import ArchetypeMotionPlayer from "@/components/archetype-motion-player";
-import { archetypeMotion, archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
+import { CollectButton } from "@/components/collection/collect-button";
+import { orbitLanguage } from "@/components/orbit/language";
+import { archetypeMotion, archetypePosterPath, archetypeVideoPath, featuredArchetypeMotion } from "@/lib/archetype-motion";
 import { trackToolEvent } from "@/lib/analytics";
 import { birthDateHandoffEvent, offerBirthDate } from "@/lib/birth-date-handoff";
 import { discoveryHref } from "@/lib/discovery";
@@ -439,6 +441,13 @@ export function HomeHero({
                 <h3>{matched.name}</h3>
                 <p>{matched.snippet}</p>
                 <div className={styles.miniPreviewActions}>
+                  <a className={hero.carry} href={`/astrology?locale=${locale}&view=orbit&from=portrait#topic-tool`}
+                    onClick={event=>{
+                      if(event.ctrlKey||event.shiftKey||event.metaKey||event.altKey)return;
+                      try {offerBirthDate(window.sessionStorage,dateValue,Date.now(),"orbit");} catch { /* Manual entry remains available. */ }
+                    }}>
+                    <Sparkles size={15} aria-hidden/>{orbitLanguage(locale).carry}<ArrowRight size={14} aria-hidden/>
+                  </a>
                   <a
                     className={styles.miniPrimaryLink}
                     href={`${discoverBase}${locale === "en" ? "?" : "&"}pillar=${matched.slug}`}
@@ -454,6 +463,7 @@ export function HomeHero({
                     <span>{copy.continueReport}</span>
                     <span aria-hidden="true">↓</span>
                   </a>
+                  <CollectButton locale={locale} pillar={matched.pillar}/>
                 </div>
               </div>
             </div>
@@ -537,12 +547,19 @@ function HeroMotionShowcase({
 }) {
   const copy = getCopy(locale);
   const frameRef = useRef<HTMLDivElement>(null);
-  // Only the five exact motion editions can play. The other 55 keep their own artwork.
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const galleryLabel = { en: "Motion gallery", zh: "动态画廊", "zh-TW": "動態畫廊", ru: "Живая галерея" }[locale];
   const active = pillars[example ?? matched?.pillar ?? archetypeMotion[0].pillar];
   const motion = archetypeMotion.find(item => item.pillar === active.pillar);
   const showingResult = matched?.pillar === active.pillar;
   const discoverBase = discoveryHref(locale);
   const activeInspectHref = `${discoverBase}${locale === "en" ? "?" : "&"}pillar=${active.slug}`;
+
+  function adjacent(direction: number) {
+    const index = featuredArchetypeMotion.findIndex(card => card.pillar === active.pillar);
+    const count = featuredArchetypeMotion.length;
+    return index < 0 ? (direction > 0 ? 0 : count - 1) : (index + direction + count) % count;
+  }
 
   function handlePointerMove(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -591,6 +608,21 @@ function HeroMotionShowcase({
 
           <div
             className={`${styles.showcaseMediaStage} ${hero.media}`}
+            onTouchStart={event => {
+              const point = event.touches[0];
+              swipe.current = event.touches.length === 1 ? { x: point.clientX, y: point.clientY } : null;
+            }}
+            onTouchCancel={() => { swipe.current = null; }}
+            onTouchEnd={event => {
+              const start = swipe.current;
+              swipe.current = null;
+              if (!start) return;
+              const dx = event.changedTouches[0].clientX - start.x;
+              const dy = event.changedTouches[0].clientY - start.y;
+              if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                onExample(featuredArchetypeMotion[adjacent(dx < 0 ? 1 : -1)].pillar);
+              }
+            }}
             data-landscape={motion?.landscape ?? false}
             style={motion?.landscape ? { backgroundImage: `url(${archetypePosterPath(motion.slug)})` } : undefined}
           >
@@ -635,8 +667,15 @@ function HeroMotionShowcase({
         </div>
       </div>
 
-      <div className={`${styles.motionPillStrip} ${hero.gallery}`} role="group" aria-label={copy.switcherAria}>
-        {archetypeMotion.map(item => {
+      <div className={`${styles.motionPillStrip} ${hero.gallery}`} role="group" aria-label={copy.switcherAria}
+        onKeyDown={event => {
+          if (event.altKey || event.metaKey || event.ctrlKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          const next = adjacent(event.key === "ArrowLeft" ? -1 : 1);
+          onExample(featuredArchetypeMotion[next].pillar);
+          event.currentTarget.querySelectorAll("button")[next]?.focus({ preventScroll: true });
+        }}>
+        {featuredArchetypeMotion.map(item => {
           const selected = item.pillar === active.pillar;
           const name = pillars[item.pillar].name;
           return (
@@ -663,6 +702,11 @@ function HeroMotionShowcase({
           );
         })}
       </div>
+      <a className={hero.films} href={`/motion?locale=${locale}&pillar=${active.slug}`}>
+        <Film size={17} aria-hidden="true" /> {galleryLabel}
+        <span>{archetypeMotion.length} / 60</span>
+        <ArrowRight size={16} aria-hidden="true" />
+      </a>
       {matched && !showingResult && (
         <button type="button" className={hero.back} onClick={() => onExample(null)}>
           <span aria-hidden="true">↩</span> {copy.returnToDate} · {matched.pillar} {matched.name}

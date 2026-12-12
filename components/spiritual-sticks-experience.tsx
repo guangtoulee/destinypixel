@@ -7,7 +7,7 @@ import { OracleStage, oracleSymbols } from "./oracle-sanctuary";
 import styles from "./oracle-sanctuary.module.css";
 import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
 import { trackToolEvent } from "@/lib/analytics";
-import { ArrowRight, Languages, Loader2, Search, WandSparkles } from "lucide-react";
+import { ArrowRight, Loader2, Search, WandSparkles } from "lucide-react";
 import {
   contentLocale,
   reportLanguageOptions,
@@ -31,7 +31,6 @@ type StickCopy = {
   topicLabel: string;
   draw: string;
   redraw: string;
-  drawing: string;
   ritualIdle: string;
   reveal: string;
   lookupTitle: string;
@@ -195,7 +194,6 @@ const copy: Record<ContentLocale, StickCopy> = {
     topicLabel: "Topic",
     draw: "Draw my stick",
     redraw: "Draw again",
-    drawing: "Shaking the oracle cup...",
     ritualIdle: "Focus on one question, then draw one stick.",
     reveal: "The stick has landed.",
     lookupTitle: "Already drew offline?",
@@ -246,7 +244,6 @@ const copy: Record<ContentLocale, StickCopy> = {
     topicLabel: "问题类型",
     draw: "开始求签",
     redraw: "再求一签",
-    drawing: "签筒正在摇动...",
     ritualIdle: "心里只留一个问题，然后抽一支签。",
     reveal: "这一支签已经落下。",
     lookupTitle: "线下已经抽到签？",
@@ -297,7 +294,6 @@ const copy: Record<ContentLocale, StickCopy> = {
     topicLabel: "Тема",
     draw: "Вытянуть жребий",
     redraw: "Вытянуть снова",
-    drawing: "Чаша со жребиями движется...",
     ritualIdle: "Удержите один вопрос и вытяните один жребий.",
     reveal: "Жребий выпал.",
     lookupTitle: "Уже вытянули офлайн?",
@@ -376,22 +372,25 @@ export default function SpiritualSticksExperience({
   const [question, setQuestion] = useState("");
   const [rawReading, setReading] = useState<StickSign | null>(null);
   const reading = localized(rawReading);
-  const [isDrawing, setIsDrawing] = useState(false);
+  const [drawId, setDrawId] = useState(0);
   const [lookupNumber, setLookupNumber] = useState("33");
   const [aiText, setAiText] = useState("");
   const [isInterpreting, setIsInterpreting] = useState(false);
+  const [readingLocale, setReadingLocale] = useState(locale);
+  if (readingLocale !== locale) {
+    // Keep the drawn number while switching languages, without replaying the draw.
+    setReadingLocale(locale);
+    setReading(rawReading ? getStickSign(rawReading.type, rawReading.number, locale) : null);
+    setAiText("");
+  }
   useEffect(() => {
     document.documentElement.lang = journalLanguageTags[locale];
-    setReading(current => current ? getStickSign(current.type, current.number, locale) : null);
-    setAiText("");
   }, [locale]);
-  const drawTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const interpretation = useRef<AbortController | null>(null);
   useEffect(() => () => {
-    if (drawTimer.current) clearTimeout(drawTimer.current);
     interpretation.current?.abort();
   }, []);
-  const busy = isDrawing || isInterpreting || changingLanguage;
+  const busy = isInterpreting || changingLanguage;
   const rawUi = locale === "zh" || locale === "zh-TW" ? {
     select: "01 · 选择签堂", question: "02 · 安放心事", title: "此刻，心中所问", optional: "可以写下问题，也可以静静默念。", read: "查看这支签的解意", footnote: "签意是一种文化体验，也是一份自我思考的邀请。",
   } : locale === "ru" ? {
@@ -413,7 +412,7 @@ export default function SpiritualSticksExperience({
     setTopicIndex(defaultTopicIndex[nextType]);
     setReading(null);
     setAiText("");
-    setIsDrawing(false);
+    setDrawId(0);
 
     const url = new URL(window.location.href);
     url.searchParams.set("type", nextType);
@@ -425,21 +424,16 @@ export default function SpiritualSticksExperience({
     if (busy) return;
 
     trackToolEvent("tool_start", "temple_sticks");
-    setReading(null);
-    setIsDrawing(true);
+    setDrawId(id => id + 1);
+    setReading(createReading(locale, selectedType));
+    trackToolEvent("tool_success", "temple_sticks");
+    setAiText("");
     if (window.matchMedia("(max-width: 640px)").matches) {
       document.getElementById("oracle-vessel")?.scrollIntoView({
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
         block: "start",
       });
     }
-    drawTimer.current = setTimeout(() => {
-      setReading(createReading(locale, selectedType));
-      trackToolEvent("tool_success", "temple_sticks");
-      setAiText("");
-      setIsDrawing(false);
-      drawTimer.current = null;
-    }, 1250);
   }
 
   function lookupStick() {
@@ -448,6 +442,7 @@ export default function SpiritualSticksExperience({
     if (!Number.isInteger(number) || number < 1 || number > selectedSystem.count) return;
 
     trackToolEvent("tool_start", "temple_sticks");
+    setDrawId(0);
     setReading(getStickSign(selectedType, number, locale));
     trackToolEvent("tool_success", "temple_sticks");
     setAiText("");
@@ -548,7 +543,15 @@ export default function SpiritualSticksExperience({
             })}
           </div>
           <div className={styles.ritualBody}>
-            <OracleStage name={selectedSystem.name} count={selectedSystem.count} caption={isDrawing ? text.drawing : reading ? text.reveal : text.ritualIdle} drawing={isDrawing} number={reading?.number} level={reading?.level} readLabel={ui.read} />
+            <OracleStage
+              name={selectedSystem.name}
+              count={selectedSystem.count}
+              caption={reading ? `${text.reveal} · ${reading.number} · ${reading.level}` : text.ritualIdle}
+              drawId={drawId}
+              number={reading?.number}
+              level={reading?.level}
+              readLabel={ui.read}
+            />
             <div className={styles.form}>
               <p className={styles.eyebrow}>{ui.question}</p>
               <h2>{ui.title}</h2>
@@ -564,8 +567,8 @@ export default function SpiritualSticksExperience({
                 <textarea value={question} disabled={busy} maxLength={1500} placeholder={text.questionPlaceholder} onChange={(event) => setQuestion(event.target.value)} />
               </label>
               <button className={styles.primary} type="button" disabled={busy} onClick={drawStick}>
-                {isDrawing ? text.drawing : reading ? text.redraw : text.draw}
-                {isDrawing ? <Loader2 className="loading-icon" size={17} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
+                {reading ? text.redraw : text.draw}
+                <ArrowRight size={17} aria-hidden="true" />
               </button>
               <p className={styles.formFootnote}>{ui.optional}</p>
               {reading && <a className={styles.readLink} href="#oracle-reading">{ui.read}<ArrowRight size={14} aria-hidden="true" /></a>}
@@ -580,7 +583,7 @@ export default function SpiritualSticksExperience({
           </details>
         </section>
         <p className={styles.formFootnote}>{ui.footnote}</p>
-        {reading && <section className={styles.result} id="oracle-reading" aria-label={text.result}>
+        {reading && <section className={styles.result} id="oracle-reading" tabIndex={-1} aria-label={text.result}>
           <div className={styles.resultHeading}>
             <div className={styles.resultSeal}><strong>{String(reading.number).padStart(2, "0")}</strong><small>{reading.level}</small></div>
             <div><p>{selectedSystem.name} · {text.result} {reading.number} / {selectedSystem.count}</p><h2>{reading.title}</h2></div>

@@ -1,0 +1,206 @@
+/* Only the palm, face and question reader use this shell. */
+.white-site.insight-site {
+  --study-display: Georgia, "Songti SC", "Noto Serif CJK SC", "PMingLiU", serif;
+  --study-ink: #1c223b;
+  --study-muted: #585a6b;
+  --study-gold: #845f33;
+  --study-line: #e0d5c3;
+  --study-night: linear-gradient(115deg, #1c223b, #473860 65%, #695284);
+  background: #faf7f0;
+  color: var(--study-ink);
+}
+
+.insight-site .insight-hero {
+  padding-block: clamp(30px, 4vw, 64px) 26px;
+  background: linear-gradient(#faf7f0c7, #faf7f085 84%, #faf7f0),
+    url("/observatory/silk-valley.webp") center bottom / cover no-repeat;
+}
+.insight-site .insight-hero .white-ambient { display: none; }
+.insight-site .insight-hero__grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(18px, 2vw, 30px);
+}
+.insight-site .insight-hero__copy {
+  text-align: center;
+  max-width: 940px;
+  margin-inline: auto;
+}
+.insight-site .insight-hero__copy .white-kicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .13em;
+  text-wrap: balance;
+  color: var(--study-gold);
+}
+.insight-site .insight-hero__copy .white-kicker::before,
+.insight-site .insight-hero__copy .white-kicker::after {
+  content: "";
+  flex: 0 1 54px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #a67b46);
+}
+.insight-site .insight-hero__copy .white-kicker::after { transform: scaleX(-1); }
+.insight-site .insight-hero__copy h1 {
+  font: 500 clamp(32px, 3.7vw, 54px)/1.2 var(--study-display);
+  letter-spacing: -.02em;
+  margin: 12px auto;
+  max-width: 890px;
+  color: var(--study-ink);
+  text-wrap: balance;
+}
+.insight-site .insight-hero__copy > p:last-child { margin: 0 auto; max-width: 710px; color: #414254; font-size: 15px; text-wrap: pretty; }
+.insight-site .insight-mode-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.insight-site .insight-mode-grid button {
+  grid-template-columns: 28px 1fr;
+  min-width: 0;
+  min-height: 0;
+  gap: 5px 12px;
+  padding: 18px;
+  border: 1px solid var(--study-line);
+  border-radius: 18px;
+  background: #fffdf8e8;
+  box-shadow: 0 6px 20px #34234008;
+  overflow-wrap: anywhere;
+}
+.insight-site .insight-mode-grid button svg { grid-row: 1 / span 3; margin-top: 2px; color: #946b3f; }
+.insight-site .insight-mode-grid button span { font: 500 20px/1.25 var(--study-display); color: var(--study-ink); }
+.insight-site .insight-mode-grid button small { color: var(--study-muted); }
+.insight-site .insight-mode-grid button em { color: var(--study-gold); font-weight: 600; }
+.insight-site .insight-mode-grid button:hover { border-color: #b69565; }
+.insight-site .insight-mode-grid button[data-active="true"] {
+  background: var(--study-night);
+  border-color: #4a3e62;
+  box-shadow: inset 0 1px #fff2c733, 0 9px 22px #30244026;
+  transform: none;
+}
+.insight-site .insight-mode-grid button[data-active="true"] :is(span, small) { color: #fffaf0; }
+.insight-site .insight-mode-grid button[data-active="true"] :is(svg, em) { color: #f9d69f; }
+.insight-site .insight-workspace { padding-block: 0 68px; }
+.insight-site .insight-workspace__grid { gap: clamp(18px, 2vw, 28px); }
+@media (min-width: 1025px) {
+  .insight-site .insight-workspace__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+}
+.insight-site :is(.insight-input-panel, .insight-result-panel, .insight-modal__panel) {
+  min-width: 0;
+  background: #fffdf8;
+  border-color: var(--study-line);
+  border-radius: 22px;
+  box-shadow: 0 14px 36px #30244009, 0 3px 9px #88673808;
+}
+.insight-site :is(.insight-panel-heading h2, .insight-result-panel h2, .insight-modal__panel h2) {
+  font: 500 clamp(24px, 2.4vw, 32px)/1.3 var(--study-display);
+  color: var(--study-ink);
+  overflow-wrap: anywhere;
+}
+.insight-site :is(.insight-panel-heading, .insight-result-panel > header) { border-bottom: 1px solid var(--study-line); padding-bottom: 16px; }
+.insight-site :is(.insight-panel-heading p, .insight-result-panel header p, .oracle-hexagram-card header p, .oracle-tarot-gallery > strong) { color: var(--study-gold); }
+.insight-site :is(.insight-panel-heading > span, .insight-empty-state, .oracle-cast-note, .insight-privacy-note) { color: var(--study-muted); }
+.insight-site .insight-empty-state {
+  min-height: 220px;
+  align-content: center;
+  padding: 24px 0;
+  background: radial-gradient(ellipse closest-side, #f1e5ce69, transparent);
+}
+.insight-site .insight-empty-state svg {
+  width: 48px;
+  height: 48px;
+  padding: 11px;
+  border: 1px solid #d8bd92;
+  border-radius: 50%;
+  color: #866139;
+  outline: 1px solid #e5d4b6;
+  outline-offset: 4px;
+}
+.insight-site .insight-photo-frame {
+  border: 1px dashed #c7b598;
+  border-radius: 17px;
+  background: radial-gradient(ellipse, #fffdf8, #f5eef6 67%, #f5ecdc);
+}
+.insight-site .insight-field { min-width: 0; }
+.insight-site .insight-field :is(input, select, textarea) { width: 100%; min-width: 0; color: var(--study-ink); background: #fffefb; border-color: #dacdbc; }
+.insight-site .insight-photo-actions :is(button, label),
+.insight-site :is(.insight-submit-row, .insight-result-actions) button {
+  min-height: 44px;
+  padding-inline: 15px;
+  border-radius: 999px;
+  color: #553a6e;
+  border-color: #cdbece;
+  background: #fffdf8;
+  font-weight: 600;
+  text-align: center;
+}
+.insight-site .insight-submit-row button:first-child,
+.insight-site .insight-photo-actions label:first-child {
+  background: var(--study-night);
+  color: #fffdf8;
+  box-shadow: inset 0 1px #ffefcc33, 0 7px 15px #3024401a;
+}
+.insight-site .insight-submit-row button:first-child { min-height: 48px; }
+.insight-site .insight-submit-row button:first-child:hover:not(:disabled) { background: linear-gradient(115deg, #302b4b, #695284); }
+.insight-site .insight-result-text h3 { font-family: var(--study-display); color: var(--study-ink); }
+.insight-site .insight-result-text p { color: #49495d; overflow-wrap: anywhere; }
+.insight-site :is(.insight-hero, .insight-workspace) :is(button, a, input, select, textarea):focus-visible { outline: 2px solid #695284; outline-offset: 3px; }
+
+/* Fit the cast to its panel, including at tablet widths and in long translations. */
+.insight-site .insight-oracle-preview { padding: 0; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+.insight-site .oracle-hexagram-card {
+  min-width: 0;
+  border-color: var(--study-line);
+  background: radial-gradient(circle at 45% 30%, #fff7e4, transparent 65%), #f7f1e8;
+}
+.insight-site .oracle-tarot-gallery > div { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.insight-site .oracle-tarot-card {
+  min-height: 0;
+  align-content: start;
+  padding: 16px 12px 20px;
+  border-color: var(--study-line);
+  box-shadow: 0 6px 14px #3024400a;
+  overflow-wrap: anywhere;
+}
+.insight-site .oracle-tarot-card h3 { font: 500 18px/1.28 var(--study-display); }
+.insight-site .oracle-tarot-card small { top: 14px; left: 13px; }
+.insight-site .oracle-tarot-card__orientation { right: 12px; top: 12px; }
+.insight-site .oracle-tarot-card .tarot-card-art { margin: 24px auto 0; }
+@container (max-width: 472px) {
+  .insight-site .oracle-tarot-gallery > div { grid-template-columns: minmax(0, 1fr); }
+  .insight-site .oracle-tarot-card { grid-template-columns: 30% minmax(0, 1fr); gap: 4px 14px; text-align: left; align-items: center; padding: 42px 16px 16px; }
+  .insight-site .oracle-tarot-card .tarot-card-art { grid-row: 1 / span 3; margin: 0; }
+  .insight-site .oracle-tarot-card :is(p, h3, em) { margin: 0; }
+}
+@media (max-width: 760px) {
+  .insight-site .insight-hero { padding-block: 26px 18px; }
+  .insight-site .insight-hero__copy h1 { font-size: clamp(27px, 7.8vw, 35px); }
+  .insight-site .insight-hero__copy > p:last-child { font-size: 13px; }
+  .insight-site .insight-mode-grid { gap: 6px; }
+  .insight-site .insight-mode-grid button {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    justify-items: center;
+    padding: 13px 6px;
+    border-radius: 14px;
+    text-align: center;
+  }
+  .insight-site .insight-mode-grid button svg { grid-row: auto; width: 19px; height: 19px; }
+  .insight-site .insight-mode-grid button span { font-size: 16px; }
+  .insight-site .insight-mode-grid button small { font-size: 11px; line-height: 1.4; }
+  .insight-site .insight-mode-grid button em { font-size: 10px; letter-spacing: .02em; }
+  .insight-site .insight-field :is(input, select, textarea) { font-size: 16px; }
+  .insight-site .insight-result-panel { position: static; }
+  .insight-site .insight-empty-state { min-height: 150px; }
+  .insight-site .insight-photo-frame { min-height: 250px; }
+  .insight-site .insight-submit-row { grid-template-columns: minmax(0, 1fr); }
+  .insight-site .insight-result-actions { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .insight-site :is(.insight-mode-grid, .insight-submit-row, .insight-photo-actions, .insight-result-actions) :is(button, label) { transition: none; }
+  .insight-site .insight-submit-row button:first-child:hover { transform: none; }
+}
+
+/* Replace the legacy animated grid on this shell alone. */
+.white-site.insight-site, .white-site.insight-site::after { animation: none !important; }
+.white-site.insight-site::before, .white-site.insight-site::after { content: none; }

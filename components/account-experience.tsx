@@ -6,7 +6,7 @@ import { trackToolEvent } from "@/lib/analytics";
 import { destinySupportHref } from "@/lib/support-contact";
 import AdminSandboxCheckout from "./admin-sandbox-checkout";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, BookOpen, Check, ChevronLeft, CreditCard, KeyRound, Loader2, LogOut, Mail, Sparkles, UserRound } from "lucide-react";
+import { ArrowRight, Bookmark, BookOpen, Check, ChevronLeft, CreditCard, KeyRound, Loader2, LogOut, Mail, Sparkles, UserRound } from "lucide-react";
 import styles from "./account-shell.module.css";
 
 type Locale = "en" | "zh";
@@ -150,7 +150,7 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
     finally { setBusy(false); }
   }
 
-  return <main className={styles.page} lang={locale === "zh" ? "zh-Hans" : "en"}>
+  return <main className={`${styles.page} ${styles.memberPage}`} lang={locale === "zh" ? "zh-Hans" : "en"}>
     <header className={styles.header}>
       <Link className={styles.brand} href={home}><span aria-hidden="true" />DestinyPixel</Link>
       <nav aria-label={locale === "zh" ? "主导航" : "Main navigation"}><Link href={home}>{text.home}</Link><Link href={toolsPath}>{text.tools}</Link><Link href={accountPath} aria-current="page">{text.account}</Link></nav>
@@ -158,6 +158,13 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
     </header>
     <div className={styles.container}>
       <section className={styles.hero}><p className={styles.eyebrow}><Sparkles size={15} aria-hidden="true" />{text.eyebrow}</p><h1>{text.title}</h1><p>{text.intro}</p>{returnReport && <Link className={styles.textLink} href={returnTo}><ChevronLeft size={15} aria-hidden="true" />{text.returnReport}</Link>}</section>
+      {!resetToken && <a href={`/collection?locale=${locale}`} className={styles.collectionLink}>
+        <Bookmark size={19} aria-hidden="true" />
+        <span><strong>{locale==="zh"?"本机收藏":"Your collection"}</strong>
+          <small>{locale==="zh"?"日柱意象与星命仪壁纸，仅保存在此浏览器。":"Day Pillar portraits and Star Loom wallpapers saved in this browser only."}</small>
+        </span>
+        <ArrowRight size={18} aria-hidden="true"/>
+      </a>}
       {loadState === "loading" ? <div className={styles.state} role="status"><Loader2 size={22} className={styles.spin} aria-hidden="true" /><p>{text.loading}</p></div> : loadState === "error" ? <div className={styles.state} role="alert"><p>{text.loadError}</p><button className={styles.secondaryButton} onClick={() => { setLoadState("loading"); void loadAccount(); }}>{text.retry}</button></div> : <div className={styles.accountLayout}>
         <div className={styles.mainColumn}>
           {!data.member || authMode === "reset" ? <section className={styles.authCard}>

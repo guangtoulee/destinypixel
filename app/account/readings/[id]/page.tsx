@@ -8,5 +8,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title:{absolute:"Your saved reading | DestinyPixel"}, robots:{index:false,follow:false}, referrer:"no-referrer" };
 export default async function SavedReadingPage({params,searchParams}:{params:Promise<{id:string}>;searchParams:Promise<{locale?:string}>}) {
   const {id}=await params;if(!validRecordId(id))notFound();
-  return <SavedCelestialRecord id={id} locale={normalizeReportLocale((await searchParams).locale||"en")}/>;
+  return <SavedCelestialRecord key={id} id={id} locale={normalizeReportLocale((await searchParams).locale||"en")}/>;
 }

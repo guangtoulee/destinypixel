@@ -2031,3 +2031,173 @@
     transition: none !important;
   }
 }
+
+/* Keep the interactive totem on a night sky. Use warm paper for the birth form. */
+.site {
+  --gold: #d4b478;
+  --gold-bright: #ffe4ad;
+  --muted: #afc2c8;
+  --line: #e4c58e35;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse 72% 840px at 22% 10%, #1b4549a8, transparent 80%),
+    radial-gradient(ellipse 52% 700px at 85% 4%, #573a534d, transparent 83%),
+    linear-gradient(180deg, #091621, #060e19 54%, #0a1924);
+  overflow-wrap: anywhere;
+}
+.header { width:min(100% - 64px, 1270px); border-color:var(--line) }
+.brand small,.backLink,.localeSwitch button { color:var(--muted) }
+.localeSwitch button { min-width:38px; min-height:38px; font-size:12px }
+.backLink { min-height:44px; font-size:13px }
+.hero {
+  width:min(100% - 64px, 1240px);
+  min-height:0;
+  grid-template-columns:minmax(0,1.04fr) minmax(420px,.96fr);
+  padding:clamp(34px,4vw,70px) 0 clamp(42px,5vw,80px);
+  gap:clamp(42px,6vw,92px);
+}
+.hero::before { opacity:.44 }
+.heroCopy::before {
+  content:"";
+  display:block;
+  width:min(100%,520px);
+  aspect-ratio:2.6;
+  background:url('/observatory/tuteng.webp') center center / cover no-repeat;
+  mask-image:radial-gradient(ellipse 50% 53%, #000 43%, #000c 72%, transparent 100%);
+  margin:0 0 15px;
+  pointer-events:none;
+}
+.heroCopy { min-width:0 }
+.kicker { font-size:11px; line-height:1.7; letter-spacing:.15em; margin-bottom:13px }
+.hero h1,.formHeading h2,.hero blockquote,.resultHeader h2,.sectionHeading h2,.inspector h2,.signalSection h2,.calibrationSection h2 {
+  font-family:var(--font-display);
+  line-height:1.22;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.hero h1 {
+  color:#fff4de;
+  background:none;
+  font-size:clamp(40px,4.45vw,67px);
+  line-height:1.13;
+}
+.heroLead { margin-top:19px; font-size:clamp(15px,1.25vw,17px); color:#c7d7db; line-height:1.85 }
+.hero blockquote { margin-top:22px; padding-left:15px; font-size:clamp(19px,1.7vw,24px); line-height:1.5 }
+.philosophy,.disclaimer { color:#adc2c8; margin-top:12px; line-height:1.75; font-size:13px }
+.disclaimer { margin-top:24px; max-width:560px }
+.disclaimer p { font-size:13px }
+.birthForm {
+  --plum:#695284;
+  color:#1c223b;
+  background:radial-gradient(ellipse at 88% 4%,#fcf0dd,transparent 55%),linear-gradient(135deg,#fffefb,#faf7f0);
+  border:1px solid #f2d6a4ba;
+  border-radius:24px;
+  box-shadow:0 28px 70px #020a1661,inset 0 2px 1px #fff;
+  padding:clamp(25px,2.6vw,38px);
+  gap:16px;
+  backdrop-filter:none;
+}
+.birthForm::after { inset:9px; border-radius:16px; border-color:#a67b4640 }
+.formHeading { gap:12px; margin-bottom:3px }
+.formHeading > span { color:#916331; background:#fbf0db; border-color:#c59c61a6 }
+.formHeading h2 { font-size:clamp(23px,2vw,29px) }
+.formHeading p,.privacyNote,.cityNote { color:#595767; font-size:12px; line-height:1.75 }
+.birthForm > label > span,.birthForm legend { color:#4d455d; font-weight:600; font-size:13px; letter-spacing:normal }
+.birthForm > label > span svg { color:var(--plum) }
+.birthForm input:not([type=radio]),.birthForm select {
+  min-width:0;
+  max-width:100%;
+  color:#1c223b;
+  background:#fffefa;
+  border-color:#cdc3b5;
+  border-radius:10px;
+  font-size:16px;
+  color-scheme:light;
+}
+.birthForm input::placeholder { color:#736e77 }
+.birthForm input:not([type=radio]):hover,.birthForm select:hover { border-color:#9e7e59 }
+.genderOptions label { color:#5c5363; background:#fffefa; border-color:#d7cbbe; border-radius:10px; font-size:14px }
+.genderOptions label:has(input:checked) { color:#493260; border-color:#9474a7; background:#f1e8f5; font-weight:600 }
+.site .birthForm :is(button,input,select):focus-visible,.genderOptions label:has(input:focus-visible) { outline:2px solid #695284; outline-offset:3px }
+.privacyNote svg { color:#866036; margin-top:3px }
+.formError { color:#91383c; background:#fbeae4; border-color:#d09c8e; font-size:13px }
+.site .generateButton {
+  font-size:15px;
+  font-weight:600;
+  line-height:1.6;
+  letter-spacing:.04em;
+  border:none;
+  color:#fff8e5;
+  padding:12px 18px;
+  border-radius:12px;
+  background:linear-gradient(110deg,#1b3d43,#265856);
+  box-shadow:0 8px 16px #153e4324;
+}
+.site .generateButton:hover { background:#174342 }
+.generateButton i { pointer-events:none }
+.result { padding-top:32px; width:min(100% - 64px,1270px) }
+.resultHeader,.sectionHeading,.exportBar,.exportActions { min-width:0 }
+.resultHeader > div:first-child > p:last-child,.sectionHeading > p,.explanationList dd,.metricGrid article p,.calibrationActions > p,.footer { color:var(--muted); font-size:14px; line-height:1.8 }
+.resultHeader h2,.sectionHeading h2 { font-size:clamp(30px,3.8vw,51px) }
+.phaseSwitch small,.layerTabs button,.phaseSwitch button,.functionPanel button > small,.resonanceGrid small,.birthFacts small,.viewTools output,.calibrationItem > i { color:#adc1c7; font-size:12px }
+.site .phaseSwitch button,.site .layerTabs button { min-height:44px; font-size:13px; font-weight:550 }
+.phaseSwitch button:disabled { opacity:.64 }
+.layerTabs button[data-active=true],.phaseSwitch button[data-active=true] { color:#ffe7b6; border-color:#e5bf757d; background:#a57a3e30 }
+.totemStage { border-color:#b697614f; box-shadow:0 20px 54px #02061354,inset 0 1px #f5ddad29 }
+.inspector { border-color:#dfc89340 }
+.hitPart:focus-visible .hitShape { stroke:#ffe3a05e }
+.viewTools output { display:block }
+.viewTools button:focus-visible,.localeSwitch button:focus-visible { outline-offset:-2px }
+.localeSwitch button[data-active=true]:focus-visible { outline-color:#33263e }
+.calibrationItem:has(input:focus-visible) { outline:2px solid var(--gold-bright); outline-offset:4px }
+.site .quietButton,.site .primaryButton { min-height:46px; font-size:13px; font-weight:600 }
+.footer a { color:var(--gold-bright) }
+@media (max-width: 1040px) {
+  .hero { grid-template-columns:minmax(0,1fr) minmax(395px,1fr); gap:32px }
+}
+@media (max-width:900px) {
+  .hero { grid-template-columns:minmax(0,1fr); max-width:680px }
+  .heroCopy::before { width:min(100%,400px); margin-inline:auto }
+  .visualGrid { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:720px) {
+  .hero,.result,.footer { width:min(100% - 32px,600px) }
+  .header { width:calc(100% - 28px); gap:8px }
+  .brand { gap:7px }
+  .brand strong { letter-spacing:.015em }
+  .localeSwitch { padding:3px; gap:2px }
+  .localeSwitch > svg { display:none }
+  .localeSwitch button { min-width:35px; min-height:36px; font-size:11px }
+  .hero { padding:18px 0 44px; gap:23px }
+  .heroCopy::before { width:min(100%,315px); margin-bottom:8px }
+  .hero h1 { font-size:clamp(30px,8.7vw,43px); line-height:1.2 }
+  .kicker { font-size:10px; letter-spacing:.11em; margin-bottom:8px }
+  .heroLead { margin-top:13px; font-size:14px; line-height:1.75 }
+  .hero blockquote { margin-top:17px; font-size:18px; padding-left:12px }
+  .philosophy,.disclaimer p { font-size:12px }
+  .disclaimer { margin-top:15px; gap:8px }
+  .birthForm { padding:24px 20px; gap:13px }
+  .formHeading > span { width:33px; height:33px }
+  .formHeading h2 { font-size:23px }
+  .birthForm input[type=date],.birthForm input[type=time] { appearance:none; -webkit-appearance:none }
+  .birthForm input::-webkit-date-and-time-value { text-align:left }
+  .layerTabs { gap:8px; margin-top:24px }
+  .site .layerTabs button { padding:8px 13px; font-size:12px }
+  .resultHeader,.sectionHeading { gap:18px }
+  .exportActions { grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr)); gap:9px }
+  .site .exportActions button { height:auto; min-height:46px; font-size:12px; padding:10px; line-height:1.45 }
+  .site .exportActions button svg { flex-shrink:0 }
+  .metricsSection,.signalSection,.resonanceSection,.calibrationSection { margin-top:52px }
+  .inspector[data-open=true] { overscroll-behavior:contain }
+}
+@media (max-width:360px) {
+  .brand > svg { width:24px; height:24px }
+  .brand strong { font-size:14px }
+  .localeSwitch button { min-width:33px }
+  .formHeading > span { display:none }
+}
+@media (prefers-reduced-motion:reduce) {
+  .site *, .site *::before, .site *::after { transition:none!important; scroll-behavior:auto!important }
+  .svgFrame,.resonanceGrid button:hover { transform:none }
+  .generateButton i { display:none }
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { toTraditional } from "@/lib/journal-locales";
 import { ArrowRight, Sparkles } from "lucide-react";
 import type { ReportLocale } from "@/lib/report-i18n";
-import { archetypeMotion, archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
+import { featuredArchetypeMotion as archetypeMotion, archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
 import ArchetypeMotionPlayer from "./archetype-motion-player";
 import styles from "./archetype-motion.module.css";
 

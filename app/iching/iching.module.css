@@ -566,3 +566,72 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Painted horizon, ink dial and brass hexagram. */
+.page {
+  --yi-display: Georgia, "Songti SC", "Noto Serif CJK SC", "PMingLiU", serif;
+  --yi-ink: #1c223b;
+  --yi-muted: #57596c;
+  --yi-gold: #845f33;
+  --yi-line: #e0d5c3;
+  --yi-night: linear-gradient(115deg, #1c223b, #473860 65%, #695284);
+  color: var(--yi-ink);
+  background: radial-gradient(ellipse 52% 560px at 95% 180px, #69528411, transparent), #faf7f0;
+}
+.hero { position: relative; isolation: isolate; }
+.hero h1, .learning h2, .scope h2 {
+  color: var(--yi-ink);
+  font-family: var(--yi-display);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.hero .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--yi-gold); }
+.hero .eyebrow::before {
+  content: "";
+  height: 10px;
+  flex: 0 1 46px;
+  background:
+    radial-gradient(circle at calc(100% - 4px) 50%, #a67b46 0 2px, transparent 2.5px),
+    linear-gradient(to right, transparent, #a67b46) left center / calc(100% - 9px) 1px no-repeat;
+}
+.intro, .learning p:not(.eyebrow), .scope > p, .scope details p { color: var(--yi-muted); }
+.heroLinks a, .scope details a { color: #644a74; }
+.learningCards a { border-color: var(--yi-line); color: var(--yi-ink); background: #fffdf8; }
+@media (min-width: 761px) {
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/observatory/silk-valley.webp") center bottom / cover no-repeat;
+    opacity: .36;
+    mask-image: radial-gradient(ellipse 61% 58% at 57% 50%, black 35%, transparent 99%);
+  }
+  .heroArt {
+    background: radial-gradient(circle,
+      #564662 0%, #242741 75px, #1c223b 92px,
+      #cfaa75 93px, #1c223b 94px 98px, #e0be86 99px, transparent 100px 106px,
+      #c9ae7966 107px, transparent 108px);
+  }
+  .heroArt::before {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#f8cf8b99 0deg .65deg, transparent .65deg 6deg);
+    mask-image: radial-gradient(circle, transparent 83px, black 84px);
+  }
+  .heroHexagram { width: 102px; gap: 10px; transform: none; }
+  .heroHexagram > span { height: 6px; }
+  .heroHexagram i { background: linear-gradient(90deg, #e1b678, #fff1cb 46%, #f3c88b); }
+  .orbit { inset: 22% 10%; border-color: #ad825199; }
+  .orbit::before { background: #b7553e; }
+  .artNumber { bottom: 0; color: var(--yi-gold); }
+  .artSymbol { right: 9%; top: 4%; }
+}
+@media (max-width: 760px) {
+  .hero h1, .page[lang^="zh"] .hero h1 { font-size: clamp(20px, 5.6vw, 26px); overflow-wrap: anywhere; }
+  .hero .eyebrow::before { flex-basis: 28px; }
+}

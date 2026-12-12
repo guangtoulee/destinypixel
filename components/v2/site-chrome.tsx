@@ -133,6 +133,7 @@ export function getV2RealmItems(locale: ReportLocale): RealmItem[] {
 }
 
 export function AstrolabeEmblem({ className }: { className?: string }) {
+  const gradient = useId();
   return (
     <svg
       viewBox="0 0 32 32"
@@ -141,22 +142,22 @@ export function AstrolabeEmblem({ className }: { className?: string }) {
       className={`${styles.emblemSvg} ${className ?? ""}`}
     >
       <defs>
-        <linearGradient id="v2-emblem-gold" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+        <linearGradient id={gradient} x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#D6A965" />
           <stop offset="52%" stopColor="#8A6BA8" />
           <stop offset="100%" stopColor="#6D9B8E" />
         </linearGradient>
       </defs>
       <g className={styles.emblemRing}>
-        <circle cx="16" cy="16" r="13.5" stroke="url(#v2-emblem-gold)" strokeWidth="1.15" strokeDasharray="2.2 2.2" />
+        <circle cx="16" cy="16" r="13.5" stroke={`url(#${gradient})`} strokeWidth="1.15" strokeDasharray="2.2 2.2" />
         <circle cx="16" cy="2.5" r="1.3" fill="#C69753" />
         <circle cx="16" cy="29.5" r="1.1" fill="#8A6BA8" />
       </g>
       <circle cx="16" cy="16" r="10.2" stroke="rgba(92, 73, 110, 0.34)" strokeWidth="0.9" />
-      <ellipse cx="16" cy="16" rx="10.2" ry="4.6" transform="rotate(-28 16 16)" stroke="url(#v2-emblem-gold)" strokeWidth="0.95" />
+      <ellipse cx="16" cy="16" rx="10.2" ry="4.6" transform="rotate(-28 16 16)" stroke={`url(#${gradient})`} strokeWidth="0.95" />
       <path
         d="M16 7.2L17.9 14.1L24.8 16L17.9 17.9L16 24.8L14.1 17.9L7.2 16L14.1 14.1L16 7.2Z"
-        fill="url(#v2-emblem-gold)"
+        fill={`url(#${gradient})`}
         fillOpacity="0.9"
       />
       <circle cx="16" cy="16" r="2.1" fill="#FAF6EE" />
@@ -172,29 +173,75 @@ export function AmbientAstrolabe({
   const layerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const layer = layerRef.current;
+    if (!layer) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (media.matches) return;
-    let raf = 0;
-    const onPointerMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const x = ((event.clientX / window.innerWidth) * 100).toFixed(1);
-        const y = ((event.clientY / window.innerHeight) * 100).toFixed(1);
-        layerRef.current?.style.setProperty("--aura-x", `${x}%`);
-        layerRef.current?.style.setProperty("--aura-y", `${y}%`);
+    const lights = Array.from(layer.querySelectorAll<HTMLElement>("[data-aura]"));
+    const positions = lights.map(() => ({ x: 0, y: 0 }));
+    const speeds = [92, 235, 410];
+    let targetX = 0, targetY = 0, frame = 0, last = 0;
+
+    function tick(time: number) {
+      frame = 0;
+      if (document.hidden || media.matches) return;
+      const dt = Math.min(48, time - last || 16);
+      last = time;
+      let moving = false;
+      lights.forEach((light, index) => {
+        const position = positions[index];
+        const ease = 1 - Math.exp(-dt / speeds[index]);
+        position.x += (targetX - position.x) * ease;
+        position.y += (targetY - position.y) * ease;
+        const dx = position.x * [1, -.6, .24][index];
+        const dy = position.y * [1, .48, -.31][index];
+        light.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+        moving ||= Math.abs(targetX - position.x) + Math.abs(targetY - position.y) > 0.35;
       });
-    };
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
+      if (moving) frame = requestAnimationFrame(tick);
+    }
+
+    function move(x: number, y: number) {
+      targetX = x;
+      targetY = y;
+      if (!frame && !media.matches && !document.hidden) frame = requestAnimationFrame(tick);
+    }
+    function follow(event: PointerEvent) {
+      if (!event.isPrimary || media.matches) return;
+      const strength = event.pointerType === "touch" ? .62 : 1;
+      move((event.clientX - innerWidth * .5) * strength, (event.clientY - innerHeight * .5) * strength);
+    }
+    function rest() { move(0, 0); }
+    function release(event: PointerEvent) { if (event.pointerType !== "mouse") rest(); }
+    function reset() {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      targetX = targetY = 0;
+      lights.forEach((light, i) => {
+        light.style.removeProperty("transform");
+        positions[i] = { x: 0, y: 0 };
+      });
+    }
+    const listeners = new AbortController();
+    const options = { passive: true, signal: listeners.signal };
+    window.addEventListener("pointermove", follow, options);
+    window.addEventListener("pointerdown", follow, options);
+    window.addEventListener("pointerup", release, options);
+    window.addEventListener("pointercancel", rest, options);
+    window.addEventListener("blur", rest, options);
+    document.documentElement.addEventListener("pointerleave", rest, options);
+    document.addEventListener("visibilitychange", reset, options);
+    media.addEventListener("change", reset, options);
     return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("pointermove", onPointerMove);
+      listeners.abort();
+      cancelAnimationFrame(frame);
     };
   }, []);
 
   return (
     <div ref={layerRef} className={styles.ambientLayer} data-tone={tone} aria-hidden="true">
-      <div className={styles.auraGlow} />
+      <div className={styles.auraGlow} data-aura="sun" />
+      <div className={styles.auraGlow} data-aura="violet" />
+      <div className={styles.auraGlow} data-aura="jade" />
       <div className={styles.vellumGrain} />
       <svg className={styles.astrolabeBackdrop} viewBox="0 0 600 600" fill="none">
         <g className={styles.slowSpin}>

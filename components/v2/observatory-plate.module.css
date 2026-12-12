@@ -1,0 +1,42 @@
+.plate {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  height: clamp(154px, 13vw, 192px);
+  flex: none;
+  background: #1e2237;
+  color: #ffe9bf;
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/observatory/portraits.webp") center / cover no-repeat;
+}
+.plate[data-scene="astrology"] .sky { background-image: url("/observatory/astrology.webp"); }
+.plate[data-scene="tuteng"] .sky { background-image: url("/observatory/tuteng.webp"); }
+.plate[data-scene="compatibility"] .sky { background-image: url("/observatory/compatibility.webp"); }
+.plate[data-scene="year2027"] .sky { background-image: url("/observatory/year.webp"); }
+.plate[data-scene="iching"] .sky { background-image: url("/observatory/iching.webp"); }
+.plate[data-scene="birth-map"] .sky { background-image: url("/orbit-koi.webp"); }
+.plate[data-scene="journal"] .sky { background-image: url("/journal/moon-almanac.svg"); }
+.plate[data-scene="tarot"] .sky { background: linear-gradient(#37205100,#130e36a8), url("/tarot/scene/twilight-terrace-mobile.webp") center 39% / cover; }
+.plate[data-scene="sticks"] .sky { background: url("/observatory/silk-valley.webp") center bottom / cover; }
+.vessel { height: 96%; width: auto; position: absolute; mix-blend-mode: multiply; mask-image: radial-gradient(ellipse 65% 68%, black 48%, transparent 81%); }
+.fan { display: flex; justify-content: center; align-items: center; height: 77%; position: absolute; inset: 13% 0 auto; }
+.fan img { height: 100%; width: auto; border-radius: 6px; box-shadow: 0 7px 19px #0b081577; transform-origin: 50% 88%; }
+.fan img:first-child { rotate: -16deg; translate: 28% 5%; }
+.fan img:last-child { rotate: 16deg; translate: -28% 5%; }
+.fan img:nth-child(2) { z-index: 1; translate: 0 -6%; }
+.year { text-align: center; letter-spacing: .12em; font: 15px/1.15 var(--font-display); }
+.year strong { font: 34px/1.1 var(--font-display); display: block; letter-spacing: .035em; }
+.icon { width: 76px; height: 76px; filter: drop-shadow(0 0 10px #ffc77e); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sky, .fan img, .vessel { transition: transform .75s cubic-bezier(.18,.67,.33,1); }
+  a:hover .sky, a:focus-visible .sky { transform: scale(1.065); }
+  a:hover .fan img:first-child { transform: rotate(-7deg) translateX(-10%); }
+  a:hover .fan img:last-child { transform: rotate(7deg) translateX(10%); }
+  a:hover .vessel, a:hover .fan img:nth-child(2) { transform: translateY(-4px); }
+}

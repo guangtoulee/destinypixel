@@ -1,0 +1,137 @@
+/* Jewel tray. Keep bead angles, per-stone colours and export geometry intact. */
+main.atelier-site {
+  --studio-display: Georgia, "Songti SC", "Noto Serif CJK SC", "PMingLiU", serif;
+  --studio-ink: #1c223b;
+  --studio-muted: #57596c;
+  --studio-gold: #845f33;
+  --studio-line: #e0d5c3;
+  --studio-night: linear-gradient(115deg, #1c223b, #473860 65%, #695284);
+  color: var(--studio-ink);
+  background:
+    radial-gradient(ellipse 56% 540px at 97% 140px, #ded9f289, transparent),
+    radial-gradient(ellipse 60% 660px at 6% 300px, #ffdd9c42, transparent), #faf7f0;
+}
+main.atelier-site::before { content: none; }
+.atelier-site .atelier-workbench { width: min(1300px, calc(100% - 56px)); gap: clamp(18px, 2vw, 26px); padding-block: 28px 64px; }
+.atelier-site :is(.atelier-preview-card, .atelier-controls--compact, .atelier-library--tray) {
+  min-width: 0;
+  border: 1px solid var(--studio-line);
+  border-radius: 24px;
+  background: #fffdf8;
+  box-shadow: 0 16px 40px #3024400a, 0 3px 9px #88673808;
+  backdrop-filter: none;
+}
+.atelier-site .atelier-preview-card { background: linear-gradient(155deg, #fff8e9, #fffdf8 28%, #fffdf8 84%, #f6f0f8); }
+.atelier-site .atelier-preview-card__copy h1 {
+  font: 500 clamp(31px, 3vw, 45px)/1.24 var(--studio-display);
+  color: var(--studio-ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  letter-spacing: -.02em;
+}
+.atelier-site:lang(zh) .atelier-preview-card__copy h1 { line-height: 1.38; letter-spacing: .015em; }
+.atelier-site :is(.atelier-preview-card__copy p, .atelier-controls > div > span, .atelier-library__heading p,
+  .atelier-analysis-card > span, .atelier-board-meta small, .atelier-stone-card--dense small) { color: var(--studio-gold); }
+.atelier-site .atelier-preview-card__copy p::after {
+  content: "";
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(to right, #a67b46, transparent);
+}
+.atelier-site .atelier-preview-card__copy > span { font-size: 14px; line-height: 1.75; color: var(--studio-muted); }
+.atelier-site .atelier-start,
+.atelier-site .atelier-actions button[data-primary],
+.atelier-site :is(.atelier-segments, .atelier-element-filter, .atelier-options) button[data-active="true"] {
+  background: var(--studio-night);
+  border: 1px solid #4d4162;
+  color: #fffdf8;
+  box-shadow: inset 0 1px #fff0ce40, 0 5px 14px #3024401f;
+}
+.atelier-site .atelier-start, .atelier-site .atelier-actions button {
+  border-radius: 999px;
+  text-align: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 44px;
+}
+.atelier-site .atelier-start { padding: 10px 20px; text-decoration: none; }
+.atelier-site .atelier-aura--board {
+  background: radial-gradient(circle, #fffaf1 0 40%, #efe5cf 66%, #f9f4e9 71%);
+  border-color: #d8bd92;
+  box-shadow: 0 10px 30px #72594b12, inset 0 0 0 6px #fffcf6, inset 0 0 0 7px #d9c8ad, inset 0 0 28px #b4986244;
+}
+.atelier-site .atelier-aura__ring--board em {
+  background: linear-gradient(135deg, #fffdf6, #efe2c6);
+  color: #795229;
+  border-color: #c8ab77;
+  box-shadow: 0 5px 16px #7e623b22, inset 0 1px white;
+}
+.atelier-site :is(.atelier-analysis-card, .atelier-board-meta span) {
+  background: #faf7f0;
+  border-color: var(--studio-line);
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+}
+.atelier-site :is(.atelier-analysis-card > p, .atelier-sequence p, .atelier-fit-note, .atelier-stone-card--dense p) { color: var(--studio-muted); }
+.atelier-site .atelier-board-meta strong { color: var(--studio-ink); }
+.atelier-site .atelier-config-panel, .atelier-site .atelier-controls--compact > div { min-width: 0; }
+.atelier-site .atelier-controls--compact {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: clamp(18px, 2vw, 26px);
+}
+.atelier-site :is(.atelier-options, .atelier-segments, .atelier-element-filter) { gap: 8px; }
+.atelier-site :is(.atelier-segments, .atelier-options, .atelier-element-filter) button {
+  min-height: 42px;
+  padding-inline: 14px;
+  font-weight: 600;
+}
+.atelier-site .atelier-options--fit {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  overflow: visible;
+}
+.atelier-site .atelier-options--fit button {
+  min-width: 0;
+  min-height: 68px;
+  padding: 7px 3px;
+  border-radius: 15px;
+}
+.atelier-site .atelier-options--fit button[data-active="true"] small { color: #ffdfa9; }
+.atelier-site .atelier-library--tray { padding: clamp(16px, 2vw, 26px); scroll-margin-top: 16px; }
+.atelier-site .atelier-library__heading { flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--studio-line); padding-bottom: 15px; }
+.atelier-site .atelier-library__heading h2 { font: 500 24px/1.35 var(--studio-display); color: var(--studio-ink); }
+.atelier-site .atelier-stone-grid--dense { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 12px; }
+.atelier-site .atelier-stone-card--dense {
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: start;
+  gap: 5px 12px;
+  min-width: 0;
+  min-height: 0;
+  padding: 14px;
+  border-color: var(--studio-line);
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 4px 14px #30244008;
+}
+.atelier-site .atelier-stone-card--dense > span { width: 56px; height: 56px; grid-row: 1 / span 4; }
+.atelier-site .atelier-stone-card--dense :is(small, strong, p, em) { grid-column: 2; grid-row: auto; min-width: 0; overflow-wrap: anywhere; }
+.atelier-site .atelier-stone-card--dense strong { font: 500 19px/1.25 var(--studio-display); color: var(--studio-ink); }
+.atelier-site .atelier-stone-card--dense em { justify-self: start; background: #f0e9f4; color: #573d72; }
+.atelier-site .atelier-stone-card--dense em span { white-space: normal; }
+.atelier-site .atelier-workbench :is(button, a):focus-visible { outline: 2px solid #695284; outline-offset: 3px; }
+@media (hover: hover) {
+  .atelier-site .atelier-stone-card--dense[data-disabled="false"]:hover { border-color: #ae8858; background: #faf4e7; }
+  .atelier-site .atelier-start:hover, .atelier-site .atelier-actions button[data-primary]:hover:not(:disabled) { background: #493760; }
+}
+@media (max-width: 760px) {
+  .atelier-site .atelier-workbench { width: calc(100% - 28px); padding-block: 14px 46px; }
+  .atelier-site .atelier-preview-card { padding: 16px; gap: 14px; }
+  .atelier-site .atelier-preview-card__copy h1 { font-size: clamp(27px, 7vw, 32px); }
+  .atelier-site .atelier-start { width: 100%; }
+  .atelier-site .atelier-options--fit { gap: 5px; }
+  .atelier-site .atelier-options--fit button { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-site .atelier-workbench :is(button, a) { transition: none; }
+}

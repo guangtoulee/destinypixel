@@ -3,19 +3,22 @@ export const birthDateHandoffKey = "destinypixel-birthday-handoff";
 export const birthDateHandoffEvent = "destinypixel-birthday-offered";
 export const birthDateDraftKey = "destinypixel-report-birthday-draft";
 const maxAge = 15 * 60 * 1000;
+const chartDateKey = "destinypixel-orbit-handoff";
 type StorageAccess = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 function validDate(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T12:00:00Z`);
   return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value && value >= "1800-01-01" && value <= "2100-12-31";
 }
-export function offerBirthDate(storage: StorageAccess, birthDate: string, now = Date.now()) {
-  try { if (validDate(birthDate)) storage.setItem(birthDateHandoffKey, JSON.stringify({ birthDate, expiresAt: now + maxAge })); } catch { /* Storage can be disabled; ordinary navigation still works. */ }
+export function offerBirthDate(storage: StorageAccess, birthDate: string, now = Date.now(), target: "report" | "orbit" = "report") {
+  const key=target==="orbit"?chartDateKey:birthDateHandoffKey;
+  try { if (validDate(birthDate)) storage.setItem(key, JSON.stringify({ birthDate, expiresAt: now + maxAge })); } catch { /* Storage can be disabled; ordinary navigation still works. */ }
 }
-export function takeBirthDate(storage: StorageAccess, now = Date.now()): string | null {
+export function takeBirthDate(storage: StorageAccess, now = Date.now(), target: "report" | "orbit" = "report"): string | null {
+  const key=target==="orbit"?chartDateKey:birthDateHandoffKey;
   try {
-    const value = storage.getItem(birthDateHandoffKey);
-    storage.removeItem(birthDateHandoffKey);
+    const value = storage.getItem(key);
+    storage.removeItem(key);
     if (!value) return null;
     const parsed = JSON.parse(value);
     return validDate(parsed.birthDate) && Number.isFinite(parsed.expiresAt) && parsed.expiresAt > now && parsed.expiresAt <= now + maxAge ? parsed.birthDate : null;

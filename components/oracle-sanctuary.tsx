@@ -1,3 +1,4 @@
+import { useId } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -20,87 +21,50 @@ export const oracleSymbols: Record<StickType, LucideIcon> = {
   huangdaxian: Sun,
 };
 
-function IncenseSmokeSvg() {
+function Incense() {
+  const id = useId();
+  const bronze = `url(#${id}-bronze)`;
+  const smoke = `url(#${id}-smoke)`;
   return (
-    <svg
-      className={styles.incenseSmoke}
-      viewBox="0 0 140 200"
-      fill="none"
-      aria-hidden="true"
-      focusable="false"
-    >
+    <svg className={styles.incense} viewBox="0 0 90 270" fill="none" aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id="sticks-incense-a" x1="50%" y1="100%" x2="50%" y2="0%">
-          <stop offset="0%" stopColor="#8CA395" stopOpacity="0" />
-          <stop offset="35%" stopColor="#8CA395" stopOpacity="0.42" />
-          <stop offset="80%" stopColor="#B99C6B" stopOpacity="0.22" />
-          <stop offset="100%" stopColor="#B99C6B" stopOpacity="0" />
+        <linearGradient id={`${id}-bronze`}>
+          <stop stopColor="#775438" /><stop offset=".23" stopColor="#d2a869" />
+          <stop offset=".34" stopColor="#fff0b7" /><stop offset=".54" stopColor="#bf9458" />
+          <stop offset=".8" stopColor="#785739" /><stop offset="1" stopColor="#b78b52" />
+        </linearGradient>
+        <linearGradient id={`${id}-smoke`} x1="0" y1="1" x2="0" y2="0">
+          <stop stopColor="#ab754a" stopOpacity=".7" />
+          <stop offset=".36" stopColor="#91a492" stopOpacity=".49" />
+          <stop offset="1" stopColor="#90a38a" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <path
-        className={styles.smokeWispA}
-        d="M68 188 C 52 156, 86 128, 64 94 C 46 66, 82 38, 66 10"
-        stroke="url(#sticks-incense-a)"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        className={styles.smokeWispB}
-        d="M82 192 C 98 162, 66 132, 86 98 C 102 70, 72 42, 84 14"
-        stroke="url(#sticks-incense-a)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
+      <ellipse cx="46" cy="251" rx="41" ry="5" fill="#855426" opacity=".13" />
+      <path d="M45 140v78" stroke="#875634" strokeWidth="2" />
+      <path className={styles.smokeWispA} d="M45 140C43 115 70 112 46 80S15 40 56 4" stroke={smoke} strokeWidth="3" />
+      <path className={styles.smokeWispB} d="M45 140C44 112 19 105 44 79S65 34 46 7" stroke={smoke} strokeWidth="1.5" />
+      <circle className={styles.ember} cx="45" cy="140" r="10" fill="#ffaf38" opacity=".27" />
+      <circle cx="45" cy="140" r="2" fill="#f4783f" />
+      <path d="M24 224Q6 216 13 208T21 217M66 224Q84 216 77 208T69 217" stroke={bronze} strokeWidth="4" />
+      <path d="M30 237L25 250Q32 253 38 238M60 237L65 250Q58 253 52 238" fill={bronze} />
+      <path d="M22 216C-10 250 100 250 68 216Z" fill={bronze} />
+      <ellipse cx="45" cy="215" rx="26" ry="5" fill="#735435" stroke={bronze} strokeWidth="4" />
+      <path d="M17 225Q42 233 73 225M19 232Q45 240 71 232" stroke="#ffe8ad" opacity=".75" />
     </svg>
   );
 }
 
-function JiaobeiMoonblocks({ revealed, drawing }: { revealed: boolean; drawing: boolean }) {
-  return (
-    <div
-      className={styles.jiaobei}
-      data-revealed={revealed}
-      data-drawing={drawing}
-      aria-hidden="true"
-    >
-      <svg viewBox="0 0 76 44" fill="none" focusable="false">
-        {/* Yang flat-up crescent block */}
-        <path
-          d="M 8 28 C 12 10, 32 8, 37 22 C 29 20, 18 22, 8 28 Z"
-          fill="#9E4238"
-          stroke="#C89B62"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M 11 26 C 16 15, 29 14, 34 21"
-          stroke="#F4DEC0"
-          strokeWidth="0.9"
-          strokeOpacity="0.65"
-          strokeLinecap="round"
-        />
-        {/* Yin rounded-up crescent block (Shengbei confirmation pair) */}
-        <path
-          d="M 39 24 C 46 11, 65 13, 69 31 C 58 26, 47 25, 39 24 Z"
-          fill="#84332A"
-          stroke="#C89B62"
-          strokeWidth="1.1"
-        />
-        <path
-          d="M 43 23 C 50 16, 61 18, 65 28"
-          stroke="#E5B98A"
-          strokeWidth="0.8"
-          strokeOpacity="0.45"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
-}
+const vesselArt = {
+  src: "/shrine/oracle-vessel-20260917.webp",
+  width: 960,
+  height: 1280,
+  sizes: "(max-width: 640px) 215px, 320px",
+};
 
 export function OracleStage({
   name,
   caption,
-  drawing = false,
+  drawId = 0,
   number,
   level,
   count = 100,
@@ -109,7 +73,7 @@ export function OracleStage({
 }: {
   name: string;
   caption: string;
-  drawing?: boolean;
+  drawId?: number;
   number?: number;
   level?: string;
   count?: number;
@@ -120,14 +84,14 @@ export function OracleStage({
     <div
       id={compact ? undefined : "oracle-vessel"}
       className={styles.stage}
-      data-drawing={drawing}
+      data-drawn={Boolean(drawId && number)}
       data-compact={compact}
       data-revealed={Boolean(number)}
     >
       <div className={styles.stageHalo} aria-hidden="true" />
       <div className={styles.stageJadeRing} aria-hidden="true" />
       <div className={styles.stageArch} aria-hidden="true" />
-      <IncenseSmokeSvg />
+
 
       <div className={styles.stageTop}>
         <span>{name}</span>
@@ -136,23 +100,20 @@ export function OracleStage({
         </span>
       </div>
 
-      <div className={styles.stageArtwork}>
-        <Image
-          src="/shrine/oracle-vessel-20260917.webp"
-          alt=""
-          width={960}
-          height={1280}
-          sizes="(max-width: 640px) 180px, 310px"
-          className={styles.vessel}
-        />
-        <JiaobeiMoonblocks revealed={Boolean(number)} drawing={drawing} />
+      <div className={styles.stageArtwork} key={drawId}>
+        <div className={styles.vessel}>
+          {/* Split the existing artwork at the foot of the cup so the tray stays on the altar. */}
+          {drawId > 0 && <Image {...vesselArt} alt="" className={styles.tray} />}
+          <Image {...vesselArt} alt="" className={styles.cup} />
+        </div>
+        <Incense />
         {number && (
-          <div className={styles.revealSlip} aria-hidden="true">
+          <a className={styles.revealSlip} href="#oracle-reading" aria-label={`${readLabel} · ${name} ${number} · ${level}`}>
             <small>{name}</small>
             <strong>{String(number).padStart(2, "0")}</strong>
             <em>{level}</em>
-            <span>✦</span>
-          </div>
+            <span aria-hidden="true">✦</span>
+          </a>
         )}
       </div>
 

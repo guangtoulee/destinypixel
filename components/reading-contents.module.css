@@ -1,0 +1,59 @@
+.reader {
+  position: sticky;
+  top: 24px;
+  z-index: 3;
+  align-self: start;
+  color: #41354c;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.reader > p { color: #725f78; font-size: 11px; letter-spacing: .08em; margin: 0 0 14px; }
+.reader button { display: none; }
+.reader nav { display: grid; gap: 2px; max-height: calc(100svh - 90px); overflow: auto; }
+.reader a {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  color: #665971;
+  padding: 10px 12px;
+  text-decoration: none;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+.reader span { color: #936e43; font-variant-numeric: tabular-nums; font-size: 11px; flex: none; }
+.reader a[aria-current], .reader a:hover { background: #eee7f2; color: #4f3067; }
+.reader a[aria-current] { box-shadow: inset 2px 0 #9672a8; }
+.reader a.action { align-items: center; margin-top: 10px; background: #3d2f4c; color: #fff7ec; justify-content: space-between; }
+.reader a.action:hover { background: #56426d; }
+.reader svg { flex: none; }
+.reader a:focus-visible, .reader button:focus-visible { outline: 2px solid #b39154; outline-offset: -3px; }
+@media (max-width: 650px) {
+  .reader { position: static; margin-bottom: 20px; }
+  .reader a { min-height: 44px; }
+}
+@media (max-width: 650px) and (scripting: enabled) {
+  .reader { position: sticky; top: 8px; }
+  .reader > p { display: none; }
+  .reader button, .reader nav {
+    background: #fffdfb;
+    border: 1px solid #e3d8e5;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px #36274712;
+    padding: 10px 14px;
+  }
+  .reader button {
+    width: 100%;
+    min-height: 48px;
+    font: inherit;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .reader strong { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 550; }
+  .reader button[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .reader nav { position: absolute; inset: calc(100% + 6px) 0 auto; max-height: min(60svh, 420px); padding: 8px; overscroll-behavior: contain; }
+  .reader button[aria-expanded="false"] + nav { display: none; }
+}

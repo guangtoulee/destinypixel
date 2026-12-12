@@ -1,6 +1,43 @@
 .portrait {
   object-fit: cover;
 }
+.media { touch-action: pan-y pinch-zoom; }
+.films {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  width: min(363px, 100%);
+  border-radius: 14px;
+  background: linear-gradient(112deg, #192b42, #323147 62%, #523938);
+  color: #fff2d7;
+  border: 1px solid #936a32;
+  box-shadow: 0 5px 14px #231d3d17, inset 0 0 0 2px #fcde9d19;
+  font-size: 14px;
+  letter-spacing: .04em;
+}
+.films span { font: 13px var(--font-display); letter-spacing: .08em; color: #ffda9d; }
+.films:hover, .films:focus-visible { background: #423452; color: white; }
+.carry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-basis: 100%;
+  border-radius: 16px;
+  background: linear-gradient(120deg, #0a2435, #1d263c 47%, #49342b);
+  color: #ffdfa9;
+  font-size: 13px;
+  min-height: 44px;
+  padding: 10px;
+  gap: 9px;
+}
+.carry:hover {
+  color: white;
+}
+.carry svg {
+  flex: none;
+}
 
 /* The wide Rooster film stays uncropped in the same frame as the four portraits. */
 .showcase .media[data-landscape="true"] {

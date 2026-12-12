@@ -1839,3 +1839,153 @@ body:has(.cel-page) {min-width:0;}
   .cel-astrology-page .cel-hero {gap:20px;padding-block:18px}
   .cel-orbit-free {font-size:10px}
 }
+
+/* Observatory · the paper, lettering and finishes stay outside the chart SVG. */
+.cel-page.cel-astrology-page {
+  --cel-ink: #1c223b;
+  --cel-muted: #59596c;
+  --cel-violet: #695284;
+  --cel-line: #dfd4c2;
+  --cel-paper: #fffdf8;
+  --atlas-serif: Georgia, "Songti SC", "Noto Serif CJK SC", "PMingLiU", serif;
+  --atlas-gold: #a67b46;
+  background:
+    radial-gradient(ellipse 55% 540px at 92% 250px, #ded9f27a, transparent),
+    radial-gradient(ellipse 44% 530px at 2% 30px, #ffe0ad42, transparent), #faf7f0;
+}
+
+.cel-astrology-page .cel-hero-copy { align-self: center; }
+.cel-astrology-page .cel-hero h1 {
+  font-family: var(--atlas-serif);
+  font-size: clamp(32px, 3.7vw, 55px);
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  margin: 12px 0 16px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.cel-astrology-page:lang(zh) .cel-hero h1 { letter-spacing: .025em; line-height: 1.32; }
+.cel-astrology-page .cel-hero-intro { text-wrap: pretty; }
+.cel-astrology-page .cel-kicker,
+.cel-astrology-page .cel-stage-label,
+.cel-astrology-page .cel-big-three small,
+.cel-astrology-page .cel-story-note { color: #815e36; }
+.cel-astrology-page .cel-hero .cel-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+.cel-astrology-page .cel-hero .cel-kicker::before,
+.cel-astrology-page .cel-stage-label::after,
+.cel-astrology-page .cel-stage-label::before {
+  content: "";
+  flex: 0 1 52px;
+  height: 10px;
+  background:
+    radial-gradient(circle at calc(100% - 4px) 50%, var(--atlas-gold) 0 2px, transparent 2.5px),
+    linear-gradient(to right, transparent, var(--atlas-gold)) left center / calc(100% - 9px) 1px no-repeat;
+}
+.cel-astrology-page .cel-stage-label::after { transform: scaleX(-1); }
+.cel-astrology-page .cel-status-dot { display: none; }
+.cel-astrology-page .cel-stage-label { font-size: 11px; letter-spacing: .15em; }
+.cel-astrology-page .cel-orbit-free { color: #735638; }
+.cel-astrology-page .cel-topic-tool { border-top: 1px solid var(--cel-line); padding-top: 24px; }
+.cel-astrology-page .cel-button {
+  color: #fffdf8;
+  background: linear-gradient(115deg, #1c223b, #473860 65%, #695284);
+  border: 1px solid #50405e;
+  box-shadow: inset 0 1px #ffeabd33, 0 8px 18px #20173218;
+  min-height: 48px;
+  max-width: 100%;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cel-astrology-page .cel-button:hover:not(:disabled) { background: linear-gradient(115deg, #302b4b, #695284); }
+.cel-astrology-page .cel-button :is(svg, span) { color: #f8d79e; }
+.cel-astrology-page .cel-form {
+  background: linear-gradient(155deg, #fffaf0, var(--cel-paper) 30%);
+  border-color: var(--cel-line);
+  box-shadow: 0 17px 42px #3225480a, 0 3px 8px #88673808;
+  min-width: 0;
+}
+.cel-astrology-page .cel-form-icon {
+  border-radius: 50%;
+  background: #24263f;
+  color: #f6d9a5;
+  outline: 1px solid #b5935d91;
+  outline-offset: 3px;
+}
+.cel-astrology-page :is(.cel-form, .cel-elements, .cel-detail-story, .cel-reading-head) h2,
+.cel-astrology-page .cel-wheel-inspector h3 {
+  font-family: var(--atlas-serif);
+  color: var(--cel-ink);
+  font-weight: 500;
+  letter-spacing: -.01em;
+  text-wrap: pretty;
+}
+.cel-astrology-page .cel-form h2 { border-bottom: 1px solid var(--cel-line); padding-bottom: 14px; font-size: 23px; }
+.cel-astrology-page .cel-form :is(input, select) { border-color: #d8cfbf; background: #fffefc; color: var(--cel-ink); }
+.cel-astrology-page .cel-form :is(input, select):focus-visible { outline: 2px solid var(--cel-violet); outline-offset: 2px; }
+.cel-astrology-page .cel-form label { justify-content: end; min-width: 0; }
+.cel-astrology-page .cel-chart-stage {
+  border: 1px solid var(--cel-line);
+  padding: 16px 12px 24px;
+  box-shadow: 0 20px 50px #4432620e;
+  background: radial-gradient(ellipse closest-side at 50% 38%, #eee5f5, #efe9f780 75%, transparent), #fffdf8c7;
+}
+.cel-astrology-page .cel-wheel { filter: drop-shadow(0 15px 24px #45295720); }
+.cel-astrology-page :is(.cel-wheel-inspector, .cel-chart-detail) {
+  border-color: var(--cel-line);
+  background: var(--cel-paper);
+  box-shadow: 0 8px 28px #30264007;
+}
+.cel-astrology-page .cel-wheel-inspector { border-inline-start: 3px solid var(--atlas-gold); }
+.cel-astrology-page .cel-wheel-inspector h3 { font-size: 20px; }
+.cel-astrology-page :is(.cel-wheel-inspector p:not(.cel-kicker), .cel-wheel-inspector small,
+  .cel-detail-story > p:not(.cel-kicker), .cel-reading-grid p, .cel-wheel-legend) { color: var(--cel-muted); }
+.cel-astrology-page .cel-wheel-relations button { color: #544165; background: #f6f1f9; }
+.cel-astrology-page .cel-big-three strong { font-family: var(--atlas-serif); overflow-wrap: anywhere; }
+.cel-astrology-page .cel-big-three span { font-size: 11px; }
+.cel-astrology-page .cel-tabs { background: #f0eae1; border-radius: 22px; }
+.cel-astrology-page .cel-tabs button { border-radius: 20px; color: #514d59; }
+.cel-astrology-page .cel-tabs button[aria-selected="true"] { background: var(--cel-ink); color: #ffe6bf; }
+.cel-astrology-page .cel-detail-list button { color: #565365; border-bottom-color: #ebe4da; }
+.cel-astrology-page .cel-detail-list button.is-active {
+  background: #f4ecdd;
+  box-shadow: inset 2px 0 var(--atlas-gold);
+}
+.cel-astrology-page .cel-detail-list button strong { color: var(--cel-ink); }
+.cel-astrology-page .cel-story-symbol { color: var(--atlas-gold); }
+.cel-astrology-page .cel-detail-story { background: linear-gradient(145deg, #f7f1e8, #fcf9f5 58%, #f4f0f8); }
+.cel-astrology-page .cel-elements { background: #efeae2; }
+.cel-astrology-page .cel-reading { background: linear-gradient(115deg, #fffdfa, #f5eff6); }
+.cel-astrology-page .cel-reading-grid article { border-color: #e3dcd4; }
+
+@media (min-width: 1001px) {
+  .cel-astrology-page .cel-astro-layout { grid-template-columns: clamp(355px, 32vw, 396px) minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  .cel-astrology-page .cel-hero-copy { width: 100%; }
+  .cel-astrology-page .cel-hero h1 { font-size: clamp(29px, 7.7vw, 38px); }
+  .cel-astrology-page .cel-hero .cel-kicker { letter-spacing: .11em; }
+  .cel-astrology-page .cel-topic-tool { padding-top: 16px; }
+  .cel-astrology-page .cel-form h2 { font-size: 21px; }
+  .cel-astrology-page .cel-form :is(input, select) { font-size: 16px; padding-inline: 8px; }
+  .cel-astrology-page .cel-form .cel-field-pair { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .cel-astrology-page .cel-chart-detail .cel-tabs { max-width: calc(100% - 32px); }
+  .cel-astrology-page .cel-tabs button { padding-inline: clamp(8px, 3.2vw, 18px); white-space: normal; }
+  .cel-astrology-page .cel-big-three strong { font-size: clamp(15px, 4.45vw, 22px); }
+  .cel-astrology-page .cel-detail-list button { grid-template-columns: 25px minmax(0, 1fr) minmax(0, 1fr) auto; gap: 6px; overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .cel-astrology-page .cel-form .cel-field-pair { grid-template-columns: minmax(0, 1fr); }
+  .cel-astrology-page .cel-orbit-free { display: block; margin-inline: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cel-astrology-page .cel-button, .cel-astrology-page .cel-planet-disc, .cel-astrology-page .cel-aspect-line { transition: none; }
+  .cel-astrology-page .cel-button:hover:not(:disabled) { transform: none; }
+}

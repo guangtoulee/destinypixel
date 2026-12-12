@@ -171,3 +171,142 @@
 .policyLinks { font-size: 11px; line-height: 1.8; color: #64546c; margin: 18px 0 0; }
 .policyLinks a { text-decoration: underline; text-underline-offset: 3px; }
 .footer { flex-wrap: wrap; }
+
+/* The member's reading room. The admin screens use the unthemed shell above. */
+.memberPage {
+  --display: "Iowan Old Style", Baskerville, Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --rule: #a67b4652;
+  --ink: #1c223b;
+  --violet: #695284;
+  --gilt: #a67b46;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 51% 630px at 92% 0, #e1dced91, transparent),
+    radial-gradient(ellipse 60% 540px at 5% 4%, #f1dbac4f, transparent),
+    #faf7f0;
+}
+.memberPage :is(.brand, h1, h2, h3, .price strong, .collectionLink strong) {
+  font-family: var(--display);
+  letter-spacing: 0;
+}
+.memberPage :is(.header, .footer, .price) { border-color: var(--rule); }
+.memberPage .brand > span {
+  background: radial-gradient(circle at 37% 27%, #ffedc7, var(--gilt) 37%, var(--violet) 57%, var(--ink));
+  border-color: var(--gilt);
+}
+.memberPage .header > nav { font-size: 13px; color: #594e63; flex-wrap: wrap; }
+.memberPage .header > .languages {
+  background: #fffaf3b0;
+  border-radius: 24px;
+  border-color: var(--rule);
+  gap: 3px;
+}
+.memberPage .languages :is(a, button) {
+  min-width: 40px;
+  min-height: 34px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 22px;
+}
+.memberPage .languages :is(a[aria-current="page"], button[aria-pressed="true"]) {
+  background: var(--ink);
+  color: #fff6e3;
+}
+.memberPage .hero { padding-block: clamp(30px, 4.5vw, 54px) clamp(24px, 3.5vw, 44px); }
+.memberPage .hero h1 { font-size: clamp(31px, 3.95vw, 50px); line-height: 1.3; }
+.memberPage .hero > p { color: #514c60; }
+.memberPage .eyebrow, .memberPage .hero > .eyebrow {
+  color: #805b2d;
+  font-size: 11px;
+  letter-spacing: .12em;
+  margin-bottom: 13px;
+}
+.memberPage .collectionLink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+  padding: 22px 26px;
+  background:
+    linear-gradient(90deg, #0b1426 0%, #0b1426ef 38%, #0b142631 92%),
+    #060c16 url("/orbit-koi.webp") right center / auto 108% no-repeat;
+  color: #ffdaa4;
+  border: 1px solid #b09267;
+  border-radius: 20px;
+  box-shadow: 0 10px 28px #24162f10;
+}
+.collectionLink strong { font-size: 22px; font-weight: 500; }
+.collectionLink small { display: block; margin-top: 6px; color: #f5edf9; font-size: 13px; line-height: 1.6; max-width: 32ch; }
+.collectionLink svg:first-child { grid-column: 1 / -1; }
+.collectionLink svg:last-child {
+  align-self: end;
+  width: 36px;
+  height: 36px;
+  padding: 8px;
+  color: #fbe3b3;
+  background: #0b14269c;
+  border: 1px solid #d7ba8785;
+  border-radius: 50%;
+}
+.collectionLink:hover svg:last-child { color: #1c223b; background: #f4d8a0; }
+.memberPage :is(.authCard, .panel, .state, .identity, .reportCard, .orderList) {
+  border-color: var(--rule);
+  border-radius: 18px;
+  background: #fffdfa;
+  box-shadow: 0 8px 32px #47251006;
+}
+.memberPage .iconTile, .memberPage .count {
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  color: #805b2d;
+  background: #fbf5e8;
+}
+.memberPage .cardHeading h2 { font-size: 24px; line-height: 1.4; margin-bottom: 6px; }
+.memberPage :is(.cardHeading p, .accessCard > p, .sectionHeading p) { font-size: 13px; color: #5b566a; }
+.memberPage .authTabs { background: #f2ede5; border-radius: 24px; }
+.memberPage .authTabs button { min-height: 42px; color: #514c60; font-size: 14px; border-radius: 22px; }
+.memberPage .authTabs button[data-active="true"] { color: var(--ink); font-weight: 600; box-shadow: 0 2px 9px #56351614; }
+.memberPage .form label { font-size: 13px; color: #4a4256; }
+.memberPage .form input { border-color: #d9ccba; border-radius: 12px; background: #fff; color: var(--ink); }
+.memberPage :is(.primaryButton, .secondaryButton) {
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 46px;
+  border-radius: 26px;
+}
+.memberPage .primaryButton { background: var(--ink); }
+.memberPage .primaryButton:hover { background: var(--violet); }
+.memberPage .secondaryButton { color: var(--violet); border-color: #b3a4c7; }
+.memberPage .linkButton, .memberPage .textLink { color: var(--violet); font-size: 13px; min-height: 36px; }
+.memberPage .accessCard {
+  background: linear-gradient(150deg, #fcf0da, #fffbf5 45%, #f2edf7);
+  border-color: var(--rule);
+  border-radius: 18px;
+}
+.memberPage .empty, .memberPage .emptyCompact { border-color: var(--rule); background: #fffdfa90; }
+.memberPage .sectionHeading h2 { color: var(--ink); font-size: 24px; }
+.memberPage .reportCard h3 { color: var(--ink); font-size: 19px; }
+.memberPage .reportMeta { color: #625a68; font-size: 12px; }
+@media (min-width: 881px) {
+  .memberPage .container:has(> .collectionLink) {
+    display: grid;
+    grid-template-columns: 1.52fr 1fr;
+    column-gap: 30px;
+    align-items: center;
+  }
+  .memberPage .collectionLink { margin-block: 28px; }
+  .memberPage :is(.state, .accountLayout) { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .memberPage .header { gap: 10px; padding-block: 14px; }
+  .memberPage .header nav:first-of-type a { display: inline-flex; align-items: center; min-height: 36px; }
+  .memberPage .hero h1 { font-size: clamp(28px, 7.4vw, 40px); }
+  .memberPage .collectionLink {
+    gap: 9px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .collectionLink small { max-width: 27ch; }
+  .memberPage .cardHeading h2 { font-size: 22px; }
+}

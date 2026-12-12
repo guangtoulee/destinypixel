@@ -100,10 +100,11 @@
   color: #f2ce96;
   filter: drop-shadow(0 0 8px #f9b35255);
 }
-.dp-brand strong {
+.dp-brand :is(strong, h1) {
+  margin: 0;
   font: 500 24px/1.2 var(--serif);
 }
-.dp-orbit:lang(zh) .dp-brand strong {
+.dp-orbit:lang(zh) .dp-brand :is(strong, h1) {
   letter-spacing: 0.34em;
 }
 .dp-brand small {
@@ -151,6 +152,41 @@
 .dp-actions svg {
   width: 19px;
   height: 19px;
+}
+.dp-actions button.dp-artwork {
+  width: auto;
+  border: 1px solid #e9bd7855;
+  color: #ffdfa1;
+  border-radius: 24px;
+  padding-inline: 16px;
+  font-size: 13px;
+}
+@media (max-width: 899px) {
+  .dp-actions button.dp-artwork {
+    padding: 0;
+    width: 37px;
+    border: 0;
+  }
+  .dp-artwork span {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .dp-bar .dp-actions :is(button, a) {
+    width: 33px;
+  }
+  .dp-orbit .dp-brand {
+    gap: 4px;
+  }
+  .dp-orbit .dp-brand :is(strong, h1) {
+    font-size: 16px;
+  }
+  .dp-orbit .dp-brand svg {
+    width: 25px;
+  }
+  .dp-orbit .dp-bar {
+    gap: 4px;
+  }
 }
 .dp-actions button:hover svg,
 .dp-foot button:hover svg {
@@ -393,7 +429,7 @@
   .dp-brand svg {
     width: 34px;
   }
-  .dp-brand strong {
+  .dp-brand :is(strong, h1) {
     font-size: 19px;
   }
   .dp-brand small {
@@ -512,7 +548,7 @@
   .dp-foot .dp-tour {
     font-size: 12px;
   }
-  .dp-orbit:lang(ru) .dp-brand strong {
+  .dp-orbit:lang(ru) .dp-brand :is(strong, h1) {
     font-size: 16px;
   }
 }
@@ -543,7 +579,7 @@
   .dp-brand svg {
     width: 28px;
   }
-  .dp-brand strong {
+  .dp-brand :is(strong, h1) {
     font-size: 17px;
   }
   .dp-brand small,

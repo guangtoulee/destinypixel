@@ -98,3 +98,35 @@
   .content { padding-bottom: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+
+/* The instruments share the artwork used at each door on the home page. */
+.page { color: #24223a; background: linear-gradient(163deg,#fcf8ee,#faf7f2 42%,#f2edf2); }
+.hero, .content { position: relative; z-index: 1; }
+.hero h1, .groupHeading h2, .card h3, .startNote h2 {
+  font-family: var(--font-display), "Songti SC", serif;
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+.eyebrow, .groupNumber { color:#865c29; }
+.primary { color:#fff3d5; background:linear-gradient(120deg,#202a47,#43344d); border-radius:999px; }
+.mapOrbit { inset:0; border:1px solid #b183509e; outline:1px solid #9b713342; outline-offset:7px; }
+.mapOrbit::before { border-color:#ac7f54; }
+.mapOrbit::after { content:""; position:absolute; inset:7px; border-radius:50%; background:repeating-conic-gradient(#ab7b4a 0deg .5deg,transparent .7deg 5deg); mask:radial-gradient(transparent 66%,black 67%); }
+.mapCore { background:radial-gradient(circle at 28% 17%,#566685,#292542 58%,#161723); color:#f8d89d; border-radius:50%; border-color:#f1cd8e; box-shadow:0 0 0 6px #b78b471f,0 10px 24px #47355436; }
+.mapLabel, .groupNavigation a { color:#463957; background:#fffdf8ec; border-color:#b3905f4a; min-height:44px; }
+.mapLabel:hover, .groupNavigation a:hover { color:#795326; border-color:#a77a45; background:#fff6e6; }
+.content, .group { scroll-margin-top:115px; }
+.groupHeading h2 { font-size:clamp(25px,2.5vw,34px); }
+.groupNumber { background:#fff8e9; border-color:#b38e554a; border-radius:50%; }
+.grid { gap:clamp(16px,2vw,28px); }
+.card { --pad:clamp(18px,2.1vw,29px); padding:var(--pad); overflow:hidden; border-radius:22px; background:#fffefaed; border-color:#ae8d5c4d; box-shadow:0 7px 22px #4b392b09; }
+.cardTop { display:block; margin:calc(-1 * var(--pad)) calc(-1 * var(--pad)) 22px; }
+.cardTop > div { height:clamp(165px,18vw,243px); }
+.card h3 { font-size:clamp(22px,1.9vw,26px); font-weight:500; }
+.description,.groupHeading p { font-size:14px; color:#5c5767; }
+.toolDetails { font-size:13px; border-color:#b3966840; }
+.toolDetails > div { grid-template-columns: 64px 1fr; }
+.cardAction { color:#7e5326; font-size:14px; }
+.card:hover, .card:focus-visible { border-color:#c4985f; box-shadow:0 11px 33px #4b392b17; }
+.startNote { background:linear-gradient(117deg,#fbefd8ad,#fffaf4,#eaebf7); border-color:#b492643f; }
+@media(max-width:760px) { .content, .group {scroll-margin-top:22px;} }

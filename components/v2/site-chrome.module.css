@@ -4,19 +4,31 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  --aura-x: 68%;
-  --aura-y: 22%;
+  contain: strict;
 }
 
+/* Three separate lights move at different speeds without repainting the entire gradient. */
 .auraGlow {
   position: absolute;
-  inset: -12%;
-  background:
-    radial-gradient(560px circle at var(--aura-x) var(--aura-y), rgba(227, 190, 139, 0.24), transparent 62%),
-    radial-gradient(640px circle at calc(100% - var(--aura-x)) calc(var(--aura-y) + 18%), rgba(154, 134, 184, 0.17), transparent 66%),
-    radial-gradient(520px circle at 22% 82%, rgba(154, 185, 175, 0.18), transparent 64%);
-  transition: opacity 0.4s ease;
+  width: clamp(440px, 55vw, 970px);
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, #ffdd913f, #ffc78429 42%, transparent);
+  border-radius: 50%;
 }
+.auraGlow[data-aura="violet"] {
+  left: 62%;
+  top: 31%;
+  background: radial-gradient(closest-side, #b09cd652, #ab9cd029 48%, transparent);
+}
+.auraGlow[data-aura="jade"] {
+  left: 19%;
+  top: 72%;
+  background: radial-gradient(closest-side, #78bbb34f, #6cb9b31c 57%, transparent);
+}
+.ambientLayer[data-tone="night"] .auraGlow { opacity: .52; }
 
 .vellumGrain {
   position: absolute;
@@ -597,5 +609,56 @@
   .localeLink {
     transition: none !important;
     transform: none !important;
+  }
+}
+
+/* The astrolabe stays on the paper. Only the controls carry contrast. */
+:global(body):has(.headerWrap) { overflow-x: clip; min-width: 0; }
+.headerInner {
+  background: linear-gradient(112deg, #fffdf7ee, #fcf8f0db 45%, #fffdfaeb);
+  border-color: #ab895545;
+  box-shadow: 0 8px 26px #31274c0b, inset 0 1px #fff;
+  border-radius: 21px;
+}
+.brandWordmark { color: #1c223b; letter-spacing: -.025em; font-size: 21px; }
+.brandSub { color: #786041; }
+.realmGlyph { font-size: 13px; }
+.realmPill { color: #3c3853; font-weight: 550; }
+.realmPill[aria-current="page"], .localeBar .localeLink[aria-current="page"] {
+  background: #252740;
+  color: #fff7e9;
+  box-shadow: 0 4px 8px #07163016;
+}
+.realmPill[aria-current="page"] .realmGlyph { color: #f3d099; }
+.localeBar { background: #ede8de9c; }
+.footer { position: relative; z-index: 1; border-color: #9c7a4938; }
+.footerColTitle { color: #805e32; }
+.footerBottom { color: #63596b; border-color: #90703f47; }
+@media (min-width:761px) {
+  .headerWrap { padding-block: 12px 0; }
+  .headerInner { padding: 10px 16px; }
+  .headerInner .emblemSvg { width: 37px; height: 37px; }
+  .headerInner .realmNav { justify-content: center; overflow: visible; flex-wrap: wrap; gap: 1px; }
+  .headerInner .realmPill { min-height: 38px; padding-inline: clamp(6px, .78vw, 12px); }
+  .headerInner .localeBar { flex: none; }
+  .headerInner:lang(ru) .realmPill, .headerInner:lang(en) .realmPill { padding-inline: 8px; }
+}
+@media (max-width:760px) {
+  .headerInner { border-radius: 17px; }
+  .brandWordmark { font-size: 17px; }
+  .headerInner .realmNav { border-color: #b6976740; }
+  .headerInner .menuAction { color: #f8f2df; background: #252740; border-color: transparent; }
+  .headerInner .menuLinks a { padding-block: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brandLink .emblemSvg { transition: transform .65s ease; }
+  .brandLink:hover .emblemSvg { transform: rotate(35deg); }
+  .menuToggle[aria-expanded="true"] + .menuLinks { animation: openRealms .25s ease-out; }
+}
+@keyframes openRealms { from { opacity: .2; transform: translateY(-4px); } }
+
+@media (min-width: 761px) {
+  :global(body):has(.headerWrap) :global(:is(#topic-tool, #draw-a-sign, #report, #oracle-reading, #compare)) {
+    scroll-margin-top: 110px;
   }
 }

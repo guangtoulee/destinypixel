@@ -2,6 +2,16 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { birthDateHandoffKey, offerBirthDate, takeBirthDate, birthDateDraftKey, resumeBirthDate, updateBirthDateDraft, clearBirthDateDraft } from "./birth-date-handoff";
 function storage() { const data = new Map<string,string>(); return { getItem: (key:string)=>data.get(key)??null, setItem:(key:string,value:string)=>{data.set(key,value);}, removeItem:(key:string)=>{data.delete(key);} }; }
+test("Star Loom consumes only its own explicit handoff once and respects expiry",()=>{
+ const s=storage();
+ offerBirthDate(s,"1999-08-12",1000);
+ offerBirthDate(s,"2002-04-15",1001,"orbit");
+ assert.equal(takeBirthDate(s,1002,"orbit"),"2002-04-15");
+ assert.equal(takeBirthDate(s,1003,"orbit"),null);
+ assert.equal(takeBirthDate(s,1003),"1999-08-12");
+ offerBirthDate(s,"2002-04-15",1004,"orbit");
+ assert.equal(takeBirthDate(s,901004,"orbit"),null);
+});
 test("birthday handoff is one-use and expires, with no name, city or public URL",()=>{
  const s=storage(); offerBirthDate(s,"1990-05-12",1000);
  assert.deepEqual(Object.keys(JSON.parse(s.getItem(birthDateHandoffKey)!)).sort(),["birthDate","expiresAt"]);

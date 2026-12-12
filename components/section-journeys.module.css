@@ -905,209 +905,6 @@
   color: #faf3e6;
 }
 
-.bentoArtwork {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 132px;
-  padding: 16px 18px 8px;
-  background: radial-gradient(circle at 50% 35%, rgba(199, 159, 92, 0.12), transparent 72%);
-  color: #5c4383;
-}
-
-.bentoCard[data-realm="tarot"] .bentoArtwork {
-  background:
-    radial-gradient(circle at 50% 24%, rgba(245, 184, 108, 0.3), transparent 68%),
-    linear-gradient(180deg, rgba(255, 198, 130, 0.12), transparent);
-}
-
-.artDiscover {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.artDiscover img {
-  width: 78px;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 10px 24px rgba(40, 26, 62, 0.18);
-}
-
-.ganzhiOrbit {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-.ganzhiOrbit span {
-  padding: 5px 9px;
-  border-radius: 8px;
-  border: 1px solid rgba(181, 139, 71, 0.34);
-  background: #fdf9f1;
-  color: #5c4014;
-  font-size: 12px;
-  font-weight: 650;
-}
-
-.artSvg {
-  width: 156px;
-  height: 98px;
-}
-
-.artTarotFan {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 108px;
-  width: 170px;
-}
-
-.tarotMiniCard {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 88px;
-  border-radius: 9px;
-  border: 1px solid rgba(238, 199, 130, 0.68);
-  background: linear-gradient(155deg, #3a2954, #1e152e);
-  color: #f5d69b;
-  font-size: 18px;
-  box-shadow: 0 10px 22px rgba(10, 6, 20, 0.42);
-  transition: transform 0.25s ease;
-}
-
-.tarotMiniCard[data-pos="left"] {
-  transform: translateX(-34px) rotate(-14deg);
-}
-
-.tarotMiniCard[data-pos="center"] {
-  z-index: 2;
-  transform: translateY(-5px);
-  background: linear-gradient(155deg, #4b346c, #261a3b);
-}
-
-.tarotMiniCard[data-pos="right"] {
-  transform: translateX(34px) rotate(14deg);
-}
-
-.bentoCard:hover .tarotMiniCard[data-pos="left"] {
-  transform: translateX(-42px) rotate(-19deg);
-}
-
-.bentoCard:hover .tarotMiniCard[data-pos="right"] {
-  transform: translateX(42px) rotate(19deg);
-}
-
-.artSticks img {
-  width: 78px;
-  height: auto;
-  border-radius: 10px;
-  filter: drop-shadow(0 10px 18px rgba(45, 30, 64, 0.16));
-}
-
-.artHexagram {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  width: 108px;
-}
-
-.artHexagram i {
-  display: block;
-  height: 7px;
-  border-radius: 999px;
-  background: #4d3572;
-}
-
-.artHexagram i[data-line="yin"] {
-  background: linear-gradient(90deg, #4d3572 0 42%, transparent 42% 58%, #4d3572 58% 100%);
-}
-
-.artHexagram i[data-line="moving"] {
-  background: #c58f3b;
-  box-shadow: 0 0 10px rgba(197, 143, 59, 0.45);
-}
-
-.artSynastry {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.artSynastry img {
-  width: 60px;
-  height: auto;
-  border-radius: 9px;
-  box-shadow: 0 8px 18px rgba(40, 26, 62, 0.15);
-}
-
-.synastryRing {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(185, 142, 72, 0.48);
-  background: #fffaf0;
-  color: #966b24;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.artYearBadge {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  border-radius: 16px;
-  border: 1px solid rgba(189, 132, 68, 0.36);
-  background: linear-gradient(145deg, #fff8ed, #f6e7d0);
-  color: #7c4919;
-}
-
-.artYearBadge span {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-}
-
-.artYearBadge strong {
-  font-family: var(--font-serif, var(--font-sans)), Georgia, serif;
-  font-size: 28px;
-  line-height: 1.1;
-}
-
-.artJournal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding: 14px 18px;
-  border-radius: 14px;
-  border: 1px dashed rgba(114, 90, 148, 0.34);
-  background: #fbf8fd;
-}
-
-.artJournal span {
-  font-family: var(--font-serif, var(--font-sans)), Georgia, serif;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: #4d3572;
-}
-
-.artJournal small {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  color: #6f617f;
-}
-
 .bentoContent {
   display: flex;
   flex-direction: column;
@@ -1458,4 +1255,151 @@
   .functionLinks nav {
     grid-template-columns: 1fr;
   }
+}
+
+/* Sky above the fold, low silk mountains at the foot of the reading table. */
+.home {
+  background: radial-gradient(ellipse 65% 850px at 84% 1%, #e7e1ef9c, transparent), linear-gradient(#fdfaf4, #f9f5ec 53%, #fcfaf6);
+  color: #1c223b;
+  isolation: isolate;
+  overflow-wrap: anywhere;
+}
+.hero { isolation: isolate; padding-block: clamp(34px, 4.3vw, 67px) clamp(76px, 8vw, 128px); }
+.hero::before {
+  content: "";
+  z-index: -1;
+  position: absolute;
+  width: 100vw;
+  height: min(58vw, 77%);
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  background: url("/observatory/silk-valley.webp") center bottom / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent 0%, #0009 44%, #000 84%, transparent 100%);
+  opacity: .85;
+  pointer-events: none;
+}
+.heroCopyCol { padding-top: clamp(12px, 2.6vw, 40px); }
+.eyebrowPill {
+  padding: 0;
+  margin-bottom: 22px;
+  box-shadow: none;
+  background: none;
+  border: 0;
+  color: #886029;
+  gap: 13px;
+}
+.eyebrowDot { height: 8px; width: 8px; border-radius: 0; transform: rotate(45deg); background: #b38b55; }
+.eyebrowPill::after, .observatoryHeader .kicker::after {
+  content: "";
+  display: inline-block;
+  width: clamp(36px, 6vw, 92px);
+  height: 1px;
+  vertical-align: middle;
+  background: linear-gradient(90deg,#ab7d3b,transparent);
+}
+.heroHeadline, .observatoryHeader h2, .reportIntro h2, .actTitleGroup h3, .bentoContent h4 {
+  font-family: var(--font-display);
+  color: #1c223b;
+  font-weight: 530;
+  text-wrap: balance;
+}
+.heroHeadline {
+  font-size: clamp(40px,4.1vw,62px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  margin-bottom: 22px;
+}
+.heroHeadline:lang(zh) { font-size: clamp(39px,3.95vw,58px); line-height: 1.29; letter-spacing: .015em; }
+.heroHeadline:lang(ru) { font-size: clamp(35px,3.45vw,53px); }
+.lead { color: #514d61; line-height: 1.88; margin-bottom: 30px; max-width: 35em; }
+.launcherShell { background: #fffefbe8; border-color: #b3945d68; box-shadow: 0 16px 44px #4634140e, inset 0 1px #fff; }
+.launcherTabs { background: #fbf7f099; gap: 3px; border-color: #b3945d42; }
+.launcherTab[data-active="true"] { background: linear-gradient(115deg,#212740,#3d3659); box-shadow: 0 5px 14px #15173116; color: #fff8eb; }
+.launcherTab[data-active="true"] small { color: #e1dbe7; }
+.launcherTab[data-active="true"] .launcherTabTitle svg { color: #f8ce8e; }
+.launcherTabTitle { font-size: 15px; font-weight: 550; }
+.launcherTab small { font-size: 12px; }
+.birthInputGroup input { min-height: 52px; font-size: 16px; min-width: 0; }
+.birthSubmitBtn, .primary { background: linear-gradient(112deg,#3b3357,#654477); color: #fff8e7; box-shadow: 0 7px 16px #402d5e1f; }
+.birthSubmitBtn:hover,.primary:hover { background: linear-gradient(112deg,#4a3966,#745688); }
+.heroSecondaryLinks { gap: 7px 18px; align-items: center; }
+.inlineAtlasLink { color: #44375c; font-size: 13px; font-weight: 550; text-shadow: 0 1px 6px #fff, 0 0 9px #fff; }
+.showcasePerspective { width: min(363px,100%); position: relative; }
+.showcasePerspective::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 146%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: repeating-conic-gradient(#ac78378c 0deg .22deg, transparent .33deg 2.5deg);
+  mask-image: radial-gradient(closest-side, transparent 95%, black 95.5%, black 99%, transparent 99.3%);
+}
+.showcaseFrame {
+  background: linear-gradient(135deg, #323452, #12192e 35%, #1c1c36 70%, #312747) padding-box,
+              linear-gradient(142deg, #a47b43, #fff0b7 24%, #93693a, #f7d594) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 21px 57px -11px #14142a57, 0 4px 14px #150e2724, inset 0 0 0 3px #252237, inset 0 0 0 4px #dfbb8054;
+}
+.showcaseHeaderBar { color: #ffdfa8; }
+.showcaseCycleNo { color: #eee0ce; }
+.showcaseColumn .motionPillStrip { width: min(363px,100%); }
+.showcaseColumn .motionThumbPill { border-radius: 12px; box-shadow: 0 3px 14px #45391a0e; border-color: #b399724f; }
+.showcaseColumn .motionThumbPill[aria-pressed=true] { color:#fff1cd; border-color:#d2aa64; background:#1d243d; }
+.motionThumbPill img { border-radius: 4px; }
+.observatoryHeader { text-align: center; margin: 0 auto 44px; }
+.observatoryHeader .kicker::after { margin-left: 14px; }
+.observatoryHeader .kicker::before { content: ""; display:inline-block; width:clamp(36px,6vw,92px);height:1px;vertical-align:middle;background:linear-gradient(90deg,transparent,#ab7d3b);margin-right:14px; }
+.observatoryLead { margin-inline: auto; text-wrap: pretty; }
+.actsStack { gap: clamp(44px,5vw,72px); }
+.actBlock { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; }
+.actRibbon { border-color:#af905860; }
+.actTitleGroup h3 { font-size: 23px; }
+.actRoman { background: none; border: 1px solid #b5965c77; color:#705327; padding:5px 10px; border-radius:6px; }
+.bentoRow { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+.bentoCard { background: #fffefbe8; box-shadow: 0 12px 28px #2b224309; border-color: #a3885d4a; min-width: 0; }
+.bentoContent { padding: 21px 22px 20px; }
+.bentoContent h4 { font-size: 21px; line-height: 1.45; }
+.bentoDesc { font-size: 14px; line-height: 1.8; }
+.bentoFooter { gap: 8px; flex-wrap: wrap; }
+.bentoFooter strong { white-space: normal; }
+.reportIntro { border-color: #af905854; }
+.reportChamber :global(.gateway-report) > details { background:#fffdf9d9; border-color:#b393654f; border-radius:19px; scroll-margin-top:128px; }
+.reportChamber :global(.gateway-report) > details > summary { color:#2e2c47; padding:22px; }
+@media (min-width: 981px) and (max-width: 1100px) {
+  .heroSecondaryLinks { gap: 0 14px; }
+  .inlineAtlasLink { font-size:12px; }
+}
+@media (max-width: 980px) {
+  .heroCopyCol { padding: 0; }
+  .hero { max-width: 760px; }
+  .hero::before { height: 560px; background-size: auto 100%; }
+  .bentoRow { grid-template-columns: 1fr; gap: 15px; }
+  .bentoCard { display: grid; grid-template-columns: minmax(176px,36%) 1fr; }
+  .bentoCard > div:first-child { height: 100%; min-height: 162px; }
+  .bentoCard > div:first-child > span:has(img) { max-height: 128px; margin: auto; inset: 0; }
+  .bentoCard > div:first-child > img { max-height: 158px; }
+}
+@media (max-width: 640px) {
+  .hero { padding-top: 29px; padding-bottom: 60px; }
+  .hero::before { height: 480px; background-size: 180% 100%; }
+  .eyebrowPill { margin: 0 0 14px 4px; font-size: 10px; }
+  .heroHeadline, .heroHeadline:lang(zh), .heroHeadline:lang(ru) { font-size: clamp(29px,8.6vw,42px); margin-bottom: 12px; }
+  .lead { line-height: 1.78; margin-bottom: 20px; }
+  .launcherTab { padding: 10px; }
+  .launcherTabTitle { font-size: 14px; }
+  .heroSecondaryLinks { gap: 0 14px; margin-top: 10px; }
+  .inlineAtlasLink { font-size: 12px; min-height: 40px; }
+  .observatoryHeader .kicker::before,.observatoryHeader .kicker::after { display: none; }
+  .bentoCard { display: flex; }
+  .bentoCard > div:first-child { height: 156px; min-height: 0; }
+  .bentoContent { padding: 17px; }
+  .actTitleGroup { gap: 8px; }
+  .actTitleGroup h3 { flex-basis: 100%; }
+  .actSubtitle { line-height: 1.65; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home :is(.showcaseFrame,.motionThumbPill,.bentoCard,.birthSubmitBtn,.launcherTab,.primary,.sampleDateChip) { transition: none; transform:none; }
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import "./symbolic-insight.css";
+
 import { kingWenFromCast,hexagramSymbol } from "@/lib/hexagram-learning/identity";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
 import { hexagramCopy } from "@/lib/hexagram-learning/copy";

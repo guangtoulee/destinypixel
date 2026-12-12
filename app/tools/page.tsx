@@ -5,6 +5,7 @@ import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/si
 import { absoluteUrl, makePageMetadata, routeSeo, siteName } from "@/lib/seo";
 import { directoryToolHref, directoryTools, type DirectoryLocale, type ToolGroup } from "@/lib/tool-directory";
 import styles from "./tools.module.css";
+import ObservatoryPlate from "@/components/v2/observatory-plate";
 
 type PageProps = { searchParams?: Promise<{ locale?: string }> };
 
@@ -152,16 +153,16 @@ export default async function ToolsPage({ searchParams }: PageProps) {
             </Link>
           </div>
         </div>
-        <div className={styles.heroMap} aria-hidden="true">
+        <div className={styles.heroMap}>
           <div className={styles.mapOrbit} />
           <div className={styles.mapCore}>
             <Sparkles size={34} strokeWidth={1.25} />
           </div>
           {groups.map(({ key, icon: Icon }) => (
-            <div key={key} className={styles.mapLabel} data-group={key}>
+            <a key={key} href={`#${key}`} className={styles.mapLabel} data-group={key}>
               <Icon size={19} strokeWidth={1.5} />
               <span>{text.groups[key].title}</span>
-            </div>
+            </a>
           ))}
         </div>
       </section>
@@ -177,7 +178,7 @@ export default async function ToolsPage({ searchParams }: PageProps) {
           ))}
         </nav>
 
-        {groups.map(({ key, icon: Icon }) => (
+        {groups.map(({ key }) => (
           <section key={key} className={styles.group} data-group={key} id={key} aria-labelledby={`${key}-title`}>
             <div className={styles.groupHeading}>
               <span className={styles.groupNumber}>{text.groups[key].number}</span>
@@ -199,11 +200,7 @@ export default async function ToolsPage({ searchParams }: PageProps) {
                       data-analytics-tool={tool.key}
                       data-analytics-location="tools"
                     >
-                      <div className={styles.cardTop}>
-                        <span className={styles.toolIcon}>
-                          <Icon size={19} aria-hidden="true" />
-                        </span>
-                      </div>
+                      <div className={styles.cardTop}><ObservatoryPlate room={tool.key} /></div>
                       <h3>{item.name}</h3>
                       <p className={styles.description}>{item.description}</p>
                       <dl className={styles.toolDetails}>

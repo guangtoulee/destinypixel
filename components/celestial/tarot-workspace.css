@@ -638,6 +638,94 @@
   }
 }
 
+/* A warm edge follows the held card. A second frame shows the actual
+   destination without changing the hit box under the user's finger. */
+.cel-tarot-page .tarot-drag-ghost {
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px #fff1c9, 0 0 12px #ffc07585, 0 0 42px #f1ae5c78;
+}
+
+.cel-tarot-page .tarot-table.is-receiving {
+  outline: none;
+}
+
+.cel-tarot-page .tarot-free.is-receiving {
+  border-color: #ffdfa9;
+  box-shadow: inset 0 0 38px #ebac5a4d;
+}
+
+.cel-tarot-page .tarot-table .tarot-slot.is-drop-target .tarot-slot-card {
+  outline: 2px solid #ffedbe;
+  outline-offset: 6px;
+  box-shadow: 0 0 0 3px #db90425c, 0 0 26px #ffb54bba, 0 0 60px #ffc15b60;
+}
+
+.cel-tarot-page .tarot-slot.is-drop-target .tarot-empty-slot {
+  border-color: #ffda9a;
+  background: radial-gradient(ellipse, #926646aa, #2d1934cf);
+}
+
+.cel-tarot-page .tarot-slot.is-drop-target .tarot-slot-label {
+  color: #ffedc3;
+  text-shadow: 0 1px 5px #31162a, 0 0 12px #ffba69;
+}
+
+.cel-tarot-page .tarot-table-light,
+.cel-tarot-page .tarot-lake-ripple {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cel-tarot-page .tarot-table-light {
+    display: block;
+    left: -88px;
+    top: -88px;
+    width: 176px;
+    height: 176px;
+    z-index: 101;
+    opacity: 0;
+    transition: opacity 220ms ease;
+    background: radial-gradient(circle, #ffeeb754, #f7c18429 24%, #e1affe0c 48%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+
+  /* Render below the card rather than inside its 3D flip transform. */
+  .cel-tarot-page .tarot-lake-ripple {
+    display: block;
+    left: 0;
+    bottom: -4%;
+    width: 100%;
+    height: 14%;
+    z-index: -1;
+  }
+
+  .cel-tarot-page .tarot-lake-ripple::before,
+  .cel-tarot-page .tarot-lake-ripple::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid #ffdda4;
+    box-shadow: 0 0 6px #ffd58bc4, inset 0 0 8px #ffdaa38a;
+    opacity: 0;
+    animation: tarot-water-ring 950ms ease-out 90ms;
+  }
+
+  .cel-tarot-page .tarot-lake-ripple::after {
+    border-color: #ffe9d1;
+    animation-delay: 250ms;
+    animation-duration: 790ms;
+  }
+}
+
+@keyframes tarot-water-ring {
+  0% { transform: scale(.45, .28); opacity: 0; }
+  24% { opacity: .95; }
+  100% { transform: scale(2.05, 1.28); opacity: 0; }
+}
+
 /* Toolbar & Frosted Sun-Glare Status Pill */
 .cel-tarot-page .tarot-workbench:not(.is-free-workbench) .tarot-table-toolbar {
   grid-row: 2;
@@ -907,13 +995,13 @@
   stop-color: #54446e;
 }
 
-/* Free Table Mode */
+/* Free Table Mode. A backdrop filter here makes the fixed drag preview
+   use this box as its coordinate system instead of the viewport. */
 .cel-tarot-page .is-free-workbench {
-  background: rgba(31, 25, 45, 0.88);
+  background: linear-gradient(150deg, #2d233fee, #191327f5);
   border: 1px solid rgba(212, 188, 222, 0.22);
   border-radius: 18px;
   padding: 12px;
-  backdrop-filter: blur(12px);
 }
 
 .cel-tarot-page .is-free-workbench .tarot-table {
@@ -1221,21 +1309,6 @@
   text-decoration: none;
 }
 
-/* Astrology Page V2 Polish */
-.cel-astrology-page {
-  background:
-    radial-gradient(ellipse 64% 40% at 86% 8%, rgba(162, 134, 212, 0.16), transparent 64%),
-    radial-gradient(ellipse 50% 36% at 10% 18%, rgba(214, 174, 112, 0.14), transparent 64%),
-    #fbf9f4;
-}
-
-.cel-astrology-page .cel-chart-stage {
-  border: 1px solid rgba(132, 108, 164, 0.16);
-  background: radial-gradient(circle at 50% 44%, rgba(255, 252, 246, 0.96), rgba(242, 236, 250, 0.72));
-  padding: 16px 12px 24px;
-  box-shadow: 0 20px 50px rgba(68, 50, 98, 0.07);
-}
-
 /* Mobile Tarot & Keepsake Responsive Ergonomics */
 @media (max-width: 740px) {
   .cel-tarot-page {
@@ -1410,4 +1483,66 @@
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Evening counterpart to the ivory observatory. Keep the lake unobstructed. */
+.cel-tarot-page .cel-hero .cel-kicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: #ffddac;
+  text-wrap: balance;
+}
+.cel-tarot-page .cel-hero .cel-kicker::before,
+.cel-tarot-page .cel-hero .cel-kicker::after {
+  content: "";
+  height: 10px;
+  flex: 0 1 62px;
+  background:
+    radial-gradient(circle at calc(100% - 4px) 50%, #fff0c2 0 2px, transparent 2.5px),
+    linear-gradient(90deg, transparent, #f2c690) left center / calc(100% - 9px) 1px no-repeat;
+}
+.cel-tarot-page .cel-hero .cel-kicker::after { transform: scaleX(-1); }
+.cel-tarot-page .cel-hero h1 {
+  font-family: Georgia, "Songti SC", "Noto Serif CJK SC", "PMingLiU", serif;
+  font-size: clamp(30px, 3.45vw, 51px);
+  color: #fffcf2;
+  text-shadow: 0 2px 10px #1c142ee6, 0 0 30px #f5c58433;
+  text-wrap: balance;
+}
+.cel-tarot-page:lang(zh) .cel-hero h1 { letter-spacing: .065em; }
+.cel-tarot-page .cel-hero-intro { color: #fff4e8; text-wrap: pretty; }
+.cel-tarot-page .tarot-spread-pills,
+.cel-tarot-page .tarot-cockpit-meta,
+.cel-tarot-page .tarot-question-capsule-pill {
+  background: #1c223bcc;
+  border-color: #e6c79673;
+  box-shadow: inset 0 1px #fff5d51a, 0 7px 16px #100e2333;
+}
+.cel-tarot-page .tarot-spread-pill { color: #f6f1ec; }
+.cel-tarot-page .tarot-spread-pill[aria-selected="true"],
+.cel-tarot-page .tarot-spread-pill.is-active,
+.cel-tarot-page .cel-button {
+  color: #1c223b;
+  border-color: #ffeac6;
+  background: linear-gradient(120deg, #ffe9c6, #e6bc84);
+  box-shadow: inset 0 1px #fffbe4ab, 0 5px 12px #170e282e;
+}
+.cel-tarot-page .cel-button { border-radius: 999px; font-size: 14px; text-align: center; }
+.cel-tarot-page .tarot-spread-pill:focus-visible,
+.cel-tarot-page .tarot-question-capsule-pill:focus-visible { outline-color: #ffe1a8; outline-offset: -2px; }
+.cel-tarot-page .tarot-question-capsule-pill:hover { border-color: #ffdeae; background: #342944; }
+@media (max-width: 740px) {
+  .cel-tarot-page .cel-hero .cel-kicker { letter-spacing: .09em; gap: 8px; }
+  .cel-tarot-page .cel-hero h1 { font-size: clamp(26px, 6.8vw, 35px); }
+  .cel-tarot-page .tarot-spread-pill { min-height: 40px; }
+  .cel-tarot-page .tarot-question-capsule-editor input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cel-tarot-page :is(.cel-button, .tarot-question-capsule-pill, .tarot-spread-pill) { transition: none; }
+  .cel-tarot-page .cel-button:hover:not(:disabled),
+  .cel-tarot-page .tarot-question-capsule-pill:hover { transform: none; }
 }

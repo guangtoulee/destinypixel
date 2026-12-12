@@ -177,7 +177,7 @@ export function createInstrument(
   pluck: (index: number) => void,
   miniature = false,
 ) {
-  const c = canvas.getContext("2d", { alpha: false })!;
+  const screen = canvas.getContext("2d", { alpha: false })!;
   const haze = surface(260, 260),
     blend = surface(800, 800);
   const dial = astrolabe(),
@@ -356,12 +356,21 @@ export function createInstrument(
     } else bloom(c, data.balance, time, state.element, spin);
     c.restore();
   }
-  function draw() {
-    if (!bg) return;
+  // Both outputs are drawn directly at their target resolution. No DOM capture:
+  // neither a form, reading, account name nor a date can enter the PNG.
+  function draw(
+    c = screen,
+    background = bg,
+    originX = cx * ratio,
+    originY = cy * ratio,
+    radius = r * ratio,
+  ) {
+    if (!background) return;
+    const exporting = c !== screen;
     c.setTransform(1, 0, 0, 1, 0, 0);
-    c.drawImage(bg, 0, 0, canvas.width, canvas.height);
-    const scale = r / 250;
-    c.setTransform(scale * ratio, 0, 0, scale * ratio, cx * ratio, cy * ratio);
+    c.drawImage(background, 0, 0, c.canvas.width, c.canvas.height);
+    const scale = radius / 250;
+    c.setTransform(scale, 0, 0, scale, originX, originY);
     c.save();
     c.globalCompositeOperation = "lighter";
     // Helical trails, drifting in the foreground and across the far plane.
@@ -401,7 +410,7 @@ export function createInstrument(
       c.fillStyle = "#f2d6a7";
       c.fillText(signs[j] + "\ufe0e", 219 * cos(a), 219 * sin(a) + 1);
     }
-    const f = smooth(transition);
+    const f = exporting ? 1 : smooth(transition);
     if (f < 1) {
       for (const [mode, amount, direction] of [
         [lastScene, 1 - f, -1],
@@ -417,7 +426,7 @@ export function createInstrument(
     } else renderScene(c, state.scene, 1, 1);
     c.save();
     c.globalCompositeOperation = "lighter";
-    knots = data.planets.map((p, i) => {
+    const positions = data.planets.map((p, i) => {
       const a = alpha() - rad * p.longitude;
       const x = 251 * cos(a),
         y = 251 * sin(a);
@@ -435,7 +444,7 @@ export function createInstrument(
         ring(c, 9, "#ffe3a7", 1);
         ring(c, 13, "#ffd58692");
         c.restore();
-        if (alertTime < 1.1 || state.scene === 1) {
+        if (!exporting && alertTime < 1.1) {
           const v = clamp(alertTime * 1.2);
           c.save();
           c.rotate(a);
@@ -454,6 +463,7 @@ export function createInstrument(
       const d = state.scene === 1 ? 184 - 29 * (tracks[i] % 4) : 251;
       return { x: d * cos(a), y: d * sin(a) };
     });
+    if (!exporting) knots = positions;
     c.restore();
     c.restore();
     // Central cabochon, held upright even when the instrument turns.
@@ -475,12 +485,12 @@ export function createInstrument(
     c.fillText("─  ✦  ─", 0, 38);
     c.restore();
     // Downsample the lit portions for soft optical diffusion.
-    const diameter = scale * ratio * 620;
+    const diameter = scale * 620;
     haze.clearRect(0, 0, 260, 260);
     haze.drawImage(
-      canvas,
-      cx * ratio - diameter / 2,
-      cy * ratio - diameter / 2,
+      c.canvas,
+      originX - diameter / 2,
+      originY - diameter / 2,
       diameter,
       diameter,
       0,
@@ -494,7 +504,7 @@ export function createInstrument(
     if ("filter" in c) c.filter = "blur(6px)";
     c.drawImage(haze.canvas, -310, -310, 620, 620);
     c.restore();
-    if (pulse < 1 || pressed) {
+    if (!exporting && (pulse < 1 || pressed)) {
       c.save();
       c.globalCompositeOperation = "lighter";
       const f = 1 - (1 - min(1, pulse)) ** 3;
@@ -517,6 +527,19 @@ export function createInstrument(
   function frame(now: number) {
     cancelAnimationFrame(raf);
     if (destroyed || !visible || document.hidden) return;
+    // Allow direct manipulation at display speed. Limit ambient motion on
+    // phones and high-refresh displays, especially while reading the labels.
+    if (
+      now &&
+      last &&
+      !pressed &&
+      transition === 1 &&
+      pulse >= 1 &&
+      now - last < (w < 900 ? 31 : 15)
+    ) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
     const dt = now && last ? min(0.05, (now - last) / 1000) : 0;
     last = now;
     if (!state.paused && !reduced.matches) time += dt;
@@ -634,6 +657,37 @@ export function createInstrument(
     reduced.addEventListener("change", visibility);
   }
   return {
+    async wallpaper(format: "phone" | "square") {
+      const phone = format === "phone";
+      const width = phone ? 1200 : 1600;
+      const height = phone ? 2600 : 1600;
+      const art = surface(width, height);
+      // Leave the upper part of a lock screen free for the clock.
+      const x = width / 2,
+        y = height * (phone ? 0.544 : 0.5);
+      const radius = width * (phone ? 0.424 : 0.404);
+      const background = sky(
+        width / 2,
+        height / 2,
+        x / 2,
+        y / 2,
+        radius / 2,
+        2,
+      );
+      try {
+        draw(art, background, x, y, radius);
+        art.resetTransform();
+        return await new Promise<Blob>((resolve, reject) => {
+          art.canvas.toBlob(
+            (value) =>
+              value ? resolve(value) : reject(new Error("PNG_UNAVAILABLE")),
+            "image/png",
+          );
+        });
+      } finally {
+        background.width = art.canvas.width = 0;
+      }
+    },
     update(next: FrameState) {
       if (next.scene !== state.scene) {
         leave();

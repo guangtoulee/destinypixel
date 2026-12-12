@@ -1,0 +1,64 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: column;
+  max-width: 100%;
+  color: #52376b;
+}
+.wrap[data-dark] {
+  color: #ffe0a6;
+}
+.wrap > :is(button, a) {
+  min-height: 42px;
+  padding: 6px 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+.wrap > :is(button, a):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.wrap svg {
+  flex: none;
+}
+.wrap small {
+  font-size: 12px;
+  max-width: 24em;
+}
+.record {
+  text-align: center;
+  margin: 18px auto;
+}
+.record button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 30px;
+  background: #111e30;
+  border: 1px solid #514658;
+  color: #f6d79d;
+  padding: 13px 20px;
+  font:
+    500 14px/1.4 system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.record button:hover {
+  background: #273d52;
+}
+.record p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px auto;
+}

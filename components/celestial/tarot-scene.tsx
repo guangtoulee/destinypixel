@@ -163,3 +163,60 @@ export function TarotScene() {
     </div>
   );
 }
+
+/** Keep the light independent of card transforms and the deck's pointer capture. */
+export function TarotTableLight() {
+  const light = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const glow = light.current;
+    const surface = glow?.parentElement;
+    if (!surface || !glow) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+
+    const hide = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      glow.style.opacity = "0";
+    };
+
+    const follow = (event: PointerEvent) => {
+      if (!event.isPrimary || motion.matches) return;
+      if (!(event.target instanceof Element && event.target.closest(".tarot-arc-stage, .tarot-table"))) {
+        hide();
+        return;
+      }
+      x = event.clientX;
+      y = event.clientY;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bounds = surface.getBoundingClientRect();
+        glow.style.transform = `translate3d(${x - bounds.left}px,${y - bounds.top}px,0)`;
+        glow.style.opacity = "1";
+      });
+    };
+
+    surface.addEventListener("pointermove", follow, { passive: true });
+    surface.addEventListener("pointerdown", follow, { passive: true });
+    const exits = ["pointerleave", "pointerup", "pointercancel", "lostpointercapture"];
+    for (const name of exits) surface.addEventListener(name, hide);
+    window.addEventListener("blur", hide);
+    window.addEventListener("scroll", hide, { passive: true });
+    motion.addEventListener("change", hide);
+    return () => {
+      surface.removeEventListener("pointermove", follow);
+      surface.removeEventListener("pointerdown", follow);
+      for (const name of exits) surface.removeEventListener(name, hide);
+      window.removeEventListener("blur", hide);
+      window.removeEventListener("scroll", hide);
+      motion.removeEventListener("change", hide);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return <div className="tarot-table-light" aria-hidden="true" ref={light} />;
+}

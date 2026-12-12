@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   CircleHelp,
+  ImageDown,
   Expand,
   Flower,
   Orbit as Rings,
@@ -25,6 +26,7 @@ import {
 } from "@/lib/core/mappings";
 import { createInstrument } from "./instrument";
 import { orbitLanguage } from "./language";
+import Wallpaper from "./wallpaper";
 import "./orbit.css";
 
 type Props = {
@@ -125,11 +127,16 @@ export default function Orbit({
     [tour, setTour] = useState(false);
   const [sound, setSound] = useState(false),
     [canExpand, setExpand] = useState(false);
+  const [wallpaper, setWallpaper] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null),
     help = useRef<HTMLDialogElement>(null),
     main = useRef<HTMLElement>(null);
   const audio = useRef<AudioContext | null>(null);
   const renderer = useRef<ReturnType<typeof createInstrument> | null>(null);
+  const renderImage = useCallback(async (format: "phone" | "square") => {
+    if (!renderer.current) throw new Error("INSTRUMENT_UNAVAILABLE");
+    return renderer.current.wallpaper(format);
+  }, []);
   const stem = data.pillars[pillar][0] as HeavenlyStem;
   const element = ["Wood", "Fire", "Earth", "Metal", "Water"].indexOf(
     stemElements[stem],
@@ -183,10 +190,16 @@ export default function Orbit({
     };
   }, [data]);
   useEffect(() => {
-    renderer.current?.update({ scene, stem, element, planet: index, paused });
-  }, [scene, stem, element, index, paused]);
+    renderer.current?.update({
+      scene,
+      stem,
+      element,
+      planet: index,
+      paused: paused || wallpaper,
+    });
+  }, [scene, stem, element, index, paused, wallpaper]);
   useEffect(() => {
-    if (!tour) return;
+    if (!tour || wallpaper) return;
     const timer = setInterval(() => {
       if (document.hidden || help.current?.open) return;
       setScene((s) => (s + 1) % 3);
@@ -194,7 +207,7 @@ export default function Orbit({
       chime(audio.current, 3);
     }, 8000);
     return () => clearInterval(timer);
-  }, [tour]);
+  }, [tour, wallpaper]);
   function toggleSound() {
     if (audio.current) {
       void audio.current.close();
@@ -233,12 +246,24 @@ export default function Orbit({
         <div className="dp-brand">
           <Seal />
           <div>
-            <strong>{l.name}</strong>
+            {demo ? <h1>{l.name}</h1> : <strong>{l.name}</strong>}
             <small>DESTINYPIXEL</small>
           </div>
         </div>
         <span className="dp-mode">{demo ? l.demo : l.personal}</span>
         <div className="dp-actions">
+          {!standalone && (
+            <button
+              type="button"
+              aria-label={l.wallpaper}
+              title={l.wallpaper}
+              className="dp-artwork"
+              onClick={() => setWallpaper(true)}
+            >
+              <ImageDown />
+              <span>{l.wallpaper}</span>
+            </button>
+          )}
           <button
             type="button"
             aria-label={l.sound}
@@ -435,10 +460,20 @@ export default function Orbit({
           </a>
         )}
       </footer>
+      {wallpaper && (
+        <Wallpaper
+          scene={scene}
+          locale={locale}
+          demo={demo}
+          renderImage={renderImage}
+          onClose={() => setWallpaper(false)}
+        />
+      )}
       <dialog
         ref={help}
         className="dp-help"
         aria-label={l.meaning}
+        onCancel={(event) => event.stopPropagation()}
         onClick={(e) => {
           if (e.target === e.currentTarget) help.current?.close();
         }}

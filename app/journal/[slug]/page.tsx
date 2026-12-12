@@ -1,4 +1,5 @@
 import JournalTopicTags from "@/components/journal-topic-tags";
+import ReadingContents from "@/components/reading-contents";
 import { journalArticleTopics, journalTopicUi } from "@/lib/journal-topics";
 import { TarotHeader, TarotNavigation } from "@/components/tarot-navigation";
 import learn from "../tarot-learning.module.css";
@@ -32,6 +33,18 @@ import { journalUi, journalLanguageTags, journalHomeHref } from "@/lib/journal-l
 import styles from "../journal.module.css";
 
 type PageProps = { params: Promise<{ slug: string }>; searchParams?: Promise<{ locale?: string }> };
+
+const toolAnchors: Record<string, string> = {
+  "/astrology": "#topic-tool",
+  "/tarot": "#table",
+  "/compatibility": "#compare",
+  "/sticks": "#draw-a-sign",
+};
+
+function toolEntry(href: string) {
+  if (href.includes("#")) return href;
+  return href + (toolAnchors[href.split("?")[0]] ?? "");
+}
 
 export const dynamicParams = false;
 
@@ -121,7 +134,12 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
           </div>
         </header>
         <div className={`${styles.readingLayout}${tarotGuide ? ` ${learn.reading}` : ""}`}>
-          <aside className={`${styles.contents}${tarotGuide ? ` ${learn.contents}` : ""}`}><p>{ui.contents}</p><nav aria-label={ui.sections}>{copy.sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav></aside>
+          {article.pillar ? (
+            <aside className={styles.contents}><p>{ui.contents}</p><nav aria-label={ui.sections}>{copy.sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav></aside>
+          ) : (
+            <ReadingContents title={ui.contents} label={ui.sections} sections={copy.sections.map(({ id, title }) => ({ id, title }))}
+              action={{ label: copy.action.label, href: toolEntry(copy.action.href) }} />
+          )}
           <div className={`${styles.articleBody}${tarotGuide ? ` ${learn.prose}` : ""}`}>
             {article.kind === "education" && <TarotEditorialCards slug={article.slug} locale={locale} />}
             {copy.takeaway && <div className={styles.takeaway}><span>{ui.takeaway}</span><p>{copy.takeaway}</p></div>}
@@ -141,7 +159,7 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
               {section.people && <DayPillarPeople people={section.people} locale={locale} additional={Boolean(section.table)} />}
               {!section.bodyMarkdown && section.sources && <div className={styles.sources}><span>{ui.sources}</span>{section.sources.map((source) => <a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowUpRight size={14} aria-hidden="true" /></a>)}</div>}
             </section>)}
-            <div className={styles.articleAction}><p>{article.pillar ? crossLink.note : ui.try}</p><a data-pillar-card-link={article.pillar || undefined} href={article.pillar ? pillarCardHref(article.pillar, locale) : copy.action.href}>{article.pillar ? `${crossLink.card} · ${pillarName(article.pillar, locale)}` : copy.action.label}<ArrowRight size={17} aria-hidden="true" /></a></div>
+            <div className={styles.articleAction}><p>{article.pillar ? crossLink.note : ui.try}</p><a data-pillar-card-link={article.pillar || undefined} href={article.pillar ? pillarCardHref(article.pillar, locale) : toolEntry(copy.action.href)}>{article.pillar ? `${crossLink.card} · ${pillarName(article.pillar, locale)}` : copy.action.label}<ArrowRight size={17} aria-hidden="true" /></a></div>
             {article.pillar && <nav className={styles.pillarRelated} aria-label={library.related}><h2>{library.same}</h2>{dayPillarCycle.filter(p => p[0] === article.pillar![0] && p !== article.pillar).map(p => <a key={p} href={pillarArticleHref(p, locale)}>{p} · {pillarName(p, locale)}<ArrowRight size={14} aria-hidden="true" /></a>)}<a href={pillarLibraryHref(locale)}>{library.browse}</a></nav>}
             <TarotEditorialLinks slug={article.slug} locale={locale} />
             <TarotMethodLinks slug={article.slug} locale={locale} />

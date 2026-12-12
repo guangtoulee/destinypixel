@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useRef, useState } from "react";
+import NextImage from "next/image";
 import { Bookmark, Download, Share2, X } from "lucide-react";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import type { PairReading } from "@/lib/compatibility/ai";
@@ -16,6 +17,7 @@ type CardCopy = {
   download: string;
   share: string;
   rendering: string;
+  failed: string;
   close: string;
   kicker: string;
   promptHeading: string;
@@ -30,6 +32,7 @@ const CARD_COPY: Record<ReportLocale, CardCopy> = {
     download: "Download PNG",
     share: "Share Card",
     rendering: "Painting connection card…",
+    failed: "Couldn’t create the card. Close this preview and try again.",
     close: "Close preview",
     kicker: "DESTINYPIXEL · CONNECTION MAP",
     promptHeading: "CONVERSATION STARTER",
@@ -42,6 +45,7 @@ const CARD_COPY: Record<ReportLocale, CardCopy> = {
     download: "保存高清 PNG",
     share: "分享图鉴卡",
     rendering: "正在绘制双人图鉴卡…",
+    failed: "图鉴卡生成失败，请关闭预览后重试。",
     close: "关闭预览",
     kicker: "DESTINYPIXEL · 双人相处图谱",
     promptHeading: "给彼此的一个话题",
@@ -54,6 +58,7 @@ const CARD_COPY: Record<ReportLocale, CardCopy> = {
     download: "保存高清 PNG",
     share: "分享圖鑑卡",
     rendering: "正在繪製雙人圖鑑卡…",
+    failed: "圖鑑卡產生失敗，請關閉預覽後重試。",
     close: "關閉預覽",
     kicker: "DESTINYPIXEL · 雙人合盤圖譜",
     promptHeading: "給彼此的一個話題",
@@ -66,6 +71,7 @@ const CARD_COPY: Record<ReportLocale, CardCopy> = {
     download: "Скачать PNG",
     share: "Поделиться",
     rendering: "Создаём карточку…",
+    failed: "Не удалось создать карточку. Закройте окно и попробуйте ещё раз.",
     close: "Закрыть",
     kicker: "DESTINYPIXEL · КАРТА СВЯЗИ",
     promptHeading: "ТЕМА ДЛЯ РАЗГОВОРА",
@@ -129,24 +135,17 @@ export default function CompatibilityKeepsake({
   const [open, setOpen] = useState(false);
   const [dataUrl, setDataUrl] = useState<string | null>(null);
   const [rendering, setRendering] = useState(false);
-  const [canNativeShare, setCanNativeShare] = useState(false);
+  const generation = useRef(0);
+  const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
-  useEffect(() => {
-    setCanNativeShare(typeof navigator !== "undefined" && typeof navigator.share === "function");
-  }, []);
-
-  const renderPoster = useCallback(async () => {
-    setRendering(true);
+  async function renderPoster() {
     const W = 1080;
     const H = 1350;
     const canvas = document.createElement("canvas");
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext("2d");
-    if (!ctx) {
-      setRendering(false);
-      return;
-    }
+    if (!ctx) return null;
 
     // Warm rose-parchment museum paper background
     const bg = ctx.createLinearGradient(0, 0, W, H);
@@ -192,6 +191,7 @@ export default function CompatibilityKeepsake({
       loadImage(getPillarImagePath(result.people[1].pillars.day)),
     ]);
 
+    if (!imgA || !imgB) return null;
     const cardTop = 296;
     const cardW = 300;
     const cardH = 400;
@@ -336,15 +336,29 @@ export default function CompatibilityKeepsake({
     ctx.font = '500 20px "PingFang SC", Arial, sans-serif';
     ctx.fillText(ui.footer, W / 2, H - 68);
 
-    setDataUrl(canvas.toDataURL("image/png"));
-    setRendering(false);
-  }, [c, locale, reading, result, t, ui]);
+    return canvas.toDataURL("image/png");
+  }
 
-  useEffect(() => {
-    if (open) {
-      void renderPoster();
+  async function openPreview() {
+    const current = ++generation.current;
+    setOpen(true);
+    setRendering(true);
+    setDataUrl(null);
+    try {
+      const png = await renderPoster();
+      if (current === generation.current) setDataUrl(png);
+    } catch {
+      // The browser may reject a canvas export. The preview offers a retry.
+    } finally {
+      if (current === generation.current) setRendering(false);
     }
-  }, [open, renderPoster]);
+  }
+
+  function closePreview() {
+    generation.current++;
+    setOpen(false);
+    setDataUrl(null);
+  }
 
   async function handleShare() {
     if (!dataUrl || typeof navigator === "undefined" || !navigator.share) return;
@@ -368,7 +382,7 @@ export default function CompatibilityKeepsake({
       <button
         type="button"
         data-compatibility-keepsake-btn
-        onClick={() => setOpen(true)}
+        onClick={openPreview}
         style={{
           display: "inline-flex",
           alignItems: "center",
@@ -394,7 +408,10 @@ export default function CompatibilityKeepsake({
           aria-modal="true"
           aria-label={ui.modalTitle}
           onClick={(e) => {
-            if (e.target === e.currentTarget) setOpen(false);
+            if (e.target === e.currentTarget) closePreview();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") closePreview();
           }}
           style={{
             position: "fixed",
@@ -430,7 +447,8 @@ export default function CompatibilityKeepsake({
               <button
                 type="button"
                 aria-label={ui.close}
-                onClick={() => setOpen(false)}
+                autoFocus
+                onClick={closePreview}
                 style={{
                   width: "34px",
                   height: "34px",
@@ -449,12 +467,15 @@ export default function CompatibilityKeepsake({
             </div>
 
             {rendering || !dataUrl ? (
-              <div style={{ padding: "56px 20px", textAlign: "center", fontSize: "13px", color: "#8c6971" }}>
-                {ui.rendering}
+              <div role={rendering ? "status" : "alert"} style={{ padding: "56px 20px", textAlign: "center", fontSize: "13px", color: "#8c6971" }}>
+                {rendering ? ui.rendering : ui.failed}
               </div>
             ) : (
               <>
-                <img
+                <NextImage
+                  unoptimized
+                  width={1080}
+                  height={1350}
                   src={dataUrl}
                   alt={ui.modalTitle}
                   style={{
