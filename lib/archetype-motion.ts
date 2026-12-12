@@ -43,6 +43,33 @@ export const archetypeMotion = [
   { pillar: "甲午", slug: "jia_wu", landscape: false },
   { pillar: "乙未", slug: "yi_wei", landscape: false },
   { pillar: "丙申", slug: "bing_shen", landscape: false },
+  { pillar: "丁酉", slug: "ding_you", landscape: false },
+  { pillar: "戊戌", slug: "wu_xu", landscape: false },
+  { pillar: "己亥", slug: "ji_hai", landscape: false },
+  { pillar: "庚子", slug: "geng_zi", landscape: false },
+  { pillar: "辛丑", slug: "xin_chou", landscape: false },
+  { pillar: "壬寅", slug: "ren_yin", landscape: false },
+  { pillar: "甲辰", slug: "jia_chen", landscape: false },
+  { pillar: "乙巳", slug: "yi_si", landscape: false },
+  { pillar: "丙午", slug: "bing_wu", landscape: false },
+  { pillar: "丁未", slug: "ding_wei", landscape: false },
+  { pillar: "己酉", slug: "ji_you", landscape: false },
+  { pillar: "辛亥", slug: "xin_hai", landscape: false },
+  { pillar: "壬子", slug: "ren_zi", landscape: false },
+  { pillar: "甲寅", slug: "jia_yin", landscape: false },
+  { pillar: "乙卯", slug: "yi_mao", landscape: false },
+  { pillar: "丙辰", slug: "bing_chen", landscape: false },
+  { pillar: "丁巳", slug: "ding_si", landscape: false },
+  { pillar: "戊午", slug: "wu_wu", landscape: false },
+  { pillar: "己未", slug: "ji_wei", landscape: false },
+  { pillar: "庚申", slug: "geng_shen", landscape: false },
+  { pillar: "壬戌", slug: "ren_xu", landscape: false },
+  { pillar: "癸亥", slug: "gui_hai", landscape: false },
 ] as const;
 export function archetypeVideoPath(slug:string) { return `/archetypes/motion/${slug}.mp4`; }
+/** The five original home films keep their URLs. All gallery clips are 6s portrait loops. */
+export function galleryVideoPath(slug: string) {
+  const original = featuredArchetypeMotion.some((item) => item.slug === slug);
+  return archetypeVideoPath(original ? `${slug}-loop` : slug);
+}
 export function archetypePosterPath(slug:string) { return `/archetypes/motion/${slug}-poster.jpg`; }

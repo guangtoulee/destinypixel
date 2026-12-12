@@ -1,4 +1,4 @@
-import { archetypeMotion, archetypeVideoPath } from "@/lib/archetype-motion";
+import { archetypeMotion, galleryVideoPath } from "@/lib/archetype-motion";
 import { getDayPillarCards } from "@/lib/day-pillar-cards";
 import { pillarFacts } from "@/lib/day-pillar-library";
 import type { ReportLocale } from "@/lib/report-i18n";
@@ -34,8 +34,8 @@ export function catalog(locale: ReportLocale) {
         ].join(" "),
         motion: edition
           ? {
-              video: archetypeVideoPath(edition.slug),
-              landscape: edition.landscape,
+              video: galleryVideoPath(edition.slug),
+              landscape: false,
             }
           : null,
       };

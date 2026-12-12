@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { archetypeMotion, archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
+import {
+  archetypeMotion,
+  archetypePosterPath,
+  archetypeVideoPath,
+  featuredArchetypeMotion,
+} from "@/lib/archetype-motion";
 import { journalLocales } from "@/lib/journal-locales";
 import { dayPillarCycle } from "@/lib/day-pillar-library";
 import { catalog } from "./catalog";
@@ -14,22 +19,32 @@ for (const locale of journalLocales) {
       dayPillarCycle,
     );
     assert.equal(new Set(entries.map((card) => card.slug)).size, 60);
-    assert.equal(
-      entries.filter((card) => card.motion).length,
-      archetypeMotion.length,
-    );
+    assert.equal(archetypeMotion.length, 60);
+    assert.equal(new Set(entries.map((card) => card.motion?.video)).size, 60);
     for (const card of entries) {
       const clip = archetypeMotion.find(
         (edition) => edition.pillar === card.pillar,
       );
       assert.ok(card.name && card.headline && card.master);
       assert.ok(existsSync("public" + card.image.split("?")[0]), card.image);
-      assert.equal(card.motion?.landscape, clip?.landscape);
-      if (clip) {
-        assert.equal(card.motion?.video, archetypeVideoPath(clip.slug));
-        assert.ok(existsSync("public" + card.motion?.video), card.slug);
-        assert.ok(existsSync("public" + archetypePosterPath(clip.slug)), card.slug);
-      } else assert.equal(card.motion, null);
+      assert.equal(clip?.slug, card.slug);
+      assert.equal(card.motion?.landscape, false);
+      const featured = featuredArchetypeMotion.some(
+        (item) => item.slug === card.slug,
+      );
+      assert.equal(
+        card.motion?.video,
+        archetypeVideoPath(card.slug + (featured ? "-loop" : "")),
+      );
+      assert.ok(existsSync("public" + card.motion.video), card.slug);
+      assert.ok(
+        existsSync("public" + archetypeVideoPath(card.slug)),
+        card.slug,
+      );
+      assert.ok(
+        existsSync("public" + archetypePosterPath(card.slug)),
+        card.slug,
+      );
     }
     for (let i = 0; i < 5; i++)
       assert.equal(entries.filter((card) => card.stemElement === i).length, 12);

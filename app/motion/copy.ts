@@ -2,7 +2,7 @@ export const copy = {
   en: {
     title: "Day Pillars in Motion",
     description:
-      "Browse original illustrations for all 60 BaZi Day Pillars and watch the animated editions. Search by name, animal or Day Master element.",
+      "Watch all 60 BaZi Day Pillars come to life. Search by name, animal or Day Master element, then enlarge a portrait to loop it or play your selection in order.",
     play: "Play",
     pause: "Pause",
     expand: "Enlarge",
@@ -32,7 +32,7 @@ export const copy = {
   zh: {
     title: "六十日柱动态画廊",
     description:
-      "从六十幅原创日柱意象里找到你喜欢的那一张，观看已发布的动态短片。可以按名字、生肖或日主五行查找。",
+      "六十张原创日柱意象卡，每张都有一段循环动画。按卡名、生肖或日主五行查找，放大欣赏一张，也可以按筛选结果顺序连播。",
     play: "播放",
     pause: "暂停",
     expand: "放大",
@@ -62,7 +62,7 @@ export const copy = {
   "zh-TW": {
     title: "六十日柱動態藝廊",
     description:
-      "從六十幅原創日柱意象裡找到你喜歡的那一張，觀看已發佈的動態短片。可依名稱、生肖或日主五行尋找。",
+      "六十張原創日柱意象卡，每張都有一段循環動畫。依卡名、生肖或日主五行尋找，放大欣賞單張，也可以依篩選結果連續播放。",
     play: "播放",
     pause: "暫停",
     expand: "放大",
@@ -92,7 +92,7 @@ export const copy = {
   ru: {
     title: "Столпы дня в движении",
     description:
-      "Авторские иллюстрации для всех 60 столпов дня Ба-цзы и доступные анимации. Найдите образ по имени, животному или стихии Господина дня.",
+      "Все 60 столпов дня Ба-цзы в анимации. Найдите образ по имени, животному или стихии Господина дня. Увеличьте одну карту или посмотрите всю подборку по порядку.",
     play: "Смотреть",
     pause: "Пауза",
     expand: "Увеличить",
