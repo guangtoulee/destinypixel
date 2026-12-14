@@ -54,7 +54,7 @@ const en = {
   city: "Birthplace",
   chooseCity: "Choose a city",
   custom: "Another location · enter coordinates",
-  latitude: "Latitude (−90 to 90)",
+  latitude: "Latitude (−89.9 to 89.9)",
   longitude: "Longitude (−180 to 180)",
   timezone: "IANA time zone",
   timezoneHelp:
@@ -359,7 +359,7 @@ const zh: CelestialCopy = {
   city: "出生地点",
   chooseCity: "选择城市",
   custom: "其他地点 · 输入经纬度",
-  latitude: "纬度（−90 至 90）",
+  latitude: "纬度（−89.9 至 89.9）",
   longitude: "经度（−180 至 180）",
   timezone: "IANA 时区",
   timezoneHelp:
@@ -656,7 +656,7 @@ const ru: CelestialCopy = {
   city: "Место рождения",
   chooseCity: "Выберите город",
   custom: "Другое место · координаты",
-  latitude: "Широта (от −90 до 90)",
+  latitude: "Широта (от −89,9 до 89,9)",
   longitude: "Долгота (от −180 до 180)",
   timezone: "Часовой пояс IANA",
   timezoneHelp:

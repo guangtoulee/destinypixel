@@ -1,3 +1,4 @@
+import { isAstrologyErrorReason, type AstrologyErrorReason } from "./celestial/astrology-errors";
 import { track } from "@vercel/analytics";
 
 export const analyticsTools = [
@@ -38,8 +39,8 @@ export function isAnalyticsTestVisit(): boolean {
   return testWindows.has(window);
 }
 
-/** Only fixed product identifiers are sent, never field values or generated content. */
-export function trackToolEvent(event: ToolEvent, tool: AnalyticsTool) {
+/** Only fixed product identifiers and allowlisted failure codes are sent, never field values or generated content. */
+export function trackToolEvent(event: ToolEvent, tool: AnalyticsTool, reason?: AstrologyErrorReason) {
   try {
     if (typeof window === "undefined" || isAnalyticsTestVisit() || !analyticsTools.includes(tool) || !toolEvents.includes(event)) return;
     if (!window.va) {
@@ -52,7 +53,12 @@ export function trackToolEvent(event: ToolEvent, tool: AnalyticsTool) {
         return url ? { ...pending, url } : null;
       });
     }
-    track(event, { tool, area: tool.startsWith("prompt_") ? "prompt" : "main" });
+    const data = { tool, area: tool.startsWith("prompt_") ? "prompt" : "main" };
+    if (event === "tool_error" && tool === "astrology" && isAstrologyErrorReason(reason)) {
+      track(event, { ...data, reason });
+    } else {
+      track(event, data);
+    }
   } catch {
     // A blocked analytics script must never interrupt a user's work.
   }

@@ -61,7 +61,7 @@ const errorMessages: Record<ReportLocale, Record<BirthTimeErrorCode, string>> = 
 };
 
 export function birthTimeErrorMessage(code: string | undefined, locale: ReportLocale): string | undefined {
-  return code && Object.hasOwn(errorMessages.en, code)
+  return code && Object.prototype.hasOwnProperty.call(errorMessages.en, code)
     ? errorMessages[locale][code as BirthTimeErrorCode]
     : undefined;
 }

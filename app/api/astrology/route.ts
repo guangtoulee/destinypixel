@@ -17,8 +17,15 @@ export async function POST(request: Request) {
     assertMutation(request);
     const ip = celestialGuard(request),
       raw = await readBody(request),
-      { input, locale, mode } = parseNatalInput(raw),
+      { input, locale, mode } = parseNatalInput(raw);
+    let chart;
+    try {
       chart = calculateNatalChart(input);
+    } catch (error) {
+      if (error instanceof BirthTimeValidationError) throw error;
+      // Do not blame the submitted fields for an unexpected engine failure.
+      return privateJson({ code: "CALCULATION_FAILED" }, 500);
+    }
     if (mode === "calculate") return privateJson({ chart });
     return celestialInterpret(
       "astrology",

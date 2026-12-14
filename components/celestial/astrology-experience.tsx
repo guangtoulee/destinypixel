@@ -15,6 +15,8 @@ import {
 import { celestialHref, type CelestialCopy } from "@/lib/celestial/copy";
 import type { NatalReading } from "@/lib/celestial/natal-reading";
 import type { ReportLocale } from "@/lib/report-i18n";
+import { AstrologyRequestError, requestChart, requestInterpretation } from "@/lib/celestial/astrology-request";
+import { astrologyFeedback } from "@/lib/celestial/astrology-feedback";
 import { trackToolEvent } from "@/lib/analytics";
 import { ChartWheel, type ChartSelection } from "./chart-wheel";
 import { SaveCelestialRecord } from "./save-record";
@@ -28,6 +30,21 @@ const chartGuideLabels: Record<ReportLocale, string> = {
   "zh-TW": "太陽、月亮和上升星座怎麼看？",
   ru: "Как читать Солнце, Луну и асцендент вместе",
 };
+
+function TimeZoneOptions() {
+  const [zones] = useState(() => {
+    const known = new Set(["UTC", ...cities.map(city => city.timezone)]);
+    try {
+      Intl.supportedValuesOf?.("timeZone").forEach(zone => known.add(zone));
+    } catch { /* Older WebViews still have the preset cities and free entry. */ }
+    return Array.from(known);
+  });
+  return (
+    <datalist id="astro-timezones">
+      {zones.map(zone => <option key={zone} value={zone} />)}
+    </datalist>
+  );
+}
 
 export default function AstrologyExperience({
   locale,
@@ -95,6 +112,26 @@ export default function AstrologyExperience({
       if (rev === revision.current) setOpening(false);
     }
   }
+  function resetResult() {
+    controller.current?.abort();
+    formController.current?.abort();
+    revision.current++;
+    input.current = null;
+    setDemo(true);
+    setChart(demo);
+    setSelected("Sun");
+    setAspect(0);
+    setPinned(null);
+    setPreview(null);
+    setOrbit(null);
+    setOrbitError(false);
+    setOpening(false);
+    setReading(null);
+    setAiBusy(false);
+    setAiStatus("");
+    setBusy(false);
+    setError("");
+  }
   async function calculate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -107,52 +144,32 @@ export default function AstrologyExperience({
       timezone: data.get("timezone"),
       locale,
     };
-    controller.current?.abort();
-    formController.current?.abort();
+    resetResult();
     const abort = new AbortController();
     formController.current = abort;
-    revision.current++;
-    setOrbit(null);
-    setOrbitError(false);
-    setOpening(false);
     setBusy(true);
-    setAiBusy(false);
-    setError("");
-    setReading(null);
-    setAiStatus("");
     trackToolEvent("tool_start", "astrology");
+    let next: NatalChart;
     try {
-      const response = await fetch("/api/astrology", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.any([abort.signal, AbortSignal.timeout(25000)]),
-      });
-      const body = await response.json();
-      if (!response.ok) {
-        throw new Error(String(body.code || "INVALID_INPUT"));
-      }
+      next = await requestChart(payload, abort.signal);
+    } catch (error) {
       if (abort.signal.aborted) return;
-      setChart(body.chart);
-      setDemo(false);
-      input.current = payload;
-      setSelected("Sun");
-      setAspect(0);
-      setPinned(null);
-      setPreview(null);
-      trackToolEvent("tool_success", "astrology");
-      results.current?.scrollIntoView({ behavior: enterOrbit ? "instant" : "smooth", block: "start" });
-      if (enterOrbit) void openOrbit(body.chart, payload);
-    } catch (e) {
-      if (abort.signal.aborted) return;
-      const code = e instanceof Error ? e.message : "";
-      setError(
-        /ambiguous|nonexistent/i.test(code) ? c.astroFaqs[2].a : c.error,
-      );
-      trackToolEvent("tool_error", "astrology");
+      const reason = error instanceof AstrologyRequestError ? error.reason : "client";
+      setError(astrologyFeedback(reason, locale));
+      trackToolEvent("tool_error", "astrology", reason);
+      return;
     } finally {
       if (!abort.signal.aborted) setBusy(false);
     }
+    if (abort.signal.aborted) return;
+    setChart(next);
+    setDemo(false);
+    input.current = payload;
+    trackToolEvent("tool_success", "astrology");
+    try {
+      results.current?.scrollIntoView({ behavior: enterOrbit ? "instant" : "smooth", block: "start" });
+    } catch { /* Scrolling is optional on older mobile browsers. */ }
+    if (enterOrbit) void openOrbit(next, payload);
   }
   async function interpret() {
     if (!input.current) return;
@@ -163,24 +180,14 @@ export default function AstrologyExperience({
     setAiBusy(true);
     setAiStatus("");
     try {
-      const r = await fetch("/api/astrology", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...input.current, mode: "interpret" }),
-        signal: AbortSignal.any([abort.signal, AbortSignal.timeout(150000)]),
-      });
-      const b = await r.json();
-      if (rev !== revision.current) return;
-      if (b.reading) {
-        setReading(b.reading);
-      } else {
-        setAiStatus(b.status || "unavailable");
-        trackToolEvent("tool_fallback", "astrology");
-      }
-    } catch {
-      if (!abort.signal.aborted) setAiStatus("unavailable");
+      const result = await requestInterpretation(input.current, abort.signal);
+      if (!abort.signal.aborted && rev === revision.current) setReading(result);
+    } catch (error) {
+      if (abort.signal.aborted || rev !== revision.current) return;
+      setAiStatus(error instanceof AstrologyRequestError && error.reason === "limited" ? "limited" : "unavailable");
+      trackToolEvent("tool_fallback", "astrology");
     } finally {
-      if (rev === revision.current) setAiBusy(false);
+      if (!abort.signal.aborted && rev === revision.current) setAiBusy(false);
     }
   }
   const p = chart.placements.find((p) => p.body === selected)!,
@@ -204,6 +211,10 @@ export default function AstrologyExperience({
           className="cel-form"
           data-analytics-form="astrology"
           onSubmit={calculate}
+          onChange={() => {
+            if (busy || !isDemo) resetResult();
+            else if (error) setError("");
+          }}
         >
           <div className="cel-form-icon">
             <Orbit size={26} />
@@ -272,11 +283,15 @@ export default function AstrologyExperience({
                 {c.timezone}
                 <input
                   name="timezone"
-                  placeholder="Europe/London"
+                  list="astro-timezones"
+                  placeholder={locale === "zh" ? "Asia/Shanghai" : locale === "zh-TW" ? "Asia/Taipei" : locale === "ru" ? "Europe/Moscow" : "Europe/London"}
+                  autoCapitalize="none"
+                  spellCheck={false}
                   maxLength={80}
                   required
                 />
               </label>
+              <TimeZoneOptions />
               <p className="cel-small cel-muted">{c.timezoneHelp}</p>
             </div>
           )}

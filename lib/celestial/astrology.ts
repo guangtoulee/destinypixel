@@ -13,6 +13,7 @@ import {
   type PlanetPlacement,
 } from "@/lib/engines/astrology";
 import {
+  BirthTimeValidationError,
   calculateTrueSolarTime,
   resolveBirthInstant,
   type BirthInput,
@@ -185,13 +186,18 @@ export function parseNatalInput(raw: Record<string, unknown>): {
   locale: ReportLocale;
   mode: "calculate" | "interpret";
 } {
+  const locale = normalizeReportLocale(
+    typeof raw.locale === "string" ? raw.locale : "en",
+  );
+  // Some time controls serialize the minute with explicit zero seconds.
+  // Never silently truncate a more precise time to a different instant.
   if (
     typeof raw.birthDate !== "string" ||
     !/^\d{4}-\d{2}-\d{2}$/.test(raw.birthDate) ||
     typeof raw.birthTime !== "string" ||
-    !/^\d{2}:\d{2}$/.test(raw.birthTime)
+    !/^(?:[01]\d|2[0-3]):[0-5]\d(?::00(?:\.0{1,3})?)?$/.test(raw.birthTime)
   )
-    throw new Error("INVALID_INPUT");
+    throw new BirthTimeValidationError("invalid-date-time", locale);
   let city: City | undefined = cities.find((c) => c.id === raw.cityId);
   if (raw.cityId === "custom") {
     if (
@@ -200,44 +206,42 @@ export function parseNatalInput(raw: Record<string, unknown>): {
       Math.abs(raw.latitude) > 89.9 ||
       typeof raw.longitude !== "number" ||
       !Number.isFinite(raw.longitude) ||
-      Math.abs(raw.longitude) > 180 ||
-      typeof raw.timezone !== "string" ||
-      raw.timezone.length > 80
+      Math.abs(raw.longitude) > 180
     )
-      throw new Error("INVALID_INPUT");
+      throw new BirthTimeValidationError("invalid-location", locale);
+    if (typeof raw.timezone !== "string" || raw.timezone.length > 80)
+      throw new BirthTimeValidationError("invalid-timezone", locale);
+    const timezone = raw.timezone.trim();
     // An IANA zone carries date-specific DST rules; a bare UTC offset does not.
     if (
-      !/^[A-Za-z_]+(?:\/[A-Za-z0-9_+\-]+){1,2}$/.test(raw.timezone) &&
-      raw.timezone !== "UTC"
+      !/^[A-Za-z_]+(?:\/[A-Za-z0-9_+-]+){1,2}$/.test(timezone) &&
+      timezone !== "UTC"
     )
-      throw new Error("INVALID_INPUT");
+      throw new BirthTimeValidationError("invalid-timezone", locale);
     city = {
       id: "custom",
       label: "Custom location",
       country: "",
       latitude: raw.latitude,
       longitude: raw.longitude,
-      timezone: raw.timezone,
+      timezone,
       aliases: [],
     };
   }
+  if (!city) throw new BirthTimeValidationError("invalid-location", locale);
   if (
-    !city ||
-    (raw.mode !== undefined &&
-      raw.mode !== "calculate" &&
-      raw.mode !== "interpret")
+    raw.mode !== undefined &&
+    raw.mode !== "calculate" &&
+    raw.mode !== "interpret"
   )
     throw new Error("INVALID_INPUT");
-  const locale = normalizeReportLocale(
-    typeof raw.locale === "string" ? raw.locale : "en",
-  );
   return {
     input: {
       name: "",
       gender: "female",
       locale,
       birthDate: raw.birthDate,
-      birthTime: raw.birthTime,
+      birthTime: raw.birthTime.slice(0, 5),
       city,
     },
     locale,

@@ -188,3 +188,22 @@ test("relationship and oracle events contain only controlled identifiers, with n
     else Reflect.deleteProperty(globalThis, "window");
   }
 });
+
+test("only fixed astrology failure codes reach analytics, never arbitrary details", () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
+  const fakeWindow = {} as Window;
+  Object.defineProperty(globalThis, "window", { configurable: true, value: fakeWindow });
+  try {
+    trackToolEvent("tool_error", "astrology", "invalid-timezone");
+    trackToolEvent("tool_error", "astrology", "private input" as never);
+    trackToolEvent("tool_success", "astrology", "network");
+    trackToolEvent("tool_error", "tarot", "timeout");
+    const base = { tool: "astrology", area: "main" };
+    assert.deepEqual(fakeWindow.vaq?.slice(1).map(([, event]) => (event as { data: unknown }).data), [
+      { ...base, reason: "invalid-timezone" }, base, base, { ...base, tool: "tarot" },
+    ]);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, "window", previous);
+    else Reflect.deleteProperty(globalThis, "window");
+  }
+});
