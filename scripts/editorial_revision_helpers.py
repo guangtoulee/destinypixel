@@ -73,7 +73,13 @@ READING_PRACTICE_BATCH2_PATHS = frozenset(
     for locale in ("en", "zh", "zh-TW")
     for card in ("emperor", "empress", "high-priestess", "magician")
 )
-READING_PRACTICE_PATHS = READING_PRACTICE_BATCH1_PATHS | READING_PRACTICE_BATCH2_PATHS
+READING_PRACTICE_BATCH3_DIR = ROOT / "content/tarot-reading-practice-batch3-20261214"
+READING_PRACTICE_BATCH3_PATHS = frozenset(
+    f"content/tarot/{locale}/{card}.json"
+    for locale in ("en", "zh", "zh-TW")
+    for card in ("fool", "page-of-wands")
+)
+READING_PRACTICE_PATHS = READING_PRACTICE_BATCH1_PATHS | READING_PRACTICE_BATCH2_PATHS | READING_PRACTICE_BATCH3_PATHS
 
 
 def sha(raw):
@@ -145,12 +151,14 @@ def validate_reading_practice_record(path):
     key = sample_key(path)
     if key in READING_PRACTICE_BATCH1_PATHS:
         archive, expected_paths = READING_PRACTICE_DIR, READING_PRACTICE_BATCH1_PATHS
-    else:
-        assert key in READING_PRACTICE_BATCH2_PATHS
+    elif key in READING_PRACTICE_BATCH2_PATHS:
         archive, expected_paths = READING_PRACTICE_BATCH2_DIR, READING_PRACTICE_BATCH2_PATHS
+    else:
+        assert key in READING_PRACTICE_BATCH3_PATHS
+        archive, expected_paths = READING_PRACTICE_BATCH3_DIR, READING_PRACTICE_BATCH3_PATHS
     registry = read(archive / "revisions.json")
     assert set(registry["records"]) == expected_paths
-    assert registry["updatedAt"] == "2026-12-11"
+    assert registry["updatedAt"] == ("2026-12-14" if key in READING_PRACTICE_BATCH3_PATHS else "2026-12-11")
     _, _, locale, filename = key.split("/")
     assert registry["articles"][f"tarot-{Path(filename).stem}"]["notes"][locale].strip()
     receipt = registry["records"][key]
@@ -167,7 +175,8 @@ def validate_reading_practice_record(path):
     index = indices[0]
     section = restored["sections"].pop(index)
     assert section["role"] == "practice" and len(section["bodyMarkdown"].split("\n\n")) == 2
-    assert restored["sections"][index]["id"] == "section-06"
+    old_practice_id = "section-07" if filename == "page-of-wands.json" else "section-06"
+    assert restored["sections"][index]["id"] == old_practice_id
     block = f"## {section['title']}\n\n{section['bodyMarkdown']}\n\n"
     assert restored["articleMarkdown"].count(block) == 1
     restored["articleMarkdown"] = restored["articleMarkdown"].replace(block, "", 1)

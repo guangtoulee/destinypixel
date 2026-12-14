@@ -1,3 +1,4 @@
+import tarotReadingPracticeBatch3 from "@/content/tarot-reading-practice-batch3-20261214/revisions.json";
 import tarotReadingPracticeBatch2 from "@/content/tarot-reading-practice-batch2-20261211/revisions.json";
 import tarotReadingPracticeRevision from "@/content/tarot-reading-practice-20261211/revisions.json";
 import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
@@ -31,7 +32,7 @@ import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
 import type { ReportLocale } from "@/lib/report-i18n";
 
 type Revision = { notes: Partial<Record<ReportLocale, string>> };
-const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
+const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
 
 /** A date applies only to the language actually edited in this revision. */
 export function editorialUpdate(slug: string, locale: ReportLocale) {

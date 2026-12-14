@@ -1,0 +1,58 @@
+{
+  "baseCommit": "bf562dc779b92c3c5f9fcb8cb21638074674495e",
+  "updatedAt": "2026-12-14",
+  "articles": {
+    "tarot-fool": {
+      "notes": {
+        "zh": "新增从白狗跃起出发的正逆位练习，把亲眼看见的动作与猜测的动机分开。",
+        "zh-TW": "補上以白狗躍起為起點的正逆位練習，分清看見的動作和推測的動機。",
+        "en": "Adds an upright and reversed reading exercise that uses the leaping dog to separate observation from assumed intent."
+      }
+    },
+    "tarot-page-of-wands": {
+      "notes": {
+        "zh": "新增公告试读练习，让读者复述日期是否已定，检查消息是否表达清楚。",
+        "zh-TW": "補上公告試讀練習，請讀者用自己的話說日期定了沒，確認訊息是否清楚。",
+        "en": "Adds a draft-announcement exercise: ask a reader to say in their own words whether the date is confirmed."
+      }
+    }
+  },
+  "records": {
+    "content/tarot/zh/fool.json": {
+      "previousFileSha256": "6446a4b6737475e64528e884890b9b4b4daa30c5df722223c7a18c7f102ea8fd",
+      "previousArticleMarkdownSha256": "49d391d3f432913cbdf9799cac197bd1cffd247e3130c4d6a29b2ecb50ae61d9",
+      "fileSha256": "e85ca06b6fb360616aeeb49cb48ef8ef9d1c7965f4b91d9f29dcc50d4d01214f",
+      "articleMarkdownSha256": "cda998b200e58b151e45064e74494880db23035b11bb14fc48fc7b107d6abfb8"
+    },
+    "content/tarot/zh-TW/fool.json": {
+      "previousFileSha256": "cf401fd37aec22b80c3b65c5076804fe741d893fd4b3f34e60347fb2a0abef8a",
+      "previousArticleMarkdownSha256": "5662949547f558a950f771eeae5b35c73fd89b564eed325c98e27a450d541d26",
+      "fileSha256": "ebb7a083bf1ea9faa3247aea5073ae4bab4ac4d94ba59c55ac274174210af772",
+      "articleMarkdownSha256": "4008e8b446117f1514b99b308b2637fefe80d3f6c4cba7d59d8ec3873422f6ec"
+    },
+    "content/tarot/en/fool.json": {
+      "previousFileSha256": "479fdc0c03f2473515685805ce64e249f40d55622d724d8487ee44338ff29668",
+      "previousArticleMarkdownSha256": "bc8afd59e4f1c2fb5410d4e0bf15029e12c0eb62ad4f790b977e17fb8c0bdfbd",
+      "fileSha256": "eff9a434c66d173a94cb614898f7ef7e7a399a993f15983eba5360a9e408b6f5",
+      "articleMarkdownSha256": "4346aabe7ea5d221de8fcb3f8c76620ebcefc80fc8dd81999192cbf6733b9392"
+    },
+    "content/tarot/zh/page-of-wands.json": {
+      "previousFileSha256": "3756190297d9b1536ac78e35b649c912319c341c6a1368bdebc067ee99df8168",
+      "previousArticleMarkdownSha256": "c3ad97005e0108ad5c95626a27c796575fb94fc66eebf3ef2b8479988615edc2",
+      "fileSha256": "46db5c157a9f23da89eec25322fc8ade97c0dc0699c30cf75abdee8cdb7dfdf1",
+      "articleMarkdownSha256": "77a72c439053c6e9cff8495205f3ccc9945cae3c928e78accf82374a0fb85c4d"
+    },
+    "content/tarot/zh-TW/page-of-wands.json": {
+      "previousFileSha256": "5de9f55bc1d3475007dc4858b0e970019b5c1d7ff2ed249148864657fc69e59f",
+      "previousArticleMarkdownSha256": "c9326ed92506967f479a771b84308a6d035dad72faee04e36d3c2e00b89c4524",
+      "fileSha256": "3335cc3e6808d7275d5f88fb9c4b9be3e427395f9f83ee0c6d024627695b6ea9",
+      "articleMarkdownSha256": "f26b5a70f70cec878db55f9ca441061f2f046b36e97d9605f2a3e06a31cd711a"
+    },
+    "content/tarot/en/page-of-wands.json": {
+      "previousFileSha256": "b0864d2396af45b20a673e6ce312bd1414bc2fd02281a764acec1311888032d1",
+      "previousArticleMarkdownSha256": "ecde9a22d46bcd7e1209904fb070be32a3e42d91e29af8ab67b7d0372db7d488",
+      "fileSha256": "168302fb9c82f6e6f9029046ae3ad06ceafc09fbb1bb185a89b6627d843f1a9c",
+      "articleMarkdownSha256": "dcf60507ed02b5041600874e10b5dea81e9763e421613203a0e59effe2c913a3"
+    }
+  }
+}
