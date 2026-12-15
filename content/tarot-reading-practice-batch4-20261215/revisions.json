@@ -1,0 +1,33 @@
+{
+  "baseCommit": "95fa48f78a3e41d893c8ac1d43afed1fb52913ea",
+  "updatedAt": "2026-12-15",
+  "articles": {
+    "tarot-seven-of-pentacles": {
+      "notes": {
+        "zh": "新增借用柜练习，区分眼前已有的物件和已经核实可以交付的物件。",
+        "zh-TW": "補上借用櫃練習，分辨眼前已有的物件和已確認能交付的物件。",
+        "en": "Adds a lending-cupboard exercise that separates what is present from what has been checked and is ready to hand over."
+      }
+    }
+  },
+  "records": {
+    "content/tarot/zh/seven-of-pentacles.json": {
+      "previousFileSha256": "357f9f189dc30450b919301e5036b875f062b4658796e35200c3767aba26b734",
+      "previousArticleMarkdownSha256": "b31edc4440bb3eb92568ea2479af5e55f1def5c5a63739eb21f45e347253d678",
+      "fileSha256": "ad6406a24625e4372289d8ed13ec36b458667f19aba3eb7aacad8c43b7c80493",
+      "articleMarkdownSha256": "183553553808e3b60fe07ec803a410e670706b41ce06e1cff3863b4444ddb34e"
+    },
+    "content/tarot/zh-TW/seven-of-pentacles.json": {
+      "previousFileSha256": "7b598e88b03b70c869dbcfa1f4c13835c9b92170cd446dffda6595b8e206105c",
+      "previousArticleMarkdownSha256": "acdb52976cbf0d00eaba5caa305e4444ead6a4e9561e9282fb4c7fe3eec1971f",
+      "fileSha256": "ad05bb17f381cdc5942a724190735321e4329406088044c5d2ce612f34092d1e",
+      "articleMarkdownSha256": "a45939626f66c0af6031aad5b0fae698a0fda529d6882c0d0d903eaeaf63cf26"
+    },
+    "content/tarot/en/seven-of-pentacles.json": {
+      "previousFileSha256": "525328c0e55df5f7432d7136070bc04f201a43835a44b553bb33d829f81a70e3",
+      "previousArticleMarkdownSha256": "c5e6905bb20810321d3bbd488dc36bef11c140fdac73941e7eb26e8c9eb51b0a",
+      "fileSha256": "eefb48541e4f6636f2f457079f59ea13fed9fcd37845d1fff9f83bb0fc36cac7",
+      "articleMarkdownSha256": "619289555996883812973bcb958af9709557f7734f1b1c63d51dca270c7d60e7"
+    }
+  }
+}

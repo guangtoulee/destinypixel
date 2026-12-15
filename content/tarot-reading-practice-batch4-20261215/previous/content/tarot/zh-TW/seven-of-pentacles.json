@@ -1,0 +1,240 @@
+{
+  "schemaVersion": "destinypixel.tarot.article.v3",
+  "cardId": "seven-of-pentacles",
+  "deckOrder": 70,
+  "majorNumber": null,
+  "number": "VII",
+  "roman": null,
+  "rank": "seven",
+  "rankOrder": 7,
+  "suit": "pentacles",
+  "arcana": "minor",
+  "nameZh": "星币七",
+  "nameEn": "Seven of Pentacles",
+  "locale": "zh-TW",
+  "deckSystem": "RWS",
+  "title": "星幣七 停下來看看努力長成了什麼",
+  "plainLanguageSummary": null,
+  "keywords": [
+    "投入",
+    "評估",
+    "耐心"
+  ],
+  "quickTake": {
+    "upright": "依據已有變化決定繼續、調整還是暫停。",
+    "reversed": "心急催著要成果，或只因投入太多而不敢改變。"
+  },
+  "hook": "星幣七的人沒有繼續揮動工具，他把手搭在柄上，低頭看向眼前的植物。暫停不一定是偷懶，有時工作到了需要觀察的那一步。",
+  "sections": [
+    {
+      "id": "section-01",
+      "role": "image",
+      "title": "六枚聚在葉間，一枚靠近腳邊",
+      "bodyMarkdown": "人物穿赭黃色上衣、藍色衣袖與褲子，站在畫面右側，雙手交疊搭在長柄上，頭向左下方傾斜。左邊綠色葉叢裡有六枚黃色星幣，第七枚在較低的位置，接近人物的腳與植物根部。\n\n地面有翻動般的褐色線條，遠處是低矮山坡，天空留出很大一片淺色。手下的長柄很像園藝工具，但牌圖沒有展示清楚的使用過程。人物沒有摘取圓盤，也沒有向前邁步；「評估收成」由這一停頓姿態發展而來。 [查看本篇牌面](https://commons.wikimedia.org/wiki/File:Pents07.jpg)"
+    },
+    {
+      "id": "depth-image-reasoning",
+      "role": "image-reasoning",
+      "title": "停頓讓觀察有了位置",
+      "bodyMarkdown": "人物的手搭在長柄上，目光落向植物，動作停在繼續勞作與收取成果之間。這個間隙適合問：現在看到的變化，足以支持原來的預期嗎？葉間六枚與較低的一枚可以引導我們注意成果並不處處相同，但不能硬算成六成成功或某個固定期限。\n\n與星幣八持續加工的姿態相比，星幣七把重心移到檢查投入；與星幣九在園中從容站立相比，這裡的情緒與完成度都更未定。它未必要求原地等候，也不必催促馬上放棄。關鍵在於這次暫停能不能帶來新的判斷。"
+    },
+    {
+      "id": "section-02",
+      "role": "tradition",
+      "title": "耐心等待並非舊詞表的唯一答案",
+      "bodyMarkdown": "Waite 描寫人物專注看著葉叢中的星幣，彷彿那些是他在意的寶物。他接著承認占卜含義極其矛盾，主要涉及錢財、交易，也有爭執等不同說法；逆位特別談到擬借出款項所引起的憂慮。\n\n本篇用「觀察投入與回饋」組織現代讀法，而不把 Waite 的多種舊義簡化成「等著就一定會有收穫」。對現實成果的判斷，要看實際證據。 [核對 Waite 原文](https://original.sacred-texts.com/tarot/pkt/pktpe07.htm)"
+    },
+    {
+      "id": "section-03",
+      "role": "upright",
+      "title": "正位 讓觀察影響下一步",
+      "bodyMarkdown": "正位適合一個中途檢查點：你已經付出了時間，應該知道哪些部分產生變化、哪些沒有。觀察不只數最終成果，也看過程是否更穩定、某項困難是否減輕，以及原先假設還是否成立。\n\n有些事需要更長時間，有些方法則需要修改。區分兩者的辦法，是事先說清期待出現什麼跡象、何時回來檢查。沒有標準的等待，很容易把耐心和拖延混在一起。"
+    },
+    {
+      "id": "section-04",
+      "role": "reversed",
+      "title": "逆位 不讓過去替未來作決定",
+      "bodyMarkdown": "逆位可檢查兩種拉扯：一是每隔幾天就換方法，尚未來得及觀察便認定無效；二是已經看見問題，卻因為「都做了這麼久」而不願停下。投入值得被承認，但不會自動證明繼續最合適。\n\n把情緒與評估分開寫。可以對未達到預期感到失望，同時重新估計剩下的條件。改變做法不必否認過去的努力；那些嘗試仍然提供了有用資訊。"
+    },
+    {
+      "id": "section-05",
+      "role": "situations",
+      "title": "暫停一下再繼續",
+      "bodyMarkdown": "學習一門語言時，比較幾次相同難度的練習，找出真正進步與反覆出錯的部分，而不是每天只看學習時長。經營一個內容節目，可以核對讀者回饋與自己的持續能力，再決定調整頻率。\n\n關係中討論長期安排，觀察雙方是否落實過已答應的小事。單方面等待多久，並不能代替對共同意願的確認。"
+    },
+    {
+      "id": "depth-case-1",
+      "role": "case-1",
+      "title": "案例一 花了六週做展覽導覽，怎樣判斷還要不要繼續",
+      "bodyMarkdown": "原創虛構案例。三位志工為社區展覽製作語音導覽，六週已錄好五段。現場使用人數不多，但試聽者說其中兩段幫助他們看懂了作品，其餘幾段太長。評估位抽到星幣七正位，問題是「我們的語音導覽值得繼續製作嗎？」。\n\n植物上不同位置的星幣可以啓發分開看待各段回饋，倚柄觀察的動作提示暫緩增加數量。現有事實既有價值信號，也有表達問題，因此不能簡單下結論說「耐心堅持就會有人聽」。他們先保留回饋最好的兩段，把一段過長內容改成短版，並清楚標出試聽入口。\n\n下一場展覽邀請少量觀眾自願試聽，觀察能否找到入口、是否聽完和能否說出重點。若效果改善，繼續小範圍製作；若幾乎無人需要聲音導覽，可能更適合圖文說明。過去六週的努力幫助他們發現需求，不能自動構成再投入六週的理由，也不必因調整方向就被視為全無價值。"
+    },
+    {
+      "id": "depth-case-2",
+      "role": "case-2",
+      "title": "案例二 練字三天就換一本字帖",
+      "bodyMarkdown": "原創虛構案例。阿沐一個月收藏了七套練字教學，每套跟練兩三天就換下一套。她保留了不少頁面，卻沒有同一句話的前後對照。問「為什麼練了很多方法還是看不見進步？」，阻礙位出現星幣七逆位。\n\n停下來觀察的姿態在這裡指向尚未發生的評估。她的急迫可能讓每一種方法都來不及留下可比較的結果。這個解釋有練習記錄支持，不能擴大成「她做什麼都沒耐心」。先選一個明確問題，例如字間距忽寬忽窄，保持一種練習方式，並在起點和一週後寫同一段文字。\n\n如果同樣練習持續數週仍無人指出錯誤，問題就可能是缺少回饋，適合找老師或可信示範對照；若動作已造成不適，應停止硬撐並根據實際情況求助，不把堅持當作唯一答案。她要觀察的是目標問題有沒有改善，而不是是否終於把某本字帖寫完。逆位促成的是更可判斷的嘗試，不能保證進度突然加快。"
+    },
+    {
+      "id": "section-06",
+      "role": "practice",
+      "title": "練習 給一個計畫設回顧檢討點",
+      "bodyMarkdown": "寫下一個正在做的計畫、目前可觀察的變化，以及下次檢查日期。提前約定：出現什麼就繼續，什麼情況需要調整，什麼情況應該暫停。讓判斷不只取決於當天的心情。"
+    },
+    {
+      "id": "section-07",
+      "role": "common_misread",
+      "title": "容易看錯的地方",
+      "bodyMarkdown": "星幣七不承諾耕耘必有等量回報，也不提供投資時機。畫中的停頓可以支持認真評估，卻不能替你證明某項投入值得繼續。耐心應當與事實一起使用。"
+    },
+    {
+      "id": "depth-reflection",
+      "role": "reflection",
+      "title": "耐心必須知道自己在等什麼",
+      "bodyMarkdown": "同樣是逆位，有人換方法太快，也有人已經發現無效卻捨不得停。可問：「如果今天才開始，我還會選擇同樣的投入嗎？」再把剩餘條件與預期變化寫清。尤其遇到金錢問題，塔羅不能測算回報或替代財務判斷；在一般專案中也一樣，應依據實際成本、回饋和可用精力決定繼續、縮小或結束。"
+    },
+    {
+      "id": "section-08",
+      "role": "sources",
+      "title": "原文與牌面",
+      "bodyMarkdown": "牌面由 Pamela Colman Smith 繪製；本篇採用 RWS 畫面，依據所列 [Commons 文件頁](https://commons.wikimedia.org/wiki/File:Pents07.jpg)及其對應的已查證圖像。傳統部分依據 A. E. Waite《The Pictorial Key to the Tarot》第三部第二節的[本牌英文條目](https://original.sacred-texts.com/tarot/pkt/pktpe07.htm)，並以[英文全文](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3)複核。這裡區分直接可見的圖像、歷史佔辭與現代反思應用；兩則案例均為原創虛構，不是占卜準確性的實證。"
+    }
+  ],
+  "relatedCards": [],
+  "sources": [
+    {
+      "sourceId": "seven-of-pentacles-image",
+      "type": "画面观察",
+      "title": "Pamela Colman Smith：星幣七，Commons 所標 Pam-A 牌面",
+      "url": "https://commons.wikimedia.org/wiki/File:Pents07.jpg",
+      "edition": null,
+      "checkedOn": "2026-10-07",
+      "sourceMetadata": {
+        "id": "seven-of-pentacles-image",
+        "layer": "畫面觀察",
+        "title": "Pamela Colman Smith：星幣七，Commons 所標 Pam-A 牌面",
+        "url": "https://commons.wikimedia.org/wiki/File:Pents07.jpg",
+        "observedFileVersion": "05:27, 6 April 2024 1,114 × 1,919 (914 KB) TaionWC ( talk | contribs ) Higher-quality scan",
+        "observedRepresentation": "頁面列出的 500px 標準縮圖",
+        "sha256": "bcdb53f2768663074dc3360006f3af78fa4dc73f21b12eb198e116f352593741",
+        "checkedAt": "2026-10-07"
+      }
+    },
+    {
+      "sourceId": "seven-of-pentacles-waite",
+      "type": "Waite 原文",
+      "title": "A. E. Waite《塔羅圖解之鑰》第三部第二節 星幣七",
+      "url": "https://original.sacred-texts.com/tarot/pkt/pktpe07.htm",
+      "edition": "所用来源为 Internet Sacred Text Archive 页面标注 [1911] 的英文转录；本批未核对 1910 年实体初版。",
+      "checkedOn": "2026-10-07",
+      "sourceMetadata": {
+        "id": "seven-of-pentacles-waite",
+        "layer": "Waite 原文",
+        "title": "A. E. Waite《塔羅圖解之鑰》第三部第二節 星幣七",
+        "url": "https://original.sacred-texts.com/tarot/pkt/pktpe07.htm",
+        "edition": "所用来源为 Internet Sacred Text Archive 页面标注 [1911] 的英文转录；本批未核对 1910 年实体初版。",
+        "checkedAt": "2026-10-07"
+      }
+    },
+    {
+      "sourceId": "seven-of-pentacles-waite-crosscheck",
+      "type": "Waite 英文全文复核",
+      "title": "The Pictorial Key to the Tarot Part 3",
+      "url": "https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3",
+      "checkedOn": "2026-10-08"
+    }
+  ],
+  "image": {
+    "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Pents07.jpg",
+    "creator": "Pamela Colman Smith",
+    "observationBasis": "commons_thumbnail_jpeg",
+    "observedAsset": {
+      "packagePath": null,
+      "sha256": "bcdb53f2768663074dc3360006f3af78fa4dc73f21b12eb198e116f352593741",
+      "widthPx": 500,
+      "heightPx": 861,
+      "bytes": 221971,
+      "basis": "commons_thumbnail_jpeg",
+      "secondary": false,
+      "checkedOn": "2026-10-07",
+      "originalFullPackagePath": "reference-images/seven-of-pentacles.jpg",
+      "bundled": false,
+      "accessNote": "Image bytes omitted from this text-only package. Use the source URL or verified existing repository asset; SHA-256 identifies the originally inspected file."
+    },
+    "sha256": "bcdb53f2768663074dc3360006f3af78fa4dc73f21b12eb198e116f352593741",
+    "widthPx": 500,
+    "heightPx": 861,
+    "checkedOn": "2026-10-07",
+    "repositoryAssetInspected": false,
+    "sourceMetadata": {
+      "id": "seven-of-pentacles-image",
+      "layer": "画面观察",
+      "title": "Pamela Colman Smith：星币七，Commons 所标 Pam-A 牌面",
+      "url": "https://commons.wikimedia.org/wiki/File:Pents07.jpg",
+      "creator": "Pamela Colman Smith",
+      "collectionLabel": "Commons 所标 Pam-A；页面日期字段 1910；当前上传者 TaionWC",
+      "observedFileVersion": "05:27, 6 April 2024 1,114 × 1,919 (914 KB) TaionWC ( talk | contribs ) Higher-quality scan",
+      "observedRepresentation": "页面列出的 500px 标准缩略图",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pents07.jpg/500px-Pents07.jpg",
+      "localFile": "images/Pents07.jpg",
+      "sha256": "bcdb53f2768663074dc3360006f3af78fa4dc73f21b12eb198e116f352593741",
+      "dimensions": [
+        500,
+        861
+      ],
+      "bytes": 221971,
+      "checkedAt": "2026-10-07",
+      "pixelInspection": "已实际打开查看；画面事实与象征推断在正文分开",
+      "licensePageNote": "Commons 文件页标为公有领域；本稿不对各地法律作独立保证",
+      "cachedSourcePage": "evidence/commons-07.html",
+      "cachedSourcePageSha256": "a419086137e07a37d794440aac04c2dd0be70f1610d349b3c2386efc9d05537d",
+      "sourcePageRevisionId": "1199315145",
+      "retrievalNote": "原始 JPEG 请求遇到 429 后停止重复请求；依站点提示选择该文件页列出的标准缩略图。缩略图哈希仅代表实际查看的缩略图字节。"
+    }
+  },
+  "articleMarkdown": "# 星幣七 停下來看看努力長成了什麼\n\n星幣七的人沒有繼續揮動工具，他把手搭在柄上，低頭看向眼前的植物。暫停不一定是偷懶，有時工作到了需要觀察的那一步。\n\n## 六枚聚在葉間，一枚靠近腳邊\n\n人物穿赭黃色上衣、藍色衣袖與褲子，站在畫面右側，雙手交疊搭在長柄上，頭向左下方傾斜。左邊綠色葉叢裡有六枚黃色星幣，第七枚在較低的位置，接近人物的腳與植物根部。\n\n地面有翻動般的褐色線條，遠處是低矮山坡，天空留出很大一片淺色。手下的長柄很像園藝工具，但牌圖沒有展示清楚的使用過程。人物沒有摘取圓盤，也沒有向前邁步；「評估收成」由這一停頓姿態發展而來。 [查看本篇牌面](https://commons.wikimedia.org/wiki/File:Pents07.jpg)\n\n## 停頓讓觀察有了位置\n\n人物的手搭在長柄上，目光落向植物，動作停在繼續勞作與收取成果之間。這個間隙適合問：現在看到的變化，足以支持原來的預期嗎？葉間六枚與較低的一枚可以引導我們注意成果並不處處相同，但不能硬算成六成成功或某個固定期限。\n\n與星幣八持續加工的姿態相比，星幣七把重心移到檢查投入；與星幣九在園中從容站立相比，這裡的情緒與完成度都更未定。它未必要求原地等候，也不必催促馬上放棄。關鍵在於這次暫停能不能帶來新的判斷。\n\n## 耐心等待並非舊詞表的唯一答案\n\nWaite 描寫人物專注看著葉叢中的星幣，彷彿那些是他在意的寶物。他接著承認占卜含義極其矛盾，主要涉及錢財、交易，也有爭執等不同說法；逆位特別談到擬借出款項所引起的憂慮。\n\n本篇用「觀察投入與回饋」組織現代讀法，而不把 Waite 的多種舊義簡化成「等著就一定會有收穫」。對現實成果的判斷，要看實際證據。 [核對 Waite 原文](https://original.sacred-texts.com/tarot/pkt/pktpe07.htm)\n\n## 正位 讓觀察影響下一步\n\n正位適合一個中途檢查點：你已經付出了時間，應該知道哪些部分產生變化、哪些沒有。觀察不只數最終成果，也看過程是否更穩定、某項困難是否減輕，以及原先假設還是否成立。\n\n有些事需要更長時間，有些方法則需要修改。區分兩者的辦法，是事先說清期待出現什麼跡象、何時回來檢查。沒有標準的等待，很容易把耐心和拖延混在一起。\n\n## 逆位 不讓過去替未來作決定\n\n逆位可檢查兩種拉扯：一是每隔幾天就換方法，尚未來得及觀察便認定無效；二是已經看見問題，卻因為「都做了這麼久」而不願停下。投入值得被承認，但不會自動證明繼續最合適。\n\n把情緒與評估分開寫。可以對未達到預期感到失望，同時重新估計剩下的條件。改變做法不必否認過去的努力；那些嘗試仍然提供了有用資訊。\n\n## 暫停一下再繼續\n\n學習一門語言時，比較幾次相同難度的練習，找出真正進步與反覆出錯的部分，而不是每天只看學習時長。經營一個內容節目，可以核對讀者回饋與自己的持續能力，再決定調整頻率。\n\n關係中討論長期安排，觀察雙方是否落實過已答應的小事。單方面等待多久，並不能代替對共同意願的確認。\n\n## 案例一 花了六週做展覽導覽，怎樣判斷還要不要繼續\n\n原創虛構案例。三位志工為社區展覽製作語音導覽，六週已錄好五段。現場使用人數不多，但試聽者說其中兩段幫助他們看懂了作品，其餘幾段太長。評估位抽到星幣七正位，問題是「我們的語音導覽值得繼續製作嗎？」。\n\n植物上不同位置的星幣可以啓發分開看待各段回饋，倚柄觀察的動作提示暫緩增加數量。現有事實既有價值信號，也有表達問題，因此不能簡單下結論說「耐心堅持就會有人聽」。他們先保留回饋最好的兩段，把一段過長內容改成短版，並清楚標出試聽入口。\n\n下一場展覽邀請少量觀眾自願試聽，觀察能否找到入口、是否聽完和能否說出重點。若效果改善，繼續小範圍製作；若幾乎無人需要聲音導覽，可能更適合圖文說明。過去六週的努力幫助他們發現需求，不能自動構成再投入六週的理由，也不必因調整方向就被視為全無價值。\n\n## 案例二 練字三天就換一本字帖\n\n原創虛構案例。阿沐一個月收藏了七套練字教學，每套跟練兩三天就換下一套。她保留了不少頁面，卻沒有同一句話的前後對照。問「為什麼練了很多方法還是看不見進步？」，阻礙位出現星幣七逆位。\n\n停下來觀察的姿態在這裡指向尚未發生的評估。她的急迫可能讓每一種方法都來不及留下可比較的結果。這個解釋有練習記錄支持，不能擴大成「她做什麼都沒耐心」。先選一個明確問題，例如字間距忽寬忽窄，保持一種練習方式，並在起點和一週後寫同一段文字。\n\n如果同樣練習持續數週仍無人指出錯誤，問題就可能是缺少回饋，適合找老師或可信示範對照；若動作已造成不適，應停止硬撐並根據實際情況求助，不把堅持當作唯一答案。她要觀察的是目標問題有沒有改善，而不是是否終於把某本字帖寫完。逆位促成的是更可判斷的嘗試，不能保證進度突然加快。\n\n## 練習 給一個計畫設回顧檢討點\n\n寫下一個正在做的計畫、目前可觀察的變化，以及下次檢查日期。提前約定：出現什麼就繼續，什麼情況需要調整，什麼情況應該暫停。讓判斷不只取決於當天的心情。\n\n## 容易看錯的地方\n\n星幣七不承諾耕耘必有等量回報，也不提供投資時機。畫中的停頓可以支持認真評估，卻不能替你證明某項投入值得繼續。耐心應當與事實一起使用。\n\n## 耐心必須知道自己在等什麼\n\n同樣是逆位，有人換方法太快，也有人已經發現無效卻捨不得停。可問：「如果今天才開始，我還會選擇同樣的投入嗎？」再把剩餘條件與預期變化寫清。尤其遇到金錢問題，塔羅不能測算回報或替代財務判斷；在一般專案中也一樣，應依據實際成本、回饋和可用精力決定繼續、縮小或結束。\n\n## 原文與牌面\n\n牌面由 Pamela Colman Smith 繪製；本篇採用 RWS 畫面，依據所列 [Commons 文件頁](https://commons.wikimedia.org/wiki/File:Pents07.jpg)及其對應的已查證圖像。傳統部分依據 A. E. Waite《The Pictorial Key to the Tarot》第三部第二節的[本牌英文條目](https://original.sacred-texts.com/tarot/pkt/pktpe07.htm)，並以[英文全文](https://en.wikisource.org/wiki/The_Pictorial_Key_to_the_Tarot/Part_3)複核。這裡區分直接可見的圖像、歷史佔辭與現代反思應用；兩則案例均為原創虛構，不是占卜準確性的實證。",
+  "articleSlug": null,
+  "articleSlugStatus": "not_created",
+  "publicationStatus": "reviewed_multilingual_manuscript_not_published",
+  "sourceBatch": "depth77-pentacles-03",
+  "sourceCounts": {
+    "mainTextChineseCharacters": 994,
+    "completeArticleChineseCharacters": 1113
+  },
+  "nameLocalized": "星幣七",
+  "translation": {
+    "sourceLocale": "zh-CN",
+    "sourceCardId": "seven-of-pentacles",
+    "sourceArticleSha256": "f4e11259ab5c258f41bf7a707678a1d747d0b5224df7e5ae81df1895e65ada0f",
+    "sourcePackage": "destinypixel-tarot-78-zh-CN",
+    "translatedOn": "2026-10-07",
+    "method": "ICU 76 Hans-Hant draft with editorial terminology and wording review",
+    "nativeHumanReview": false,
+    "provenancePolicy": "Original sourceRecord, sourceMetadata and image object retained unchanged; reader-facing text localised"
+  },
+  "review": {
+    "type": "parent_final_independent_translation_review",
+    "nativeHumanReview": false,
+    "checkedOn": "2026-10-08",
+    "published": false
+  },
+  "contentProvenance": {
+    "sourceLocale": "zh-CN",
+    "sourceBodySha256": "67bded15e5f7ce301be58cba7583bbea43b3eb8395b7ec78c1c852900f8bd9f0",
+    "sourceArticleSha256": "67bded15e5f7ce301be58cba7583bbea43b3eb8395b7ec78c1c852900f8bd9f0",
+    "sourceHashBasis": "exact delivered bodyMarkdown without added title",
+    "articleSha256": "acdb52976cbf0d00eaba5caa305e4444ead6a4e9561e9282fb4c7fe3eec1971f",
+    "sourcePackageSha256": "4a2a350812ba92364e66ad88dbaeb30c412b354ac14751f97f487637be1053ca",
+    "previousRecord": "content/tarot/revisions/2026-10-08/seven-of-pentacles.zh-TW.json",
+    "editionBodySha256": "55d1e656db3d5bb0dbd3d655bc87fbd39690f54bcd353a04291fdaef7d8b91b1",
+    "translationSourceBodySha256": "67bded15e5f7ce301be58cba7583bbea43b3eb8395b7ec78c1c852900f8bd9f0",
+    "translationPackageSha256": "f738e7730a6b5ad7ba539d2ea8c51e6a72efdc1d997c6812eb6bee3b47d376ee",
+    "translationLibraryFileId": "libfile_d48a171bd06081918441c34cbc46b229",
+    "translationRecordSha256": "83c17eebdd8f5b7ac93b2eda06a403866b943ff342fb356aab49ddb89a4ccce7",
+    "translationPackage": "destinypixel-reviewed-pentacles.zh-TW.json"
+  },
+  "legacyIntroAnchors": [],
+  "legacyRelatedAnchors": [],
+  "openingParagraphs": [],
+  "publishedAt": "2026-10-07",
+  "updatedAt": "2026-10-08"
+}

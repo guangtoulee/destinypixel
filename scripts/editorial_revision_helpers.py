@@ -79,7 +79,11 @@ READING_PRACTICE_BATCH3_PATHS = frozenset(
     for locale in ("en", "zh", "zh-TW")
     for card in ("fool", "page-of-wands")
 )
-READING_PRACTICE_PATHS = READING_PRACTICE_BATCH1_PATHS | READING_PRACTICE_BATCH2_PATHS | READING_PRACTICE_BATCH3_PATHS
+READING_PRACTICE_BATCH4_DIR = ROOT / "content/tarot-reading-practice-batch4-20261215"
+READING_PRACTICE_BATCH4_PATHS = frozenset(
+    f"content/tarot/{locale}/seven-of-pentacles.json" for locale in ("en", "zh", "zh-TW")
+)
+READING_PRACTICE_PATHS = READING_PRACTICE_BATCH1_PATHS | READING_PRACTICE_BATCH2_PATHS | READING_PRACTICE_BATCH3_PATHS | READING_PRACTICE_BATCH4_PATHS
 
 
 def sha(raw):
@@ -153,12 +157,14 @@ def validate_reading_practice_record(path):
         archive, expected_paths = READING_PRACTICE_DIR, READING_PRACTICE_BATCH1_PATHS
     elif key in READING_PRACTICE_BATCH2_PATHS:
         archive, expected_paths = READING_PRACTICE_BATCH2_DIR, READING_PRACTICE_BATCH2_PATHS
-    else:
-        assert key in READING_PRACTICE_BATCH3_PATHS
+    elif key in READING_PRACTICE_BATCH3_PATHS:
         archive, expected_paths = READING_PRACTICE_BATCH3_DIR, READING_PRACTICE_BATCH3_PATHS
+    else:
+        assert key in READING_PRACTICE_BATCH4_PATHS
+        archive, expected_paths = READING_PRACTICE_BATCH4_DIR, READING_PRACTICE_BATCH4_PATHS
     registry = read(archive / "revisions.json")
     assert set(registry["records"]) == expected_paths
-    assert registry["updatedAt"] == ("2026-12-14" if key in READING_PRACTICE_BATCH3_PATHS else "2026-12-11")
+    assert registry["updatedAt"] == ("2026-12-15" if key in READING_PRACTICE_BATCH4_PATHS else "2026-12-14" if key in READING_PRACTICE_BATCH3_PATHS else "2026-12-11")
     _, _, locale, filename = key.split("/")
     assert registry["articles"][f"tarot-{Path(filename).stem}"]["notes"][locale].strip()
     receipt = registry["records"][key]
