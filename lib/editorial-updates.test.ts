@@ -111,7 +111,7 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
   "prepare-birth-date-time-place": { previous: "2026-09-14", current: "2026-11-06" },
   "five-element-bracelet-design": { previous: "2026-09-16", current: "2026-10-30" },
   "bazi-vs-chinese-zodiac-compatibility": { previous: "2026-09-20", current: "2026-10-13" },
-  "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-10-20" },
+  "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-12-15" },
 };
 const laterPublicEntries = new Map([
   [absoluteUrl("/2027"), null], [absoluteUrl("/2027?locale=zh"), null],

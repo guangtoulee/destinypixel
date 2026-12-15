@@ -2,21 +2,45 @@ import type { JournalSourceArticle, JournalTranslation } from "@/lib/journal";
 
 const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
   en: {
-    title: "Five Elements Compatibility: Does a Clash Mean a Bad Match?",
-    description: "Read BaZi five-element compatibility through support, restraint and everyday examples. Understand element proportions and scores when a birth time is unknown.",
+    title: "Which Element Controls Which in BaZi Compatibility?",
+    description: "Read the five elements chart using two BaZi Day Masters. See why Water controls Fire even when both charts show 50% Fire, and what changes if you swap partners.",
     topic: "BaZi, five elements & relationships",
-    introduction: "You like each other. Then a compatibility reading says one person's element ‘controls’ the other's, and suddenly an ordinary disagreement feels like evidence against the relationship. Before giving that word so much power, look at what is actually being compared. In BaZi, Wood, Fire, Earth, Metal and Water belong to a traditional symbolic framework. A link between two elements is one part of a reading, not the whole story of two people. Here is how to understand the link without letting it do your thinking for you.",
-    takeaway: "A controlling cycle is not a breakup verdict, and a nourishing cycle is not a guarantee of harmony. First identify which elements the result uses; then compare its interpretation with a specific situation you have actually lived.",
+    answer: "Water controls Fire in the traditional five elements cycle. To find the direction in a BaZi comparison, read the first character of each Day Pillar and find its element in the table below.",
+    introduction: "Suppose you and your partner both see 50% Fire in your charts. Why does the result say that Water tempers Fire? The percentage counts appearances across the chart. The arrow compares just two characters, one from each person’s day of birth.",
+    takeaway: "Look at the labels above the two animal portraits first. The arrow tells you how the two elements relate. It gives neither partner the right to make decisions for the other.",
     sections: [
       {
         id: "what-a-clash-means", title: "Does a controlling element mean you are incompatible?",
         paragraphs: ["No. The word describes a relationship within the five-element model; it does not establish whether a couple will be happy. In this article, ‘clash’ is the everyday worry that two elements do not fit. It is not the separate technical BaZi concept of a clash between Earthly Branches. A traditional chart contains more than a pair of element labels, and DestinyPixel's comparison is a deliberately limited symbolic model.", "Think of the distinction as a useful question: where do we encourage each other, and where do we set limits? That is our editorial way of using the imagery, not a translation that makes every difficult relationship healthy. Whether a limit is welcome depends on the people involved. An element label never excuses pressure, disrespect or deciding for a partner."],
       },
       {
-        id: "two-cycles", title: "The five-element compatibility chart: support and restraint",
-        paragraphs: ["Wuxing is commonly called the five elements, but ‘five phases’ also captures its emphasis on interaction and change. The traditional generating cycle describes one phase producing the next; the controlling cycle describes restraint. The arrows below have a direction: Water nourishes Wood, while Wood does not nourish Water in that cycle. Two people sharing an element form a third case, not a missing arrow."],
-        table: { headings: ["Element", "Nourishes →", "Controls →"], rows: [["Wood", "Fire", "Earth"], ["Fire", "Earth", "Metal"], ["Earth", "Metal", "Water"], ["Metal", "Water", "Wood"], ["Water", "Wood", "Fire"]] },
-        sources: [{ label: "Internet Encyclopedia of Philosophy: Wuxing, especially section 4", href: "https://iep.utm.edu/wuxing/" }],
+        id: "two-cycles", title: "Five elements chart for the ten Heavenly Stems",
+        paragraphs: ["The first character of a Day Pillar is its Heavenly Stem, also called the Day Master in BaZi. Find that character in the first column. Read across to see which element it nourishes and which it controls. If you cannot find your partner’s element in either column, start from their row instead. If both stems belong to the same element, the tool shows an equal sign."],
+        table: {
+          headings: ["Day stem · element", "Nourishes", "Controls"],
+          rows: [["甲乙 · Wood", "Fire", "Earth"], ["丙丁 · Fire", "Earth", "Metal"], ["戊己 · Earth", "Metal", "Water"], ["庚辛 · Metal", "Water", "Wood"], ["壬癸 · Water", "Wood", "Fire"]],
+        },
+        sources: [
+          { label: "Wuxing and the two cycles in the Internet Encyclopedia of Philosophy", href: "https://iep.utm.edu/wuxing/" },
+          { label: "Ten stems and five elements in a Hakka Affairs Council research report (2012, Chinese PDF)", href: "https://cloud.hakka.gov.tw/site/hakka/public/Attachment/322010382571.pdf#page=35" },
+        ],
+      },
+      {
+        id: "water-controls-fire", title: "Why does Water control Fire if both charts show 50% Fire?",
+        paragraphs: [
+          "Try a fictional pair in the compatibility tool. Both were born in Beijing at noon (12:00 local time), one on 15 June 1992 and the other on 19 June 1992. Use noon here only because the example specifies it. For your own chart, mark an unknown birth time as unknown.",
+          "On the first card, 壬戌 starts with 壬 (Ren), which belongs to Water. The second card, 丙寅, starts with 丙 (Bing), which belongs to Fire. Read across the Water row to the Controls column. You will find Fire there. The tool uses the word “tempers” on the arrow from Water to Fire.",
+          "Open the panel called “Your five-element landscape”. The tool counts four stems and the main element of each of the four branches. In both charts Fire accounts for four of those eight entries. That explains the two 50% bars. Only the Day Masters set the direction of the arrow.",
+          "Now swap the two complete sets of birth details. The cards switch places, and Water moves from Person A to Person B. The tool still puts Water at the start of the arrow. Both runs give 89 on DestinyPixel’s scale. The score is calculated before the AI commentary is written.",
+        ],
+        table: {
+          headings: ["Person A", "Person B", "Direction"],
+          rows: [
+            ["壬戌 · Water", "丙寅 · Fire", "A → B"],
+            ["丙寅 · Fire", "壬戌 · Water", "B → A"],
+          ],
+        },
+        sources: [{ label: "Compare two Day Masters in the free BaZi tool", href: "/compatibility" }],
       },
       {
         id: "which-element", title: "Which element are you comparing: year or Day Master?",
@@ -90,7 +114,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         id: "read-together", title: "Read your result together in three steps",
-        paragraphs: ["With both people's consent, enter their Gregorian birth dates and select their actual birth cities from the supported list. Supply a recorded local time where known; otherwise select the unknown-time option for that person. Cities are still required so the local day can be interpreted correctly. Do not guess noon or convert a vague family recollection into a precise hour merely to unlock the full comparison.", "Begin with the elements and their direction, then check the information limits before reading the number. The calculated comparison appears first, then DeepSeek commentary loads separately. That text explains the supplied derived chart information; it does not calculate the score, retrieve a missing birth time or independently validate the reading. If the AI explanation is unavailable, the element comparison remains readable."],
+        paragraphs: ["With both people's consent, enter their Gregorian birth dates and select their actual birth cities from the supported list. Supply a recorded local time where known; otherwise select the unknown-time option for that person. Cities are still required so the local day can be interpreted correctly. Do not guess noon or convert a vague family recollection into a precise hour merely to unlock the full comparison.", "Begin with the elements and their direction, then check the information limits before reading the number. The calculated comparison appears first, then DeepSeek commentary loads separately. That text explains the supplied derived chart information; it does not calculate the score, retrieve a missing birth time or independently validate the reading. If the AI explanation is unavailable, the element comparison remains readable.", "Think back to the Water and Fire pair. One partner has a job offer. The other wants to share the news in the family chat to get advice. “I’d like to hear what you think first. Could we keep it between us until I decide?” They agree to ask each other before forwarding any messages about the offer. Either partner could have asked for that boundary."],
         steps: ["Check the labels: identify both Day Master elements and which way the arrow points. Read the animal portraits as the site's own imagery.", "Choose one recent moment: when did help feel helpful, or a limit feel frustrating? Let each person describe their own experience before using the chart's language.", "Agree on one small experiment: ask before offering advice, choose a time to revisit a discussion, or divide a task differently. Afterwards, judge the experiment by what happened."],
         sources: [{ label: "What if a birth time is unknown?", href: "/journal/compatibility-without-birth-time" }],
       },
@@ -102,21 +126,45 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
     action: { label: "Compare our BaZi elements — birth times optional", href: "/compatibility" },
   },
   zh: {
-    title: "五行相克就不适合在一起吗？看懂八字配对里的相生相克",
-    description: "五行相克就不适合在一起吗？看懂相生相克表、日主五行与日常相处例子，分清已知和未知出生时辰时的元素比例、配对分数与解读范围。",
+    title: "五行相克，谁克谁？从八字日干看懂水克火",
+    description: "八字配对里谁克谁？从日柱第一个字查五行相生相克表。用两份火都占 50% 的示例，看看为什么仍是水克火，交换两人资料后箭头和分数怎么变。",
     topic: "八字五行与两个人的相处",
-    introduction: "本来相处得不错，测完却看到一句“你的五行克对方”，连一次普通争执也突然变得可疑：是不是从根上就不合适？先别让一个“克”字替两个人下结论。木、火、土、金、水属于传统的象征体系，两种五行之间的关系，只是解读的一部分。弄清工具比较的到底是什么，再把它放回真实生活，往往比盯着一个高低分更有收获。",
-    takeaway: "相克不是分手判决，相生也不是幸福保证。先核对比较的是哪一层五行，再找一件真实发生的事，看看这些意象能不能帮助你们把话说清楚。",
+    answer: "水克火，和谁先填资料无关。要看两人的五行谁克谁，先找各自日柱的第一个字，也就是日干，再用下表查它们对应的五行。",
+    introduction: "“我们俩的火都占了 50%，怎么还写着水克火？”答案藏在两张动物卡的第一行。分布图统计的是各个五行在可用的柱里出现了几次，箭头只比较两个人的日干。",
+    takeaway: "先看两张动物卡上方的日柱，再看五行关系图。箭头能帮你读懂五行之间的方向，生活里谁做决定，仍要由两个人商量。",
     sections: [
       {
         id: "what-a-clash-means", title: "五行相克，是不是代表两个人不合适？",
         paragraphs: ["不能只凭这一个关系判断。相克描述的是五行模型里的制约关系，不直接给出一段感情的结局。本文讨论的是日干五行之间的生克，也不要把它与地支相冲混为一谈。传统命局不只有两个五行标签；DestinyPixel提供的也是有明确范围的象征性比较，而非完整传统合婚。", "可以把这组意象变成两个问题：我们在哪些地方鼓励彼此，又在哪些地方需要设边界？这是本站用来展开对话的现代解释，并不意味着所有摩擦都有益。边界是否合适，要听双方怎么说；任何五行标签都不能替强迫、不尊重或擅自替伴侣决定找理由。"],
       },
       {
-        id: "two-cycles", title: "五行相生相克表：先看方向，再谈感受",
-        paragraphs: ["五行包含木、火、土、金、水，也可以理解为传统思想中彼此作用、变化的五种阶段。相生描述生成，相克描述制约。下面的箭头有方向：水生木，并不等于木也生水。两人同属一种五行，则属于同气关系，不是表里漏了一条箭头。"],
-        table: { headings: ["五行", "相生 →", "相克 →"], rows: [["木", "火", "土"], ["火", "土", "金"], ["土", "金", "水"], ["金", "水", "木"], ["水", "木", "火"]] },
-        sources: [{ label: "哲学网络百科全书：五行，尤其第4节（英文）", href: "https://iep.utm.edu/wuxing/" }],
+        id: "two-cycles", title: "五行相生相克表怎么查？",
+        paragraphs: ["日干也叫日主。在最左边找到自己的日干，向右看它生什么、克什么。如果右边两格都找不到对方的五行，就从对方的日干出发再查一次。两人日干属同一种五行时，工具会显示等号。"],
+        table: {
+          headings: ["日干与五行", "相生", "相克"],
+          rows: [["甲乙 · 木", "火", "土"], ["丙丁 · 火", "土", "金"], ["戊己 · 土", "金", "水"], ["庚辛 · 金", "水", "木"], ["壬癸 · 水", "木", "火"]],
+        },
+        sources: [
+          { label: "《网络哲学百科全书》五行与生克循环（英文）", href: "https://iep.utm.edu/wuxing/" },
+          { label: "吴国圣研究《客家旧礼俗》中的天干五行对应（客家委员会，2012 年，PDF）", href: "https://cloud.hakka.gov.tw/site/hakka/public/Attachment/322010382571.pdf#page=35" },
+        ],
+      },
+      {
+        id: "water-controls-fire", title: "两人火都占 50%，为什么还是水克火？",
+        paragraphs: [
+          "用一组虚构资料试算。两人都出生在北京，一位是 1992 年 6 月 15 日，另一位是 1992 年 6 月 19 日。例子中两人都确定出生在当地时间 12:00。自己试算时，谁的时辰不清楚，就为谁勾选时辰未知。",
+          "先看两张卡。15 日是壬戌，首字“壬”属水。19 日是丙寅，首字“丙”属火。回到上表“壬癸 · 水”这一行，“相克”栏写的是火，所以是水克火。若从火那一行查，看到的是火克金。",
+          "再展开“你们的五行分布”。每张盘有四个天干、四个地支。按本站的算法，地支只计本气。两人都是八个位置里有四个属火，图上自然都显示 50%。但 15 日那张卡的日干依然是壬水。",
+          "把两人的整套资料对调，壬戌就从“你”换到了“TA”。动物卡按填写顺序排列，关系图仍从水指向火。两次试算都是 89 分。本站先算出分数，再生成 AI 解读。",
+        ],
+        table: {
+          headings: ["你", "TA", "关系图方向"],
+          rows: [
+            ["壬戌 · 水", "丙寅 · 火", "你 → TA"],
+            ["丙寅 · 火", "壬戌 · 水", "TA → 你"],
+          ],
+        },
+        sources: [{ label: "用这组示例试算双人八字五行", href: "/compatibility?locale=zh" }],
       },
       {
         id: "which-element", title: "你说的“属木”，是年命还是日主？",
@@ -190,7 +238,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         id: "read-together", title: "用三个步骤，一起读这份结果",
-        paragraphs: ["取得双方同意后，填写各自的公历出生日期，并从支持列表选择真实出生城市。知道时刻的，按原记录填写当地时间；不知道的，单独勾选该人的“时辰未知”。城市仍然必填，用来确定出生地的当地一天。不要为了进入完整模式补一个午时，也不要把家人模糊的回忆填成一个貌似精确的钟点。", "先读五行关系与方向，再看资料限制，最后看分数。页面先显示计算结果，再单独加载DeepSeek解读。AI文字解释已经提供的衍生图谱，不负责计算分数、找回出生时辰，也不是对结果的独立验证。即使AI解读暂时不可用，五行比较结果仍可以阅读。"],
+        paragraphs: ["取得双方同意后，填写各自的公历出生日期，并从支持列表选择真实出生城市。知道时刻的，按原记录填写当地时间；不知道的，单独勾选该人的“时辰未知”。城市仍然必填，用来确定出生地的当地一天。不要为了进入完整模式补一个午时，也不要把家人模糊的回忆填成一个貌似精确的钟点。", "先读五行关系与方向，再看资料限制，最后看分数。页面先显示计算结果，再单独加载DeepSeek解读。AI文字解释已经提供的衍生图谱，不负责计算分数、找回出生时辰，也不是对结果的独立验证。即使AI解读暂时不可用，五行比较结果仍可以阅读。", "再看水和火的例子。假设一方收到工作邀请，另一方打算转到家庭群里征求意见。收到邀请的人说：“我想先听听你的看法。等我决定之前，这件事能不能先留在咱俩之间？”对方说：“好。以后要发到群里，我先问你。”两人中谁都可以提出这个请求。"],
         steps: ["核对标签：分别找出双方日主五行，读清箭头从谁指向谁。动物画像按本站原创意象来读。", "选一件最近的事：什么时候帮助让你感到被支持，什么时候限制让你感到不舒服？先各自说经历，再借用图谱里的语言。", "约定一个小尝试：提建议前先问一声、约定重新讨论的时间，或换一种分工。之后根据实际发生的变化判断是否有用。"],
         sources: [{ label: "不知道出生时辰，能比较哪些内容？", href: "/journal/compatibility-without-birth-time?locale=zh" }],
       },
@@ -202,21 +250,45 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
     action: { label: "免费比较我们的八字五行，时辰可选", href: "/compatibility?locale=zh" },
   },
   ru: {
-    title: "Совместимость по пяти элементам: означает ли контроль плохую пару?",
-    description: "Совместимость пяти элементов бацзы: порождение, контроль и примеры общения. Как читать пропорции элементов и оценку, если время рождения неизвестно.",
+    title: "Как читать таблицу пяти элементов в совместимости по бацзы?",
+    description: "Как читать таблицу пяти элементов по столпам дня и почему Вода сдерживает Огонь, даже если в обеих картах по 50% Огня. Пример расчёта с перестановкой партнёров.",
     topic: "Бацзы, пять элементов и отношения",
-    introduction: "Вам хорошо вместе. Но в расчёте совместимости написано, что элемент одного человека «контролирует» элемент другого, и обычная ссора вдруг кажется подтверждением несовместимости. Прежде чем придавать этому слову такую власть, разберитесь, что именно сравнивается. Дерево, Огонь, Земля, Металл и Вода относятся к традиционной символической системе. Связь двух элементов — лишь часть чтения, а не вся история двух людей. Посмотрим, как понять её и при этом сохранить собственное суждение.",
-    takeaway: "Цикл контроля не предписывает расставание, а цикл порождения не гарантирует гармонию. Сначала уточните, какие элементы сравнивает результат, затем сопоставьте толкование с конкретной ситуацией из вашей жизни.",
+    answer: "В традиционном цикле пяти элементов Вода сдерживает Огонь. Чтобы выяснить направление связи в паре, найдите первый иероглиф в столпе дня каждого партнёра и сверьте оба знака с таблицей.",
+    introduction: "На обеих диаграммах доля Огня составляет 50%. Откуда же взялась Вода на схеме совместимости? Процент показывает, как часто элемент встречается в карте. Для стрелки важны всего два знака, по одному из столпа дня каждого человека.",
+    takeaway: "Сначала посмотрите на надписи над портретами животных. Стрелка показывает связь между элементами. Кому принимать решение в конкретной ситуации, решают сами партнёры.",
     sections: [
       {
         id: "what-a-clash-means", title: "Означает ли контроль элемента несовместимость?",
         paragraphs: ["Нет. Это название связи внутри модели пяти элементов, а не доказательство того, что пара будет несчастлива. Здесь мы обсуждаем взаимодействие элементов Небесных стволов дня, а не отдельное техническое понятие столкновения Земных ветвей. Традиционная карта содержит гораздо больше двух обозначений; сравнение DestinyPixel также имеет чётко ограниченный символический характер.", "Можно превратить образ в два вопроса: где мы поддерживаем друг друга и где нам нужны границы? Это наш современный способ начать разговор, а не утверждение, что любой конфликт полезен. Подходит ли ограничение, решают сами люди. Название элемента не оправдывает давление, неуважение или решения, принятые за партнёра."],
       },
       {
-        id: "two-cycles", title: "Таблица пяти элементов: порождение и контроль",
-        paragraphs: ["У-син обычно переводят как «пять элементов», но выражение «пять фаз» тоже передаёт идею взаимодействия и перемен. Традиционный цикл порождения описывает появление следующей фазы, а цикл контроля — сдерживание. Стрелки направлены: Вода порождает Дерево, но в этом цикле Дерево не порождает Воду. Одинаковый элемент у двух людей — отдельный случай, а не пропущенная стрелка."],
-        table: { headings: ["Элемент", "Порождает →", "Контролирует →"], rows: [["Дерево", "Огонь", "Землю"], ["Огонь", "Землю", "Металл"], ["Земля", "Металл", "Воду"], ["Металл", "Воду", "Дерево"], ["Вода", "Дерево", "Огонь"]] },
-        sources: [{ label: "Internet Encyclopedia of Philosophy: У-син, раздел 4 (англ.)", href: "https://iep.utm.edu/wuxing/" }],
+        id: "two-cycles", title: "Таблица пяти элементов и десяти небесных стволов",
+        paragraphs: ["Первый знак столпа дня называют небесным стволом дня, или Господином дня. Найдите его в первом столбце. Справа указано, какой элемент он порождает и какой сдерживает. Если элемента партнёра там нет, начните с его строки и поищите свой элемент. При совпадении элементов в расчёте появится знак равенства."],
+        table: {
+          headings: ["Ствол и элемент", "Порождает", "Сдерживает"],
+          rows: [["甲乙 · Дерево", "Огонь", "Землю"], ["丙丁 · Огонь", "Землю", "Металл"], ["戊己 · Земля", "Металл", "Воду"], ["庚辛 · Металл", "Воду", "Дерево"], ["壬癸 · Вода", "Дерево", "Огонь"]],
+        },
+        sources: [
+          { label: "Циклы у-син в Internet Encyclopedia of Philosophy (на английском языке)", href: "https://iep.utm.edu/wuxing/" },
+          { label: "Исследование о десяти стволах и пяти элементах при поддержке Совета по делам хакка (PDF на китайском языке)", href: "https://cloud.hakka.gov.tw/site/hakka/public/Attachment/322010382571.pdf#page=35" },
+        ],
+      },
+      {
+        id: "water-controls-fire", title: "Почему Вода сдерживает Огонь, если в обеих картах по 50% Огня?",
+        paragraphs: [
+          "Возьмём вымышленную пару. Оба родились в Пекине в 12:00 по местному времени, один человек 15 июня 1992 года, другой 19 июня 1992 года. В этом примере время известно для обоих. Если вы не знаете время своего рождения, отметьте это в форме.",
+          "На карточке за 15 июня указан столп 壬戌. Первый знак 壬 (жэнь) относится к Воде. На карточке за 19 июня стоит 丙寅. Первый знак 丙 (бин) относится к Огню. В строке Воды в столбце «Сдерживает» стоит Огонь. Если начать со строки Огня, в этом столбце окажется Металл.",
+          "Откройте раздел «Распределение пяти элементов». В каждой карте учитываются четыре небесных ствола и основные элементы четырёх земных ветвей. В обоих случаях на Огонь приходятся четыре позиции из восьми, то есть 50%. Направление стрелки определяют только небесные стволы дня.",
+          "Теперь поменяйте местами все данные партнёров. Карточки поменяются местами, и Вода окажется у человека Б. Стрелка по-прежнему направлена от Воды к Огню. В обоих случаях модель DestinyPixel даёт 89 баллов. Комментарий ИИ на расчёт не влияет.",
+        ],
+        table: {
+          headings: ["Человек А", "Человек Б", "Связь"],
+          rows: [
+            ["壬戌 · Вода", "丙寅 · Огонь", "А → Б"],
+            ["丙寅 · Огонь", "壬戌 · Вода", "Б → А"],
+          ],
+        },
+        sources: [{ label: "Сравнить элементы дня в бесплатном расчёте бацзы", href: "/compatibility?locale=ru" }],
       },
       {
         id: "which-element", title: "Какой элемент вы сравниваете: года или Господина дня?",
@@ -290,7 +362,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         id: "read-together", title: "Три шага для совместного чтения результата",
-        paragraphs: ["С согласия обоих укажите даты рождения по григорианскому календарю и выберите реальные города рождения из поддерживаемого списка. Известное местное время перенесите из записи; для человека без такого времени отдельно отметьте соответствующий вариант в форме. Город по-прежнему обязателен: он определяет границы местного дня. Не подставляйте полдень и не превращайте расплывчатое семейное воспоминание в точный час ради полного режима.", "Начните со связи элементов и её направления, затем проверьте ограничения исходных сведений и только после этого смотрите балл. Сначала появляется рассчитанное сравнение, затем отдельно загружается пояснение DeepSeek. Этот текст объясняет переданные производные данные карты; он не рассчитывает оценку, не восстанавливает время рождения и не подтверждает результат независимо. Если пояснение ИИ недоступно, сравнение элементов остаётся доступным."],
+        paragraphs: ["С согласия обоих укажите даты рождения по григорианскому календарю и выберите реальные города рождения из поддерживаемого списка. Известное местное время перенесите из записи; для человека без такого времени отдельно отметьте соответствующий вариант в форме. Город по-прежнему обязателен: он определяет границы местного дня. Не подставляйте полдень и не превращайте расплывчатое семейное воспоминание в точный час ради полного режима.", "Начните со связи элементов и её направления, затем проверьте ограничения исходных сведений и только после этого смотрите балл. Сначала появляется рассчитанное сравнение, затем отдельно загружается пояснение DeepSeek. Этот текст объясняет переданные производные данные карты; он не рассчитывает оценку, не восстанавливает время рождения и не подтверждает результат независимо. Если пояснение ИИ недоступно, сравнение элементов остаётся доступным.", "Вернёмся к примеру с Водой и Огнём. Один из партнёров получил предложение о работе, другой хочет переслать его в семейный чат, чтобы посоветоваться с близкими. «Мне важно твоё мнение. Пока я не приму решение, пусть это останется между нами. Договорились?» — «Да, в следующий раз я сначала спрошу тебя». С такой просьбой вправе обратиться любой из двоих."],
         steps: ["Проверьте обозначения: найдите элементы обоих Господинов дня и направление стрелки. Читайте карточки животных как авторские образы сайта.", "Выберите недавний эпизод: когда помощь ощущалась поддержкой, а ограничение раздражало? Пусть каждый сначала расскажет о своём опыте без объяснений из карты.", "Договоритесь о маленьком опыте: спрашивать перед советом, назначать время возвращения к разговору или иначе делить задачи. Затем оцените, что произошло на деле."],
         sources: [{ label: "Что можно узнать без времени рождения?", href: "/journal/compatibility-without-birth-time?locale=ru" }],
       },
@@ -307,8 +379,12 @@ export const fiveElementsArticle: JournalSourceArticle = {
   slug: "five-elements-relationship-compatibility",
   relatedSlug: "bazi-vs-chinese-zodiac-compatibility",
   publishedAt: "2026-09-23",
-  updatedAt: "2026-10-20",
-  zhTwReplacements: [["配對錶", "配對表"], ["計數里", "計數裡"], ["小嚐試", "小嘗試"], ["錄入", "輸入"], ["信息", "資訊"]],
+  updatedAt: "2026-12-15",
+  zhTwReplacements: [["配對錶", "配對表"], ["計數里", "計數裡"], ["小嚐試", "小嘗試"], ["錄入", "輸入"], ["信息", "資訊"],
+    ["誰克誰", "誰剋誰"], ["水克火", "水剋火"], ["火克金", "火剋金"], ["木克土", "木剋土"],
+    ["克什麼", "剋什麼"], ["“", "「"], ["”", "」"], ["消息", "訊息"], ["家庭群裡", "家庭群組裡"],
+    ["發到群裡", "傳到群組裡"], ["咱倆", "我們兩人"],
+  ],
   translations: { en: editions.en, zh: editions.zh },
 };
 export const fiveElementsRussian = editions.ru;
