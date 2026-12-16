@@ -1,5 +1,6 @@
 "use client";
 
+import { languageNames } from "@/lib/locale-links";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -187,7 +188,7 @@ export default function Gallery({
                 href={path("/motion", language, selected.slug)}
                 aria-current={language === locale ? "page" : undefined}
               >
-                {{ en: "EN", zh: "简体", "zh-TW": "繁體", ru: "RU" }[language]}
+                {languageNames[language]}
               </a>
             ))}
           </nav>

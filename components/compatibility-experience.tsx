@@ -1,12 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowRight, Heart, Loader2, Sparkles } from "lucide-react";
-import { cities } from "@/lib/geo/cities";
+import { cities, cityDisplayName } from "@/lib/geo/cities";
 import { getPillarImagePath } from "@/lib/archetype-assets";
-import { compatibilityTimeCopy } from "@/lib/compatibility/time-copy";
 import type { ReportLocale } from "@/lib/report-i18n";
-import { signName, type CompatibilityCopy } from "@/lib/compatibility/copy";
+import type { CompatibilityPanelCopy } from "@/lib/compatibility/panel-copy";
 import type { CompatibilityResult, PersonInput } from "@/lib/compatibility/model";
 import type { PairReading } from "@/lib/compatibility/ai";
 import { destinySupportHref } from "@/lib/support-contact";
@@ -15,13 +14,14 @@ import { takeCompatibilityHandoff } from "@/lib/compatibility/handoff";
 import CompatibilityBazi from "./compatibility-bazi";
 import CompatibilityOrbits from "./compatibility-orbits";
 import CompatibilityKeepsake from "./compatibility-keepsake";
-import { baziCopy } from "@/lib/compatibility/bazi-copy";
 import { CompatibilityRequestError, requestCompatibilityCalculation } from "@/lib/compatibility/request";
+import { readingDeadline } from "@/lib/reading-request";
 import { trackToolEvent } from "@/lib/analytics";
 import styles from "./compatibility.module.css";
 
-export default function CompatibilityExperience({ locale, copy: c }: { locale: ReportLocale; copy: CompatibilityCopy }) {
-  const t = compatibilityTimeCopy(locale);
+export default function CompatibilityExperience({ locale, copy: c }: { locale: ReportLocale; copy: CompatibilityPanelCopy }) {
+  const t = c.timing;
+  const prefix = useId();
   const [unknown, setUnknown] = useState([false, false]);
   const [result, setResult] = useState<CompatibilityResult | null>(null);
   const [reading, setReading] = useState<PairReading | null>(null);
@@ -81,8 +81,9 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
       setResult(calculated); submitting.current = false; setBusy(false); setAiState("loading");
       trackToolEvent("tool_success", "compatibility");
       requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      const request = readingDeadline(controller.signal, 55_000);
       try {
-        const aiResponse = await fetch("/api/compatibility", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, mode: "interpret" }), signal: AbortSignal.any([controller.signal, AbortSignal.timeout(55_000)]) });
+        const aiResponse = await fetch("/api/compatibility", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...payload, mode: "interpret" }), signal: request.signal });
         const ai = await aiResponse.json();
         if (latest.current !== revision || controller.signal.aborted) return;
         if (aiResponse.ok && ai.status === "ready" && ai.reading) { setReading(ai.reading); setAiState("ready"); }
@@ -91,6 +92,8 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
         if (latest.current === revision && !controller.signal.aborted) {
           setAiState("unavailable"); trackToolEvent("tool_fallback", "compatibility");
         }
+      } finally {
+        request.dispose();
       }
     } catch (e) {
       if (latest.current === revision && !controller.signal.aborted) {
@@ -101,13 +104,54 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
     } finally { if (latest.current === revision) { submitting.current = false; setBusy(false); } }
   }
   function reset() { ++latest.current; requestRef.current?.abort(); submitting.current = false; setResult(null); setReading(null); setAiState("idle"); setBusy(false); formRef.current?.scrollIntoView({ behavior: "smooth" }); }
-  const b = baziCopy(locale);
-  const sign = (p: { sign: string; signCn: string }) => signName(p.sign, p.signCn, locale);
+  const b = c.elementsCopy;
+  const sign = (p: { sign: string; signCn: string }) => c.signLabels[p.sign] ?? p.sign;
   const element = (name: string) => c.elements[name as keyof typeof c.elements] || name;
   return <>
-    <form id="compare" ref={formRef} onSubmit={submit} className={styles.form} aria-busy={busy}>
+    <form id="compare" method="post" ref={formRef} onSubmit={submit} className={styles.form} aria-busy={busy}>
       <div className={styles.formTitle}><span className={styles.eyebrow}>{c.badge}</span><h2>{c.cta}</h2></div>
-      <div className={styles.peopleFields}>{c.people.map((name, i) => <fieldset key={i} disabled={busy}><legend><span>{i === 0 ? "01" : "02"}</span>{name}</legend><label>{c.date}<input name={`date${i}`} type="date" required min="1800-01-01" max={today} /></label><label className={styles.timeChoice}><input type="checkbox" checked={unknown[i]} onChange={e => setUnknown(old => old.map((v, n) => n === i ? e.target.checked : v))} />{t.unknown}</label><label>{c.time}<input name={`time${i}`} type="time" required={!unknown[i]} disabled={unknown[i]} aria-label={`${name} · ${c.time}`} /></label><label>{c.city}<select aria-label={c.city} name={`city${i}`} defaultValue="" required><option value="" disabled>{c.choose}</option>{cities.map(city => <option key={city.id} value={city.id}>{locale.startsWith("zh") ? city.aliases[0] : city.label}</option>)}</select></label></fieldset>)}</div>
+      <div className={styles.peopleFields}>
+        {c.people.map((name, i) => {
+          const timeId = `${prefix}-time-${i}`;
+          return (
+            <fieldset key={i} disabled={busy}>
+              <legend><span>{i === 0 ? "01" : "02"}</span>{name}</legend>
+              <label>
+                {c.date}
+                <input name={`date${i}`} type="date" required min="1800-01-01" max={today} />
+              </label>
+              <label>
+                {c.city}
+                <select aria-label={c.city} name={`city${i}`} defaultValue="" required>
+                  <option value="" disabled>{c.choose}</option>
+                  {cities.map(city => (
+                    <option key={city.id} value={city.id}>
+                      {cityDisplayName(city, locale)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <div className={styles.timeHeading}>
+                <label htmlFor={timeId}>{c.time}</label>
+                <label className={styles.timeChoice}>
+                  <input
+                    type="checkbox" checked={unknown[i]} aria-controls={timeId}
+                    onChange={event => {
+                      const checked = event.currentTarget.checked;
+                      setUnknown(previous => previous.map((value, n) => n === i ? checked : value));
+                    }}
+                  />
+                  {t.unknown}
+                </label>
+              </div>
+              <input
+                id={timeId} name={`time${i}`} type="time" required={!unknown[i]}
+                hidden={unknown[i]} disabled={unknown[i]} aria-label={`${name} · ${c.time}`}
+              />
+            </fieldset>
+          );
+        })}
+      </div>
       <p className={styles.timeNote}>{c.timeNote} <a href={destinySupportHref}>{c.contact}</a></p>
       <label className={styles.consent}><input name="consent" type="checkbox" required disabled={busy} /><span>{c.consent}</span></label>
       <button className={styles.button} disabled={busy} type="submit">{busy ? <Loader2 className={styles.spin} size={18} /> : <Heart size={18} />}{busy ? c.loading : c.submit}<ArrowRight size={18} /></button>
@@ -125,7 +169,7 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
         <div className={styles.animalStory}><h4>{b.personality}</h4><p>{p.animal.personality}</p><h4><Heart size={14} />{b.love}</h4><p>{p.animal.love}</p></div>
         <details className={styles.animalPillars}><summary>{c.bazi}</summary><dl className={styles.pillars}>{Object.values(p.pillars).map((v, n) => <div key={n}><dt>{c.pillars[n]}</dt><dd>{v ?? (n === 3 ? t.omitted : t.boundary)}</dd></div>)}</dl></details>
       </article>)}</div>
-      <CompatibilityBazi result={result} locale={locale} copy={c} />
+      <CompatibilityBazi result={result} copy={c} />
       <section className={styles.aiPanel} aria-labelledby="pair-ai-title"><span className={styles.eyebrow}><Sparkles size={15} />{c.aiReady}</span><h2 id="pair-ai-title">{c.aiTitle}</h2><p role="status" className={styles.aiStatus}>{aiState === "loading" ? c.aiLoading : aiState === "unavailable" ? c.aiFallback : c.notDiagnosis}</p>{reading && <div className={styles.aiGrid}>{(["animalStory", "elementStory", "attraction", "friction", "practice", "question"] as const).map((key, i) => <article key={key}><span>0{i + 1}</span><h3>{[b.animalAI, b.elementAI, ...c.aiSections][i]}</h3><p>{reading[key]}</p></article>)}</div>}</section>
       {result.mode === "date-only" ? <section className={styles.skyWindow}><h2>{t.skyTitle}</h2><p>{t.skyNote}</p><div className={styles.skyPeople}>{result.people.map((p, i) => <article key={i}><h3>{c.people[i]}</h3><p>{p.timeKnown === false ? t.sampled : t.exact}</p><dl>{(p.dateSky || p.planets.map(x => ({ body: x.body, signs: [x] }))).map(row => <div key={row.body}><dt>{c.bodies[row.body as keyof typeof c.bodies]}</dt><dd>{row.signs.map(sign).join(" / ")}</dd></div>)}</dl></article>)}</div></section> : <><h2 className={styles.compareTitle}>{b.sky}</h2><div className={styles.comparisons}>{result.dimensions.map((d, i) => { const body = ["Sun", "Mercury", "Venus", "Moon"][i]; return <article key={d.id}><header><h3>{c.dimensions[i]}</h3><span>{c.tones[d.tone]}</span></header><div className={styles.compareColumns}>{result.people.map((p, n) => { const placement = p.planets.find(x => x.body === body)!; return <div key={n}><span className={styles.personTag}>{c.people[n]}</span><h4>{c.bodies[body as keyof typeof c.bodies]} · {sign(placement)}</h4><p>{c.traits[placement.element][i]}</p></div>; })}</div><p className={styles.action}><Heart size={16} />{c.actions[i]}</p></article>; })}</div>
       </>}<div className={styles.resultActions}><button type="button" onClick={reset}>{c.reset}</button><a href={`/?locale=${locale}#report`}>{c.more}<ArrowRight size={16} /></a></div>

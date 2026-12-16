@@ -1,3 +1,4 @@
+import { insightPanelCopy } from "@/lib/insight-panel-copy";
 import type { Metadata } from "next";
 import SymbolicInsightExperience from "@/components/symbolic-insight-experience";
 import { normalizeInsightMode } from "@/lib/ai/insights";
@@ -21,11 +22,13 @@ export default async function InsightsPage({
   searchParams?: Promise<{ mode?: string; locale?: string }>;
 }) {
   const params = await searchParams;
-
+  const locale = normalizeReportLocale(params?.locale ?? "en");
+  const mode = normalizeInsightMode(params?.mode);
   return (
     <SymbolicInsightExperience
-      initialMode={normalizeInsightMode(params?.mode)}
-      initialLocale={normalizeReportLocale(params?.locale ?? "en")}
+      panel={insightPanelCopy(locale, mode)}
+      initialMode={mode}
+      initialLocale={locale}
     />
   );
 }

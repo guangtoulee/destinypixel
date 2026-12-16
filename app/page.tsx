@@ -3,7 +3,8 @@ import { homeOffers } from "@/lib/home-offer";
 import { destinySupportEmail } from "@/lib/support-contact";
 import type { Metadata } from "next";
 import HomeGateway from "@/components/home-gateway";
-import DestinyWhiteExperience from "@/components/destiny-white-experience";
+import BirthReportPanel from "@/components/birth-report-panel";
+import { birthPanelCopy } from "@/lib/birth-panel-copy";
 import { birthFormFeedback } from "@/lib/birth-form-feedback";
 import { normalizeReportLocale } from "@/lib/report-i18n";
 import { absoluteUrl, makePageMetadata, routeSeo, siteName } from "@/lib/seo";
@@ -98,7 +99,12 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <HomeGateway locale={initialLocale} reportOffer={reportOffer}><DestinyWhiteExperience reportOnly reportOffer={reportOffer} initialLocale={initialLocale} initialError={birthFormFeedback(params?.error, initialLocale)} /></HomeGateway>
+      <HomeGateway locale={initialLocale} reportOffer={reportOffer}>
+        <BirthReportPanel
+          collapsible locale={initialLocale} text={birthPanelCopy(initialLocale)}
+          reportOffer={reportOffer} initialError={birthFormFeedback(params?.error, initialLocale)}
+        />
+      </HomeGateway>
     </>
   );
 }

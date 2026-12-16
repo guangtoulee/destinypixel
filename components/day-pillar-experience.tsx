@@ -4,6 +4,7 @@ import { pillarArticleHref, pillarCrossLinkCopy, pillarLibraryHref, pillarLibrar
 import { destinySupportHref } from "@/lib/support-contact";
 
 import Image from "next/image";
+import { SiteHeaderV2 } from "./v2/site-chrome";
 import DayPillarReading from "./day-pillar-reading";
 import Link from "next/link";
 import { useRef, useState, type FormEvent, type PointerEvent } from "react";
@@ -56,6 +57,7 @@ export default function DayPillarExperience({ locale, cards, initialPillar, isSh
   const [tilted, setTilted] = useState(false);
   const artRef = useRef<HTMLDivElement>(null);
   const resultRef = useRef<HTMLElement>(null);
+  const birthInput = useRef<HTMLInputElement>(null);
   const inFlight = useRef(false);
   const card = cards.find((item) => item.pillar === pillar) ?? cards[0];
   const home = locale === "zh" ? "/?locale=zh" : "/";
@@ -64,7 +66,7 @@ export default function DayPillarExperience({ locale, cards, initialPillar, isSh
     event.preventDefault();
     if (inFlight.current) return;
     inFlight.current = true;
-    const date = String(new FormData(event.currentTarget).get("birthDate") ?? "");
+    const date = birthInput.current?.value ?? "";
     setBusy(true); setError("");
     trackToolEvent("tool_start", "day_pillar");
     try {
@@ -105,13 +107,18 @@ export default function DayPillarExperience({ locale, cards, initialPillar, isSh
   }
 
   return <main className={styles.page} lang={locale === "zh" ? "zh-Hans" : "en"}>
-    <header className={styles.header}><Link className={styles.brand} href={home}><span aria-hidden="true" />DestinyPixel</Link><nav aria-label={locale === "zh" ? "主导航" : "Main navigation"}><Link href={home}>{text.home}</Link><Link href={locale === "zh" ? "/tools?locale=zh" : "/tools"}>{text.tools}</Link></nav><nav className={styles.languages} aria-label={text.language}><a href={mode === "sample" ? "/day-pillar" : dayPillarSharePath("en", card.slug)} lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a><a href={mode === "sample" ? "/day-pillar?locale=zh" : dayPillarSharePath("zh", card.slug)} lang="zh-Hans" aria-current={locale === "zh" ? "page" : undefined}>中文</a></nav></header>
+    <SiteHeaderV2
+      locale={locale} basePath="/day-pillar" locales={["en", "zh"]}
+      localePath={target => mode === "sample"
+        ? target === "zh" ? "/day-pillar?locale=zh" : "/day-pillar"
+        : dayPillarSharePath(target === "zh" ? "zh" : "en", card.slug)}
+    />
     <div className={styles.mainGrid}>
       <section className={styles.introduction}>
         <p className={styles.eyebrow}><Sparkles size={14} aria-hidden="true" />{text.eyebrow}</p><h1>{text.title}</h1><p className={styles.lead}>{text.intro}</p>
         <form className={styles.form} onSubmit={reveal} data-analytics-form="day_pillar" noValidate>
           <label htmlFor="day-pillar-date"><CalendarDays size={15} aria-hidden="true" />{text.date}</label>
-          <input id="day-pillar-date" name="birthDate" type="date" onInput={() => setError("")} min="1800-01-01" max="2100-12-31" autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={error ? "day-pillar-error day-pillar-convention" : "day-pillar-convention"} required />
+          <input id="day-pillar-date" ref={birthInput} type="date" onInput={() => setError("")} min="1800-01-01" max="2100-12-31" autoComplete="off" aria-invalid={Boolean(error)} aria-describedby={error ? "day-pillar-error day-pillar-convention" : "day-pillar-convention"} required />
           <button className={styles.primary} disabled={busy} type="submit">{busy ? <Loader2 size={17} className={styles.spin} aria-hidden="true" /> : <Sparkles size={17} aria-hidden="true" />}{busy ? text.busy : text.reveal}<ArrowRight size={16} aria-hidden="true" /></button>
           {error && <p id="day-pillar-error" className={styles.error} role="alert">{error}</p>}
           <p className={styles.privacy}><ShieldCheck size={14} aria-hidden="true" />{text.privacy}</p>

@@ -1,8 +1,8 @@
-import SectionReading from "@/components/section-reading";
 import type { Metadata } from "next";
 import { ProductSearchContent } from "@/components/product-search-content";
 import { getProductSearchContent } from "@/lib/product-search-content";
 import { journalLanguageTags } from "@/lib/journal-locales";
+import { stickPanelCopy } from "@/lib/sticks/panel-copy";
 import SpiritualSticksExperience from "@/components/spiritual-sticks-experience";
 import { normalizeReportLocale } from "@/lib/report-i18n";
 import { absoluteUrl, canonicalPagePath, makePageMetadata, routeSeo } from "@/lib/seo";
@@ -67,9 +67,12 @@ export default async function SticksPage({
   return (<>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <SpiritualSticksExperience
+      panel={stickPanelCopy(locale)}
       initialLocale={locale}
       initialType={normalizeStickType(params?.type)}
-    ><SectionReading section="sticks" locale={locale}/><ProductSearchContent product="sticks" locale={locale} /></SpiritualSticksExperience>
+    >
+      <ProductSearchContent product="sticks" locale={locale} />
+    </SpiritualSticksExperience>
     </>
   );
 }

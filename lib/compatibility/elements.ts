@@ -13,3 +13,5 @@ export function elementConnection(a: string, b: string): ElementConnection {
   if (controls[x] === y) return { kind: "controls", source: 0, target: 1, sourceElement: x, targetElement: y };
   return { kind: "controls", source: 1, target: 0, sourceElement: y, targetElement: x };
 }
+
+export function connectionText(template: string, relation: ElementConnection, people: string[], elements: Record<string, string>) { return template.replaceAll("{source}", people[relation.source]).replaceAll("{target}", people[relation.target]).replaceAll("{from}", elements[relation.sourceElement]).replaceAll("{to}", elements[relation.targetElement]); }

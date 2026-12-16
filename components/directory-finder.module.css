@@ -1,0 +1,107 @@
+.finder {
+  --tone: var(--chrome-ink, #232441);
+  --quiet: var(--chrome-muted, #5b576b);
+  --accent: var(--chrome-active, #6a4d83);
+  --line: var(--chrome-rule, #73532733);
+  --hover: var(--chrome-tint, #9176a712);
+  min-width: 0;
+  color: var(--tone);
+}
+.controls {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: clamp(24px, 3vw, 38px);
+}
+.finder[data-finder="all"] .controls { margin-bottom: 12px; }
+.inputWrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 0 6px 0 18px;
+  height: 54px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fffefaeb;
+  color: var(--quiet);
+  box-shadow: inset 0 1px 2px #43354605, 0 5px 18px #56427503;
+}
+.finder[data-finder="all"] .inputWrap { background: var(--hover); height: 46px; border-radius: 11px; }
+.finder .inputWrap input[type="search"] {
+  appearance: none;
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 40px;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: var(--tone);
+  font: 400 16px/1.4 var(--font-sans), system-ui, sans-serif;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: none;
+}
+.inputWrap input::-webkit-search-cancel-button { appearance: none; }
+.finder .inputWrap input[type="search"]::placeholder { color: var(--quiet); font-size: 14px; opacity: .92; }
+.inputWrap:focus-within, .finder :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.inputWrap kbd {
+  padding: 3px 7px;
+  margin-right: 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+  font: 500 11px/1.4 var(--font-sans), sans-serif;
+}
+.finder :is(.inputWrap, .status, .matches) button {
+  display: inline-flex;
+  background: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  min-width: 42px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--accent);
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.finder :is(.inputWrap, .status, .matches) button:hover { background: var(--hover); }
+.finder .matches button { padding-inline: 15px; margin-top: 12px; border: 1px solid var(--line); }
+.status:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  font: 500 14px/1.6 var(--font-sans), system-ui, sans-serif;
+  margin: 6px 0;
+  color: var(--quiet);
+}
+.finder .matches a[href] {
+  display: grid;
+  grid-template-columns: minmax(96px, 20%) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 12px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--tone);
+  font: 500 17px/1.5 var(--font-sans), system-ui, sans-serif;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.finder .matches a[href]:is(:hover, :focus-visible) { background: var(--hover); color: var(--accent); }
+.finder[data-finder="all"] .matches a[href] { font-size: 14px; padding: 11px 8px; }
+.matches small { color: var(--accent); font-size: 12px; }
+@media (max-width: 650px) {
+  .controls { flex-direction: column; margin-bottom: 20px; gap: 10px; }
+  .inputWrap { flex: none; height: 48px; gap: 9px; padding-left: 12px; border-radius: 13px; }
+  .inputWrap kbd { display: none; }
+  .finder .matches a[href] { grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 16px; }
+  .matches svg { grid-column: 2; grid-row: 1 / 3; }
+}

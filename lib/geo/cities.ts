@@ -1,3 +1,5 @@
+import type { ReportLocale } from "../report-i18n";
+
 export type City = {
   id: string;
   label: string;
@@ -70,7 +72,7 @@ export const cities: City[] = [
     latitude: 25.033,
     longitude: 121.5654,
     timezone: "Asia/Taipei",
-    aliases: ["台北", "Taipei"],
+    aliases: ["台北", "台北市", "臺北市", "Taipei", "Taipei City"],
   },
   {
     id: "new-york-us",
@@ -119,20 +121,35 @@ export const cities: City[] = [
   },
 ];
 
-export function resolveCity(value: string) {
-  const normalized = value.trim().toLowerCase();
-  if (!normalized) return undefined;
+// Labels are also valid input in the report form. A partial place name is
+// useful while searching, but cannot establish the correct time zone.
+const localized: Record<string, { "zh-TW": string; ru: string }> = {
+  "shijiazhuang-cn": { "zh-TW": "石家莊", ru: "Шицзячжуан" },
+  "beijing-cn": { "zh-TW": "北京", ru: "Пекин" },
+  "shanghai-cn": { "zh-TW": "上海", ru: "Шанхай" },
+  "guangzhou-cn": { "zh-TW": "廣州", ru: "Гуанчжоу" },
+  "chengdu-cn": { "zh-TW": "成都", ru: "Чэнду" },
+  "hong-kong": { "zh-TW": "香港", ru: "Гонконг" },
+  "taipei-tw": { "zh-TW": "臺北", ru: "Тайбэй" },
+  "new-york-us": { "zh-TW": "紐約", ru: "Нью-Йорк" },
+  "los-angeles-us": { "zh-TW": "洛杉磯", ru: "Лос-Анджелес" },
+  "london-uk": { "zh-TW": "倫敦", ru: "Лондон" },
+  "paris-fr": { "zh-TW": "巴黎", ru: "Париж" },
+  "singapore-sg": { "zh-TW": "新加坡", ru: "Сингапур" },
+};
 
-  return (
-    cities.find((city) => city.id === normalized) ??
-    cities.find((city) => city.label.toLowerCase() === normalized) ??
-    cities.find((city) =>
-      city.aliases.some((alias) => alias.toLowerCase() === normalized),
-    ) ??
-    cities.find((city) =>
-      [city.label, ...city.aliases].some((entry) =>
-        entry.toLowerCase().includes(normalized),
-      ),
-    )
-  );
+export function cityDisplayName(city: City, locale: ReportLocale) {
+  if (locale === "en") return city.label;
+  if (locale === "zh") return city.aliases[0] ?? city.label;
+  return localized[city.id]?.[locale] ?? city.label;
+}
+
+export function resolveCity(value: string) {
+  const query = value.trim().toLowerCase();
+  if (!query) return;
+  return cities.find(city => [
+    city.id, city.label, ...city.aliases, cityDisplayName(city, "ru"), cityDisplayName(city, "zh-TW"),
+    ...(city.id === "shijiazhuang-cn" ? ["石家莊市"] : []),
+    ...(city.id === "guangzhou-cn" ? ["廣州市"] : []),
+  ].some(alias => alias.toLowerCase() === query));
 }

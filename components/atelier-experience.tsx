@@ -1,641 +1,230 @@
 "use client";
 
-import "./atelier-studio.css";
-
-import Link from "next/link";
+import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import type { ReactNode } from "react";
-import SectionNavigation from "./section-navigation";
-import { journeyCopy, sectionHref } from "@/lib/section-journeys";
-import { toTraditional, journalLanguageTags } from "@/lib/journal-locales";
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties } from "react";
-import {
-  ArrowLeft,
-  Check,
-  Download,
-  Gem,
-  Languages,
-  Minus,
-  Plus,
-  RotateCcw,
-  Sparkles,
-} from "lucide-react";
-import {
-  elementPercentages,
-  elementStyle,
-  energyElements,
-  gemstoneLibrary,
-  type EnergyElement,
-  type Gemstone,
-} from "@/lib/energy-style";
-import {
-  contentLocale,
-  reportLanguageOptions,
-  type ReportLocale,
-} from "@/lib/report-i18n";
+import { ChevronDown, Download, RotateCcw, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
+import { SiteHeaderV2 } from "./v2/site-chrome";
+import type { AtelierPanelCopy } from "@/lib/atelier-panel-copy";
+import { journalLanguageTags, sectionHref } from "@/lib/locale-links";
+import { elementStyle, energyElements, gemstoneLibrary, type EnergyElement, type Gemstone } from "@/lib/energy-style";
+import type { ReportLocale } from "@/lib/report-i18n";
+import { beadFits, beadLayout, braceletPalette, editBracelet, startingBoard, stoneById } from "@/lib/bracelet-board";
+import { exportBracelet, paintGem } from "./atelier-drawing";
+import styles from "./atelier-studio.module.css";
 
-type GenderStyle = "female" | "male";
-type FocusFilter = EnergyElement | "All";
+// Normalize geometry before rendering so server and browser math stay in sync.
+const percent = (fraction: number) => `${Number((fraction * 100).toFixed(3))}%`;
 
-const beadFitMap: Record<GenderStyle, Record<number, number[]>> = {
-  female: {
-    8: [20, 21, 22, 23],
-    10: [17, 18, 19],
-    12: [15, 16],
-    14: [13, 14],
-  },
-  male: {
-    8: [22, 23, 24],
-    10: [18, 19, 20],
-    12: [16, 17],
-    14: [14, 15],
-  },
-};
-
-const atelierCopy = {
-  en: {
-    back: "Back to DestinyPixel",
-    eyebrow: "Celestial Atelier",
-    title: "Build a bracelet bead by bead.",
-    lead:
-      "Choose a bead size and wrist style first. The workshop calculates a realistic bead count, then every gemstone tap adds one bead to the board.",
-    gender: "Wrist style",
-    female: "Soft fit",
-    male: "Structured fit",
-    beadSize: "Bead size",
-    beadCount: "Fit count",
-    fitHint: "Auto-fit range",
-    filter: "Element",
-    all: "All",
-    archive: "Gemstone tray",
-    creation: "Bracelet board",
-    analysis: "Configuration reading",
-    balance: "Element balance",
-    selected: "Bead sequence",
-    empty: "Tap gemstones on the right to place beads into the bracelet.",
-    full: "The bracelet is full. Remove one bead before adding another.",
-    addStone: "Add bead",
-    removeBead: "Remove bead",
-    reset: "Clear board",
-    download: "Download image",
-    downloading: "Rendering...",
-    finish: "Complete design",
-    shop: "Prepare for shop",
-    current: "Current",
-    target: "Target",
-    size: "Size",
-    style: "Style",
-  },
-  zh: {
-    back: "返回 DestinyPixel",
-    eyebrow: "灵石工坊",
-    title: "像真实配珠盘一样，一颗一颗凑手串。",
-    lead:
-      "先选珠径和佩戴风格，系统会自动给出合理颗数。点右侧水晶就往上方手串里加一颗，也可以单颗删除，直到凑成一串。",
-    gender: "佩戴风格",
-    female: "女款",
-    male: "男款",
-    beadSize: "珠径规格",
-    beadCount: "适配颗数",
-    fitHint: "按腕围自动推荐",
-    filter: "五行筛选",
-    all: "全部",
-    archive: "晶石盘",
-    creation: "配珠盘",
-    analysis: "成品解析",
-    balance: "五行能量分布",
-    selected: "已排珠序",
-    empty: "点击右侧晶石，把珠子一颗一颗放入手串。",
-    full: "这串已经排满了，先删掉一颗再继续加。",
-    addStone: "加一颗",
-    removeBead: "删除这颗",
-    reset: "清空重排",
-    download: "下载图片",
-    downloading: "生成中...",
-    finish: "完成设计",
-    shop: "准备接入商城",
-    current: "当前",
-    target: "目标",
-    size: "珠径",
-    style: "款式",
-  },
-  ru: {
-    back: "Назад в DestinyPixel",
-    eyebrow: "Celestial Atelier",
-    title: "Соберите браслет по одной бусине.",
-    lead:
-      "Сначала выберите размер и посадку. Мастерская рассчитает реалистичное количество бусин, а каждый камень справа добавит одну бусину.",
-    gender: "Стиль запястья",
-    female: "Мягкая посадка",
-    male: "Структурная посадка",
-    beadSize: "Размер бусин",
-    beadCount: "Количество",
-    fitHint: "Автоподбор",
-    filter: "Стихия",
-    all: "Все",
-    archive: "Поднос камней",
-    creation: "Доска браслета",
-    analysis: "Анализ сборки",
-    balance: "Баланс стихий",
-    selected: "Последовательность",
-    empty: "Нажмите на камни справа, чтобы добавить бусины в браслет.",
-    full: "Браслет заполнен. Удалите одну бусину перед добавлением.",
-    addStone: "Добавить",
-    removeBead: "Удалить бусину",
-    reset: "Очистить",
-    download: "Скачать PNG",
-    downloading: "Создание...",
-    finish: "Завершить",
-    shop: "Подготовить магазин",
-    current: "Сейчас",
-    target: "Цель",
-    size: "Размер",
-    style: "Стиль",
-  },
-};
-
-function setDocumentLocale(locale: ReportLocale) {
-  document.documentElement.lang =
-    locale === "zh-TW"
-      ? "zh-TW"
-      : locale === "zh"
-        ? "zh-CN"
-        : locale === "ru"
-          ? "ru"
-          : "en";
+function Jewel({ stone, index = 0 }: { stone: Gemstone; index?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const ctx = ref.current?.getContext("2d");
+    if (!ctx) return;
+    ctx.clearRect(0,0,144,144);
+    paintGem(ctx,stone,72,72,72,index);
+  }, [stone, index]);
+  return <canvas ref={ref} className={styles.jewel} style={{ backgroundColor: stone.color }} aria-hidden width={144} height={144} />;
 }
 
-function balanceFromStones(stones: Gemstone[]) {
-  return stones.reduce<Record<EnergyElement, number>>(
-    (balance, stone) => ({
-      ...balance,
-      [stone.element]: balance[stone.element] + 1,
-    }),
-    { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 },
-  );
-}
-
-function getFitOptions(gender: GenderStyle, beadSize: number) {
-  return beadFitMap[gender][beadSize] ?? beadFitMap[gender][10];
-}
-
-function getDefaultCount(gender: GenderStyle, beadSize: number) {
-  const options = getFitOptions(gender, beadSize);
-
-  return options[Math.floor(options.length / 2)];
-}
-
-function getPreviewBeadPixels(beadSize: number) {
-  const sizes: Record<number, number> = {
-    8: 40,
-    10: 50,
-    12: 58,
-    14: 66,
-  };
-
-  return sizes[beadSize] ?? beadSize * 4.8;
-}
-
-function stoneBackground(stone: Gemstone) {
-  const shine = `radial-gradient(circle at 28% 22%, ${stone.accent}, transparent 22%)`;
-  const base = `radial-gradient(circle at 60% 74%, rgba(0, 0, 0, 0.2), transparent 34%), ${stone.color}`;
-
-  if (stone.texture === "clear") {
-    return `${shine}, radial-gradient(circle at 68% 18%, rgba(255,255,255,.7), transparent 12%), ${base}`;
-  }
-
-  if (stone.texture === "cloud") {
-    return `${shine}, radial-gradient(circle at 62% 38%, rgba(255,255,255,.42), transparent 24%), radial-gradient(circle at 36% 72%, rgba(255,255,255,.25), transparent 22%), ${base}`;
-  }
-
-  if (stone.texture === "silk") {
-    return `${shine}, repeating-linear-gradient(135deg, rgba(255,255,255,.2) 0 5px, rgba(0,0,0,.08) 6px 12px), ${base}`;
-  }
-
-  if (stone.texture === "grain") {
-    return `${shine}, repeating-radial-gradient(circle at 42% 58%, rgba(255,255,255,.18) 0 2px, rgba(0,0,0,.08) 3px 7px), ${base}`;
-  }
-
-  if (stone.texture === "metallic") {
-    return `${shine}, linear-gradient(135deg, rgba(255,255,255,.44), rgba(0,0,0,.2) 42%, rgba(255,255,255,.22)), ${base}`;
-  }
-
-  return `${shine}, ${base}`;
-}
-
-function buildAnalysis(
-  locale: ReportLocale,
-  stones: Gemstone[],
-  focus: FocusFilter,
-  beadSize: number,
-  targetCount: number,
-) {
-  const copyLocale = contentLocale(locale);
-  const uniqueNames = Array.from(new Set(stones.map((stone) => stone.name[copyLocale])));
-  const names = uniqueNames.join(copyLocale === "zh" ? "、" : ", ");
-  const focusName =
-    focus === "All" ? atelierCopy[copyLocale].all : elementStyle[focus].label[copyLocale];
-
-  if (stones.length === 0) return atelierCopy[copyLocale].empty;
-
-  if (copyLocale === "zh") {
-    return `这条 ${beadSize}mm · ${targetCount} 颗的手串当前已排入 ${stones.length} 颗，主调偏向「${focusName}」。已选 ${names}。它更接近真实配珠逻辑：每一颗珠子都占据一个腕围位置，颜色会直接影响整串的视觉气场。完成后可作为商城定制草稿，也可以先下载图片给店家或朋友参考。`;
-  }
-
-  if (locale === "ru") {
-    return `Эта сборка ${beadSize} мм рассчитана на ${targetCount} бусин; сейчас размещено ${stones.length}. Фокус: ${focusName}. Камни: ${names}. Каждая бусина занимает реальное место на запястье, поэтому размер и количество связаны.`;
-  }
-
-  return `This ${beadSize}mm bracelet is fitted for ${targetCount} beads; ${stones.length} are placed now. Focus: ${focusName}. Stones: ${names}. Each bead occupies a real wrist position, so bead size and count are linked.`;
-}
-
-function safeFileName(value: string) {
-  return value
-    .trim()
-    .replace(/[\\/:*?"<>|]+/g, "-")
-    .replace(/\s+/g, "-")
-    .slice(0, 80) || "destinypixel-bracelet";
-}
-
-function downloadBlob(blob: Blob, fileName: string) {
+function downloadBlob(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = fileName;
+  link.download = name;
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  // Safari needs time to start the download before the blob URL is revoked.
+  window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
 export default function AtelierExperience({
-  initialLocale = "en",
-  initialFocus = "Water",
-  children,
+  panel, initialLocale: locale, initialFocus = "All", children,
 }: {
-  initialLocale?: ReportLocale;
-  initialFocus?: EnergyElement;
+  panel: AtelierPanelCopy;
+  initialLocale: ReportLocale;
+  initialFocus?: EnergyElement | "All";
   children?: ReactNode;
 }) {
-  const locale = initialLocale;
   const router = useRouter();
-  const localText = (value:string) => locale === "zh-TW" ? toTraditional(value) : value;
-  const [focus, setFocus] = useState<FocusFilter>(initialFocus);
-  const [gender, setGender] = useState<GenderStyle>("female");
-  const [beadSize, setBeadSize] = useState(10);
-  const [beadCount, setBeadCount] = useState(getDefaultCount("female", 10));
-  const [beadIds, setBeadIds] = useState<string[]>([]);
-  const [downloadBusy, setDownloadBusy] = useState(false);
-  const previewRef = useRef<HTMLElement | null>(null);
-  const copyLocale = contentLocale(locale);
-  const copy = locale === "zh-TW" ? JSON.parse(toTraditional(JSON.stringify(atelierCopy.zh))) as typeof atelierCopy.en : atelierCopy[copyLocale];
-  const fitOptions = useMemo(() => getFitOptions(gender, beadSize), [beadSize, gender]);
-  const currentBeads = useMemo(
-    () =>
-      beadIds
-        .map((id) => gemstoneLibrary.find((stone) => stone.id === id))
-        .filter(Boolean) as Gemstone[],
-    [beadIds],
-  );
-  const visibleStones = useMemo(
-    () =>
-      focus === "All"
-        ? gemstoneLibrary
-        : gemstoneLibrary.filter((stone) => stone.element === focus),
-    [focus],
-  );
-  const percentages = elementPercentages(balanceFromStones(currentBeads));
-  const analysis = buildAnalysis(locale, currentBeads, focus, beadSize, beadCount);
-  const isFull = beadIds.length >= beadCount;
-  const previewBeadPixels = getPreviewBeadPixels(beadSize);
+  const c = panel.copy;
+  const name = (stone: Gemstone) => panel.stones[stone.id].name;
+  const elementName = (key: EnergyElement) => panel.elements[key];
+  const [focus, setFocus] = useState(initialFocus);
+  const [{ board, previous }, edit] = useReducer(editBracelet, startingBoard);
+  const [download, setDownload] = useState<"idle" | "busy" | "error">("idle");
+  const { style, size, count, ids } = board;
+  const palette = gemstoneLibrary.filter(stone => focus === "All" || stone.element === focus);
+  const breakdown = braceletPalette(ids);
+  const full = ids.length >= count;
+  const empty = !ids.length;
+  const fit = `${c[style]} · ${size} mm · ${count}`;
+  const filterSuffix = focus === "All" ? "" : `focus=${focus}`;
 
   useEffect(() => {
-    setDocumentLocale(locale);
-    window.localStorage.setItem("destinypixel-locale", locale);
+    document.documentElement.lang = journalLanguageTags[locale];
+    try { window.localStorage.setItem("destinypixel-locale", locale); } catch { /* The URL still selects the language. */ }
   }, [locale]);
 
-  // Resize the preview, tray and fit count together, without an intermediate
-  // frame showing the old number of stones at the newly selected diameter.
-  function changeFit(nextGender: GenderStyle, nextSize: number, count = beadCount) {
-    const nextCount = getFitOptions(nextGender, nextSize).includes(count)
-      ? count
-      : getDefaultCount(nextGender, nextSize);
-    setGender(nextGender);
-    setBeadSize(nextSize);
-    setBeadCount(nextCount);
-    setBeadIds(current => current.length > nextCount ? current.slice(0, nextCount) : current);
-  }
-
-  function changeLocale(nextLocale: ReportLocale) {
-    const url = new URL(window.location.href);
-    if (nextLocale === "en") url.searchParams.delete("locale");
-    else url.searchParams.set("locale", nextLocale);
-    router.push(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
-  }
-
-  function addStone(stone: Gemstone) {
-    setBeadIds((current) => {
-      if (current.length >= beadCount) return current;
-
-      return [...current, stone.id];
-    });
-  }
-
-  function removeBead(index: number) {
-    setBeadIds((current) => current.filter((_, beadIndex) => beadIndex !== index));
+  function languageLink(target: ReportLocale) {
+    const path = sectionHref("/atelier",target);
+    return filterSuffix ? `${path}${target === "en" ? "?" : "&"}${filterSuffix}` : path;
   }
 
   async function downloadImage() {
-    if (!previewRef.current) return;
-
-    setDownloadBusy(true);
-
+    if (download === "busy" || empty) return;
+    setDownload("busy");
     try {
-      const { default: html2canvas } = await import("html2canvas");
-      const canvas = await html2canvas(previewRef.current, {
-        backgroundColor: "#fbf7ef",
-        scale: Math.min(2, window.devicePixelRatio || 1.5),
-        useCORS: true,
-      });
-      const blob = await new Promise<Blob | null>((resolve) => {
-        canvas.toBlob((value) => resolve(value), "image/png", 0.95);
-      });
-
-      if (blob) {
-        downloadBlob(
-          blob,
-          `${safeFileName(`destinypixel-${beadSize}mm-${beadCount}`)}.png`,
-        );
-      }
-    } finally {
-      setDownloadBusy(false);
+      const png = await exportBracelet(board,name,c[style]);
+      downloadBlob(png,`destinypixel-${size}mm-${count}.png`);
+      setDownload("idle");
+    } catch {
+      setDownload("error");
     }
   }
 
   return (
-    <main className="atelier-site" lang={journalLanguageTags[locale]} data-server-localized>
-      <header className="atelier-header">
-        <Link href={`/?locale=${locale}`}>
-          <ArrowLeft size={16} aria-hidden="true" />
-          {copy.back}
-        </Link>
-        <div className="white-language" aria-label="Language selector">
-          <Languages size={14} aria-hidden="true" />
-          {reportLanguageOptions.map((option) => (
-            <a
-              key={option.value}
-              href={`${sectionHref("/atelier",option.value)}${option.value === "en" ? "?" : "&"}focus=${initialFocus}`}
-              aria-current={locale === option.value ? "page" : undefined}
-              data-active={locale === option.value}
-              onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return; event.preventDefault(); changeLocale(option.value); }}
-            >
-              {option.value === "zh"
-                ? "简"
-                : option.value === "zh-TW"
-                  ? "繁"
-                : option.value === "ru"
-                  ? "RU"
-                  : "EN"}
-            </a>
-          ))}
+    <main className={`atelier-site ${styles.page}`} lang={journalLanguageTags[locale]} data-server-localized>
+      <SiteHeaderV2
+        locale={locale} current="atelier" basePath="/atelier"
+        localePath={languageLink}
+        onLocaleChange={target => router.push(languageLink(target) + window.location.hash, { scroll: false })}
+      />
+      <section id="design-bracelet" className={styles.studio}>
+        <div className={styles.intro}>
+          <span><Sparkles size={15} aria-hidden />{c.eyebrow}</span>
+          <h1>{c.title}</h1>
+          <p>{c.lead}</p>
         </div>
-      </header>
-      <SectionNavigation locale={locale} current="atelier"/>
-
-      <section id="design-bracelet" className="atelier-workbench">
-        <aside className="atelier-preview-card" ref={previewRef} data-atelier-export>
-          <div className="atelier-preview-card__copy">
-            <p>
-              <Sparkles size={14} aria-hidden="true" />
-              {copy.eyebrow}
-            </p>
-            <h1>{copy.title}</h1>
-            <span>{copy.lead}</span>
-            <a className="atelier-start" href="#choose-stones">{journeyCopy(locale).sections.atelier.action} ↓</a>
-          </div>
-
-          <div className="atelier-aura atelier-aura--board" aria-label={copy.creation}>
-            <div className="atelier-aura__ring atelier-aura__ring--board">
-              {Array.from({ length: beadCount }, (_, index) => {
-                const stone = currentBeads[index];
-                const angle = (index / beadCount) * 360;
-
-                if (!stone) {
-                  return (
-                    <span
-                      className="atelier-slot"
-                      key={`slot-${index}`}
-                      style={{ "--angle": `${angle}deg`, "--bead": `${previewBeadPixels}px` } as CSSProperties}
-                    />
-                  );
-                }
-
+        <div className={styles.workspace}>
+          <aside className={styles.preview} aria-label={c.creation}>
+            <div className={styles.board} data-atelier-export>
+              {beadLayout(count).map(({x,y,diameter}, index) => {
+                const stone = stoneById.get(ids[index]);
+                const position = { left: percent(x), top: percent(y), width: percent(diameter) };
+                if (!stone) return <i key={index} style={position} className={styles.slot} data-next={index === ids.length} />;
+                const label = `${c.remove} · ${index + 1} · ${name(stone)}`;
                 return (
-                  <button
-                    type="button"
-                    className="atelier-bead"
-                    key={`${stone.id}-${index}`}
-                    style={{
-                      "--angle": `${angle}deg`,
-                      "--bead": `${previewBeadPixels}px`,
-                      "--stone-bg": stoneBackground(stone),
-                    } as CSSProperties}
-                    title={`${copy.removeBead}: ${localText(stone.name[copyLocale])}`}
-                    onClick={() => removeBead(index)}
-                  >
-                    <Minus size={10} aria-hidden="true" />
+                  <button key={index} type="button" className={styles.bead} style={position} title={label} aria-label={label}
+                    onClick={() => edit({type: "remove", index})}>
+                    <Jewel stone={stone} index={index} />
                   </button>
                 );
               })}
-              <em>
-                {beadIds.length}/{beadCount}
-              </em>
-            </div>
-          </div>
-
-          <div className="atelier-board-meta">
-            <span>
-              <small>{copy.current}</small>
-              <strong>{beadIds.length}</strong>
-            </span>
-            <span>
-              <small>{copy.target}</small>
-              <strong>{beadCount}</strong>
-            </span>
-            <span>
-              <small>{copy.size}</small>
-              <strong>{beadSize}mm</strong>
-            </span>
-            <span>
-              <small>{copy.style}</small>
-              <strong>{gender === "female" ? copy.female : copy.male}</strong>
-            </span>
-          </div>
-
-          <div className="atelier-sequence">
-            <strong>{copy.selected}</strong>
-            <div>
-              {currentBeads.length ? (
-                currentBeads.map((stone, index) => (
-                  <button
-                    type="button"
-                    key={`${stone.id}-strip-${index}`}
-                    onClick={() => removeBead(index)}
-                    title={`${copy.removeBead}: ${localText(stone.name[copyLocale])}`}
-                  >
-                    <i style={{ background: stoneBackground(stone) }} />
-                    {index + 1}
+              <div className={styles.centre}>
+                <span aria-live="polite" aria-atomic="true">{ids.length} / {count}</span>
+                {empty ? (
+                  <button type="button" onClick={() => edit({ type: "sample" })}>
+                    <span aria-hidden>{["lapis","clear-quartz","tiger-eye"].map(id => <Jewel key={id} stone={stoneById.get(id)!} />)}</span>
+                    {c.sample}
                   </button>
-                ))
-              ) : (
-                <p>{copy.empty}</p>
-              )}
-            </div>
-            {isFull ? <small>{copy.full}</small> : null}
-          </div>
-
-          <div className="atelier-analysis-card">
-            <span>
-              <Gem size={15} aria-hidden="true" />
-              {copy.analysis}
-            </span>
-            <p>{localText(analysis)}</p>
-
-            <div className="atelier-energy-bars">
-              <strong>{copy.balance}</strong>
-              {percentages.map(({ element, percent }) => (
-                <label key={element}>
-                  <span>{localText(elementStyle[element].label[copyLocale])}</span>
-                  <i>
-                    <b style={{ width: `${Math.max(4, percent)}%` }} />
-                  </i>
-                  <em>{percent}%</em>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          <div className="atelier-actions">
-            <button type="button" onClick={() => setBeadIds([])}>
-              <RotateCcw size={15} aria-hidden="true" />
-              {copy.reset}
-            </button>
-            <button type="button" onClick={downloadImage} disabled={downloadBusy || !beadIds.length} data-primary>
-              <Download size={15} aria-hidden="true" />
-              {downloadBusy ? copy.downloading : copy.download}
-            </button>
-
-          </div>
-        </aside>
-
-        <section className="atelier-config-panel">
-          <div className="atelier-controls atelier-controls--compact">
-            <div>
-              <span>{copy.gender}</span>
-              <div className="atelier-segments">
-                <button type="button" aria-pressed={gender === "female"} data-active={gender === "female"} onClick={() => changeFit("female", beadSize)}>
-                  {copy.female}
-                </button>
-                <button type="button" aria-pressed={gender === "male"} data-active={gender === "male"} onClick={() => changeFit("male", beadSize)}>
-                  {copy.male}
-                </button>
+                ) : (
+                  <small>{full ? c.full : `${size} mm · ${name(stoneById.get(ids.at(-1)!)!)}`}</small>
+                )}
               </div>
             </div>
-
-            <div>
-              <span>{copy.beadSize}</span>
-              <div className="atelier-options atelier-options--fit">
-                {[8, 10, 12, 14].map((size) => (
-                  <button
-                    type="button"
-                    key={size}
-                    data-active={beadSize === size}
-                    aria-pressed={beadSize === size}
-                    onClick={() => changeFit(gender, size)}
-                  >
-                    <i style={{ width: size * 1.25, height: size * 1.25 }} />
-                    <strong>{size}mm</strong>
-                    <small>
-                      {getFitOptions(gender, size)[0]}-{getFitOptions(gender, size).at(-1)}
-                    </small>
-                  </button>
-                ))}
-              </div>
+            <div className={styles.actions}>
+              <button type="button" onClick={() => edit({ type: "undo" })} disabled={!previous.length} title={c.undo} aria-label={c.undo}>
+                <Undo2 size={17} aria-hidden /><span>{c.undo}</span>
+              </button>
+              <button type="button" onClick={() => edit({ type: "clear" })} disabled={empty} title={c.reset} aria-label={c.reset}>
+                <RotateCcw size={16} aria-hidden /><span>{c.reset}</span>
+              </button>
+              <button type="button" onClick={downloadImage} disabled={download === "busy" || empty} aria-label={c.download}>
+                <Download size={17} aria-hidden /><span>{download === "busy" ? c.downloading : c.download}</span>
+              </button>
             </div>
-
-            <div>
-              <span>{copy.beadCount}</span>
-              <small className="atelier-fit-note">{copy.fitHint}</small>
-              <div className="atelier-options">
-                {fitOptions.map((count) => (
-                  <button
-                    type="button"
-                    key={count}
-                    data-active={beadCount === count}
-                    aria-pressed={beadCount === count}
-                    onClick={() => changeFit(gender, beadSize, count)}
-                  >
-                    {count}
-                  </button>
-                ))}
+            {download === "error" && <p role="alert">{c.failed}</p>}
+          </aside>
+          <div className={styles.tray}>
+            <details className={styles.fit}>
+              <summary>
+                <SlidersHorizontal size={17} aria-hidden /><span>{c.fit}</span>
+                <small>{fit}</small><ChevronDown size={15} aria-hidden />
+              </summary>
+              <div className={styles.settings}>
+                <fieldset>
+                  <legend>{c.gender}</legend>
+                  {(["female", "male"] as const).map(value =>
+                    <button type="button" key={value} aria-pressed={style===value}
+                      onClick={() => edit({type: "fit", style: value})}>{c[value]}</button>)}
+                </fieldset>
+                <fieldset>
+                  <legend>{c.beadSize}</legend>
+                  {[8,10,12,14].map(value =>
+                    <button type="button" key={value} aria-pressed={size===value}
+                      onClick={() => edit({type: "fit", size: value})}>{value} mm</button>)}
+                </fieldset>
+                <fieldset>
+                  <legend>{c.beadCount}</legend>
+                  {beadFits[style][size].map(value =>
+                    <button type="button" key={value} aria-pressed={count===value}
+                      onClick={() => edit({type: "fit", count: value})}>{value}</button>)}
+                </fieldset>
+                <p>{c.hint}</p>
               </div>
-            </div>
+            </details>
+            <details className={styles.reading}>
+              <summary>
+                {c.analysis}
+                <span aria-hidden className={styles.strip}>
+                  {breakdown.filter(part => part.value).map(({element,value}) =>
+                    <i key={element} style={{ flex: value, background: elementStyle[element].accent }} />)}
+                </span>
+                <ChevronDown size={16} aria-hidden />
+              </summary>
+              {empty ? <p>{c.start}</p> : <>
+                <h3>{c.balance}</h3>
+                <ul>
+                  {breakdown.map(({element,percent}) => (
+                    <li key={element}>
+                      <span>{elementName(element)}</span>
+                      <i><b style={{ width: `${percent}%`, background: elementStyle[element].accent }} /></i>
+                      <span>{percent}%</span>
+                    </li>
+                  ))}
+                </ul>
+                <p>{c.note}</p>
+                <h3>{c.selected}</h3>
+                <ol>
+                  {ids.map((id, index) => {
+                    const stone = stoneById.get(id)!;
+                    return <li key={index}>
+                      <button type="button" onClick={() => edit({type:"remove", index})}>
+                        <Jewel stone={stone} /><span>{index+1} · {name(stone)}<em>{elementName(stone.element)} · {panel.stones[stone.id].aura}</em></span><small>{c.remove}</small>
+                      </button>
+                    </li>;
+                  })}
+                </ol>
+              </>}
+            </details>
+            <section id="choose-stones" className={styles.pick}>
+              <h2>{c.archive}</h2>
+              <div className={styles.filters} role="group" aria-label={c.filter}>
+                {(["All", ...energyElements] as const).map(item =>
+                  <button type="button" key={item} aria-pressed={focus===item} onClick={() => setFocus(item)}>
+                    {item === "All" ? c.all : elementName(item)}
+                  </button>)}
+              </div>
+              <div className={styles.stones}>
+                {palette.map(stone => {
+                  const qty = ids.filter(id => id === stone.id).length;
+                  const label = `${c.add} · ${name(stone)} · ${elementName(stone.element)}`;
+                  return (
+                    <button key={stone.id} type="button" data-picked={!!qty} aria-disabled={full}
+                      onClick={() => edit({ type: "add", id: stone.id })} aria-label={label} title={label}>
+                      <Jewel stone={stone} />
+                      <strong>{name(stone)}</strong>
+                      <small>{elementName(stone.element)}</small>
+                      {qty>0 && <b>×{qty}</b>}
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
           </div>
-
-          <div id="choose-stones" className="atelier-library atelier-library--tray">
-            <div className="atelier-library__heading">
-              <div>
-                <p>{copy.archive}</p>
-                <h2>{copy.filter}</h2>
-              </div>
-              <div className="atelier-element-filter" role="group" aria-label={copy.filter}>
-                <button
-                  type="button"
-                  data-active={focus === "All"}
-                  onClick={() => setFocus("All")}
-                >
-                  {copy.all}
-                </button>
-                {energyElements.map((element) => (
-                  <button
-                    type="button"
-                    key={element}
-                    data-active={focus === element}
-                    onClick={() => setFocus(element)}
-                  >
-                    {localText(elementStyle[element].label[copyLocale])}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="atelier-stone-grid atelier-stone-grid--dense">
-              {visibleStones.map((stone) => (
-                <button
-                  type="button"
-                  className="atelier-stone-card atelier-stone-card--dense"
-                  key={stone.id}
-                  data-disabled={isFull}
-                  onClick={() => addStone(stone)}
-                >
-                  <span style={{ background: stoneBackground(stone) }} />
-                  <small>
-                    {localText(elementStyle[stone.element].label[copyLocale])} · {localText(stone.aura[copyLocale])}
-                  </small>
-                  <strong>{localText(stone.name[copyLocale])}</strong>
-                  <p>{localText(stone.meaning[copyLocale])}</p>
-                  <em>
-                    {isFull ? <Check size={14} /> : <Plus size={14} />}
-                    <span>{copy.addStone}</span>
-                  </em>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
+        </div>
       </section>
-      <p className="atelier-journey-note">{journeyCopy(locale).sections.atelier.next}</p>
       {children}
     </main>
   );

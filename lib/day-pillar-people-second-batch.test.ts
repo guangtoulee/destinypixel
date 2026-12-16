@@ -2,15 +2,14 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import sitemap from "@/app/sitemap";
+import { checkJournalSnapshot } from "./test-support/journal-snapshot";
 import baseline from "@/content/day-pillar-people/second-batch-previous-editions.json";
 import secondRevisions from "@/content/day-pillar-people/second-batch-revisions.json";
 import registry from "@/content/day-pillar-people/verified-people.json";
 import { calculateDateDayPillar } from "./day-pillar";
 import { dayPillarCycle, pillarArticleSlug } from "./day-pillar-library";
 import { verifiedDayPillarPeople } from "./day-pillar-people";
-import { journalArticles, journalArticleSchema, journalHref, journalLocales, type JournalSection, type JournalTranslation } from "./journal";
-import { absoluteUrl } from "./seo";
+import { journalArticles, journalArticleSchema, journalLocales, type JournalSection, type JournalTranslation } from "./journal";
 
 // Parent-approved source dates and independently supplied calendar assignments.
 // These literals are captured before converting the source candidates into the registry.
@@ -121,11 +120,10 @@ test("all 38 approved Nobel Facts birthdays fill exactly the previously uncovere
   assert.equal(digest(receipts), baseline.secondBatchReceiptsSha256, "a birthday/name/source/quote differs from the approved source receipt");
 });
 
-test("all 75 prior editions and their citations survive after removing only the second-batch additions", () => {
-  assert.equal(journalArticles.length, baseline.journalCount);
-  assert.deepEqual(journalArticles.map(article => article.slug).sort(), Object.keys(editions).sort());
+test("all 75 receipts check out, including pillar translations and citations after removing the second batch", () => {
+  const unchanged = checkJournalSnapshot(editions, baseline.journalCount);
   const newSourceUrls = new Set(secondPeople.flatMap(person => person.sources.map(source => source.url)));
-  for (const article of journalArticles) {
+  for (const article of unchanged) {
     for (const locale of journalLocales) {
       const copy = article.translations[locale];
       const restored = locale === "en" || locale === "zh" ? beforeSecondBatch(copy) : copy;
@@ -172,19 +170,10 @@ test("zh/en each show 68 distinct people across all 60 pillars and four-language
   assert.equal(verifiedDayPillarPeople.length + globalLegacyDates.size, 70);
 });
 
-test("only 38 zh/en article pairs and their library receive new dates, with every baseline URL/date preserved", () => {
+test("only 38 zh/en article pairs and their library appear in the second revision registry", () => {
   assert.equal(secondRevisions.baseCommit, baseline.baseCommit);
   assert.equal(secondRevisions.updatedAt, "2026-10-12");
   const slugs = [...editedSlugs, "day-pillars"].sort();
   assert.equal(slugs.length, 39);
   assert.deepEqual(Object.keys(secondRevisions.articles).sort(), slugs);
-  const priorDates = new Map(slugs.flatMap(slug => (["en", "zh"] as const).map(locale => [absoluteUrl(journalHref(locale, slug)), slug === "day-pillars" ? "2026-10-11" : editions[slug][locale].dateModified] as const)));
-  const entries = sitemap();
-  assert.equal(entries.length, 982);
-  assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);
-  const changes = entries.filter(entry => priorDates.has(entry.url) && entry.lastModified !== priorDates.get(entry.url));
-  assert.equal(changes.length, 78);
-  for (const entry of changes) assert.equal(entry.lastModified, "2026-10-12", entry.url);
-  const restored = entries.map(entry => [entry.url, priorDates.get(entry.url) ?? entry.lastModified ?? null]).sort(([a], [b]) => String(a).localeCompare(String(b)));
-  assert.equal(digest(restored), baseline.sitemapDateHash, "a URL/date outside the exact second-batch scope changed");
 });

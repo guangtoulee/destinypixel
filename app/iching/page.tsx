@@ -2,15 +2,9 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { IChingWorkbench } from "@/components/iching-workbench";
 import { JournalFooter } from "@/components/journal-chrome";
-import { normalizeReportLocale, type ReportLocale } from "@/lib/report-i18n";
-import {
-  journalHomeHref,
-  journalLanguageLabels,
-  journalLanguageTags,
-  journalLocales,
-  journalUi,
-} from "@/lib/journal-locales";
-import { journalHref } from "@/lib/journal";
+import { normalizeReportLocale } from "@/lib/report-i18n";
+import { journalLanguageTags } from "@/lib/journal-locales";
+import { SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { hexagramCatalog } from "@/lib/hexagram-learning/metadata";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
 import { ichingCopy, ichingBranches, ichingTrigrams } from "@/lib/iching/copy";
@@ -20,59 +14,6 @@ import { absoluteUrl } from "@/lib/seo";
 import pageStyles from "./iching.module.css";
 
 type Props = { searchParams?: Promise<{ locale?: string; cast?: string }> };
-
-const compactLocaleLabels: Record<ReportLocale, string> = {
-  en: "EN",
-  zh: "简体",
-  "zh-TW": "繁體",
-  ru: "RU",
-};
-
-function realmUrl(path: string, locale: ReportLocale) {
-  return locale === "en" ? path : `${path}?locale=${locale}`;
-}
-
-const crossSiteRealms: Array<{
-  key: string;
-  href: (locale: ReportLocale) => string;
-  labels: Record<ReportLocale, string>;
-}> = [
-  {
-    key: "discover",
-    href: (locale) => realmUrl("/discover", locale),
-    labels: { en: "Day Pillars", zh: "六十日柱", "zh-TW": "六十日柱", ru: "Столпы дня" },
-  },
-  {
-    key: "tarot",
-    href: (locale) => realmUrl("/tarot", locale),
-    labels: { en: "Tarot", zh: "山湖塔罗", "zh-TW": "山湖塔羅", ru: "Таро" },
-  },
-  {
-    key: "sticks",
-    href: (locale) => realmUrl("/sticks", locale),
-    labels: { en: "Fortune Sticks", zh: "灵签问事", "zh-TW": "靈籤問事", ru: "Жребии" },
-  },
-  {
-    key: "astrology",
-    href: (locale) => realmUrl("/astrology", locale),
-    labels: { en: "Birth Chart", zh: "本命星盘", "zh-TW": "本命星盤", ru: "Астрология" },
-  },
-  {
-    key: "iching",
-    href: (locale) => ichingHref(locale),
-    labels: { en: "I Ching", zh: "易经六爻", "zh-TW": "易經六爻", ru: "И цзин" },
-  },
-  {
-    key: "compatibility",
-    href: (locale) => realmUrl("/compatibility", locale),
-    labels: { en: "Compatibility", zh: "关系合盘", "zh-TW": "關係合盤", ru: "Совместимость" },
-  },
-  {
-    key: "journal",
-    href: (locale) => journalHref(locale),
-    labels: { en: "Journal", zh: "专栏", "zh-TW": "專欄", ru: "Журнал" },
-  },
-];
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const locale = normalizeReportLocale((await searchParams)?.locale ?? "en");
@@ -94,7 +35,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function IChingPage({ searchParams }: Props) {
   const locale = normalizeReportLocale((await searchParams)?.locale ?? "en");
   const c = ichingCopy(locale);
-  const ui = journalUi[locale];
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
@@ -114,42 +54,7 @@ export default async function IChingPage({ searchParams }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
 
-      <header className={pageStyles.header}>
-        <div className={pageStyles.headerTop}>
-          <a className={pageStyles.brand} href={journalHomeHref(locale)}>
-            <span aria-hidden="true" />
-            DestinyPixel
-          </a>
-          <nav className={pageStyles.languages} aria-label={ui.language}>
-            {journalLocales.map((l) => (
-              <a
-                key={l}
-                href={ichingHref(l)}
-                hrefLang={journalLanguageTags[l]}
-                lang={journalLanguageTags[l]}
-                title={journalLanguageLabels[l]}
-                aria-label={journalLanguageLabels[l]}
-                aria-current={locale === l ? "page" : undefined}
-              >
-                {compactLocaleLabels[l]}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <nav className={pageStyles.realmNav} aria-label={ui.mainNav}>
-          {crossSiteRealms.map((realm) => (
-            <a
-              key={realm.key}
-              href={realm.href(locale)}
-              className={pageStyles.realmLink}
-              aria-current={realm.key === "iching" ? "page" : undefined}
-            >
-              {realm.labels[locale]}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeaderV2 locale={locale} basePath="/iching" current="iching" />
 
       <header className={pageStyles.hero}>
         <div>

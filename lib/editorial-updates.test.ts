@@ -116,6 +116,7 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
   "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-12-15" },
 };
 const laterPublicEntries = new Map([
+  [absoluteUrl("/tools?locale=zh-TW"), null], [absoluteUrl("/tools?locale=ru"), null],
   [absoluteUrl("/2027"), null], [absoluteUrl("/2027?locale=zh"), null],
   [absoluteUrl("/taisui"), "2026-10-21"], [absoluteUrl("/taisui?locale=zh"), "2026-10-21"],
 ]);
@@ -158,15 +159,19 @@ const afterFirstDates = new Map([
   [absoluteUrl(journalHref("zh", "tarot-sun")), "2026-10-11"] as const,
 ]);
 
-// Project today's sitemap onto the independently captured first-rollout scope.
-// Only named later additions/revisions and second-batch dates are removed; every
-// other URL/date still participates in the original, unchanged receipt hashes.
+// Share a projection across both original receipts. Roll back only explicitly
+// listed later additions and dates, then the second rollout for the first check.
 const secondBaselineArticles: Record<string, Record<ReportLocale, { dateModified: string }>> = secondBatchPreviousEditions.articles;
 const beforeSecondDates = new Map(secondRevisionSlugs.flatMap(slug => revisedLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), slug === "day-pillars" ? "2026-10-11" : secondBaselineArticles[slug][locale].dateModified] as const)));
-const firstBatchSitemap = () => [...sitemap(), { url: retiredHistoricalEntry }]
+const secondBatchSitemap = () => [...sitemap(), { url: retiredHistoricalEntry }]
   .filter(entry => !laterPublicEntries.has(entry.url) && !laterJournalUrls.has(entry.url))
   .map(entry => {
-    const previous = beforeSecondDates.get(entry.url) ?? afterFirstDates.get(entry.url);
+    const previous = afterFirstDates.get(entry.url);
+    return previous ? { ...entry, lastModified: previous } : entry;
+  });
+const firstBatchSitemap = () => secondBatchSitemap()
+  .map(entry => {
+    const previous = beforeSecondDates.get(entry.url);
     return previous ? { ...entry, lastModified: previous } : entry;
   });
 
@@ -356,6 +361,18 @@ test("the historical first birthday rollout still changes exactly 40 sitemap dat
   assert.ok(changes.every(entry => !new URL(entry.url).pathname.endsWith("ding-you-day-pillar")), "Ding You was already updated on the same date");
   const restored = entries.map(entry => [entry.url, priorDates.get(entry.url) ?? entry.lastModified ?? null]).sort(([a], [b]) => String(a).localeCompare(String(b)));
   assert.equal(digest(restored), previousEditions.sitemapDateHash, "a URL or date outside this birthday rollout changed");
+});
+
+test("the second birthday rollout changes exactly 78 dates and preserves all 982 original URLs", () => {
+  const priorDates = new Map(secondRevisionSlugs.flatMap(slug => (["en", "zh"] as const).map(locale => [absoluteUrl(journalHref(locale, slug)), slug === "day-pillars" ? "2026-10-11" : secondBaselineArticles[slug][locale].dateModified] as const)));
+  const entries = secondBatchSitemap();
+  assert.equal(entries.length, 982);
+  assert.equal(new Set(entries.map(entry => entry.url)).size, entries.length);
+  const changes = entries.filter(entry => priorDates.has(entry.url) && entry.lastModified !== priorDates.get(entry.url));
+  assert.equal(changes.length, 78);
+  for (const entry of changes) assert.equal(entry.lastModified, "2026-10-12", entry.url);
+  const restored = entries.map(entry => [entry.url, priorDates.get(entry.url) ?? entry.lastModified ?? null]).sort(([a], [b]) => String(a).localeCompare(String(b)));
+  assert.equal(digest(restored), secondBatchPreviousEditions.sitemapDateHash, "a URL/date outside the exact second-batch scope changed");
 });
 
 test("the original 75 journal date receipt stays intact while current editions use their actual dates", () => {

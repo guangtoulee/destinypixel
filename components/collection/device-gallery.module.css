@@ -13,7 +13,7 @@
     var(--paper);
   color: var(--ink);
 }
-.page :is(button, a) {
+.content :is(button, a) {
   cursor: pointer;
   font: inherit;
   color: inherit;
@@ -22,18 +22,14 @@
   background: none;
   padding: 0;
 }
-.page :is(button, a):focus-visible {
+.content :is(button, a):focus-visible {
   outline: 2px solid #98753f;
   outline-offset: 4px;
 }
-.bar,
 .content {
   width: min(1100px, calc(100% - clamp(32px, 8vw, 108px)));
   margin: auto;
 }
-.bar,
-.bar a,
-.bar nav,
 .cover div,
 .cover a,
 .info,
@@ -45,40 +41,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-}
-.bar {
-  justify-content: space-between;
-  flex-wrap: wrap;
-  margin: 16px auto 24px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--rule);
-}
-.bar > a {
-  font: 600 20px var(--book);
-}
-.bar svg {
-  color: #a67b46;
-}
-.bar nav {
-  gap: 2px;
-  border-radius: 26px;
-  padding: 3px;
-  border: 1px solid var(--rule);
-  background: #fffaf3b0;
-  font-size: 13px;
-  flex-wrap: wrap;
-}
-.bar nav a {
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 24px;
-}
-.bar nav a:hover {
-  background: #f3e9d6;
-}
-.bar a[aria-current] {
-  background: var(--ink);
-  color: #fff6e3;
 }
 .content {
   padding-bottom: 80px;
@@ -311,12 +273,5 @@
   }
   .empty {
     padding: 24px 16px;
-  }
-  .bar {
-    margin: 12px auto;
-    padding-bottom: 12px;
-  }
-  .bar nav a {
-    padding: 0 7px;
   }
 }

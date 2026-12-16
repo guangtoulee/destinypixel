@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, BookOpen, Sparkle } from "lucide-react";
+import { ArrowUpRight, BookOpen } from "lucide-react";
 import { normalizeReportLocale } from "@/lib/report-i18n";
-import {
-  journalLanguageLabels,
-  journalLanguageTags,
-  journalLocales,
-} from "@/lib/journal-locales";
+import { SiteHeaderV2 } from "@/components/v2/site-chrome";
+import { journalLanguageTags } from "@/lib/journal-locales";
 import { dayPillarCycle, pillarName } from "@/lib/day-pillar-library";
 import { DeviceGallery } from "@/components/collection/device-gallery";
 import styles from "@/components/collection/device-gallery.module.css";
@@ -128,23 +125,7 @@ export default async function CollectionPage({ searchParams }: Props) {
       lang={journalLanguageTags[locale]}
       data-server-localized
     >
-      <header className={styles.bar}>
-        <a href={home}>
-          <Sparkle size={19} strokeWidth={1.25} aria-hidden /> DestinyPixel
-        </a>
-        <nav aria-label="Language">
-          {journalLocales.map((l) => (
-            <a
-              key={l}
-              lang={journalLanguageTags[l]}
-              aria-current={locale === l ? "page" : undefined}
-              href={`/collection?locale=${l}`}
-            >
-              {journalLanguageLabels[l]}
-            </a>
-          ))}
-        </nav>
-      </header>
+      <SiteHeaderV2 locale={locale} basePath="/collection" />
       <div className={styles.content}>
         <section className={styles.cover}>
           <p>{c.device}</p>

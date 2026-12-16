@@ -1,84 +1,28 @@
 import type { ReportLocale } from "@/lib/report-i18n";
 import { celestialHref, celestialLocales } from "@/lib/celestial/copy";
-import { recordCopy, memberAccountHref } from "@/lib/celestial/record-copy";
-import { journalLanguageTags } from "@/lib/journal-locales";
+import { journalLanguageTags } from "@/lib/locale-links";
 import { tarotWorkspaceCopy } from "@/lib/tarot-workspace-copy";
 import styles from "./tarot-navigation.module.css";
 import { TarotDocumentLanguage } from "./tarot-document-language";
-import { RealmMenu } from "./v2/site-chrome";
-
-const REALMS_HEADING: Record<ReportLocale, string> = {
-  en: "Realms",
-  zh: "探索全站",
-  "zh-TW": "探索全站",
-  ru: "Разделы",
-};
-
-const LOCALE_LABELS: Record<ReportLocale, string> = {
-  en: "EN",
-  zh: "简",
-  "zh-TW": "繁",
-  ru: "RU",
-};
+import { SiteHeaderV2 } from "./v2/site-chrome";
 
 export function TarotHeader({
   locale,
   path,
   availableLocales = celestialLocales,
-  edition,
 }: {
   locale: ReportLocale;
   path: string;
   availableLocales?: readonly ReportLocale[];
   edition?: string;
 }) {
-  const badge = edition ?? (path === "/astrology" ? "ASTROLOGY" : "TAROT");
-  const realmsLabel = REALMS_HEADING[locale];
-
+  const astro = path === "/astrology";
   return (
-    <header className={styles.headerShell} data-celestial-header>
+    <>
       <TarotDocumentLanguage language={journalLanguageTags[locale]} />
-      <div className={styles.topRow}>
-        <a className={styles.brand} href={celestialHref("/", locale)}>
-          <span className={styles.brandStar} aria-hidden="true">
-            ✧
-          </span>
-          <span className={styles.brandText}>DestinyPixel</span>
-          <span className={styles.edition}>{badge}</span>
-        </a>
-
-        <div className={styles.tools}>
-          <a className={styles.account} href={memberAccountHref(locale)}>
-            {recordCopy(locale).account}
-          </a>
-          <nav aria-label="Language" className={styles.languages}>
-            {availableLocales.map((l) => (
-              <a
-                key={l}
-                href={celestialHref(path, l)}
-                hrefLang={journalLanguageTags[l]}
-                lang={journalLanguageTags[l]}
-                aria-current={l === locale ? "page" : undefined}
-              >
-                {LOCALE_LABELS[l]}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </div>
-
-      <RealmMenu
-        locale={locale}
-        current={path.split("/")[1]}
-        celestial={{
-          heading: realmsLabel,
-          bar: styles.realmsBar,
-          kicker: styles.realmsKicker,
-          track: styles.realmsTrack,
-          pill: styles.realmPill,
-        }}
-      />
-    </header>
+      <SiteHeaderV2 locale={locale} current={astro ? "astrology" : "tarot"}
+        basePath={path} locales={availableLocales} tone={astro ? "light" : "night"} />
+    </>
   );
 }
 

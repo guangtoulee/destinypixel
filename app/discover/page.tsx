@@ -4,13 +4,13 @@ import { Check } from "lucide-react";
 import BirthdayCardFinder from "@/components/birthday-card-finder";
 import DiscoveryLanguages from "@/components/discovery-languages";
 import { ProductSearchContent } from "@/components/product-search-content";
-import SectionReading from "@/components/section-reading";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import { getDayPillarCards } from "@/lib/day-pillar-cards";
-import { pillarLibraryCopy, pillarLibraryHref } from "@/lib/day-pillar-library";
+import { getPillarDisplay } from "@/lib/bazi-totems";
+import { pillarArticleHref, pillarCrossLinkCopy, pillarLibraryCopy, pillarLibraryHref } from "@/lib/day-pillar-library";
 import { discoveryAlternates, discoveryHref, getDiscoveryCopy } from "@/lib/discovery";
-import { journalLanguageTags } from "@/lib/journal-locales";
+import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
 import { normalizeReportLocale } from "@/lib/report-i18n";
 import { absoluteUrl } from "@/lib/seo";
 import styles from "@/components/discovery.module.css";
@@ -67,7 +67,17 @@ export default async function Discover({ searchParams }: Props) {
   const params = await searchParams;
   const locale = normalizeReportLocale(params?.locale ?? "en");
   const copy = getDiscoveryCopy(locale);
-  const cards = getDayPillarCards(locale);
+  const local = (value: string) => locale === "zh-TW" ? toTraditional(value) : value;
+  const cards = getDayPillarCards(locale).map(card => {
+    const display = getPillarDisplay(card.pillar, locale);
+    return {
+      ...card,
+      pinyin: display.pinyin,
+      master: local(display.stemMeaning),
+      animal: local(display.animal),
+      article: pillarArticleHref(card.pillar, locale),
+    };
+  });
   const initialCard = cards.find(card => card.slug === params?.pillar);
 
   const schema = {
@@ -131,6 +141,7 @@ export default async function Discover({ searchParams }: Props) {
         <BirthdayCardFinder
           key={`${locale}:${initialCard?.slug ?? "finder"}`}
           cards={cards}
+          articleLabel={pillarCrossLinkCopy(locale).article}
           copy={copy.finder}
           locale={locale}
           initialCard={initialCard}
@@ -141,33 +152,14 @@ export default async function Discover({ searchParams }: Props) {
         <a href={pillarLibraryHref(locale)}>{pillarLibraryCopy(locale).browse} →</a>
       </p>
 
-      <section className={styles.steps}>
-        <h2>{copy.nextTitle}</h2>
-        <div>
-          {copy.steps.map((step, i) => (
-            <article key={step.title}>
-              <span>0{i + 1}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.faq}>
-        <h2>{copy.faqTitle}</h2>
-        <div>
-          {copy.faqs.map(x => (
-            <details key={x.q}>
-              <summary>{x.q}</summary>
-              <p>{x.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <SectionReading section="discover" locale={locale} />
-      <ProductSearchContent product="discovery" locale={locale} />
+      <ProductSearchContent product="discovery" locale={locale}
+        firstLesson={{
+          title: copy.nextTitle,
+          body: <ol>{copy.steps.map(step => (
+            <li key={step.title}><strong>{step.title}</strong>{step.body}</li>
+          ))}</ol>,
+        }}
+        questions={copy.faqs} faqTitle={copy.faqTitle} />
       <SiteFooterV2 locale={locale} />
     </main>
   );

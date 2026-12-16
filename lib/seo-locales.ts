@@ -1,6 +1,4 @@
 // Only pages with translated initial HTML belong in the language cluster.
-// The home and sticks pages render Traditional Chinese directly; other legacy
-// pages retain their conversion bridge until their initial HTML is localized.
 export const localizedSeoCopy = {
   "/taisui": {
     zh: ["太岁平安 · 为自己许个愿", "心中的念，比形式更重要。免费点亮一盏平安灯，把祝福送给自己，再读懂本命年、犯太岁与 2027 年度参照。无需姓名、生日或账户。"],
@@ -9,6 +7,8 @@ export const localizedSeoCopy = {
     zh: ["2027 十二生肖星级排行榜与免费八字流年手册", "查看十二生肖综合、事业、感情与财运编辑星级，读懂本命年与太岁关系，再生成免费 2027 年 1—12 月八字与星盘手册。无需登录，保留未知时辰选项。"],
   },
   "/tools": {
+    "zh-TW": ["工具目錄｜塔羅、抽籤、八字合盤與本命星盤", "搜尋 DestinyPixel 的塔羅、抽籤、六爻、八字合盤和星盤工具。先了解要準備哪些資料，再選擇適合的體驗。"],
+    ru: ["Инструменты Таро, И цзин, Ба-цзы и астрологии", "Выберите расклад Таро, храмовый жребий, расчёт совместимости или натальную карту. Узнайте, какие данные нужны для каждого инструмента."],
     zh: ["工具导航｜易经六爻、塔罗、八字与五行手串", "探索 DestinyPixel 的易经六爻起卦、塔罗牌桌、星盘、出生图谱、本命灵构、灵签与五行手串，先了解所需资料与各方法的使用边界。"],
   },
   "/": {

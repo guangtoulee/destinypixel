@@ -5,9 +5,8 @@ import NextImage from "next/image";
 import { Bookmark, Download, Share2, X } from "lucide-react";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import type { PairReading } from "@/lib/compatibility/ai";
-import { signName, type CompatibilityCopy } from "@/lib/compatibility/copy";
+import type { CompatibilityPanelCopy } from "@/lib/compatibility/panel-copy";
 import type { CompatibilityResult } from "@/lib/compatibility/model";
-import { compatibilityTimeCopy } from "@/lib/compatibility/time-copy";
 import type { ReportLocale } from "@/lib/report-i18n";
 
 type CardCopy = {
@@ -128,10 +127,10 @@ export default function CompatibilityKeepsake({
   result: CompatibilityResult;
   reading: PairReading | null;
   locale: ReportLocale;
-  copy: CompatibilityCopy;
+  copy: CompatibilityPanelCopy;
 }) {
   const ui = CARD_COPY[locale];
-  const t = compatibilityTimeCopy(locale);
+  const t = c.timing;
   const [open, setOpen] = useState(false);
   const [dataUrl, setDataUrl] = useState<string | null>(null);
   const [rendering, setRendering] = useState(false);
@@ -229,7 +228,7 @@ export default function CompatibilityKeepsake({
       const skyText =
         person.timeKnown === false || !sunPlacement
           ? `${person.pillars.day} · ${elemLabel}`
-          : `${person.pillars.day} · ${elemLabel} · ${signName(sunPlacement.sign, sunPlacement.signCn, locale)}`;
+          : `${person.pillars.day} · ${elemLabel} · ${c.signLabels[sunPlacement.sign] ?? sunPlacement.sign}`;
 
       ctx.textAlign = "center";
       ctx.fillStyle = "#a45167";

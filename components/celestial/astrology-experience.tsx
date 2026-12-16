@@ -1,26 +1,30 @@
 "use client";
+import OrbitEntry from "@/components/orbit/entry";
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { orbitLanguage } from "@/components/orbit/language";
 import { takeBirthDate } from "@/lib/birth-date-handoff";
 import type { OrbitData } from "@/lib/celestial/orbit-data";
 import { ArrowUpRight, Orbit, Sparkles } from "lucide-react";
-import { cities } from "@/lib/geo/cities";
+import { cities, cityDisplayName } from "@/lib/geo/cities";
 import {
   parseNatalInput,
   planetSymbols,
   signSymbols,
   type NatalChart,
 } from "@/lib/celestial/astrology";
-import { celestialHref, type CelestialCopy } from "@/lib/celestial/copy";
+import type { CelestialCopy } from "@/lib/celestial/copy";
+import { sectionHref } from "@/lib/locale-links";
 import type { NatalReading } from "@/lib/celestial/natal-reading";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { AstrologyRequestError, requestChart, requestInterpretation } from "@/lib/celestial/astrology-request";
 import { astrologyFeedback } from "@/lib/celestial/astrology-feedback";
 import { trackToolEvent } from "@/lib/analytics";
 import { ChartWheel, type ChartSelection } from "./chart-wheel";
-import { SaveCelestialRecord } from "./save-record";
-import { NatalReadingPanel } from "./natal-reading-panel";
+
+// The example chart is fully interactive without a saved report or AI reader.
+const SaveCelestialRecord = dynamic(() => import("./save-record").then(m => m.SaveCelestialRecord));
+const NatalReadingPanel = dynamic(() => import("./natal-reading-panel").then(m => m.NatalReadingPanel));
 
 const ChartDialog = dynamic(() => import("@/components/orbit/chart-dialog"), { ssr: false });
 
@@ -207,106 +211,109 @@ export default function AstrologyExperience({
   return (
     <>
       <div className="cel-astro-layout" id="create">
-        <form
-          className="cel-form"
-          data-analytics-form="astrology"
-          onSubmit={calculate}
-          onChange={() => {
-            if (busy || !isDemo) resetResult();
-            else if (error) setError("");
-          }}
-        >
-          <div className="cel-form-icon">
-            <Orbit size={26} />
-          </div>
-          <h2>{c.formTitle}</h2>
-          <div className="cel-field-pair">
-            <label>
-              {c.date}
-              <input
-                type="date"
-                ref={birthDate}
-                name="date"
-                required
-                min="1800-01-01"
-                max="2100-12-31"
-              />
-            </label>
-            <label>
-              {c.time}
-              <input type="time" name="time" required />
-            </label>
-          </div>
-          <label>
-            {c.city}
-            <select
-              value={city}
-              required
-              onChange={(e) => setCity(e.target.value)}
-            >
-              <option value="">{c.chooseCity}</option>
-              {cities.map((c) => (
-                <option value={c.id} key={c.id}>
-                  {locale.startsWith("zh") ? c.aliases[0] : c.label}
-                </option>
-              ))}
-              <option value="custom">{c.custom}</option>
-            </select>
-          </label>
-          {city === "custom" && (
-            <div className="cel-custom-location">
-              <div className="cel-field-pair">
-                <label>
-                  {c.latitude}
-                  <input
-                    name="latitude"
-                    type="number"
-                    step="any"
-                    min="-89.9"
-                    max="89.9"
-                    required
-                  />
-                </label>
-                <label>
-                  {c.longitude}
-                  <input
-                    name="longitude"
-                    type="number"
-                    step="any"
-                    min="-180"
-                    max="180"
-                    required
-                  />
-                </label>
-              </div>
+        <div className="cel-form-rail">
+          <form
+            className="cel-form"
+            data-analytics-form="astrology"
+            onSubmit={calculate}
+            onChange={() => {
+              if (busy || !isDemo) resetResult();
+              else if (error) setError("");
+            }}
+          >
+            <div className="cel-form-icon">
+              <Orbit size={26} />
+            </div>
+            <h2>{c.formTitle}</h2>
+            <div className="cel-field-pair">
               <label>
-                {c.timezone}
+                {c.date}
                 <input
-                  name="timezone"
-                  list="astro-timezones"
-                  placeholder={locale === "zh" ? "Asia/Shanghai" : locale === "zh-TW" ? "Asia/Taipei" : locale === "ru" ? "Europe/Moscow" : "Europe/London"}
-                  autoCapitalize="none"
-                  spellCheck={false}
-                  maxLength={80}
+                  type="date"
+                  ref={birthDate}
+                  name="date"
                   required
+                  min="1800-01-01"
+                  max="2100-12-31"
                 />
               </label>
-              <TimeZoneOptions />
-              <p className="cel-small cel-muted">{c.timezoneHelp}</p>
+              <label>
+                {c.time}
+                <input type="time" name="time" required />
+              </label>
             </div>
-          )}
-          <p className="cel-small cel-muted">{c.exactTime}</p>
-          <button className="cel-button" disabled={busy}>
-            {busy ? c.loading : enterOrbit ? orbitText.create : c.calculate}
-            <ArrowUpRight size={18} />
-          </button>
-          {error && (
-            <p role="alert" className="cel-error">
-              {error}
-            </p>
-          )}
-          <p className="cel-small cel-muted">{c.privacy}</p>
-        </form>
+            <label>
+              {c.city}
+              <select
+                value={city}
+                required
+                onChange={(e) => setCity(e.target.value)}
+              >
+                <option value="">{c.chooseCity}</option>
+                {cities.map((c) => (
+                  <option value={c.id} key={c.id}>
+                    {cityDisplayName(c, locale)}
+                  </option>
+                ))}
+                <option value="custom">{c.custom}</option>
+              </select>
+            </label>
+            {city === "custom" && (
+              <div className="cel-custom-location">
+                <div className="cel-field-pair">
+                  <label>
+                    {c.latitude}
+                    <input
+                      name="latitude"
+                      type="number"
+                      step="any"
+                      min="-89.9"
+                      max="89.9"
+                      required
+                    />
+                  </label>
+                  <label>
+                    {c.longitude}
+                    <input
+                      name="longitude"
+                      type="number"
+                      step="any"
+                      min="-180"
+                      max="180"
+                      required
+                    />
+                  </label>
+                </div>
+                <label>
+                  {c.timezone}
+                  <input
+                    name="timezone"
+                    list="astro-timezones"
+                    placeholder={locale === "zh" ? "Asia/Shanghai" : locale === "zh-TW" ? "Asia/Taipei" : locale === "ru" ? "Europe/Moscow" : "Europe/London"}
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    maxLength={80}
+                    required
+                  />
+                </label>
+                <TimeZoneOptions />
+                <p className="cel-small cel-muted">{c.timezoneHelp}</p>
+              </div>
+            )}
+            <p className="cel-small cel-muted">{c.exactTime}</p>
+            <button className="cel-button" disabled={busy}>
+              {busy ? c.loading : enterOrbit ? orbitText.create : c.calculate}
+              <ArrowUpRight size={18} />
+            </button>
+            {error && (
+              <p role="alert" className="cel-error">
+                {error}
+              </p>
+            )}
+            <p className="cel-small cel-muted">{c.privacy}</p>
+          </form>
+          {isDemo && <OrbitEntry locale={locale} compact />}
+        </div>
         <section ref={results} className="cel-chart-stage" aria-busy={busy}>
           <div className="cel-stage-label">
             <span className="cel-status-dot" />
@@ -371,7 +378,7 @@ export default function AstrologyExperience({
             ))}
           </div>
           <p className="cel-chart-guide">
-            <a href={celestialHref("/journal/sun-moon-rising-signs-explained", locale)}>
+            <a href={sectionHref("/journal/sun-moon-rising-signs-explained", locale)}>
               <span>{chartGuideLabels[locale]}</span>
               <ArrowUpRight size={16} aria-hidden="true" />
             </a>

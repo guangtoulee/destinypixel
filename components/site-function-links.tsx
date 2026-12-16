@@ -1,5 +1,5 @@
 import type { ReportLocale } from "@/lib/report-i18n";
-import { sectionHref } from "@/lib/section-journeys";
+import { journalLanguageTags, sectionHref } from "@/lib/locale-links";
 import { siteFunctions, topicCopy, type TopicKey } from "@/lib/topic-journeys";
 import styles from "./section-journeys.module.css";
 
@@ -11,8 +11,8 @@ export default function SiteFunctionLinks({ locale, current }: { locale: ReportL
       <p className={styles.functionIntro}>{c.functionsIntro}</p>
       <nav aria-label={c.functions}>
         {siteFunctions(locale, current).map(tool => {
-          const routeLocale = tool.key === "year_2027" ? locale === "zh" || locale === "zh-TW" ? "zh" : "en" : locale;
-          return <a key={tool.key} href={`${sectionHref(tool.path, routeLocale)}${tool.fragment}`} hrefLang={tool.key === "year_2027" ? routeLocale === "zh" ? "zh-Hans" : "en" : undefined}>
+          return <a key={tool.key} href={`${sectionHref(tool.path, tool.lang)}${tool.fragment}`}
+            hrefLang={tool.lang === locale ? undefined : journalLanguageTags[tool.lang]}>
             {tool.name}<span aria-hidden="true">↗</span>
           </a>;
         })}

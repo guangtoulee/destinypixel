@@ -1,16 +1,38 @@
 import type { ReportLocale } from "@/lib/report-i18n";
-import { celestialHref } from "@/lib/celestial/copy";
+import { celestialCopy, celestialHref } from "@/lib/celestial/copy";
 import { celestialSearchContent, type CelestialKind } from "@/lib/celestial/search-content";
+import { tarotLearningCopy } from "@/lib/tarot-learning/copy";
+import { tarotLearningHref } from "@/lib/tarot-learning/paths";
+import SectionReading, { ToolGuide } from "../section-reading";
 
 export function CelestialSearchContent({ kind, locale }: { kind: CelestialKind; locale: ReportLocale }) {
-  const c = celestialSearchContent(kind, locale);
+  const guide = celestialSearchContent(kind, locale);
+  const c = celestialCopy(locale);
+  const astro = kind === "astrology";
   return (
-    <section className="cel-guide" aria-labelledby="cel-guide-title" data-celestial-guide>
-      <header className="cel-guide-heading"><span aria-hidden="true">✧</span><h2 id="cel-guide-title">{c.title}</h2><p>{c.intro}</p></header>
-      <div className="cel-guide-steps"><h3>{c.stepsTitle}</h3><ol>{c.steps.map(step => <li key={step}>{step}</li>)}</ol></div>
-      <div className="cel-guide-grid">{c.sections.map((s, i) => <article key={s.title}><span className="cel-kicker" aria-hidden="true">0{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></article>)}</div>
-      <section className="cel-faq" aria-labelledby="cel-search-faq-title"><h2 id="cel-search-faq-title">{c.faqTitle}</h2>{c.faqs.map(f => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</section>
-      <nav className="cel-guide-links" aria-label={c.relatedTitle}><h2>{c.relatedTitle}</h2>{c.related.map(link => <a key={link.path} href={celestialHref(link.path, locale)}>{link.label}<span aria-hidden="true">↗</span></a>)}</nav>
-    </section>
+    <>
+      <ToolGuide
+        id="cel-guide-title" section={kind} title={guide.title} intro={[guide.intro]}
+        lessons={[
+          { title: guide.stepsTitle, body: <ol>{guide.steps.map(step => <li key={step}>{step}</li>)}</ol> },
+          ...guide.sections.map(s => ({ title: s.title, body: s.text })),
+          { title: c.method, body: astro ? <>
+            <p>{c.astroMethod}</p>
+            <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noreferrer">
+              Astronomy Engine ↗
+            </a> · Tropical / Whole Sign
+          </> : c.tarotMethod },
+        ]}
+        faqTitle={guide.faqTitle}
+        faqs={[...guide.faqs, ...(astro ? c.astroFaqs : c.tarotFaqs)].map(f => ({ title: f.q, body: f.a }))}
+        note={!astro && <>
+          <p><a href={tarotLearningHref(undefined, locale)}>{tarotLearningCopy(locale).title} ↗</a>{" "}
+            {tarotLearningCopy(locale).intro}</p>
+          <p>{c.artCredit} <a href="/tarot/attribution.json" target="_blank" rel="noreferrer">{c.source} ↗</a></p>
+        </>}
+      />
+      <SectionReading locale={locale} section={kind} relatedLabel={guide.relatedTitle}
+        related={guide.related.map(item => ({ title: item.label, href: celestialHref(item.path, locale) }))} />
+    </>
   );
 }

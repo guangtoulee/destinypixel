@@ -1,6 +1,5 @@
 import type { ReportLocale } from "@/lib/report-i18n";
 import { toTraditional } from "@/lib/journal-locales";
-import type { ElementConnection } from "./elements";
 const en = {
   heading: "The way your two animals love", intro: "Your Day Pillar gives each of you one of our 60 animal portraits. Start with the personalities behind the cards, then explore how your five elements interact.", character: "Your animal portrait", personality: "At heart", love: "When you love", relationship: "Your five-element connection", same: "Shared element", nourishes: "A nourishing connection", controls: "A balancing connection", equal: "shares the element of", feeds: "nourishes", tempers: "tempers", between: "How this may feel together", practice: "Make space for each other", balance: "Your five-element landscape", balanceNote: "Relative counts of the four visible stems and four branch elements. These show our symbolic distribution, not measured personality traits, strength assessments or which element you need.", boundary: "This compares your Day Pillar elements. It is not a complete traditional marriage assessment: support does not guarantee harmony, and a controlling link does not mean a bad match.", sky: "A second perspective: your birth charts", animalAI: "Your animal love story", elementAI: "Your elements, in everyday life",
   stories: {
@@ -25,4 +24,4 @@ const ru: typeof en = {
   actions: { same: "Назовите одну общую привычку, которую любите, и одно различие, которое хотите сохранить. Ответы могут не совпасть.", nourishes: "{source}: спросите, какая поддержка нужна. {target}: отметьте полученную заботу и выберите конкретный способ ответить взаимностью.", controls: "{source}: спросите, прежде чем исправлять. {target}: объясните, какая помощь полезна и где вы хотите решать самостоятельно." },
 };
 export function baziCopy(locale: ReportLocale) { return locale === "zh-TW" ? JSON.parse(toTraditional(JSON.stringify(zh))) as typeof en : ({ en, zh, ru })[locale]; }
-export function connectionText(template: string, relation: ElementConnection, people: string[], elements: Record<string, string>) { return template.replaceAll("{source}", people[relation.source]).replaceAll("{target}", people[relation.target]).replaceAll("{from}", elements[relation.sourceElement]).replaceAll("{to}", elements[relation.targetElement]); }
+export { connectionText } from "./elements";

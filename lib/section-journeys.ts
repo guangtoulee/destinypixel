@@ -4,9 +4,7 @@ import { toTraditional } from "./journal-locales";
 export const sectionKeys = ["discover", "sticks", "compatibility"] as const;
 export type SectionKey = (typeof sectionKeys)[number] | "atelier";
 
-export function sectionHref(path: string, locale: ReportLocale) {
-  return locale === "en" ? path : `${path}?locale=${locale}`;
-}
+export { sectionHref } from "./locale-links";
 
 type Section = { name: string; title: string; body: string; action: string; result: string; next: string };
 type Copy = {

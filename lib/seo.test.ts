@@ -33,7 +33,10 @@ test("English and invalid locale aliases do not create duplicate canonical URLs"
   assert.equal(canonicalPagePath("/palm", "en"), "/palm");
   assert.equal(canonicalPagePath("/palm", "unknown"), "/palm");
   assert.equal(canonicalPagePath("/palm", "cn"), "/palm?locale=zh");
-  assert.equal(canonicalPagePath("/tools", "ru"), "/tools");
+  assert.equal(canonicalPagePath("/tools", "ru"), "/tools?locale=ru");
+  assert.equal(canonicalPagePath("/tools", "zh-TW"), "/tools?locale=zh-TW");
+  assert.equal(canonicalPagePath("/tools", "invalid"), "/tools");
+  assert.equal(canonicalPagePath("/2027", "ru"), "/2027");
 });
 
 test("language alternates only claim translations that exist in initial HTML", () => {
@@ -43,6 +46,8 @@ test("language alternates only claim translations that exist in initial HTML", (
   assert.deepEqual(languageAlternates("/tools"), {
     en: "/tools",
     "zh-Hans": "/tools?locale=zh",
+    "zh-Hant": "/tools?locale=zh-TW",
+    ru: "/tools?locale=ru",
     "x-default": "/tools",
   });
   const traditional = makePageMetadata({ ...routeSeo.home, locale: "zh-TW" });
@@ -90,11 +95,13 @@ test("every advertised language variant has a reciprocal canonical sitemap entry
       assert.equal(absoluteUrl(String(canonical)), variant);
     }
   }
-  assert.ok(byUrl.has(absoluteUrl("/tools?locale=zh")));
+  for (const path of ["/tools", "/tools?locale=zh", "/tools?locale=zh-TW", "/tools?locale=ru"]) {
+    assert.ok(byUrl.has(absoluteUrl(path)), path);
+  }
   assert.ok(byUrl.has(absoluteUrl("/atelier")));
   const traditionalEntries = entries.filter((entry) => entry.url.includes("locale=zh-TW"));
   assert.ok(traditionalEntries.length > 0);
-  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/iching", "/product-facts"].includes(new URL(entry.url).pathname))));
+  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/iching", "/product-facts"].includes(new URL(entry.url).pathname))));
 });
 
 test("day pillar sitemap lists only two reciprocal language pages, never personal or shared-card variants", () => {

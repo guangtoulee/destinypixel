@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+import { compatibilityPanelCopy } from "@/lib/compatibility/panel-copy";
 import CompatibilityExperience from "@/components/compatibility-experience";
 import { ConnectionVisual } from "@/components/compatibility-home";
 import { ProductSearchContent } from "@/components/product-search-content";
 import { getProductSearchContent } from "@/lib/product-search-content";
-import SectionReading from "@/components/section-reading";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import {
   compatibilityAlternates,
@@ -43,7 +43,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 
 export default async function CompatibilityPage({ searchParams }: Props) {
   const locale = normalizeReportLocale((await searchParams)?.locale || "en");
-  const c = compatibilityCopy(locale);
+  const c = compatibilityPanelCopy(locale);
   const searchCopy = getProductSearchContent("compatibility", locale);
   const pageUrl = absoluteUrl(compatibilityHref(locale));
   const faqItems = [
@@ -97,34 +97,15 @@ export default async function CompatibilityPage({ searchParams }: Props) {
             <p className={styles.eyebrow}>{c.eyebrow}</p>
             <h1>{c.heading}</h1>
             <p className={styles.lead}>{c.intro}</p>
-            <a href="#compare" className={styles.textLink}>
-              {c.cta} ↗
-            </a>
           </section>
           <ConnectionVisual labels={c} />
         </div>
 
         <CompatibilityExperience locale={locale} copy={c} />
 
-        <section className={styles.method}>
-          <details>
-            <summary>{c.method}</summary>
-            <p>{c.methodBody}</p>
-          </details>
-        </section>
-
-        <section className={styles.faq}>
-          <h2>{c.faqTitle}</h2>
-          {c.faqs.map(f => (
-            <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </section>
-
-        <SectionReading section="compatibility" locale={locale} />
-        <ProductSearchContent product="compatibility" locale={locale} />
+        <ProductSearchContent product="compatibility" locale={locale}
+          firstLesson={{ title: c.method, body: c.methodBody }}
+          questions={c.faqs} faqTitle={c.faqTitle} />
       </div>
 
       <SiteFooterV2 locale={locale} />

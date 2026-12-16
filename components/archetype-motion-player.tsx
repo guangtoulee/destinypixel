@@ -15,6 +15,7 @@ type Props = {
   className?: string;
   pauseState?: [boolean, (paused: boolean) => void];
   controlSlot?: HTMLSpanElement | null;
+  eager?: boolean;
 };
 
 /**
@@ -135,6 +136,7 @@ export default function ArchetypeMotionPlayer({
   className = "",
   pauseState,
   controlSlot,
+  eager = false,
 }: Props) {
   const localPause = useState(false);
   const [paused, onPause] = pauseState ?? localPause;
@@ -175,11 +177,12 @@ export default function ArchetypeMotionPlayer({
         className={styles.poster}
         src={poster}
         alt={label}
-        loading="lazy"
+        loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         width={720}
         height={960}
       />
-      <video {...media} aria-label={label} />
+      <video {...media} className={styles.video} aria-label={label} />
       {controlSlot === undefined
         ? button
         : controlSlot && createPortal(button, controlSlot)}

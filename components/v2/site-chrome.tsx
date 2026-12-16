@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, LayoutGrid } from "lucide-react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
+import { Bookmark, BookOpen, ChevronDown, Compass, Globe2, LayoutGrid, Menu, Orbit, UserRound } from "lucide-react";
 import { destinySupportHref } from "@/lib/support-contact";
-import { toTraditional } from "@/lib/journal-locales";
-import { sectionHref } from "@/lib/section-journeys";
+import { journalLanguageTags, languageNames, sectionHref } from "@/lib/locale-links";
 import type { ReportLocale } from "@/lib/report-i18n";
+import DirectoryFinder from "../directory-finder";
 import styles from "./site-chrome.module.css";
 
 export type V2RealmKey =
@@ -39,8 +39,8 @@ const navLabels = {
     facts: "Pricing & methods",
     contact: "Contact",
     year2027: "2027 Guide",
-    colRealms: "Six Core Realms",
-    colReference: "Library & Transparency",
+    colRealms: "Readings",
+    colReference: "Resources",
     statement:
       "An East–West symbolic observatory uniting 60 GanZhi Day Pillars, tropical natal charts, Mountain-Lake Tarot, temple fortune sticks, and I Ching casting.",
     boundary: "Symbolic & cultural reflection · Never a fixed verdict.",
@@ -64,10 +64,10 @@ const navLabels = {
     more: "全部工具",
     learn: "使用指南",
     facts: "价格与计算说明",
-    contact: "联系我们",
+    contact: "联系",
     year2027: "2027 流年手册",
-    colRealms: "核心星历与问事",
-    colReference: "典籍专栏与透明边界",
+    colRealms: "探索工具",
+    colReference: "阅读与帮助",
     statement:
       "融合六十甲子日柱意象、西方回归星盘、本命几何灵构、山湖塔罗、五系灵签与易经六爻的现代命理观星台。",
     boundary: "所有排盘与占问皆作文化体验与自我观照，不替人生下判决。",
@@ -82,6 +82,32 @@ const navLabels = {
       journal: "深度专栏",
     },
   },
+  "zh-TW": {
+    subtitle: "東方星曆 · 問事觀心",
+    navAria: "DestinyPixel 主導覽",
+    langAria: "切換語言",
+    home: "首頁",
+    directory: "工具目錄",
+    more: "全部工具",
+    learn: "使用指南",
+    facts: "價格與計算說明",
+    contact: "聯絡",
+    year2027: "2027 流年手冊（簡體）",
+    colRealms: "探索工具",
+    colReference: "閱讀與說明",
+    statement: "融合六十甲子日柱意象、西方回歸星盤、本命幾何靈構、山湖塔羅、五系靈籤與易經六爻的現代命理觀星台。",
+    boundary: "所有排盤與占問皆供文化體驗與自我觀照，不替人生下判決。",
+    items: {
+      discover: "六十日柱",
+      tarot: "山湖塔羅",
+      sticks: "靈籤問事",
+      astrology: "本命星盤",
+      iching: "易經六爻",
+      compatibility: "關係合盤",
+      tuteng: "本命靈構",
+      journal: "深度專欄",
+    },
+  },
   ru: {
     subtitle: "Небесный манускрипт",
     navAria: "Разделы DestinyPixel",
@@ -91,10 +117,10 @@ const navLabels = {
     more: "Все инструменты",
     learn: "Руководство",
     facts: "Методы и цены",
-    contact: "Контакт",
+    contact: "Связаться с нами",
     year2027: "Гид 2027 (EN)",
-    colRealms: "Главные обсерватории",
-    colReference: "Библиотека и прозрачность",
+    colRealms: "Инструменты",
+    colReference: "Материалы",
     statement:
       "Восточно-западная символическая обсерватория: 60 столпов дня Бацзы, натальная карта, Таро горного озера, храмовые жребии и гексаграммы И цзин.",
     boundary: "Символическое исследование для самоанализа, а не приговор.",
@@ -112,10 +138,7 @@ const navLabels = {
 } as const;
 
 export function getV2ChromeCopy(locale: ReportLocale) {
-  if (locale === "zh-TW") {
-    return JSON.parse(toTraditional(JSON.stringify(navLabels.zh))) as (typeof navLabels)["zh"];
-  }
-  return locale === "zh" ? navLabels.zh : locale === "ru" ? navLabels.ru : navLabels.en;
+  return navLabels[locale];
 }
 
 export function getV2RealmItems(locale: ReportLocale): RealmItem[] {
@@ -274,76 +297,29 @@ export function AmbientAstrolabe({
   );
 }
 
-const localeShortLabels: Record<ReportLocale, string> = {
-  en: "EN",
-  zh: "简体",
-  "zh-TW": "繁體",
-  ru: "RU",
-};
-
-/** A single link list for each header, in normal document flow even when expanded. */
-export function RealmMenu({
-  locale,
-  current,
-  celestial,
-}: {
-  locale: ReportLocale;
-  current?: string;
-  celestial?: { heading: string; bar: string; kicker: string; track: string; pill: string };
-}) {
-  const copy = getV2ChromeCopy(locale);
-  const items = getV2RealmItems(locale);
-  const active = items.find(item => item.key === current);
-  const label = active?.label ?? (current === "tools" ? copy.directory : copy.home);
-  const [open, setOpen] = useState(false);
-  const linksId = useId();
-  const toggle = useRef<HTMLButtonElement>(null);
-
-  return (
-    <nav
-      className={`${celestial?.bar ?? styles.realmNav} ${styles.menu}`}
-      aria-label={celestial?.heading ?? copy.navAria}
-      data-realms-bar={celestial ? true : undefined}
-      onKeyDown={event => {
-        if (event.key === "Escape" && open) {
-          setOpen(false);
-          toggle.current?.focus();
-        }
-      }}
-    >
-      {celestial && <span className={celestial.kicker} aria-hidden="true">{celestial.heading}</span>}
-      <button
-        ref={toggle}
-        className={styles.menuToggle}
-        type="button"
-        data-realm-toggle
-        aria-expanded={open}
-        aria-controls={linksId}
-        onClick={() => setOpen(value => !value)}
-      >
-        <span>{label}</span>
-        <span className={styles.menuAction}>
-          <LayoutGrid size={15} aria-hidden="true" />
-          {copy.more}
-          <ChevronDown size={16} aria-hidden="true" />
-        </span>
-      </button>
-      <div id={linksId} className={`${celestial?.track ?? styles.realmTrack} ${styles.menuLinks}`}>
-        {items.map(item => (
-          <a
-            key={item.key}
-            className={celestial?.pill ?? styles.realmPill}
-            href={sectionHref(item.path, locale)}
-            aria-current={current === item.key ? "page" : undefined}
-          >
-            {!celestial && <span className={styles.realmGlyph} aria-hidden="true">{item.glyph}</span>}
-            <span>{item.label}</span>
-          </a>
-        ))}
-      </div>
-    </nav>
-  );
-}
+const localeShortLabels: Record<ReportLocale, string> = { en: "EN", zh: "简体", "zh-TW": "繁體", ru: "RU" };
+const navigation = {
+  en: {
+    account: "My account", self: "Birth & identity", ask: "Ask a question", read: "Explore", saved: "My collection",
+    menu: "Menu", explore: "Explore", orbit: "Star Loom", gallery: "Motion gallery", atelier: "Bracelet studio",
+    chart: "Birth chart", sticks: "Fortune sticks", pair: "Compatibility", tarot: "Tarot", journal: "Journal",
+  },
+  zh: {
+    account: "我的账号", self: "从出生开始", ask: "问一件事", read: "探索与阅读", saved: "我的收藏",
+    menu: "菜单", explore: "探索", orbit: "星命仪", gallery: "动态画廊", atelier: "五行手串",
+    chart: "星盘", sticks: "抽签", pair: "合盘", tarot: "塔罗", journal: "专栏",
+  },
+  "zh-TW": {
+    account: "我的帳號", self: "從出生開始", ask: "問一件事", read: "探索與閱讀", saved: "我的收藏",
+    menu: "選單", explore: "探索", orbit: "星命儀", gallery: "動態畫廊", atelier: "五行手串",
+    chart: "星盤", sticks: "抽籤", pair: "合盤", tarot: "塔羅", journal: "專欄",
+  },
+  ru: {
+    account: "Мой аккаунт", self: "О себе", ask: "Задать вопрос", read: "Изучить", saved: "Моя коллекция",
+    menu: "Меню", explore: "Ещё", orbit: "Звёздный круг", gallery: "Галерея", atelier: "Браслеты",
+    chart: "Натальная карта", sticks: "Жребии", pair: "Совместимость", tarot: "Таро", journal: "Журнал",
+  },
+} as const;
 
 export function SiteHeaderV2({
   locale,
@@ -351,44 +327,168 @@ export function SiteHeaderV2({
   basePath = "/",
   locales = ["en", "zh", "zh-TW", "ru"],
   languageSlot,
+  localePath,
+  onLocaleChange,
+  tone = "light",
 }: {
   locale: ReportLocale;
   current?: V2RealmKey;
   basePath?: string;
   locales?: readonly ReportLocale[];
   languageSlot?: ReactNode;
+  localePath?: (value: ReportLocale) => string;
+  onLocaleChange?: (value: ReportLocale) => void;
+  tone?: "light" | "night";
 }) {
   const copy = getV2ChromeCopy(locale);
+  const n = navigation[locale];
+  const go = (path: string) => sectionHref(path, locale);
+  const year = locale === "zh" || locale === "zh-TW" ? "/2027?locale=zh" : "/2027";
+  const primary = [
+    ["tarot", n.tarot], ["sticks", n.sticks], ["astrology", n.chart],
+    ["compatibility", n.pair], ["journal", n.journal],
+  ] as const;
+  const groups = [
+    { title: n.self, icon: Orbit, entries: [
+      [go("/discover"), copy.items.discover], [go("/astrology"), copy.items.astrology],
+      [go("/compatibility"), copy.items.compatibility], [go("/tuteng"), copy.items.tuteng],
+    ] },
+    { title: n.ask, icon: Compass, entries: [
+      [go("/tarot"), copy.items.tarot], [go("/sticks"), copy.items.sticks],
+      [go("/iching"), copy.items.iching],
+    ] },
+    { title: n.read, icon: BookOpen, entries: [
+      [go("/journal"), copy.items.journal], [go("/motion"), n.gallery],
+      [go("/atelier"), n.atelier], [year, copy.year2027],
+    ] },
+  ] as const;
+  const header = useRef<HTMLElement>(null);
+  const menuGroup = useId();
 
+  // Native disclosures stay navigable before hydration. Clicking away or leaving
+  // either disclosure by keyboard must also dismiss it without stealing focus.
+  useEffect(() => {
+    const node = header.current;
+    if (!node) return;
+    function closeOutside(event: Event) {
+      for (const disclosure of node!.querySelectorAll<HTMLDetailsElement>("details[open]")) {
+        if (!disclosure.contains(event.target as Node)) disclosure.open = false;
+      }
+    }
+    function handleKey(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.isComposing) return;
+      if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+        if (document.querySelector('dialog[open], [aria-modal="true"]') ||
+            (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"]'))) return;
+        const panel = node!.querySelector<HTMLDetailsElement>("[data-directory]");
+        const input = panel?.querySelector<HTMLInputElement>('input[type="search"]');
+        if (!panel || !input) return;
+        event.preventDefault();
+        panel.open = true;
+        input.focus();
+        return;
+      }
+      if (event.key !== "Escape") return;
+      const open = node!.querySelector<HTMLDetailsElement>("details[open]");
+      if (open) {
+        open.open = false;
+        open.querySelector("summary")?.focus();
+      }
+    }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, []);
+
+  const onSection = (href: string) => href.split("?")[0] === basePath && !href.includes("#");
+  const account = n.account;
   return (
-    <header className={styles.headerWrap} data-v2-header>
+    <header ref={header} className={styles.headerWrap} data-v2-header data-tone={tone}
+      data-journal-masthead={current === "journal" || undefined}
+      data-celestial-header={current === "tarot" || current === "astrology" || undefined}
+      onClick={event => {
+        const link = (event.target as HTMLElement).closest("a");
+        const owner = link?.closest("details");
+        if (owner) {
+          owner.open = false;
+          if (event.defaultPrevented) owner.querySelector("summary")?.focus();
+        }
+      }}
+    >
       <div className={styles.headerInner}>
-        <a className={styles.brandLink} href={sectionHref("/", locale)}>
+        <a className={styles.brandLink} href={go("/")} aria-label={`DestinyPixel · ${copy.home}`}>
           <AstrolabeEmblem />
-          <span className={styles.brandText}>
-            <span className={styles.brandWordmark}>DestinyPixel</span>
-            <span className={styles.brandSub}>{copy.subtitle}</span>
-          </span>
+          <span className={styles.brandWordmark}>DestinyPixel</span>
         </a>
-
-        <RealmMenu locale={locale} current={current} />
-
-        {languageSlot ? (
-          <div className={styles.localeSlot}>{languageSlot}</div>
-        ) : (
-          <nav className={styles.localeBar} aria-label={copy.langAria}>
-            {locales.map(target => (
-              <a
-                key={target}
-                className={styles.localeLink}
-                href={sectionHref(basePath, target)}
-                aria-current={target === locale ? "page" : undefined}
-              >
-                {localeShortLabels[target]}
-              </a>
+        <nav className={styles.realmNav} aria-label={copy.navAria} data-section-navigation data-realms-bar>
+          <div className={styles.primaryLinks}>
+            {primary.map(([key, label]) => (
+              <a key={key} href={go(`/${key}`)} data-active={current === key || undefined}
+                aria-current={basePath === `/${key}` ? "page" : undefined}>{label}</a>
             ))}
-          </nav>
-        )}
+          </div>
+          <details name={menuGroup} className={styles.directory} data-directory>
+            <summary data-realm-toggle>
+              <span className={styles.wideAction}>{n.explore}<ChevronDown size={14} aria-hidden /></span>
+              <span className={styles.compactAction}><Menu size={22} aria-hidden /><span>{n.menu}</span></span>
+            </summary>
+            <div className={styles.menuPanel}>
+              <DirectoryFinder key={locale} locale={locale} scope="all">
+                <div className={styles.menuColumns}>
+                  {groups.map(({ title, icon: Icon, entries }) => (
+                    <div key={title}>
+                      <p><Icon size={16} aria-hidden />{title}</p>
+                      {entries.map(([href, label]) =>
+                        <a key={href} href={href} aria-current={onSection(href) ? "page" : undefined}>{label}</a>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </DirectoryFinder>
+              <div className={styles.menuBase}>
+                <a href={go("/tools")} aria-current={current === "tools" ? "page" : undefined}>
+                  <LayoutGrid size={16} aria-hidden />{copy.directory}
+                </a>
+                <a href={`/xingpan?locale=${locale}`}><Orbit size={16} aria-hidden />{n.orbit}</a>
+                <a href={go("/collection")} aria-current={basePath === "/collection" ? "page" : undefined}><Bookmark size={16} aria-hidden />{n.saved}</a>
+              </div>
+            </div>
+          </details>
+        </nav>
+        <div className={styles.utilities}>
+          <details name={menuGroup} className={styles.language}>
+            <summary aria-label={`${copy.langAria} · ${languageNames[locale]}`} data-language-toggle>
+              <Globe2 size={17} aria-hidden />{localeShortLabels[locale]}
+              <ChevronDown size={13} aria-hidden />
+            </summary>
+            <div className={styles.localeSlot}>
+              {languageSlot ?? (
+                <nav aria-label={copy.langAria}>
+                  {locales.map(target => (
+                    <a key={target} href={localePath?.(target) ?? sectionHref(basePath, target)}
+                      onClick={onLocaleChange ? event => {
+                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                        event.preventDefault();
+                        onLocaleChange(target);
+                      } : undefined}
+                      lang={journalLanguageTags[target]}
+                      hrefLang={journalLanguageTags[target]} aria-current={target === locale ? "page" : undefined}>
+                      {languageNames[target]}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
+          </details>
+          <a className={styles.profile} href={go("/account")} aria-label={account} title={account}>
+            <UserRound size={19} strokeWidth={1.65} aria-hidden />
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -441,7 +541,7 @@ export function SiteFooterV2({ locale }: { locale: ReportLocale }) {
       </div>
 
       <div className={styles.footerBottom}>
-        <span>© {new Date().getFullYear()} DestinyPixel · Celestial Manuscript Edition</span>
+        <span>© {new Date().getFullYear()} DestinyPixel</span>
         <span>{copy.boundary}</span>
       </div>
     </footer>

@@ -1,7 +1,7 @@
 import type { ReportLocale } from "./report-i18n";
 import { toTraditional } from "./journal-locales";
 import { journeyCopy, sectionGuides } from "./section-journeys";
-import { directoryTools } from "./tool-directory";
+import { directoryCopy, directoryTools, toolLocale } from "./tool-directory";
 
 // Primary V2 navigation exposes the six core symbolic realms; "atelier" stays in TopicKey for legacy route compatibility.
 export const topicKeys = ["discover", "tarot", "sticks", "astrology", "iching", "compatibility"] as const;
@@ -96,36 +96,16 @@ export const topicGuides: Record<TopicKey, string[]> = {
   iching: [], // Dedicated trigram and hexagram libraries supply this topic's reading links.
 };
 
-const russianNames: Record<string, string> = {
-  year_2027: "2027 · Your free year ahead (English)",
-  astrology: "Карта рождения",
-  tarot: "Карточный стол Таро",
-  iching: "И цзин · шесть черт",
-  compatibility: "Совместимость",
-  "birth-map": "Полная карта рождения",
-  tuteng: "Тотем рождения",
-  "day-pillar": "Бесплатная карточка столпа дня",
-  oracle: "Оракул одного вопроса",
-  sticks: "Гадательные палочки",
-  palm: "Наблюдение за ладонью",
-  face: "Наблюдение за лицом",
-  atelier: "Мастерская браслетов",
-};
-
 export function siteFunctions(locale: ReportLocale, current: TopicKey) {
   const c = topicCopy(locale);
   return [
-    { key: "discover", path: "/discover", fragment: "", name: c.sections.discover.name },
+    { key: "discover", path: "/discover", fragment: "", lang: locale, name: c.sections.discover.name },
     ...directoryTools.map(tool => ({
       key: tool.key,
       path: tool.path,
       fragment: tool.key === "birth-map" ? "#report" : "",
-      name:
-        locale === "ru"
-          ? russianNames[tool.key]
-          : locale === "zh-TW"
-            ? `${toTraditional(tool.copy.zh.name)}${tool.key === "year_2027" ? "（簡體中文）" : ""}`
-            : tool.copy[locale].name,
+      name: directoryCopy(tool, locale).name,
+      lang: toolLocale(tool, locale),
     })),
   ].filter(tool => tool.key !== current);
 }

@@ -1,5 +1,6 @@
+import { homeCopy } from "./v2/home-copy";
 import OrbitEntry from "@/components/orbit/entry";
-import { orbitLanguage } from "@/components/orbit/language";
+import { ArrowUpRight, BookOpen, CircleDotDashed, Coins, GalleryHorizontalEnd, Waypoints } from "lucide-react";
 import type { ReactNode } from "react";
 import ObservatoryPlate from "@/components/v2/observatory-plate";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
@@ -12,497 +13,8 @@ import { getDayPillarCards } from "@/lib/day-pillar-cards";
 import { homeOfferCopy, type HomeReportOffer } from "@/lib/home-offer";
 import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
 import type { ReportLocale } from "@/lib/report-i18n";
-import { journeyCopy, sectionHref } from "@/lib/section-journeys";
-import styles from "./section-journeys.module.css";
-
-type ObservatoryCopy = {
-  badge: string;
-  headline: string;
-  sublead: string;
-  atlasLink: string;
-  yearLink: string;
-  actsEyebrow: string;
-  actsTitle: string;
-  actsLead: string;
-  acts: [
-    {
-      roman: string;
-      tag: string;
-      title: string;
-      subtitle: string;
-      cards: [
-        {
-          key: "discover";
-          path: "/discover";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-        {
-          key: "astrology";
-          path: "/astrology";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-        {
-          key: "tuteng";
-          path: "/tuteng";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-      ];
-    },
-    {
-      roman: string;
-      tag: string;
-      title: string;
-      subtitle: string;
-      cards: [
-        {
-          key: "tarot";
-          path: "/tarot";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-        {
-          key: "sticks";
-          path: "/sticks";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-        {
-          key: "iching";
-          path: "/iching";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-      ];
-    },
-    {
-      roman: string;
-      tag: string;
-      title: string;
-      subtitle: string;
-      cards: [
-        {
-          key: "compatibility";
-          path: "/compatibility";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-        {
-          key: "year2027";
-          path: "/2027";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-        {
-          key: "journal";
-          path: "/journal";
-          kicker: string;
-          title: string;
-          desc: string;
-          meta: string;
-          cta: string;
-        },
-      ];
-    },
-  ];
-  fusionEyebrow: string;
-};
-
-const homeV2Copy: Record<"en" | "zh" | "ru", ObservatoryCopy> = {
-  en: {
-    badge: "EAST–WEST SYMBOLIC OBSERVATORY",
-    headline: "Begin with your birth date,\nor the question before you.",
-    sublead:
-      "Find your Day Pillar portrait by date of birth. Add a time and place to explore your BaZi alongside your natal chart. Have a question in mind? Try Tarot, temple sticks or the I Ching.",
-    atlasLink: "Explore all 60 Day Pillar portraits",
-    yearLink: "2027 · Free Year Ahead Guide",
-    actsEyebrow: "THREE-ACT OBSERVATORY",
-    actsTitle: "Three quiet rooms, depending on what you carry today",
-    actsLead:
-      "Read your native rhythm through birth astronomy, bring one concrete question to a divination sanctuary, or compare two charts side by side.",
-    acts: [
-      {
-        roman: "ACT I",
-        tag: "Birth Signature",
-        title: "Know Your Native Rhythm",
-        subtitle: "Astronomical & calendrical portraits calculated from your birth date.",
-        cards: [
-          {
-            key: "discover",
-            path: "/discover",
-            kicker: "60 GanZhi Archetypes",
-            title: "Day Pillar Portrait",
-            desc: "Find your stem-and-branch animal character, elemental temperament, and relational blind spots from date alone.",
-            meta: "Free · Instant · Shareable card",
-            cta: "Find my Day Pillar",
-          },
-          {
-            key: "astrology",
-            path: "/astrology",
-            kicker: "Western Tropical Wheel",
-            title: "Natal Birth Chart",
-            desc: "Sun, Moon, Rising, planetary houses, and aspect lines rendered on a twilight celestial wheel.",
-            meta: "City & birth time · Interactive wheel",
-            cta: "Open birth chart",
-          },
-          {
-            key: "tuteng",
-            path: "/tuteng",
-            kicker: "Sacred Five-Element Geometry",
-            title: "Birth Totem Mandala",
-            desc: "Generate a deterministic geometric sigil driven by your Four Pillars elemental balance.",
-            meta: "3D WebGL & SVG · Deterministic",
-            cta: "Generate totem",
-          },
-        ],
-      },
-      {
-        roman: "ACT II",
-        tag: "Present Inquiry",
-        title: "Sit With One Honest Question",
-        subtitle: "Interactive ritual tables designed for unhurried contemplation.",
-        cards: [
-          {
-            key: "tarot",
-            path: "/tarot",
-            kicker: "Sunset Mountain-Lake Table",
-            title: "Tarot Sanctuary & 78-Card Atlas",
-            desc: "Draw from a fluid 78-card curved ribbon over a twilight lake—Single, Three-Card, Love, Career, or Free Table—and save a tall keepsake bookmark.",
-            meta: "78 cards · Waite & Pollack notes",
-            cta: "Enter Tarot table",
-          },
-          {
-            key: "sticks",
-            path: "/sticks",
-            kicker: "Five Temple Traditions",
-            title: "Spiritual Fortune Sticks",
-            desc: "Choose Guanyin, Guandi, Yuelao, the Five Wealth Gods or Wong Tai Sin. Draw a stick or look up a number from a temple visit.",
-            meta: "60 or 100 sticks per set · Number lookup",
-            cta: "Draw or look up a stick",
-          },
-          {
-            key: "iching",
-            path: "/iching",
-            kicker: "Zhouyi · Six Lines",
-            title: "I Ching Hexagram Studio",
-            desc: "Toss three bronze coins six times or cast by Plum Blossom numbers to read primary, moving, and changed hexagrams.",
-            meta: "64 hexagrams · Shareable cast URL",
-            cta: "Cast hexagram",
-          },
-        ],
-      },
-      {
-        roman: "ACT III",
-        tag: "Bonds & Cycles",
-        title: "Compare Charts & Read Deeply",
-        subtitle: "Two-person synastry, annual timing, and source-grounded essays.",
-        cards: [
-          {
-            key: "compatibility",
-            path: "/compatibility",
-            kicker: "Dual-System Synastry",
-            title: "Relationship Compatibility",
-            desc: "Compare your BaZi Day Masters and Five Elements. If you know both birth times, the reading also compares planetary aspects.",
-            meta: "Both birth dates and cities · Free",
-            cta: "Compare two charts",
-          },
-          {
-            key: "year2027",
-            path: "/2027",
-            kicker: "Annual Almanac",
-            title: "2027 Year Ahead Guide",
-            desc: "See how the upcoming annual stem-branch cycle interacts with your Day Master, work rhythm, and energy.",
-            meta: "EN & 中文 · Personalized chapters",
-            cta: "Read 2027 guide",
-          },
-          {
-            key: "journal",
-            path: "/journal",
-            kicker: "Reference & Essays",
-            title: "Celestial Journal & Guides",
-            desc: "Clear introductions to the 60 Day Pillars, Tarot symbolism, Hexagram lines, and East–West reading ethics.",
-            meta: "4 languages · Source-cited",
-            cta: "Browse the journal",
-          },
-        ],
-      },
-    ],
-    fusionEyebrow: "COMPLETE EAST–WEST SYNTHESIS",
-  },
-  zh: {
-    badge: "东方星历 · 中西命理与问事观星台",
-    headline: "从你的生日，\n或此刻的心事开始。",
-    sublead:
-      "输入生日，看看你的日柱意象。知道出生时间和地点，还能把八字与星盘放在一起看。心里有件事，也可以抽塔罗、求签或起卦。",
-    atlasLink: "浏览全部六十甲子意象图鉴",
-    yearLink: "2027 丁未流年免费手册",
-    actsEyebrow: "三幕观星动线 · THREE-ACT OBSERVATORY",
-    actsTitle: "按你此刻的心境，走进对应的观照空间",
-    actsLead:
-      "想了解天生底色可先查生日意象与星盘；心里正悬着具体抉择，直接去山湖牌桌、签筒或铜钱案前起一课；想看两人相处，则合参双人命盘。",
-    acts: [
-      {
-        roman: "第一幕 · ACT I",
-        tag: "本命星历",
-        title: "识得天生底色与节律",
-        subtitle: "以天文历法与干支五行为坐标，描绘你的内在原型与能量结构。",
-        cards: [
-          {
-            key: "discover",
-            path: "/discover",
-            kicker: "六十甲子日柱原型",
-            title: "生日意象卡 · 六十日柱",
-            desc: "只需公历生日，即刻算出你的日柱干支与动物意象，读懂性格质地、关系盲点与日常养气方向。",
-            meta: "免费秒查 · 本地推算 · 可存图分享",
-            cta: "查我的生日意象",
-          },
-          {
-            key: "astrology",
-            path: "/astrology",
-            kicker: "西方回归黄道星盘",
-            title: "本命星盘 · 宫位与相位",
-            desc: "输入出生时刻与城市，在暮色星盘仪上直观查看日月上升、十大行星落宫与核心相位连线。",
-            meta: "支持全球城市 · 交互式星轮",
-            cta: "开启本命星盘",
-          },
-          {
-            key: "tuteng",
-            path: "/tuteng",
-            kicker: "四柱五行神圣几何",
-            title: "本命几何灵构 · 图腾",
-            desc: "依据生辰四柱的木火土金水强弱比例，实时演算专属于你的三维灵构印记与对称纹章。",
-            meta: "WebGL 实时渲染 · 唯一几何纹章",
-            cta: "生成本命灵构",
-          },
-        ],
-      },
-      {
-        roman: "第二幕 · ACT II",
-        tag: "当下问事",
-        title: "为一桩具体心事落座起课",
-        subtitle: "保留仪式感与手感反馈，让你在洗牌、摇签与掷币间理清思绪。",
-        cards: [
-          {
-            key: "tarot",
-            path: "/tarot",
-            kicker: "暮色山湖动态牌桌",
-            title: "山湖塔罗 · 78 张弧形牌阵与牌义典籍",
-            desc: "在保留夕照山湖的静谧牌桌上，体验丝滑的 78 张弧形扇面抽牌；支持单张、三张、感情、事业与自由摆牌，并可生成书签长图珍藏。",
-            meta: "扇形抽牌 · 韦特与经典源注",
-            cta: "进入山湖牌桌",
-          },
-          {
-            key: "sticks",
-            path: "/sticks",
-            kicker: "五系古庙签诗与解签",
-            title: "灵签问事 · 摇签与签号直查",
-            desc: "选观音、关帝、月老、五路财神或黄大仙灵签。可以摇签，也可以按庙里抽到的签号查解。",
-            meta: "每套 60 或 100 签 · 支持查签号",
-            cta: "诚心求签 / 查签号",
-          },
-          {
-            key: "iching",
-            path: "/iching",
-            kicker: "周易六十四卦 · 动爻之变",
-            title: "易经六爻 · 三钱起卦与梅花易数",
-            desc: "六次掷出古铜钱观察阴阳老少与动爻变卦，或以时间、数字起梅花卦，并附卦辞、彖传与处事权衡提示。",
-            meta: "本卦变卦同参 · 支持链接复盘",
-            cta: "起一课周易六爻",
-          },
-        ],
-      },
-      {
-        roman: "第三幕 · ACT III",
-        tag: "合盘与典籍",
-        title: "双人合参、流年冷暖与深度阅读",
-        subtitle: "把单点好奇延展为关系理解、年度节奏与可溯源的命理知识库。",
-        cards: [
-          {
-            key: "compatibility",
-            path: "/compatibility",
-            kicker: "八字日主 × 星盘相位合参",
-            title: "中西双系关系合盘",
-            desc: "不知道出生时间，也能比较两人的八字日主和五行。填全双方的出生时间，还能对照星盘相位。",
-            meta: "双方生日和出生城市 · 免费",
-            cta: "测算双人合盘",
-          },
-          {
-            key: "year2027",
-            path: "/2027",
-            kicker: "年度干支流年特辑",
-            title: "2027 流年节律免费手册",
-            desc: "结合流年干支气场与你的本命日主，梳理未来一年的事业发力期、人际分寸与身心蓄力节奏。",
-            meta: "免费长文手册 · 按日主定制视角",
-            cta: "阅读 2027 手册",
-          },
-          {
-            key: "journal",
-            path: "/journal",
-            kicker: "源流考据与实用指南",
-            title: "深度专栏 · 日柱、塔罗与易学",
-            desc: "拒绝故弄玄虚的恐吓话术，用清晰现代的语言拆解六十日柱、塔罗图像学、六爻动变与中西命理异同。",
-            meta: "四语专栏 · 经典文献可查",
-            cta: "进入深度专栏",
-          },
-        ],
-      },
-    ],
-    fusionEyebrow: "中西合参 · 完整本命深度图谱",
-  },
-  ru: {
-    badge: "ВОСТОЧНО-ЗАПАДНАЯ СИМВОЛИЧЕСКАЯ ОБСЕРВАТОРИЯ",
-    headline: "Начните с даты рождения\nили с вопроса, который важен сейчас.",
-    sublead:
-      "Узнайте образ своего столпа дня по дате рождения. Если знаете время и место рождения, сопоставьте Бацзы и натальную карту. А с конкретным вопросом можно обратиться к Таро, храмовому жребию или И цзин.",
-    atlasLink: "Все 60 образов столпа дня",
-    yearLink: "Гид на 2027 год (EN)",
-    actsEyebrow: "ТРИ ЗАЛА ОБСЕРВАТОРИИ",
-    actsTitle: "Выберите зал под ваше сегодняшнее состояние",
-    actsLead:
-      "Изучите врождённый ритм по дате рождения, задайте конкретный вопрос за ритуальным столом или сопоставьте две карты совместимости.",
-    acts: [
-      {
-        roman: "АКТ I",
-        tag: "Врождённый ритм",
-        title: "Познайте свою природу",
-        subtitle: "Календарные и астрономические портреты по дате и времени рождения.",
-        cards: [
-          {
-            key: "discover",
-            path: "/discover",
-            kicker: "60 архетипов Гань-Чжи",
-            title: "Портрет столпа дня",
-            desc: "Узнайте свой символический образ животного и стихии, сильные черты и точки роста только по дате рождения.",
-            meta: "Бесплатно · Мгновенно · Локально",
-            cta: "Найти столп дня",
-          },
-          {
-            key: "astrology",
-            path: "/astrology",
-            kicker: "Тропический зодиак",
-            title: "Натальная карта",
-            desc: "Солнце, Луна, Асцендент, дома и аспекты планет на интерактивном сумеречном колесе.",
-            meta: "Город и время · Интерактивное колесо",
-            cta: "Открыть карту",
-          },
-          {
-            key: "tuteng",
-            path: "/tuteng",
-            kicker: "Геометрия пяти стихий",
-            title: "Тотемная мандала рождения",
-            desc: "Детерминированная трёхмерная печать, построенная по балансу пяти элементов ваших Четырёх Столпов.",
-            meta: "3D WebGL · Уникальная геометрия",
-            cta: "Создать тотем",
-          },
-        ],
-      },
-      {
-        roman: "АКТ II",
-        tag: "Вопрос момента",
-        title: "Сформулируйте один честный вопрос",
-        subtitle: "Тактильные ритуальные инструменты для неспешного размышления.",
-        cards: [
-          {
-            key: "tarot",
-            path: "/tarot",
-            kicker: "Сумеречный стол у озера",
-            title: "Таро горного озера · 78 карт",
-            desc: "Тяните карты из плавной веерной дуги на фоне закатных гор, открывайте расклады и сохраняйте памятную закладку.",
-            meta: "78 карт · Традиция Уэйта",
-            cta: "Войти в зал Таро",
-          },
-          {
-            key: "sticks",
-            path: "/sticks",
-            kicker: "Пять храмовых традиций",
-            title: "Храмовые жребии",
-            desc: "Выберите традицию Гуаньинь, Гуаньди, Юэлао, Пяти богов богатства или Вонг Тай Сина. Вытяните жребий или найдите его по номеру.",
-            meta: "60 или 100 жребиев · Поиск по номеру",
-            cta: "Вытянуть или найти №",
-          },
-          {
-            key: "iching",
-            path: "/iching",
-            kicker: "Чжоу И · Шесть черт",
-            title: "Гексаграммы И цзин",
-            desc: "Бросьте три бронзовые монеты шесть раз или постройте гексаграмму методом Цветка сливы с учётом меняющихся черт.",
-            meta: "64 гексаграммы · Ссылка на расклад",
-            cta: "Бросить монеты",
-          },
-        ],
-      },
-      {
-        roman: "АКТ III",
-        tag: "Связи и циклы",
-        title: "Синастрия, ритм года и библиотека",
-        subtitle: "Сопоставление двух карт, годовые циклы и глубокие статьи.",
-        cards: [
-          {
-            key: "compatibility",
-            path: "/compatibility",
-            kicker: "Двойная синастрия",
-            title: "Совместимость в отношениях",
-            desc: "Сравните элементы дня и баланс пяти стихий по Бацзы. Если известно время рождения обоих, вы также увидите аспекты между планетами двух карт.",
-            meta: "Даты и города рождения обоих · Бесплатно",
-            cta: "Сравнить две карты",
-          },
-          {
-            key: "year2027",
-            path: "/2027",
-            kicker: "Годовой альманах",
-            title: "Гид на 2027 год",
-            desc: "Обзор грядущего цикла для вашего дневного элемента, работы и восстановления сил (на английском языке).",
-            meta: "Бесплатный гид · По элементу дня",
-            cta: "Открыть гид 2027",
-          },
-          {
-            key: "journal",
-            path: "/journal",
-            kicker: "Эссе и справочник",
-            title: "Журнал DestinyPixel",
-            desc: "Ясные статьи о 60 столпах дня, символике Таро, линиях И цзин и культуре чтения знаков без фатализма.",
-            meta: "4 языка · Проверенные источники",
-            cta: "Читать журнал",
-          },
-        ],
-      },
-    ],
-    fusionEyebrow: "ПОЛНЫЙ ВОСТОЧНО-ЗАПАДНЫЙ СИНТЕЗ",
-  },
-};
-
-function getObservatoryCopy(locale: ReportLocale): ObservatoryCopy {
-  if (locale === "zh-TW") {
-    return JSON.parse(toTraditional(JSON.stringify(homeV2Copy.zh))) as ObservatoryCopy;
-  }
-  return locale === "zh" ? homeV2Copy.zh : locale === "ru" ? homeV2Copy.ru : homeV2Copy.en;
-}
+import { sectionHref } from "@/lib/section-journeys";
+import styles from "./home-gateway.module.css";
 
 function shortenSnippet(text: string, maxChars: number): string {
   const clean = text.replace(/\s+/g, " ").trim();
@@ -519,9 +31,8 @@ export default function HomeGateway({
   reportOffer: HomeReportOffer;
   children: ReactNode;
 }) {
-  const c = journeyCopy(locale);
   const offer = homeOfferCopy(locale);
-  const v2 = getObservatoryCopy(locale);
+  const c = labels[locale];
 
   const cards = getDayPillarCards(locale);
   const snippetLimit = locale === "zh" || locale === "zh-TW" ? 56 : 112;
@@ -536,7 +47,6 @@ export default function HomeGateway({
       cycleIndex: index + 1,
       slug: card.slug,
       name: card.name,
-      image: card.image,
       master,
       animal,
       snippet: shortenSnippet(card.essence, snippetLimit),
@@ -550,116 +60,87 @@ export default function HomeGateway({
       <AmbientAstrolabe tone="parchment" />
       <SiteHeaderV2 locale={locale} basePath="/" />
 
-      <HomeHero
-        locale={locale}
-        pillars={previews}
-        intro={<>
-          <p className={styles.eyebrowPill}>
-            <span className={styles.eyebrowDot} aria-hidden="true" />
-            <span>{v2.badge}</span>
-          </p>
-          <h1 className={styles.heroHeadline}>{v2.headline}</h1>
-          <p className={styles.lead}>{v2.sublead}</p>
-        </>}
-      >
-        <div className={styles.heroSecondaryLinks}>
-          <a className={styles.inlineAtlasLink} href={sectionHref("/journal/day-pillars", locale)}>
-            <span>{v2.atlasLink}</span>
-            <span aria-hidden="true">→</span>
-          </a>
-          <a
-            className={styles.inlineAtlasLink}
-            href={yearHref}
-            hrefLang={yearHref.includes("locale=zh") ? "zh-Hans" : "en"}
-            data-analytics-tool="year_2027"
-            data-analytics-location="home"
-          >
-            <span>{v2.yearLink}</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a className={styles.inlineAtlasLink} href={sectionHref("/collection",locale)}>
-            <span>{orbitLanguage(locale).collection}</span><span aria-hidden="true">↗</span>
-          </a>
+      <HomeHero copy={homeCopy(locale)} locale={locale} pillars={previews} />
+
+      <section className={styles.highlights} aria-labelledby="observatory-heading">
+        <div className={styles.sectionTitle}>
+          <h2 id="observatory-heading">{c.heading}</h2>
+          <a href={sectionHref("/tools", locale)}>{c.all}<ArrowUpRight size={16} aria-hidden /></a>
         </div>
-      </HomeHero>
-      <OrbitEntry locale={locale} />
-
-      <section className={styles.observatorySection} aria-labelledby="observatory-heading">
-        <div className={styles.observatoryHeader}>
-          <p className={styles.kicker}>{v2.actsEyebrow}</p>
-          <h2 id="observatory-heading">{v2.actsTitle}</h2>
-          <p className={styles.observatoryLead}>{v2.actsLead}</p>
-        </div>
-
-        <div className={styles.actsStack}>
-          {v2.acts.map(act => (
-            <div key={act.roman} className={styles.actBlock}>
-              <div className={styles.actRibbon}>
-                <div className={styles.actTitleGroup}>
-                  <span className={styles.actRoman}>{act.roman}</span>
-                  <span className={styles.actTag}>{act.tag}</span>
-                  <h3>{act.title}</h3>
-                </div>
-                <p className={styles.actSubtitle}>{act.subtitle}</p>
-              </div>
-
-              <div className={styles.bentoRow}>
-                {act.cards.map(card => {
-                  const href =
-                    card.key === "year2027" ? yearHref : sectionHref(card.path, locale);
-                  const isFeatured = card.key === "tarot" || card.key === "discover";
-                  return (
-                    <a
-                      key={card.key}
-                      href={href}
-                      className={styles.bentoCard}
-                      data-realm={card.key}
-                      data-featured={isFeatured || undefined}
-                      data-home-path={card.key}
-                    >
-                      <ObservatoryPlate room={card.key} />
-                      <div className={styles.bentoContent}>
-                        <p className={styles.bentoKicker}>{card.kicker}</p>
-                        <h4>{card.title}</h4>
-                        <p className={styles.bentoDesc}>{card.desc}</p>
-                        <div className={styles.bentoFooter}>
-                          <small>{card.meta}</small>
-                          <strong>
-                            <span>{card.cta}</span>
-                            <span aria-hidden="true">↗</span>
-                          </strong>
-                        </div>
-                      </div>
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
+        <div className={styles.cards}>
+          {(["tarot", "sticks", "astrology", "compatibility"] as const).map(key => (
+            <a key={key} href={sectionHref(`/${key}`, locale)} data-home-path={key}>
+              <ObservatoryPlate room={key} />
+              <h3>{c[key][0]}<ArrowUpRight size={17} strokeWidth={1.6} aria-hidden /></h3>
+              <p>{c[key][1]}</p>
+            </a>
           ))}
         </div>
+        <nav className={styles.more} aria-label={c.more}>
+          {([
+            ["iching", Coins], ["discover", GalleryHorizontalEnd],
+            ["atelier", Waypoints], ["journal", BookOpen], ["year", CircleDotDashed],
+          ] as const).map(([key, Icon]) => (
+            <a key={key} href={key === "year" ? yearHref : sectionHref(`/${key}`, locale)}
+              data-analytics-entry={key === "year" ? "home" : undefined}
+              hrefLang={key === "year" ? (locale.startsWith("zh") ? "zh-Hans" : "en") : undefined}
+              data-home-path={key}>
+              <Icon size={17} strokeWidth={1.6} aria-hidden />{c[key]}
+            </a>
+          ))}
+        </nav>
       </section>
 
-      <section className={styles.reportIntro} aria-labelledby="fusion-report-heading">
+      <OrbitEntry locale={locale} />
+      <section className={styles.report} aria-labelledby="fusion-report-heading">
         <div>
-          <p className={styles.kicker}>{v2.fusionEyebrow}</p>
           <h2 id="fusion-report-heading">{c.report}</h2>
-          <p>{c.reportNote}</p>
+          <p>{c.method}</p>
           <p className={styles.offer}>
             {reportOffer.available && reportOffer.amount
-              ? offer.note.replace("{price}", reportOffer.amount)
-              : offer.unavailable}{" "}
-            <a href={sectionHref("/product-facts", locale)}>{offer.details} ↗</a>
+              ? offer.note.replace("{price}", reportOffer.amount) : offer.unavailable}{" "}
+            <a href={sectionHref("/product-facts", locale)}>{offer.details}<ArrowUpRight size={14} aria-hidden /></a>
           </p>
         </div>
-        <a className={styles.primary} href="#report">
-          <span>{c.report}</span>
-          <span aria-hidden="true">↓</span>
-        </a>
+        {children}
       </section>
-
-      <div className={styles.reportChamber}>{children}</div>
-
       <SiteFooterV2 locale={locale} />
     </main>
   );
 }
+
+const zh = {
+  heading: "此刻，想了解什么？", all: "全部工具", more: "更多探索",
+  tarot: ["山湖塔罗", "自己洗牌、选牌，逐张看牌意。"],
+  sticks: ["求签问事", "选签筒抽一支签，或按签号解签。"],
+  astrology: ["本命星盘", "看太阳、月亮和上升落在哪里。"],
+  compatibility: ["八字合盘", "对照两人五行，时辰可选未知。"],
+  iching: "易经六爻", discover: "六十日柱", journal: "原创文章", atelier: "手串工坊", year: "2027 流年",
+  report: "绘制你的出生图谱",
+  method: "填写出生日期、时间与城市，按真太阳时排出四柱，再对照五行分布与西方星盘。",
+};
+
+const labels: Record<ReportLocale, typeof zh> = {
+  zh,
+  "zh-TW": JSON.parse(toTraditional(JSON.stringify(zh)).replaceAll("簽", "籤")),
+  en: {
+    heading: "Choose a reading", all: "All tools", more: "More to explore",
+    tarot: ["Tarot reading", "Shuffle, choose a spread and turn over each card."],
+    sticks: ["Fortune sticks", "Draw a temple stick or look up a number you have."],
+    astrology: ["Birth chart", "Find your Sun, Moon and rising signs."],
+    compatibility: ["BaZi compatibility", "Compare your Five Elements. Birth times optional."],
+    iching: "I Ching", discover: "60 Day Pillars", journal: "Journal", atelier: "Bracelet studio", year: "2027 guide",
+    report: "Create your birth map",
+    method: "Add your local birth time and city. See your Four Pillars adjusted for true solar time alongside your Western natal chart.",
+  },
+  ru: {
+    heading: "Что вам интересно?", all: "Все инструменты", more: "Другие разделы",
+    tarot: ["Расклад Таро", "Перемешайте колоду и открывайте карты по одной."],
+    sticks: ["Храмовые жребии", "Вытяните палочку или найдите знак по номеру."],
+    astrology: ["Натальная карта", "Узнайте знаки Солнца, Луны и асцендента."],
+    compatibility: ["Совместимость", "Сравните пять стихий Бацзы. Время можно не знать."],
+    iching: "И цзин", discover: "60 столпов дня", journal: "Журнал", atelier: "Браслеты", year: "Гид 2027",
+    report: "Составьте свою карту рождения",
+    method: "Укажите дату, время и город рождения. Сравните четыре столпа по истинному солнечному времени с западной натальной картой.",
+  },
+};

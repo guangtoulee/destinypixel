@@ -1,13 +1,11 @@
 "use client";
 
 import {
-  ArrowLeft,
   CalendarDays,
   Clock3,
   Download,
   FileCode2,
   Focus,
-  Languages,
   Layers3,
   MapPin,
   Network,
@@ -29,13 +27,14 @@ import {
   type FormEvent,
   type PointerEvent,
 } from "react";
+import { SiteHeaderV2 } from "@/components/v2/site-chrome";
+import { journalLanguageTags } from "@/lib/locale-links";
 import BrandSymbol from "@/components/brand-symbol";
 import { trackToolEvent } from "@/lib/analytics";
 import { calculateBaziEngine } from "@/lib/engines/bazi";
 import { BirthTimeValidationError } from "@/lib/engines/time";
-import { cities } from "@/lib/geo/cities";
+import { cities, cityDisplayName } from "@/lib/geo/cities";
 import {
-  contentLocale,
   reportLanguageOptions,
   type ReportLocale,
 } from "@/lib/report-i18n";
@@ -191,7 +190,13 @@ export default function TotemExperience({
   const [locale, setLocale] = useState<ReportLocale>(initialLocale);
   const [form, setForm] = useState<BirthFormState>(initialForm);
   const [formError, setFormError] = useState("");
-  const [bazi, setBazi] = useState<TotemSource | null>(null);
+  const [natal, setNatal] = useState<{
+    source: TotemSource;
+    model: ReturnType<typeof buildTotemModel>;
+    shared: boolean;
+  } | null>(null);
+  const bazi = natal?.source;
+  const natalModel = natal?.model;
   const [displayName, setDisplayName] = useState("");
   const [phase, setPhase] = useState<TotemPhase>("natal");
   const [activeLayer, setActiveLayer] = useState<TotemLayer>("overview");
@@ -211,15 +216,9 @@ export default function TotemExperience({
   const exportSvgRef = useRef<SVGSVGElement>(null);
   const resultRef = useRef<HTMLElement>(null);
   const lastTriggerRef = useRef<HTMLElement | SVGElement | null>(null);
-  const sharedResultRef = useRef(false);
   const copy = getTotemCopy(locale);
   const language = locale === "ru" ? "ru" : locale === "en" ? "en" : "zh";
-  const copyLocale = contentLocale(locale);
 
-  const natalModel = useMemo(
-    () => (bazi ? buildTotemModel(bazi) : null),
-    [bazi],
-  );
   const currentModel = useMemo(
     () =>
       bazi && appliedCalibration
@@ -240,49 +239,45 @@ export default function TotemExperience({
   }, [selectedPart]);
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const rawLocale = params.get("locale");
-    const hasValidExplicitLocale =
-      rawLocale !== null &&
-      ["en", "zh", "cn", "zh-TW", "zh-Hant", "tw", "ru"].includes(rawLocale);
-    const storedLocale = hasValidExplicitLocale
-      ? initialLocale
-      : readLocalValue("destinypixel-locale") ?? initialLocale;
-    const nextLocale = reportLanguageOptions.some((option) => option.value === storedLocale)
-      ? (storedLocale as ReportLocale)
-      : initialLocale;
-
-    setLocale(nextLocale);
-    setDocumentLocale(nextLocale);
-    writeLocalValue("destinypixel-locale", nextLocale);
+    // Restore browser-only preferences after hydration. Keep the form rendered
+    // on the server and cancel the pending restore on navigation.
+    const restore = window.requestAnimationFrame(() => {
+      const rawLocale = new URLSearchParams(window.location.search).get("locale");
+      const explicit = rawLocale && ["en", "zh", "cn", "zh-TW", "zh-Hant", "tw", "ru"].includes(rawLocale);
+      const saved = explicit ? null : readLocalValue("destinypixel-locale");
+      const next = reportLanguageOptions.find(option => option.value === saved)?.value ?? initialLocale;
+      setLocale(next);
+      setDocumentLocale(next);
+      writeLocalValue("destinypixel-locale", next);
+    });
+    return () => window.cancelAnimationFrame(restore);
   }, [initialLocale]);
 
   useEffect(() => {
-    const fragment = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
     const snapshot = decodeTotemSnapshot(fragment.get("totem"));
-    if (snapshot) {
-      const sharedSource: TotemSource = {
-        pillars: snapshot.pillars,
-      };
-      // Validate the derived payload through the same model boundary before it
-      // can reach the interactive renderer.
+    if (!snapshot) return;
+    let scroll: number | undefined;
+    const restore = window.requestAnimationFrame(() => {
+      const source: TotemSource = { pillars: snapshot.pillars };
       try {
-        buildTotemModel(sharedSource, snapshot.calibration);
-        sharedResultRef.current = true;
-        setBazi(sharedSource);
+        const model = buildTotemModel(source);
+        if (snapshot.calibration) buildTotemModel(source, snapshot.calibration);
+        setNatal({ source, model, shared: true });
         setAppliedCalibration(snapshot.calibration ?? null);
         setCalibrationDraft(snapshot.calibration ?? defaultCalibration);
         setPhase(snapshot.calibration ? "current" : "natal");
-        setRevealComplete(true);
-        window.requestAnimationFrame(() =>
-          window.requestAnimationFrame(() =>
-            resultRef.current?.scrollIntoView({ behavior: "auto", block: "start" }),
-          ),
+        scroll = window.requestAnimationFrame(() =>
+          resultRef.current?.scrollIntoView({ behavior: "auto", block: "start" }),
         );
       } catch {
-        // An invalid or future-version share is ignored; the birth form remains usable.
+        // Keep the form usable if a shared result fails model validation.
       }
-    }
+    });
+    return () => {
+      window.cancelAnimationFrame(restore);
+      if (scroll !== undefined) window.cancelAnimationFrame(scroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -291,6 +286,10 @@ export default function TotemExperience({
     const sync = () => {
       setReducedMotion(motionQuery.matches);
       setMobile(mobileQuery.matches);
+      if (motionQuery.matches) {
+        setRevealComplete(true);
+        setRitualActive(false);
+      }
     };
     sync();
     motionQuery.addEventListener("change", sync);
@@ -303,11 +302,6 @@ export default function TotemExperience({
 
   useEffect(() => {
     if (!ritualActive) return;
-    if (reducedMotion) {
-      setRevealComplete(true);
-      setRitualActive(false);
-      return;
-    }
     const timers = [650, 1350, 2150].map((delay, index) =>
       window.setTimeout(() => setRitualStage(index + 1), delay),
     );
@@ -318,22 +312,7 @@ export default function TotemExperience({
       }, 3200),
     );
     return () => timers.forEach((timer) => window.clearTimeout(timer));
-  }, [reducedMotion, ritualActive]);
-
-  useEffect(() => {
-    if (!bazi || !natalModel || sharedResultRef.current) return;
-    const storageKey = calibrationStorageKey(bazi, natalModel.fingerprint);
-    if (!storageKey) return;
-    try {
-      const stored = JSON.parse(readLocalValue(storageKey) ?? "null");
-      if (validStoredCalibration(stored)) {
-        setCalibrationDraft(stored);
-        setAppliedCalibration(stored);
-      }
-    } catch {
-      removeLocalValue(storageKey);
-    }
-  }, [bazi, natalModel]);
+  }, [ritualActive]);
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
@@ -387,7 +366,19 @@ export default function TotemExperience({
         birthTime: form.birthTime,
         city,
       });
-      sharedResultRef.current = false;
+      const model = buildTotemModel(result);
+      // Look up only the calibration belonging to this new local calculation.
+      // A shared link never consults or updates this device's personal entries.
+      const storageKey = calibrationStorageKey(result, model.fingerprint);
+      let calibration: TotemCalibration | null = null;
+      if (storageKey) {
+        try {
+          const stored: unknown = JSON.parse(readLocalValue(storageKey) ?? "null");
+          if (validStoredCalibration(stored)) calibration = stored;
+        } catch {
+          removeLocalValue(storageKey);
+        }
+      }
       const currentUrl = new URL(window.location.href);
       const fragment = new URLSearchParams(currentUrl.hash.replace(/^#/, ""));
       if (fragment.has("totem")) {
@@ -400,15 +391,15 @@ export default function TotemExperience({
           `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`,
         );
       }
-      setBazi(result);
+      setNatal({ source: result, model, shared: false });
       trackToolEvent("tool_success", "totem");
       setDisplayName(form.name.trim());
       setPhase("natal");
       setActiveLayer("overview");
       setSelectedId(null);
       setZoom(1);
-      setCalibrationDraft(defaultCalibration);
-      setAppliedCalibration(null);
+      setCalibrationDraft(calibration ?? defaultCalibration);
+      setAppliedCalibration(calibration);
       setRitualStage(0);
       setActionStatus("");
       if (reducedMotion) {
@@ -456,14 +447,14 @@ export default function TotemExperience({
     setPhase("current");
     setActiveLayer("resonance");
     setSelectedId(null);
-    if (bazi && !sharedResultRef.current) {
+    if (bazi && !natal?.shared) {
       const storageKey = calibrationStorageKey(bazi, natalModel.fingerprint);
       if (storageKey) writeLocalValue(storageKey, JSON.stringify(next));
     }
   }
 
   function resetCalibration() {
-    if (bazi && natalModel && !sharedResultRef.current) {
+    if (bazi && natalModel && !natal?.shared) {
       const storageKey = calibrationStorageKey(bazi, natalModel.fingerprint);
       if (storageKey) removeLocalValue(storageKey);
     }
@@ -528,41 +519,8 @@ export default function TotemExperience({
   }
 
   return (
-    <main className={styles.site}>
-      <header className={styles.header}>
-        <a href={`/?locale=${locale}`} className={styles.brand}>
-          <BrandSymbol />
-          <span>
-            <strong>DestinyPixel</strong>
-            <small>{copy.original}</small>
-          </span>
-        </a>
-        <div className={styles.headerActions}>
-          <a href={`/?locale=${locale}`} className={styles.backLink}>
-            <ArrowLeft size={15} aria-hidden="true" />
-            {copy.backHome}
-          </a>
-          <div className={styles.localeSwitch} aria-label={copy.languageLabel}>
-            <Languages size={15} aria-hidden="true" />
-            {reportLanguageOptions.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                data-active={locale === option.value}
-                onClick={() => changeLocale(option.value)}
-              >
-                {option.value === "zh"
-                  ? "简"
-                  : option.value === "zh-TW"
-                    ? "繁"
-                    : option.value === "ru"
-                      ? "RU"
-                      : "EN"}
-              </button>
-            ))}
-          </div>
-        </div>
-      </header>
+    <main className={styles.site} lang={journalLanguageTags[locale]}>
+      <SiteHeaderV2 locale={locale} basePath="/tuteng" current="tuteng" tone="night" onLocaleChange={changeLocale} />
 
       <section className={styles.hero}>
         <div className={styles.heroAtmosphere} aria-hidden="true">
@@ -684,18 +642,9 @@ export default function TotemExperience({
               required
             >
               <option value="">{copy.form.cityPlaceholder}</option>
-              {cities.map((city) => {
-                const chineseAlias = city.aliases.find((alias) =>
-                  /[\u4e00-\u9fff]/.test(alias),
-                );
-                return (
-                  <option key={city.id} value={city.id}>
-                    {copyLocale === "zh" && chineseAlias
-                      ? `${chineseAlias} · ${city.label}`
-                      : city.label}
-                  </option>
-                );
-              })}
+              {cities.map(city => (
+                <option key={city.id} value={city.id}>{cityDisplayName(city, locale)}</option>
+              ))}
             </select>
           </label>
 

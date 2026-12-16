@@ -4,11 +4,13 @@ import { HomePortals } from "@/components/celestial/home-portals";
 import { destinySupportEmail, destinySupportHref, destinyTelegramHref } from "@/lib/support-contact";
 
 import Image from "next/image";
-import { homeOfferCopy, type HomeReportOffer } from "@/lib/home-offer";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import BirthReportPanel from "./birth-report-panel";
+import { birthPanelCopy } from "@/lib/birth-panel-copy";
+import type { HomeReportOffer } from "@/lib/home-offer";
 import { toTraditional, journalLanguageTags } from "@/lib/journal-locales";
 import CardArtwork from "./card-artwork";
-import { birthFormFeedback } from "@/lib/birth-form-feedback";
-import { birthDateHandoffEvent, resumeBirthDate, updateBirthDateDraft, clearBirthDateDraft } from "@/lib/birth-date-handoff";
 import { mobileFlowCopy } from "@/lib/mobile-flow-copy";
 import { HomeIntroduction, homeIntroductionCopy } from "./home-introduction";
 import { OracleHome } from "./oracle-sanctuary";
@@ -17,8 +19,7 @@ import "./destiny-editorial.css";
 import ArchetypeMotionGallery from "./archetype-motion-gallery";
 import ArchetypeMotionPlayer from "./archetype-motion-player";
 import { archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
-import { useFormStatus } from "react-dom";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   CalendarDays,
@@ -26,29 +27,22 @@ import {
   Gem,
   Hand,
   Languages,
-  Loader2,
   Mail,
-  MapPin,
   MessageCircle,
-  Orbit,
   ScanFace,
   Send,
   ShieldCheck,
   Sparkles,
-  Stars,
   SunMoon,
   X,
 } from "lucide-react";
-import { createFusionReportAction } from "@/app/actions";
 import { DeityPortrait } from "@/components/deity-portraits";
 import { pillarName } from "@/lib/day-pillar-library";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import { getPillarDisplay } from "@/lib/bazi-totems";
-import { cities, resolveCity } from "@/lib/geo/cities";
 import { pillarsDB, type PillarProfile } from "@/lib/pillars";
 import {
   contentLocale,
-  normalizeReportLocale,
   reportLanguageOptions,
   type ContentLocale,
   type ReportLocale,
@@ -61,23 +55,6 @@ type WhiteCopy = {
     report: string;
     insights: string;
   };
-  hero: {
-    version: string;
-    eyebrow: string;
-    title: string;
-    lead: string;
-    name: string;
-    date: string;
-    time: string;
-    gender: string;
-    female: string;
-    male: string;
-    city: string;
-    cityPlaceholder: string;
-    submit: string;
-    pending: string;
-    privacy: string;
-  };
   card: {
     sample: string;
     core: string;
@@ -88,12 +65,6 @@ type WhiteCopy = {
     portraits: string;
     signals: string;
     paths: string;
-  };
-  method: {
-    eyebrow: string;
-    title: string;
-    description: string;
-    items: Array<{ title: string; body: string }>;
   };
   archetypes: {
     eyebrow: string;
@@ -162,23 +133,6 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
       "report": "Birth map",
       "insights": "Explore"
     },
-    "hero": {
-      "version": "THE DESTINYPIXEL COLLECTION",
-      "eyebrow": "PERSONALITY · LOVE · DIRECTION",
-      "title": "A little wonder.\nA clearer sense of you.",
-      "lead": "Meet the character behind your birthday. Discover your strengths, your way of loving and the possibilities waiting to take shape.",
-      "name": "Name",
-      "date": "Date of birth",
-      "time": "Birth time",
-      "gender": "Gender",
-      "female": "Female",
-      "male": "Male",
-      "city": "Birth city",
-      "cityPlaceholder": "Search your birth city",
-      "submit": "Create my birth map",
-      "pending": "Preparing your birth map…",
-      "privacy": "Your report is private. See how we use your birth details."
-    },
     "card": {
       "sample": "Your personal birth map",
       "core": "Core Pattern",
@@ -189,25 +143,6 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
       "portraits": "energy portraits",
       "signals": "planetary signals",
       "paths": "guidance paths"
-    },
-    "method": {
-      "eyebrow": "GO A LITTLE DEEPER",
-      "title": "Your story has more than one layer.",
-      "description": "Add your birth time and place to explore your personality, relationships and life direction in a personal reading.",
-      "items": [
-        {
-          "title": "Your character",
-          "body": "Meet the strengths, habits and possibilities behind your birth portrait."
-        },
-        {
-          "title": "Your relationships",
-          "body": "Explore what draws you close, what creates friction and what helps you feel understood."
-        },
-        {
-          "title": "Your direction",
-          "body": "Connect the wider birth chart with questions about work, growth and the year ahead."
-        }
-      ]
     },
     "archetypes": {
       "eyebrow": "SIXTY CHARACTERS. WHICH ONE IS YOURS?",
@@ -355,23 +290,6 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
       "report": "出生图谱",
       "insights": "探索"
     },
-    "hero": {
-      "version": "DESTINYPIXEL · 认识自己的另一种方式",
-      "eyebrow": "性格 · 感情 · 人生方向",
-      "title": "遇见你的天赋，\n也读懂你的心事。",
-      "lead": "从生日找到属于你的意象卡。看看自己的长处、感情里的习惯，以及那些值得认真探索的可能。",
-      "name": "姓名",
-      "date": "出生日期",
-      "time": "出生时间",
-      "gender": "性别",
-      "female": "女性",
-      "male": "男性",
-      "city": "出生城市",
-      "cityPlaceholder": "搜索城市，例如：石家庄",
-      "submit": "生成我的出生图谱",
-      "pending": "正在准备你的出生图谱…",
-      "privacy": "你的报告保持私密，出生资料的使用方式见隐私说明。"
-    },
     "card": {
       "sample": "你的个人出生图谱",
       "core": "核心模式",
@@ -382,25 +300,6 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
       "portraits": "能量画像",
       "signals": "行星信号",
       "paths": "指引路径"
-    },
-    "method": {
-      "eyebrow": "再认识自己多一点",
-      "title": "一张卡之后，还有更完整的你。",
-      "description": "补充出生时间和城市，结合完整出生图谱，探索性格、亲密关系与人生方向。",
-      "items": [
-        {
-          "title": "性格与天赋",
-          "body": "读懂自己的长处、惯性和内在需求，找到更适合发挥的方式。"
-        },
-        {
-          "title": "感情与相处",
-          "body": "看见心动的原因、关系里的摩擦，以及让彼此更靠近的可能。"
-        },
-        {
-          "title": "事业与成长",
-          "body": "结合完整图谱，整理工作、成长与未来一年的关注方向。"
-        }
-      ]
     },
     "archetypes": {
       "eyebrow": "六十种意象，哪一张属于你？",
@@ -548,23 +447,6 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
       "report": "Карта рождения",
       "insights": "Исследовать"
     },
-    "hero": {
-      "version": "КОЛЛЕКЦИЯ DESTINYPIXEL",
-      "eyebrow": "ХАРАКТЕР · ЛЮБОВЬ · НАПРАВЛЕНИЕ",
-      "title": "Немного чуда.\nБольше понимания себя.",
-      "lead": "Познакомьтесь с образом своего дня рождения: сильными сторонами, привычками в любви и возможностями для роста.",
-      "name": "Имя",
-      "date": "Дата рождения",
-      "time": "Время рождения",
-      "gender": "Пол",
-      "female": "Женский",
-      "male": "Мужской",
-      "city": "Город рождения",
-      "cityPlaceholder": "Найдите город рождения",
-      "submit": "Создать мою карту рождения",
-      "pending": "Готовим вашу карту рождения…",
-      "privacy": "Ваш отчёт личный. Подробнее об использовании данных — в политике конфиденциальности."
-    },
     "card": {
       "sample": "Ваша личная карта рождения",
       "core": "Ядро паттерна",
@@ -575,25 +457,6 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
       "portraits": "портретов энергии",
       "signals": "планетарных сигналов",
       "paths": "маршрутов"
-    },
-    "method": {
-      "eyebrow": "УЗНАЙТЕ СЕБЯ ГЛУБЖЕ",
-      "title": "В вашей истории больше одного слоя.",
-      "description": "Добавьте время и место рождения, чтобы изучить характер, отношения и жизненное направление в личном разборе.",
-      "items": [
-        {
-          "title": "Ваш характер",
-          "body": "Познакомьтесь со своими сильными сторонами, привычками и возможностями."
-        },
-        {
-          "title": "Ваши отношения",
-          "body": "Исследуйте притяжение, трудности в общении и то, что помогает чувствовать близость."
-        },
-        {
-          "title": "Ваш путь",
-          "body": "Свяжите карту рождения с вопросами работы, роста и предстоящего года."
-        }
-      ]
     },
     "archetypes": {
       "eyebrow": "ШЕСТЬДЕСЯТ ОБРАЗОВ. КАКОЙ ВАШ?",
@@ -738,48 +601,8 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
 
 const featuredPillars = ["癸卯", "丙午", "乙丑", "辛巳"];
 
-function WhiteSubmitButton({
-  label,
-  pendingLabel,
-}: {
-  label: string;
-  pendingLabel: string;
-}) {
-  const { pending } = useFormStatus();
-
-  return (
-    <button type="submit" disabled={pending}>
-      {pending ? (
-        <>
-          <Loader2 className="loading-icon" size={17} aria-hidden="true" />
-          {pendingLabel}
-        </>
-      ) : (
-        <>
-          {label}
-          <ArrowRight size={17} aria-hidden="true" />
-        </>
-      )}
-    </button>
-  );
-}
-
 function profileName(_profile: PillarProfile, pillar: string, locale: ReportLocale) {
   return pillarName(pillar, locale);
-}
-
-function profileEssence(
-  profile: PillarProfile,
-  pillar: string,
-  locale: ReportLocale,
-) {
-  if (contentLocale(locale) === "zh") return locale === "zh-TW" ? toTraditional(profile.essence.cn) : profile.essence.cn;
-  if (locale === "ru") {
-    const display = getPillarDisplay(pillar, "ru");
-    return `${display.totemName} соединяет ${display.stemMeaning.toLowerCase()} и ${display.branchMeaning.toLowerCase()} в мягкий, наблюдательный архетип.`;
-  }
-
-  return profile.essence.en;
 }
 
 function setDocumentLocale(locale: ReportLocale) {
@@ -799,25 +622,14 @@ export default function DestinyWhiteExperience({
   initialLocale = "en",
   initialError,
   reportOffer,
-  reportOnly = false,
 }: {
   initialLocale?: ReportLocale;
   initialError?: string;
   reportOffer: HomeReportOffer;
-  reportOnly?: boolean;
 }) {
   const locale = initialLocale;
-  const [birthDate, setBirthDate] = useState("");
-  const [formError, setFormError] = useState("");
-  const [carriedBirthday, setCarriedBirthday] = useState(false);
-  const [birthPlace, setBirthPlace] = useState("");
-  const [cityTouched, setCityTouched] = useState(false);
+  const router = useRouter();
   const flow = mobileFlowCopy[locale];
-  const matchedCity = birthPlace.trim() ? resolveCity(birthPlace) : undefined;
-  const cityInvalid = cityTouched && Boolean(birthPlace.trim()) && !matchedCity;
-  const birthDateRef = useRef("");
-  const birthDateInputRef = useRef<HTMLInputElement>(null);
-  const [pillar, setPillar] = useState("癸卯");
   const [litBlessings, setLitBlessings] = useState<Record<string, boolean>>({});
   const [selectedDeityKey, setSelectedDeityKey] = useState("guanyin");
   const [blessingMoment, setBlessingMoment] = useState<
@@ -827,7 +639,6 @@ export default function DestinyWhiteExperience({
   const text = locale === "zh-TW" ? traditionalWhiteCopy : whiteCopy[copyLocale];
   const localText = (value: string) => locale === "zh-TW" ? toTraditional(value) : value;
   const introduction = homeIntroductionCopy(locale);
-  const offerText = homeOfferCopy(locale);
   const selectedDeity =
     text.blessing.deities.find((deity) => deity.key === selectedDeityKey) ??
     text.blessing.deities[0];
@@ -840,258 +651,31 @@ export default function DestinyWhiteExperience({
       : locale === "ru"
         ? { report: "Карта", insights: "Студии", sticks: "Жребий", blessing: "Обряд" }
         : { report: "Map", insights: "Studios", sticks: "Sticks", blessing: "Blessing" };
-  const profile = useMemo(
-    () => (pillarsDB as Record<string, PillarProfile>)[pillar],
-    [pillar],
-  );
-  const cardName = profileName(profile, pillar, locale);
-
-  useEffect(() => {
-    let expiryTimer: ReturnType<typeof setTimeout> | undefined;
-    let resumed = false;
-    function restoreBirthday() {
-      clearTimeout(expiryTimer);
-      try {
-        const draft = resumeBirthDate(window.sessionStorage);
-        if (draft) {
-          resumed = true;
-          window.history.replaceState({ ...window.history.state, destinyBirthdayFlow: true }, "", window.location.href);
-          void updatePreviewFromDate(draft.birthDate);
-          setCarriedBirthday(true);
-          expiryTimer = setTimeout(() => { resumeBirthDate(window.sessionStorage); }, Math.max(0, draft.expiresAt - Date.now()));
-        } else if (resumed || window.history.state?.destinyBirthdayFlow) {
-          void updatePreviewFromDate("");
-          setCarriedBirthday(false);
-        }
-        if (draft || resumed || window.history.state?.destinyBirthdayFlow) {
-          // Browsers can restore native form values after pageshow, independently of React state.
-          requestAnimationFrame(() => {
-            if (birthDateInputRef.current) birthDateInputRef.current.value = draft?.birthDate ?? "";
-          });
-        }
-      } catch { /* Disabled storage must not block the form. */ }
-    }
-    restoreBirthday();
-    window.addEventListener("pageshow", restoreBirthday);
-    window.addEventListener(birthDateHandoffEvent, restoreBirthday);
-    const now = new Date();
-    if (birthDateInputRef.current) {
-      birthDateInputRef.current.max = `${Math.min(now.getFullYear(), 2100)}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-    }
-    return () => {
-      clearTimeout(expiryTimer);
-      window.removeEventListener("pageshow", restoreBirthday);
-      window.removeEventListener(birthDateHandoffEvent, restoreBirthday);
-    };
-  }, []);
-
   useEffect(() => {
     setDocumentLocale(locale);
-    window.localStorage.setItem("destinypixel-locale", locale);
+    try { window.localStorage.setItem("destinypixel-locale", locale); } catch { /* Use the URL. */ }
   }, [locale]);
 
-  useEffect(() => {
-    if (initialError) document.getElementById("report")?.scrollIntoView({ block: "start" });
-  }, [initialError]);
-
   function changeLocale(nextLocale: ReportLocale) {
-    window.localStorage.setItem("destinypixel-locale", nextLocale);
+
     const url = new URL(window.location.href);
     if (nextLocale === "en") url.searchParams.delete("locale");
     else url.searchParams.set("locale", nextLocale);
-    window.location.assign(`${url.pathname}${url.search}${url.hash}`);
-  }
-
-  async function updatePreviewFromDate(value: string) {
-    setBirthDate(value);
-    birthDateRef.current = value;
-    try { updateBirthDateDraft(window.sessionStorage, value); } catch { /* Optional storage. */ }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return;
-    try {
-      const { Solar } = await import("lunar-javascript");
-      if (birthDateRef.current !== value) return;
-      const [year, month, day] = value.split("-").map(Number);
-      const result = Solar.fromYmdHms(year, month, day, 12, 0, 0).getLunar().getDayInGanZhi();
-      if (result in pillarsDB) setPillar(result);
-    } catch {
-      // The decorative preview must not prevent submitting a valid birth form.
-    }
+    router.push(`${url.pathname}${url.search}${url.hash}`);
   }
 
   const insightIcons = [Hand, ScanFace, MessageCircle, Gem] as const;
   const freeHref = locale === "en" ? "/discover" : `/discover?locale=${locale}`;
-  const sticksHref = locale === "en" ? "/sticks" : `/sticks?locale=${locale}`;
   const compatibilityHref = locale === "en" ? "/compatibility" : `/compatibility?locale=${locale}`;
-  const freeLabel = copyLocale === "zh" ? localText("免费测我的意象卡") : locale === "ru" ? "Моя бесплатная карточка" : "Find my free card";
 
-
-  const reportDetails = useRef<HTMLDetailsElement>(null);
-  useEffect(() => {
-    const openReport = () => { if (reportDetails.current && (window.location.hash === "#report" || initialError)) reportDetails.current.open = true; };
-    openReport(); window.addEventListener("hashchange", openReport);
-    return () => window.removeEventListener("hashchange", openReport);
-  }, [initialError]);
-  const reportPanel = (
-<section className="editorial-report white-container" id={reportOnly ? "report-form" : "report"}>
-        <div className="editorial-report-copy"><p className="white-kicker">{text.method.eyebrow}</p><h2>{text.method.title}</h2><p>{text.method.description}</p><div className="editorial-report-benefits">{text.method.items.map((item,i)=><article key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.body}</p></div></article>)}</div><a className="editorial-text-link" href={`/tuteng?locale=${locale}`}>{copyLocale === "zh" ? localText("也可以探索你的本命灵构") : locale === "ru" ? "Исследовать тотем рождения" : "Explore your interactive Birth Totem"}<ArrowRight size={16} aria-hidden="true" /></a></div>
-          <div className="white-form-panel">
-            <div className="white-form-panel__header">
-              <span>
-                <SunMoon size={16} aria-hidden="true" />
-              </span>
-              <div>
-                <strong>{text.card.sample}</strong>
-                <p>{birthDate ? cardName : copyLocale === "zh" ? localText("填写出生日期、时间与城市") : locale === "ru" ? "Дата, время и город рождения" : "Your birth date, time and place"}</p>
-              </div>
-            </div>
-
-            <form action={createFusionReportAction} data-analytics-form="birth_report" noValidate onInput={() => setFormError("")} onSubmit={event => {
-              const form = event.currentTarget;
-              const reject = (field: string, code: string) => {
-                event.preventDefault();
-                setFormError(birthFormFeedback(code, locale) ?? flow.cityError);
-                const input = form.elements.namedItem(field) as HTMLInputElement;
-                input.focus();
-                requestAnimationFrame(() => input.scrollIntoView({ block: "center", behavior: "instant" }));
-              };
-              const name = form.elements.namedItem("name") as HTMLInputElement;
-              const date = form.elements.namedItem("birthDate") as HTMLInputElement;
-              const time = form.elements.namedItem("birthTime") as HTMLInputElement;
-              if (!name.value.trim()) { reject("name", "missing-birth-name"); return; }
-              if (!date.value || !date.checkValidity()) { reject("birthDate", "missing-birth-date"); return; }
-              if (!time.value || !time.checkValidity()) { reject("birthTime", "missing-birth-time"); return; }
-              if (!resolveCity(birthPlace)) { setCityTouched(true); reject("birthPlace", "unsupported-birth-city"); return; }
-              try { clearBirthDateDraft(window.sessionStorage); } catch { /* Clear before a valid report submission leaves this flow. */ }
-            }}>
-              {(formError || initialError) && <p id="report-form-error" role="alert" className="editorial-form-error">{formError || initialError}</p>}
-              {carriedBirthday && <p className="white-field white-field--full editorial-carried-date" role="status">{flow.carried}</p>}
-              <input type="hidden" name="locale" value={locale} />
-              <label className="white-field white-field--full">
-                <span>{text.hero.name}</span>
-                <input
-                  name="name"
-                  maxLength={100}
-                  type="text"
-                  placeholder={
-                    copyLocale === "zh"
-                      ? localText("你的名字")
-                      : locale === "ru"
-                        ? "Ваше имя"
-                        : "Your name"
-                  }
-                  required
-                />
-              </label>
-              <label className="white-field">
-                <span>{text.hero.date}</span>
-                <input
-                  name="birthDate"
-                  type="date"
-                  min="1800-01-01"
-                  max="2100-12-31"
-                  value={birthDate}
-                  ref={birthDateInputRef}
-                  onChange={(event) => updatePreviewFromDate(event.target.value)}
-                  onInput={(event) => updatePreviewFromDate(event.currentTarget.value)}
-                  required
-                />
-              </label>
-              <label className="white-field">
-                <span>{text.hero.time}</span>
-                <input name="birthTime" type="time" required />
-              </label>
-              <div className="white-field white-field--full">
-                <span>{text.hero.gender}</span>
-                <div className="white-gender" role="radiogroup" aria-label={text.hero.gender}>
-                  <label>
-                    <input type="radio" name="gender" value="female" defaultChecked />
-                    <span aria-hidden="true">♀</span>
-                    {text.hero.female}
-                  </label>
-                  <label>
-                    <input type="radio" name="gender" value="male" />
-                    <span aria-hidden="true">♂</span>
-                    {text.hero.male}
-                  </label>
-                </div>
-              </div>
-              <label className="white-field white-field--full">
-                <span>{text.hero.city}</span>
-                <input
-                  name="birthPlace"
-                  type="search"
-                  value={birthPlace}
-                  onChange={event => {
-                    const value = event.currentTarget.value;
-                    setBirthPlace(value);
-                    setCityTouched(true);
-                    event.currentTarget.setCustomValidity(value.trim() && !resolveCity(value) ? flow.cityError : "");
-                  }}
-                  onBlur={() => setCityTouched(true)}
-                  aria-invalid={cityInvalid}
-                  aria-describedby={cityInvalid ? "report-city-help report-city-error" : "report-city-help"}
-                  list="white-city-options"
-                  placeholder={text.hero.cityPlaceholder}
-                  required
-                />
-              </label>
-              <div className="white-field white-field--full editorial-city-feedback">
-                <p id="report-city-help">{flow.cityHelp}</p>
-                {cityInvalid && <p id="report-city-error" role="alert">{flow.cityError}</p>}
-                {matchedCity && <p role="status">{flow.cityMatched} {locale.startsWith("zh") ? localText(matchedCity.aliases[0]) : matchedCity.label}</p>}
-              </div>
-              <datalist id="white-city-options">
-                {cities.map((city) => {
-                  const aliases =
-                    copyLocale === "zh"
-                      ? city.aliases
-                      : city.aliases.filter((alias) => !/[\u4e00-\u9fff]/.test(alias));
-
-                  return (
-                    <option key={city.id} value={city.label}>
-                      {localText([city.label, ...aliases].join(" / "))}
-                    </option>
-                  );
-                })}
-              </datalist>
-
-              <WhiteSubmitButton label={text.hero.submit} pendingLabel={text.hero.pending} />
-            </form>
-
-            <p className="white-form-note" style={{ display: "block" }}>{reportOffer.available && reportOffer.amount ? offerText.note.replace("{price}", reportOffer.amount) : offerText.unavailable} <a href={locale === "en" ? "/product-facts" : `/product-facts?locale=${locale}`}>{offerText.details}</a></p>
-            <p className="white-form-note">
-              <ShieldCheck size={14} aria-hidden="true" />
-              {text.hero.privacy} <a href={copyLocale === "zh" ? "/privacy?locale=zh" : "/privacy"}>{copyLocale === "zh" ? localText("数据说明") : "Data use"}</a> · <a href={copyLocale === "zh" ? "/service?locale=zh" : "/service"}>{copyLocale === "zh" ? localText("报告说明") : "Report guide"}</a>
-            </p>
-            <a className="white-totem-entry" href={`/tuteng?locale=${locale}`}>
-              <Orbit size={15} aria-hidden="true" />
-              {copyLocale === "zh"
-                ? localText("生成可交互本命图腾")
-                : locale === "ru"
-                  ? "Создать интерактивный тотем"
-                  : "Generate an interactive Birth Totem"}
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-            <a className="white-totem-entry" href={freeHref}>
-              <CalendarDays size={15} aria-hidden="true" />
-              {copyLocale === "zh"
-                ? localText("只记得生日？先免费测日柱卡")
-                : locale === "ru" ? "Знаете только дату рождения? Найдите бесплатную карточку" : "Only know your birthday? Find your free character card"}
-              <ArrowRight size={14} aria-hidden="true" />
-            </a>
-          </div>
-
-      </section>
-  );
-  if (reportOnly) return <div className="white-site editorial-home gateway-report"><details ref={reportDetails} id="report" open={initialError ? true : undefined}><summary>{text.method.title}</summary>{reportPanel}</details></div>;
   return (
     <main className="white-site editorial-home" lang={journalLanguageTags[locale]} data-server-localized>
       <header className="white-header membership-header">
         <div className="white-container white-header__inner">
-          <a className="white-brand" href="/">
+          <Link className="white-brand" href="/" prefetch={false}>
             <span aria-hidden="true" />
             DestinyPixel
-          </a>
+          </Link>
 
           <nav className="white-nav celestial-home-nav" aria-label={locale === "zh-TW" ? localText("主導覽") : copyLocale === "zh" ? localText("主导航") : locale === "ru" ? "Основная навигация" : "Main navigation"}>
             <a href={freeHref}>{copyLocale === "zh" ? localText("意象卡") : locale === "ru" ? "Карточка" : "Free card"}</a>
@@ -1195,7 +779,7 @@ export default function DestinyWhiteExperience({
 
       <details className="editorial-more-art white-container"><summary>{flow.moreArt}</summary><ArchetypeMotionGallery locale={locale} /></details>
 
-      {reportPanel}
+      <BirthReportPanel locale={locale} text={birthPanelCopy(locale)} reportOffer={reportOffer} initialError={initialError} />
 
       <HomePortals locale={locale} />
 
@@ -1337,9 +921,9 @@ export default function DestinyWhiteExperience({
           <a href={copyLocale === "zh" ? "/tools?locale=zh" : "/tools"}>
             {copyLocale === "zh" ? localText("探索入口") : locale === "ru" ? "Практики" : "Explore the practices"}
           </a>
-          <a href="/learn">
+          <Link href="/learn" prefetch={false}>
             {copyLocale === "zh" ? localText("使用指南（英文）") : locale === "ru" ? "Гид (EN)" : "Guide"}
-          </a>
+          </Link>
           <a href={locale === "en" ? "/journal" : `/journal?locale=${locale}`}>
             {copyLocale === "zh" ? localText("原创文章") : locale === "ru" ? "Статьи" : "Journal"}
           </a>

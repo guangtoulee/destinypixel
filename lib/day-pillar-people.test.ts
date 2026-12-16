@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
+import { checkJournalSnapshot } from "./test-support/journal-snapshot";
 import previousEditions from "@/content/day-pillar-people/previous-editions.json";
 import registry from "@/content/day-pillar-people/verified-people.json";
 import { calculateDateDayPillar } from "./day-pillar";
@@ -105,11 +106,9 @@ test("the original batch still covers 22 pillars, full zh/en coverage is 60 and 
   }
 });
 
-test("all 75 original translations survive the additive people content and all zh-TW/ru effective dates remain unchanged", () => {
+test("all 75 receipt entries are accounted for and original pillar translations and zh-TW/ru dates survive", () => {
   assert.equal(previousEditions.baseCommit, "f54c97098cfed468d7e3145bd730c41c0b27fdb7");
-  assert.equal(journalArticles.length, previousEditions.journalCount);
-  assert.deepEqual(journalArticles.map(article => article.slug).sort(), Object.keys(editions).sort());
-  for (const article of journalArticles) {
+  for (const article of checkJournalSnapshot(editions, previousEditions.journalCount)) {
     for (const locale of journalLocales) {
       const copy = article.translations[locale];
       const retained = locale === "en" || locale === "zh" ? originalTranslation(copy) : copy;

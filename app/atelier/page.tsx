@@ -1,3 +1,4 @@
+import { atelierPanelCopy } from "@/lib/atelier-panel-copy";
 import SectionReading from "@/components/section-reading";
 import type { Metadata } from "next";
 import AtelierExperience from "@/components/atelier-experience";
@@ -14,12 +15,12 @@ export async function generateMetadata({
   return makePageMetadata({ ...routeSeo.atelier, locale: params?.locale });
 }
 
-function normalizeFocus(value?: string): EnergyElement {
+function normalizeFocus(value?: string): EnergyElement | "All" {
   const normalized = energyElements.find(
     (element) => element.toLowerCase() === value?.toLowerCase(),
   );
 
-  return normalized ?? "Water";
+  return normalized ?? "All";
 }
 
 export default async function AtelierPage({
@@ -31,6 +32,7 @@ export default async function AtelierPage({
   const locale = normalizeReportLocale(params?.locale ?? "en");
   return (
     <AtelierExperience
+      panel={atelierPanelCopy(locale)}
       initialLocale={locale}
       initialFocus={normalizeFocus(params?.focus)}
     ><SectionReading section="atelier" locale={locale}/></AtelierExperience>

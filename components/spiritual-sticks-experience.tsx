@@ -5,335 +5,25 @@ import { useEffect, useRef, useState, useTransition, type ReactNode } from "reac
 import { useRouter } from "next/navigation";
 import { OracleStage, oracleSymbols } from "./oracle-sanctuary";
 import styles from "./oracle-sanctuary.module.css";
-import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
+import { journalLanguageTags, languageNames } from "@/lib/locale-links";
+import type { stickPanelCopy } from "@/lib/sticks/panel-copy";
+import { readingDeadline, readTextResponse } from "@/lib/reading-request";
 import { trackToolEvent } from "@/lib/analytics";
-import { ArrowRight, Loader2, Search, WandSparkles } from "lucide-react";
+import { ArrowRight, ChevronDown, Loader2, Search, WandSparkles } from "lucide-react";
 import {
-  contentLocale,
   reportLanguageOptions,
-  type ContentLocale,
   type ReportLocale,
 } from "@/lib/report-i18n";
 import {
   getStickSign,
   stickTypeOrder,
+  stickTypeTotals,
   type StickSign,
   type StickType,
 } from "@/lib/sticks/catalog";
 
-type StickCopy = {
-  navHome: string;
-  heroEyebrow: string;
-  heroTitle: string;
-  heroLead: string;
-  questionLabel: string;
-  questionPlaceholder: string;
-  topicLabel: string;
-  draw: string;
-  redraw: string;
-  ritualIdle: string;
-  reveal: string;
-  lookupTitle: string;
-  lookupLabel: string;
-  lookupAction: string;
-  sourceLabel: string;
-  poemLabel: string;
-  plainLabel: string;
-  aiTitle: string;
-  aiAction: string;
-  aiLoading: string;
-  aiEmpty: string;
-  result: string;
-  adviceLabel: string;
-  empty: string;
-  topics: string[];
-  levels: string[];
-  titles: string[];
-  bodies: string[];
-  advice: string[];
-};
-
 const stickTypes = stickTypeOrder;
 const defaultTopicIndex: Record<StickType, number> = { guanyin: 3, guandi: 0, yuelao: 1, wealth: 2, huangdaxian: 4 };
-
-const systems: Record<
-  ContentLocale,
-  Record<
-    StickType,
-    {
-      name: string;
-      subtitle: string;
-      count: number;
-      body: string;
-      domains: string[];
-    }
-  >
-> = {
-  en: {
-    guanyin: {
-      name: "Guanyin Sticks",
-      subtitle: "100-stick compassion oracle",
-      count: 100,
-      body: "For protection, family, health recovery, travel, and emotionally tangled questions.",
-      domains: ["Protection", "Family", "Recovery"],
-    },
-    guandi: {
-      name: "Guandi Sticks",
-      subtitle: "100-stick career oracle",
-      count: 100,
-      body: "For work, authority, contracts, exams, reputation, and moments that need a firm decision.",
-      domains: ["Career", "Contracts", "Reputation"],
-    },
-    yuelao: {
-      name: "Yuelao Sticks",
-      subtitle: "60-stick love oracle",
-      count: 60,
-      body: "For love timing, dating, reconciliation, attachment, marriage, and emotional distance.",
-      domains: ["Love", "Timing", "Marriage"],
-    },
-    wealth: {
-      name: "Five Wealth Gods",
-      subtitle: "60-stick money oracle",
-      count: 60,
-      body: "For money flow, business direction, side income, spending discipline, and opportunity.",
-      domains: ["Wealth", "Business", "Discipline"],
-    },
-    huangdaxian: {
-      name: "Wong Tai Sin Sticks",
-      subtitle: "100-stick timing oracle",
-      count: 100,
-      body: "For timing, turning points, public affairs, travel, exams, and questions that need a practical omen.",
-      domains: ["Timing", "Turning point", "Omen"],
-    },
-  },
-  zh: {
-    guanyin: {
-      name: "观音灵签",
-      subtitle: "百签慈悲系",
-      count: 100,
-      body: "适合问平安、家宅、身体恢复、出行、关系缓和与整体方向。",
-      domains: ["平安", "家宅", "恢复"],
-    },
-    guandi: {
-      name: "关帝灵签",
-      subtitle: "百签事业系",
-      count: 100,
-      body: "适合问事业、官运、考试、合同、名誉和需要立刻决断的事情。",
-      domains: ["事业", "合同", "名誉"],
-    },
-    yuelao: {
-      name: "月老灵签",
-      subtitle: "六十签姻缘系",
-      count: 60,
-      body: "适合问暧昧、复合、婚恋时机、关系走向与彼此距离。",
-      domains: ["姻缘", "复合", "婚恋"],
-    },
-    wealth: {
-      name: "五路财神灵签",
-      subtitle: "六十签财运系",
-      count: 60,
-      body: "适合问财运、现金流、生意机会、副业、消费节制与守财能力。",
-      domains: ["财运", "生意", "守财"],
-    },
-    huangdaxian: {
-      name: "黄大仙灵签",
-      subtitle: "百签时机系",
-      count: 100,
-      body: "适合问时机、转折、考试、出行、公众事务和需要看趋势的事情。",
-      domains: ["时机", "转折", "趋势"],
-    },
-  },
-  ru: {
-    guanyin: {
-      name: "Жребии Гуаньинь",
-      subtitle: "100 жребиев сострадания",
-      count: 100,
-      body: "Для защиты, семьи, восстановления, дороги и эмоционально запутанных вопросов.",
-      domains: ["Защита", "Семья", "Восстановление"],
-    },
-    guandi: {
-      name: "Жребии Гуаньди",
-      subtitle: "100 жребиев карьеры",
-      count: 100,
-      body: "Для работы, власти, договоров, экзаменов, репутации и твердых решений.",
-      domains: ["Карьера", "Договоры", "Репутация"],
-    },
-    yuelao: {
-      name: "Жребии Юэлао",
-      subtitle: "60 жребиев любви",
-      count: 60,
-      body: "Для любви, свиданий, примирения, брака, привязанности и эмоциональной дистанции.",
-      domains: ["Любовь", "Сроки", "Брак"],
-    },
-    wealth: {
-      name: "Пять богов богатства",
-      subtitle: "60 жребиев денег",
-      count: 60,
-      body: "Для денежного потока, бизнеса, дополнительного дохода, дисциплины и возможностей.",
-      domains: ["Деньги", "Бизнес", "Дисциплина"],
-    },
-    huangdaxian: {
-      name: "Жребии Вонг Тай Сина",
-      subtitle: "100 жребиев времени",
-      count: 100,
-      body: "Для сроков, поворотных моментов, дороги, экзаменов и практических предзнаменований.",
-      domains: ["Сроки", "Поворот", "Знак"],
-    },
-  },
-};
-
-const copy: Record<ContentLocale, StickCopy> = {
-  en: {
-    navHome: "Home",
-    heroEyebrow: "Free Chinese fortune sticks · Kau Cim online",
-    heroTitle: "A quiet moment for your question.",
-    heroLead:
-      "A relationship, a difficult choice, a change at work. Bring one question to this Chinese fortune-stick ritual, read the selected verse and its meaning, then consider what deserves your attention. AI interpretation is optional.",
-    questionLabel: "Your question",
-    questionPlaceholder: "Write one clear question. Example: Should I accept this offer?",
-    topicLabel: "Topic",
-    draw: "Draw my stick",
-    redraw: "Draw again",
-    ritualIdle: "Focus on one question, then draw one stick.",
-    reveal: "The stick has landed.",
-    lookupTitle: "Already drew offline?",
-    lookupLabel: "Stick number",
-    lookupAction: "Find this stick",
-    sourceLabel: "Source note",
-    poemLabel: "Sign text",
-    plainLabel: "Plain reading",
-    aiTitle: "AI interpretation",
-    aiAction: "Interpret with my question",
-    aiLoading: "Reading the sign with DeepSeek...",
-    aiEmpty: "Explore how this sign relates to your question, with a personalized interpretation.",
-    result: "Your stick",
-    adviceLabel: "Practical advice",
-    empty: "Keep the question concrete. One stick works best for one issue.",
-    topics: ["Career", "Love", "Money", "Family", "Timing", "Wellbeing"],
-    levels: ["Great Blessing", "Good", "Steady", "Blocked", "Wait"],
-    titles: [
-      "A door opens, but only if you move cleanly.",
-      "The sign favors patience and a smaller first step.",
-      "There is help nearby, but pride can block it.",
-      "The timing is not wrong; the method needs correction.",
-      "Do not chase the loud answer. Watch what repeats.",
-    ],
-    bodies: [
-      "This sign points to movement after a pause. You may already know the answer, but you still need a cleaner plan and fewer emotional reactions.",
-      "The matter can improve, yet it asks for restraint. If you force the outcome too early, you may spend energy proving something that could resolve with time.",
-      "The useful person, message, or opening is not far away. Your task is to show enough sincerity and enough structure that help can land.",
-      "The difficulty is real, but not fatal. A weak part of the plan is asking to be repaired before the next move.",
-      "This is a sign of observation. Wait for one more piece of evidence before committing your money, heart, or reputation.",
-    ],
-    advice: [
-      "Write the next action in one sentence and do it within 48 hours.",
-      "Delay the irreversible part, but keep gathering facts.",
-      "Ask directly for the support or answer you need.",
-      "Fix the weakest link before expanding the plan.",
-      "Do less, watch more, and let the pattern reveal itself.",
-    ],
-  },
-  zh: {
-    navHome: "返回首页",
-    heroEyebrow: "免费在线抽签 · 求签小殿",
-    heroTitle: "静心一刻，为心事求一签。",
-    heroLead:
-      "一段关系、一个难下的决定，或工作里的变化。带着一件具体的心事，静心求签，读签文与解意，再想想此刻值得留意的是什么。也可选择 AI 结合问题进一步解读。",
-    questionLabel: "你想问的事",
-    questionPlaceholder: "写一个具体问题，例如：这个合作要不要继续推进？",
-    topicLabel: "问题类型",
-    draw: "开始求签",
-    redraw: "再求一签",
-    ritualIdle: "心里只留一个问题，然后抽一支签。",
-    reveal: "这一支签已经落下。",
-    lookupTitle: "线下已经抽到签？",
-    lookupLabel: "签号",
-    lookupAction: "查这支签",
-    sourceLabel: "签文来源",
-    poemLabel: "本签签文",
-    plainLabel: "白话签意",
-    aiTitle: "AI 合参解读",
-    aiAction: "结合问题解读",
-    aiLoading: "正在结合签文和问题解读...",
-    aiEmpty: "让这支签与你的心事相连，结合具体问题，读出更贴近当下的启发。",
-    result: "你的签",
-    adviceLabel: "行动建议",
-    empty: "问题越具体，签意越有用。一支签最好只问一件事。",
-    topics: ["事业", "姻缘", "财运", "家宅", "时机", "健康"],
-    levels: ["上上", "上吉", "中吉", "中平", "小阻"],
-    titles: [
-      "门已开，但要干净利落地动。",
-      "宜缓不宜急，先走小步。",
-      "贵人不远，姿态要放低。",
-      "不是不成，是方法要修。",
-      "别追响动，先看重复出现的信号。",
-    ],
-    bodies: [
-      "这支签的气象偏向先停后动。你其实已经摸到答案，但还缺一个更清楚的计划，也需要少一点情绪化反应。",
-      "事情不是没有转机，只是不能硬推。越急越容易把本来能成的局面推乱，先把不可逆的动作往后放。",
-      "有用的人、消息或机会离你并不远。关键在于你要把诚意和结构拿出来，让别人知道该怎么帮你。",
-      "眼前的阻力是真的，但不是死局。它更像是在提醒你：方案里最薄的那一环，需要先补上再继续扩大。",
-      "这是一支观察签。现在不要急着投入钱、感情或名誉，再等一个证据，局势会自己露出真实方向。",
-    ],
-    advice: [
-      "把下一步行动写成一句话，并在 48 小时内完成。",
-      "不可逆的决定先缓一缓，但继续收集事实。",
-      "直接开口问你需要的支持或答案。",
-      "先修补计划里最薄弱的一环，再谈扩张。",
-      "少做一点，多观察一点，让模式自己浮出来。",
-    ],
-  },
-  ru: {
-    navHome: "На главную",
-    heroEyebrow: "Храмовые жребии · Один вопрос · Один знак",
-    heroTitle: "Момент тишины для вашего вопроса.",
-    heroLead:
-      "Отношения, сложный выбор или перемены на работе. Задайте один конкретный вопрос, вытяните китайский храмовый жребий и прочтите его толкование. Подумайте, что заслуживает внимания; при желании добавьте разбор ИИ.",
-    questionLabel: "Ваш вопрос",
-    questionPlaceholder: "Напишите один конкретный вопрос. Например: стоит ли принимать это предложение?",
-    topicLabel: "Тема",
-    draw: "Вытянуть жребий",
-    redraw: "Вытянуть снова",
-    ritualIdle: "Удержите один вопрос и вытяните один жребий.",
-    reveal: "Жребий выпал.",
-    lookupTitle: "Уже вытянули офлайн?",
-    lookupLabel: "Номер жребия",
-    lookupAction: "Найти жребий",
-    sourceLabel: "Источник",
-    poemLabel: "Текст жребия",
-    plainLabel: "Простое толкование",
-    aiTitle: "AI-толкование",
-    aiAction: "Толковать мой вопрос",
-    aiLoading: "DeepSeek читает знак...",
-    aiEmpty: "Узнайте, как этот знак связан с вашим вопросом, в персональном толковании.",
-    result: "Ваш жребий",
-    adviceLabel: "Практический совет",
-    empty: "Чем конкретнее вопрос, тем полезнее знак. Один жребий лучше работает для одного вопроса.",
-    topics: ["Карьера", "Любовь", "Деньги", "Семья", "Сроки", "Здоровье"],
-    levels: ["Большая удача", "Хорошо", "Ровно", "Препятствие", "Ждать"],
-    titles: [
-      "Дверь открыта, если действовать чисто.",
-      "Знак просит терпения и малого шага.",
-      "Помощь рядом, но гордость мешает.",
-      "Время не плохое, метод требует правки.",
-      "Не гонитесь за громким ответом. Смотрите, что повторяется.",
-    ],
-    bodies: [
-      "Знак указывает на движение после паузы. Ответ уже чувствуется, но нужен более чистый план и меньше эмоциональной реакции.",
-      "Ситуация может улучшиться, если не давить. Слишком раннее усилие может потратить силы на то, что решится временем.",
-      "Полезный человек, сообщение или возможность недалеко. Нужны искренность и структура, чтобы помощь смогла прийти.",
-      "Трудность реальна, но не окончательна. Слабое место плана просит ремонта перед следующим шагом.",
-      "Это знак наблюдения. Подождите еще один факт перед тем, как вкладывать деньги, сердце или репутацию.",
-    ],
-    advice: [
-      "Запишите следующий шаг одним предложением и сделайте его за 48 часов.",
-      "Отложите необратимое, но продолжайте собирать факты.",
-      "Прямо попросите поддержку или ответ, который нужен.",
-      "Исправьте самое слабое место до расширения плана.",
-      "Делайте меньше, наблюдайте больше, пусть узор проявится.",
-    ],
-  },
-};
 
 function getRandomInt(max: number) {
   const values = new Uint32Array(1);
@@ -342,26 +32,38 @@ function getRandomInt(max: number) {
 }
 
 function createReading(locale: ReportLocale, type: StickType): StickSign {
-  const system = systems[contentLocale(locale)][type];
-  return getStickSign(type, getRandomInt(system.count) + 1, locale);
+  return getStickSign(type, getRandomInt(stickTypeTotals[type]) + 1, locale);
 }
 
 export default function SpiritualSticksExperience({
   initialLocale = "en",
+  panel: { text, systems: localizedSystems },
   initialType = "guanyin",
   children,
 }: {
   initialLocale?: ReportLocale;
+  panel: ReturnType<typeof stickPanelCopy>;
   initialType?: StickType;
   children?: ReactNode;
 }) {
   const router = useRouter();
   const [changingLanguage, startLanguageChange] = useTransition();
   const locale = initialLocale;
+  // Only Traditional Chinese needs conversion for the locally drawn sign and
+  // streamed text. A failed dictionary load must not prevent a draw.
+  const [convert, setConvert] = useState<((value: string) => string) | null>(null);
+  useEffect(() => {
+    if (locale !== "zh-TW" || convert) return;
+    let active = true;
+    void import("@/lib/journal-locales").then(({ toTraditional }) => {
+      if (active) setConvert(() => toTraditional);
+    }).catch(() => { /* Keep the original Chinese sign available offline. */ });
+    return () => { active = false; };
+  }, [locale, convert]);
   const localized = <T,>(value: T): T =>
-    locale === "zh-TW"
+    locale === "zh-TW" && convert
       ? JSON.parse(
-          toTraditional(JSON.stringify(value))
+          convert(JSON.stringify(value))
             .replaceAll("在線", "線上")
             .replaceAll("登錄", "登入")
             .replaceAll("賬號", "帳號"),
@@ -373,7 +75,8 @@ export default function SpiritualSticksExperience({
   const [rawReading, setReading] = useState<StickSign | null>(null);
   const reading = localized(rawReading);
   const [drawId, setDrawId] = useState(0);
-  const [lookupNumber, setLookupNumber] = useState("33");
+  const [lookup, setLookup] = useState(false);
+  const [lookupNumber, setLookupNumber] = useState("");
   const [aiText, setAiText] = useState("");
   const [isInterpreting, setIsInterpreting] = useState(false);
   const [readingLocale, setReadingLocale] = useState(locale);
@@ -391,23 +94,34 @@ export default function SpiritualSticksExperience({
     interpretation.current?.abort();
   }, []);
   const busy = isInterpreting || changingLanguage;
-  const rawUi = locale === "zh" || locale === "zh-TW" ? {
-    select: "01 · 选择签堂", question: "02 · 安放心事", title: "此刻，心中所问", optional: "可以写下问题，也可以静静默念。", read: "查看这支签的解意", footnote: "签意是一种文化体验，也是一份自我思考的邀请。",
-  } : locale === "ru" ? {
-    select: "01 · Выберите традицию", question: "02 · Ваш вопрос", title: "Что у вас на душе?", optional: "Запишите вопрос или просто подумайте о нём.", read: "Прочитать толкование", footnote: "Символический ритуал и приглашение к размышлению.",
-  } : {
-    select: "01 · Choose your tradition", question: "02 · Hold your question", title: "What’s on your mind?", optional: "Write it here, or simply hold it in your thoughts.", read: "Read your sign", footnote: "A symbolic ritual. A little space for reflection.",
-  };
-  const copyLocale = contentLocale(locale);
-  const ui = localized(rawUi);
-  const text = localized(copy[copyLocale]);
-  const localizedSystems = localized(systems[copyLocale]);
+  const ui = {
+    en: {
+      select: "Tradition", draw: "Draw a stick", find: "I have a number", optional: "Optional",
+      edit: "Edit question", hint: "You can keep your question to yourself. Only an optional AI reading sends what you write.",
+      read: "Read your sign", footnote: "A symbolic ritual and a moment to reflect.",
+    },
+    zh: {
+      select: "选择签堂", draw: "在线抽签", find: "已有签号", optional: "选填", edit: "修改问题",
+      hint: "也可以在心里默念。只有点击 AI 解读时，才会发送写下的问题。",
+      read: "查看这支签的解意", footnote: "签意是一种文化体验，也是一份自我思考的邀请。",
+    },
+    "zh-TW": {
+      select: "選擇籤堂", draw: "線上抽籤", find: "已有籤號", optional: "選填", edit: "修改問題",
+      hint: "也可以在心裡默念。只有點選 AI 解讀時，才會送出寫下的問題。",
+      read: "查看這支籤的解意", footnote: "籤意是一種文化體驗，也是一份自我思考的邀請。",
+    },
+    ru: {
+      select: "Традиция", draw: "Вытянуть жребий", find: "Знаю номер", optional: "Необязательно",
+      edit: "Изменить вопрос", hint: "Вопрос можно оставить при себе. Текст отправляется только по запросу на разбор с ИИ.",
+      read: "Прочитать толкование", footnote: "Символический ритуал и приглашение к размышлению.",
+    },
+  }[locale];
   const selectedSystem = localizedSystems[selectedType];
 
   const selectedTopic = text.topics[topicIndex];
 
   function chooseType(nextType: StickType) {
-    if (busy) return;
+    if (busy || nextType === selectedType) return;
     setSelectedType(nextType);
     setTopicIndex(defaultTopicIndex[nextType]);
     setReading(null);
@@ -446,20 +160,22 @@ export default function SpiritualSticksExperience({
     setReading(getStickSign(selectedType, number, locale));
     trackToolEvent("tool_success", "temple_sticks");
     setAiText("");
+    requestAnimationFrame(() => document.getElementById("oracle-reading")?.focus());
   }
 
   async function interpretReading() {
-    if (!reading || busy) return;
+    if (!reading || busy || interpretation.current) return;
 
     setAiText("");
     setIsInterpreting(true);
     const controller = new AbortController();
     interpretation.current = controller;
+    const request = readingDeadline(controller.signal, 65_000);
 
     try {
       const response = await fetch("/api/sticks/interpret", {
         method: "POST",
-        signal: controller.signal,
+        signal: request.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           type: selectedType,
@@ -471,27 +187,20 @@ export default function SpiritualSticksExperience({
         }),
       });
 
-      if (!response.ok || !response.body) {
-        throw new Error("Unable to generate interpretation.");
-      }
-
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let nextText = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        nextText += decoder.decode(value, { stream: true });
-        setAiText(nextText);
-      }
+      await readTextResponse(response, request.signal, setAiText);
     } catch {
       if (!controller.signal.aborted) {
-        setAiText(reading.plain);
+        setAiText({
+          en: "The AI reading couldn’t finish. Your sign and its meaning are above. You can try again.",
+          zh: "AI 解读未完成。签文和白话解意都还在上面，可以稍后再试。",
+          "zh-TW": "AI 解讀未完成。籤文和白話解意都還在上面，可以稍後再試。",
+          ru: "ИИ не закончил разбор. Жребий и его значение остались выше. Попробуйте ещё раз.",
+        }[locale]);
         trackToolEvent("tool_fallback", "temple_sticks");
       }
     } finally {
+      request.dispose();
+      if (interpretation.current === controller) interpretation.current = null;
       if (!controller.signal.aborted) setIsInterpreting(false);
     }
   }
@@ -512,11 +221,11 @@ export default function SpiritualSticksExperience({
             }
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
             event.preventDefault();
-            window.localStorage.setItem("destinypixel-locale", option.value);
+            try { window.localStorage.setItem("destinypixel-locale", option.value); } catch { /* The URL keeps the locale. */ }
             startLanguageChange(() => router.push(event.currentTarget.href, { scroll: false }));
           }}
         >
-          {option.value === "zh" ? "简体" : option.value === "zh-TW" ? "繁體" : option.value === "ru" ? "RU" : "EN"}
+          {languageNames[option.value]}
         </a>
       ))}
     </div>
@@ -532,6 +241,10 @@ export default function SpiritualSticksExperience({
           <p>{text.heroLead}</p>
         </div>
         <section id="draw-a-sign" className={styles.ritual} aria-label={text.heroEyebrow}>
+          <div className={styles.paths} role="group" aria-label={text.heroEyebrow}>
+            <button type="button" disabled={busy} aria-pressed={!lookup} onClick={() => setLookup(false)}>{ui.draw}</button>
+            <button type="button" disabled={busy} aria-pressed={lookup} onClick={() => setLookup(true)}>{ui.find}</button>
+          </div>
           <div className={styles.traditions} role="group" aria-label={ui.select}>
             {stickTypes.map((type) => {
               const system = localizedSystems[type];
@@ -542,45 +255,66 @@ export default function SpiritualSticksExperience({
               </button>;
             })}
           </div>
-          <div className={styles.ritualBody}>
+          <div className={styles.ritualBody} data-lookup={lookup}>
             <OracleStage
               name={selectedSystem.name}
               count={selectedSystem.count}
-              caption={reading ? `${text.reveal} · ${reading.number} · ${reading.level}` : text.ritualIdle}
+              caption={reading ? `${text.reveal} · ${reading.number} · ${reading.level}` : lookup ? text.lookupTitle : text.ritualIdle}
               drawId={drawId}
               number={reading?.number}
               level={reading?.level}
               readLabel={ui.read}
             />
-            <div className={styles.form}>
-              <p className={styles.eyebrow}>{ui.question}</p>
-              <h2>{ui.title}</h2>
+            <form className={styles.form} onSubmit={(event) => {
+              event.preventDefault();
+              if (lookup) lookupStick();
+              else drawStick();
+            }}>
+              <h2>{lookup ? text.lookupTitle : selectedSystem.name}</h2>
               <p className={styles.systemNote}>{selectedSystem.body}</p>
-              <div className={styles.field}>
-                <span id="oracle-topic-label">{text.topicLabel}</span>
-                <div className={styles.topicChoices} role="group" aria-labelledby="oracle-topic-label">
-                  {text.topics.map((item, index) => <button key={item} type="button" disabled={busy} aria-pressed={selectedTopic === item} onClick={() => setTopicIndex(index)}>{item}</button>)}
-                </div>
+              <div className={styles.settings}>
+                <label className={styles.traditionPicker}>
+                  <span>{ui.select}</span>
+                  <select disabled={busy} value={selectedType} onChange={(event) => chooseType(event.target.value as StickType)}>
+                    {stickTypes.map((type) => <option key={type} value={type}>{localizedSystems[type].name}</option>)}
+                  </select>
+                </label>
+                <label>
+                  <span>{text.topicLabel}</span>
+                  <select disabled={busy} value={topicIndex} onChange={(event) => {
+                    setTopicIndex(Number(event.target.value));
+                    setAiText("");
+                  }}>
+                    {text.topics.map((item, index) => <option key={item} value={index}>{item}</option>)}
+                  </select>
+                </label>
+                {lookup && <label className={styles.numberField}>
+                  <span>{text.lookupLabel} · 1–{selectedSystem.count}</span>
+                  <input type="number" inputMode="numeric" required step={1} min={1} max={selectedSystem.count}
+                    value={lookupNumber} placeholder={`1–${selectedSystem.count}`} disabled={busy}
+                    onChange={(event) => setLookupNumber(event.target.value)} />
+                </label>}
               </div>
-              <label className={styles.field}>
-                <span>{text.questionLabel}</span>
-                <textarea value={question} disabled={busy} maxLength={1500} placeholder={text.questionPlaceholder} onChange={(event) => setQuestion(event.target.value)} />
-              </label>
-              <button className={styles.primary} type="button" disabled={busy} onClick={drawStick}>
-                {reading ? text.redraw : text.draw}
-                <ArrowRight size={17} aria-hidden="true" />
+              <details className={styles.privateQuestion}>
+                <summary>
+                  {question.trim() ? ui.edit : `${text.questionLabel} · ${ui.optional}`}
+                  <ChevronDown size={16} aria-hidden="true" />
+                </summary>
+                <label className={styles.field}>
+                  <span>{ui.hint}</span>
+                  <textarea value={question} disabled={busy} aria-label={text.questionLabel} maxLength={1500}
+                    placeholder={text.questionPlaceholder} onChange={(event) => {
+                      setQuestion(event.target.value);
+                      setAiText("");
+                    }} />
+                </label>
+              </details>
+              <button className={styles.primary} type="submit" disabled={busy}>
+                {lookup ? text.lookupAction : reading ? text.redraw : text.draw}
+                {lookup ? <Search size={17} aria-hidden="true" /> : <ArrowRight size={17} aria-hidden="true" />}
               </button>
-              <p className={styles.formFootnote}>{ui.optional}</p>
-              {reading && <a className={styles.readLink} href="#oracle-reading">{ui.read}<ArrowRight size={14} aria-hidden="true" /></a>}
-            </div>
-          </div>
-          <details className={styles.lookup} open>
-            <summary>{text.lookupTitle} · {text.lookupAction}</summary>
-            <form className={styles.lookupFields} onSubmit={(event) => { event.preventDefault(); lookupStick(); }}>
-              <label><span>{text.lookupLabel} · 1–{selectedSystem.count}</span><input type="number" required step={1} min={1} max={selectedSystem.count} value={lookupNumber} disabled={busy} onChange={(event) => setLookupNumber(event.target.value)} /></label>
-              <button className={styles.secondary} disabled={busy} type="submit"><Search size={15} aria-hidden="true" />{text.lookupAction}</button>
             </form>
-          </details>
+          </div>
         </section>
         <p className={styles.formFootnote}>{ui.footnote}</p>
         {reading && <section className={styles.result} id="oracle-reading" tabIndex={-1} aria-label={text.result}>

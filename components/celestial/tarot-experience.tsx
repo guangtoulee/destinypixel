@@ -1,4 +1,5 @@
 "use client";
+import { readingDeadline } from "@/lib/reading-request";
 import NextImage from "next/image";
 
 import dynamic from "next/dynamic";
@@ -308,13 +309,15 @@ export default function TarotExperience({
     focusSpreadTab(next);
   }
 
-  function activateSpreadTab(id: SpreadTabId) {
+  function activateSpreadTab(id: SpreadTabId, fromSelect = false) {
     if (id === activeSpreadTab) {
-      focusSpreadTab(id);
+      if (!fromSelect) focusSpreadTab(id);
       return;
     }
     const changed = id === "free" ? reset("free", table.spread) : reset("spread", id);
-    focusSpreadTab(changed ? id : activeSpreadTab);
+    const next = changed ? id : activeSpreadTab;
+    if (fromSelect) setFocusedSpreadTab(next);
+    else focusSpreadTab(next);
   }
 
   function slotAt(point?: DeckDropPoint) {
@@ -512,7 +515,7 @@ export default function TarotExperience({
   }, [ready, table.cards]);
 
   async function interpret() {
-    if (!ready) return;
+    if (!ready || busy) return;
     if (!question.trim()) {
       setQuestionError(true);
       questionInput.current?.focus();
@@ -528,6 +531,7 @@ export default function TarotExperience({
     const rev = revision.current;
     setBusy(true);
     setStatus("");
+    const request = readingDeadline(abort.signal, 50_000);
     try {
       const r = await fetch("/api/tarot", {
         method: "POST",
@@ -544,18 +548,23 @@ export default function TarotExperience({
             slot,
           })),
         }),
-        signal: AbortSignal.any([abort.signal, AbortSignal.timeout(50000)]),
+        signal: request.signal,
       });
       const b = await r.json();
-      if (rev !== revision.current) return;
+      if (abort.signal.aborted || rev !== revision.current) return;
       if (b.reading) setReading(b.reading);
       else {
         setStatus(b.status || "unavailable");
         trackToolEvent("tool_fallback", "tarot");
       }
     } catch {
-      if (!abort.signal.aborted) setStatus("unavailable");
+      if (!abort.signal.aborted && rev === revision.current) {
+        setStatus("unavailable");
+        trackToolEvent("tool_fallback", "tarot");
+      }
     } finally {
+      request.dispose();
+      if (controller.current === abort) controller.current = null;
       if (rev === revision.current) setBusy(false);
     }
   }
@@ -785,8 +794,19 @@ export default function TarotExperience({
           )}
         </div>
 
-        {/* Direct Spread Selector Pill Bar + Inline Controls */}
         <div className="tarot-cockpit-bar" id="tarot-spreads">
+          <label className="tarot-spread-picker">
+            <span>{c.spreadLabel}</span>
+            <select
+              value={activeSpreadTab}
+              onChange={(event) => activateSpreadTab(event.target.value as SpreadTabId, true)}
+              disabled={!interactive}
+              aria-controls="tarot-board"
+            >
+              {SPREAD_PILL_ORDER.map((id) => <option value={id} key={id}>{c.spreads[id]}</option>)}
+              <option value="free">{c.freeMode}</option>
+            </select>
+          </label>
           <div
             className="tarot-spread-pills"
             role="tablist"
@@ -848,7 +868,7 @@ export default function TarotExperience({
               />
               <span>{c.reversals}</span>
             </label>
-            <button
+            {(mixes > 0 || table.cards.length > 0) && <button
               type="button"
               className="cel-button-text tarot-reset-inline"
               aria-label={c.reset}
@@ -858,7 +878,7 @@ export default function TarotExperience({
             >
               <RotateCcw size={14} />
               <span>{c.reset}</span>
-            </button>
+            </button>}
           </div>
         </div>
 

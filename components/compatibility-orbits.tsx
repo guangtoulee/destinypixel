@@ -1,10 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Pause, Play } from "lucide-react";
-import { signName, type CompatibilityCopy } from "@/lib/compatibility/copy";
-import { baziCopy } from "@/lib/compatibility/bazi-copy";
+import type { CompatibilityPanelCopy } from "@/lib/compatibility/panel-copy";
 import type { CompatibilityResult } from "@/lib/compatibility/model";
-import { compatibilityTimeCopy } from "@/lib/compatibility/time-copy";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { drawPair, orbitFacts, phaseInk } from "./compatibility-orbits-art";
 import styles from "./compatibility-orbits.module.css";
@@ -54,10 +52,10 @@ export default function CompatibilityOrbits({
 }: {
   result: CompatibilityResult;
   locale: ReportLocale;
-  copy: CompatibilityCopy;
+  copy: CompatibilityPanelCopy;
   children: ReactNode;
 }) {
-  const t = useMemo(() => compatibilityTimeCopy(locale), [locale]);
+  const t = c.timing;
   const l = labels[locale];
   const dateOnly = result.mode === "date-only";
   const [selected, choose] = useState(0);
@@ -71,10 +69,7 @@ export default function CompatibilityOrbits({
     [result, dimension],
   );
   const themes = dateOnly ? t.dimensions : c.dimensions;
-  const relationship = useMemo(
-    () => baziCopy(locale)[result.baziConnection.kind],
-    [locale, result.baziConnection.kind],
-  );
+  const relationship = c.elementsCopy[result.baziConnection.kind];
   useEffect(() => {
     if (canvas.current)
       return drawPair(
@@ -146,7 +141,7 @@ export default function CompatibilityOrbits({
                 {f.lights.map(({ body, placement }) => (
                   <p key={body}>
                     {c.bodies[body]} ·{" "}
-                    {signName(placement.sign, placement.signCn, locale)}{" "}
+                    {c.signLabels[placement.sign] ?? placement.sign}{" "}
                     {(placement.longitude % 30).toFixed(2)}°
                   </p>
                 ))}

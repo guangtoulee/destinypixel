@@ -1,6 +1,3 @@
-import OrbitEntry from "@/components/orbit/entry";
-import { tarotLearningHref } from "@/lib/tarot-learning/paths";
-import { tarotLearningCopy } from "@/lib/tarot-learning/copy";
 import type { ReactNode } from "react";
 import type { ReportLocale } from "@/lib/report-i18n";
 import {
@@ -8,12 +5,10 @@ import {
   celestialHref,
 } from "@/lib/celestial/copy";
 import { absoluteUrl } from "@/lib/seo";
-import { journalLanguageTags } from "@/lib/journal-locales";
+import { journalLanguageTags } from "@/lib/locale-links";
 import { CelestialSearchContent } from "./search-content";
 import { celestialContentUpdatedAt, celestialSearchContent } from "@/lib/celestial/search-content";
-import SectionReading from "@/components/section-reading";
 import SiteFunctionLinks from "@/components/site-function-links";
-import { topicCopy } from "@/lib/topic-journeys";
 import "./celestial.css";
 import "./tarot-workspace.css";
 import { TarotHeader, TarotNavigation } from "@/components/tarot-navigation";
@@ -118,88 +113,26 @@ export function CelestialPageFrame({
           path={path}
           edition={astro ? "ASTROLOGY" : "TAROT"}
         />
-        <nav className="cel-breadcrumb">
-          <a href={celestialHref("/", locale)}>{c.home}</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">{astro ? c.astrology : c.tarot}</span>
-        </nav>
         {!astro && <TarotNavigation locale={locale} current="table" />}
         <section className="cel-hero">
           <div className="cel-hero-copy">
             <p className="cel-kicker">
-              {astro ? c.astroEyebrow : tableCopy.eyebrow}
+              {astro ? c.free : tableCopy.eyebrow}
             </p>
             <h1>{astro ? c.astroHeading : tableCopy.title}</h1>
             <p className="cel-hero-intro">
               {astro ? c.astroIntro : tableCopy.intro}
             </p>
-            {astro && (
-              <a className="cel-button cel-topic-action" href="#topic-tool">
-                {topicCopy(locale).sections[kind].action}
-                <span aria-hidden="true">↓</span>
-              </a>
-            )}
-            {astro && <span className="cel-orbit-free">{c.free}</span>}
           </div>
-          {astro ? <OrbitEntry locale={locale} compact /> : <div className="cel-hero-aside">{tableCopy.note}</div>}
         </section>
         <div id="topic-tool" className="cel-topic-tool" tabIndex={-1}>
           {children}
         </div>
-        {!astro && (
-          <section className="cel-method">
-            <a className="cel-button" href={tarotLearningHref(undefined, locale)}>
-              {tarotLearningCopy(locale).title} →
-            </a>
-            <p>{tarotLearningCopy(locale).intro}</p>
-          </section>
-        )}
         <CelestialSearchContent kind={kind} locale={locale} />
-        <section className="cel-method">
-          <details>
-            <summary>{c.method}</summary>
-            <p>{astro ? c.astroMethod : c.tarotMethod}</p>
-            {astro && (
-              <p>
-                <a
-                  href="https://github.com/cosinekitty/astronomy"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Astronomy Engine ↗
-                </a>{" "}
-                · Tropical / Whole Sign
-              </p>
-            )}
-          </details>
-        </section>
-        {!astro && (
-          <p className="cel-art-credit">
-            {c.artCredit}{" "}
-            <a href="/tarot/attribution.json" target="_blank" rel="noreferrer">
-              {c.source} ↗
-            </a>
-          </p>
-        )}
-        <section className="cel-faq">
-          {(astro ? c.astroFaqs : c.tarotFaqs).map((f) => (
-            <details key={f.q}>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </section>
-        <SectionReading section={kind} locale={locale} />
-        {astro ? (
+        <details className="tarot-other-themes">
+          <summary>{tableCopy.others} <span aria-hidden="true">＋</span></summary>
           <SiteFunctionLinks current={kind} locale={locale} />
-        ) : (
-          <details className="tarot-other-themes">
-            <summary>
-              {tableCopy.others} <span aria-hidden="true">↗</span>
-            </summary>
-            <SiteFunctionLinks current={kind} locale={locale} />
-          </details>
-        )}
+        </details>
         <footer className="cel-footer">
           <a href={celestialHref("/", locale)}>DestinyPixel</a>
           <nav>

@@ -12,7 +12,7 @@
   color: var(--paper-ink);
   background: radial-gradient(ellipse at 10% 12%, #ffe7c95c, transparent 44%), #faf7f0;
 }
-.hero, .steps, .faq, .libraryBanner {
+.hero, .libraryBanner {
   position: relative;
   z-index: 1;
   width: min(1160px, 100% - 2 * clamp(16px, 4vw, 52px));
@@ -43,7 +43,7 @@
   height: 1px;
   background: linear-gradient(90deg, #a67b4626, var(--paper-gold));
 }
-.intro h1, .empty h2, .revealed h2, .steps h2, .steps h3, .faq h2, .form label {
+.intro h1, .empty h2, .revealed h2, .form label {
   font-family: var(--font-display);
   font-weight: 500;
   text-wrap: balance;
@@ -233,19 +233,7 @@
 .share input { min-height:44px; padding:8px 12px }
 .libraryBanner { display:flex; justify-content:center; margin-bottom:clamp(32px,4.5vw,62px) }
 .libraryBanner a { border-radius:100px; padding:10px 22px; text-align:center }
-.steps, .faq { padding:clamp(32px,4.8vw,65px) 0; border-top:1px solid var(--paper-rule) }
-.steps h2, .faq h2 { font-size:clamp(27px,3vw,40px); margin-bottom:28px }
-.steps > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,4vw,48px) }
-.steps article { position:relative; padding-left:18px; border-left:1px solid var(--paper-rule) }
-.steps article > span { font:italic 23px/1 var(--font-display); color:#8c673b }
-.steps h3 { margin:12px 0 10px; font-size:22px }
-.steps p, .faq p { font-size:14px; line-height:1.9; color:var(--paper-text) }
-.faq { display:grid; grid-template-columns:1fr 1.75fr; gap:35px }
-.faq details { border-bottom:1px solid var(--paper-rule) }
-.faq summary { padding:17px 0; cursor:pointer; color:#443353; font:550 16px/1.75 var(--font-sans) }
-.faq summary::marker { color:var(--paper-gold) }
-.faq p { padding-bottom:20px }
-:is(.hero,.faq,.libraryBanner) :is(a,button,input,summary):focus-visible { outline:2px solid var(--paper-plum); outline-offset:3px }
+:is(.hero,.libraryBanner) :is(a,button,input,summary):focus-visible { outline:2px solid var(--paper-plum); outline-offset:3px }
 .spin { animation:rotate 1s linear infinite }
 @keyframes rotate { to {transform:rotate(360deg)} }
 
@@ -278,11 +266,6 @@
   .preview figure:first-child img { transform:rotate(-12deg) }
   .preview figure:last-child img { transform:rotate(12deg) }
   .preview figcaption { display:none }
-  .steps,.faq { max-width:630px }
-  .steps > div { gap:24px; grid-template-columns:minmax(0,1fr) }
-  .steps h3 { margin:4px 0 7px }
-  .faq { display:block }
-  .faq h2 { margin-bottom:10px }
   .form, .result { padding-inline:20px }
 }
 @media (max-width:570px) {
@@ -302,7 +285,6 @@
   .empty { padding:38px 12px 22px }
   .revealed > button { width:100% }
   .resultActions > * { width:100% }
-  .steps h3 { font-size:20px }
   .calendarFacts dd { font-size:19px }
 }
 @media (max-width:395px) {
@@ -317,7 +299,7 @@
 @media (hover:hover) {
   .form button:not(:disabled):hover,.resultActions a:hover { background:#4f385f }
   .resultActions button:hover,.libraryBanner a:hover { background:#f5eee0 }
-  .storyLink:hover,.faq summary:hover { color:#84592a }
+  .storyLink:hover { color:#84592a }
 }
 @media (prefers-reduced-motion:reduce) { .spin { animation:none } }
 .revealed .motionLink {
