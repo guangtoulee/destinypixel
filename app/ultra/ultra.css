@@ -131,7 +131,7 @@
   min-width: 0;
 }
 
-.ultra-city-field select {
+.ultra-city-field input[type="text"] {
   width: 100%;
   height: 42px;
   padding: 0 25px 7px 2px;
@@ -145,21 +145,17 @@
   font-family: "SF Mono", "Roboto Mono", monospace;
   font-size: 11px;
   letter-spacing: 0.02em;
-  cursor: pointer;
+  cursor: text;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.ultra-city-field select:focus {
+.ultra-city-field input[type="text"]:focus {
   border-color: var(--xp-gold);
   box-shadow: 0 7px 14px -12px var(--xp-gold);
 }
 
-.ultra-city-field select option {
-  color: #e9edf7;
-  background: #080c18;
-}
-
 .ultra-city-field > i {
+  pointer-events: none;
   position: absolute;
   right: 2px;
   bottom: 13px;
@@ -408,8 +404,8 @@
   .ultra-birth-console form { margin-top: 19px; }
   .ultra-calibration-row { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; margin-top: 14px; }
   .ultra-gender-field > div,
-  .ultra-city-field select { height: 38px; }
-  .ultra-city-field select { font-size: 9px; }
+  .ultra-city-field input[type="text"] { height: 38px; }
+  .ultra-city-field input[type="text"] { font-size: 16px; }
   .ultra-generate-button { height: 50px; margin-top: 18px; }
   .ultra-calculation-state { grid-template-columns: 1fr; gap: 5px; margin-top: 9px; }
   .ultra-calculation-state span { justify-content: center; }

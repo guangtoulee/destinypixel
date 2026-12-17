@@ -144,12 +144,34 @@ export function cityDisplayName(city: City, locale: ReportLocale) {
   return localized[city.id]?.[locale] ?? city.label;
 }
 
-export function resolveCity(value: string) {
-  const query = value.trim().toLowerCase();
-  if (!query) return;
-  return cities.find(city => [
+function cityNames(city: City) {
+  return [
     city.id, city.label, ...city.aliases, cityDisplayName(city, "ru"), cityDisplayName(city, "zh-TW"),
     ...(city.id === "shijiazhuang-cn" ? ["石家莊市"] : []),
     ...(city.id === "guangzhou-cn" ? ["廣州市"] : []),
-  ].some(alias => alias.toLowerCase() === query));
+  ];
+}
+
+export function resolveCity(value: string) {
+  const query = value.trim().toLowerCase();
+  if (!query) return;
+  return cities.find(city => cityNames(city).some(alias => alias.toLowerCase() === query));
+}
+
+// Relax spelling for suggestions only. Calculations still require an exact match.
+function searchKey(value: string) {
+  return value.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f\s,，.-]/g, "");
+}
+
+export function suggestCities(value: string): City[] {
+  const query = searchKey(value);
+  if (!query) return cities;
+  const starts: City[] = [];
+  const others: City[] = [];
+  for (const city of cities) {
+    const names = cityNames(city).map(searchKey);
+    if (names.some(name => name.startsWith(query))) starts.push(city);
+    else if (names.some(name => name.includes(query))) others.push(city);
+  }
+  return [...starts, ...others];
 }

@@ -6,7 +6,8 @@ import { orbitLanguage } from "@/components/orbit/language";
 import { takeBirthDate } from "@/lib/birth-date-handoff";
 import type { OrbitData } from "@/lib/celestial/orbit-data";
 import { ArrowUpRight, Orbit, Sparkles } from "lucide-react";
-import { cities, cityDisplayName } from "@/lib/geo/cities";
+import { resolveCity } from "@/lib/geo/cities";
+import { BirthCityInput, BirthTimeZoneInput } from "../birth-city-input";
 import {
   parseNatalInput,
   planetSymbols,
@@ -35,21 +36,6 @@ const chartGuideLabels: Record<ReportLocale, string> = {
   ru: "Как читать Солнце, Луну и асцендент вместе",
 };
 
-function TimeZoneOptions() {
-  const [zones] = useState(() => {
-    const known = new Set(["UTC", ...cities.map(city => city.timezone)]);
-    try {
-      Intl.supportedValuesOf?.("timeZone").forEach(zone => known.add(zone));
-    } catch { /* Older WebViews still have the preset cities and free entry. */ }
-    return Array.from(known);
-  });
-  return (
-    <datalist id="astro-timezones">
-      {zones.map(zone => <option key={zone} value={zone} />)}
-    </datalist>
-  );
-}
-
 export default function AstrologyExperience({
   locale,
   copy: c,
@@ -75,7 +61,8 @@ export default function AstrologyExperience({
   }, [enterOrbit]);
   const [chart, setChart] = useState(demo),
     [isDemo, setDemo] = useState(true),
-    [city, setCity] = useState(""),
+    [cityText, setCityText] = useState(""),
+    [zone, setZone] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [selected, setSelected] = useState("Sun"),
@@ -135,6 +122,11 @@ export default function AstrologyExperience({
     setAiStatus("");
     setBusy(false);
     setError("");
+  }
+  const city = cityText === c.custom ? "custom" : resolveCity(cityText)?.id;
+  function invalidateChart() {
+    if (busy || !isDemo) resetResult();
+    else if (error) setError("");
   }
   async function calculate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -216,9 +208,9 @@ export default function AstrologyExperience({
             className="cel-form"
             data-analytics-form="astrology"
             onSubmit={calculate}
-            onChange={() => {
-              if (busy || !isDemo) resetResult();
-              else if (error) setError("");
+            onChange={event => {
+              // The editable fields also handle clicks on a suggestion.
+              if ((event.target as HTMLElement).getAttribute("role") !== "combobox") invalidateChart();
             }}
           >
             <div className="cel-form-icon">
@@ -244,19 +236,17 @@ export default function AstrologyExperience({
             </div>
             <label>
               {c.city}
-              <select
-                value={city}
-                required
-                onChange={(e) => setCity(e.target.value)}
-              >
-                <option value="">{c.chooseCity}</option>
-                {cities.map((c) => (
-                  <option value={c.id} key={c.id}>
-                    {cityDisplayName(c, locale)}
-                  </option>
-                ))}
-                <option value="custom">{c.custom}</option>
-              </select>
+              <BirthCityInput
+                locale={locale}
+                label={c.city}
+                value={cityText}
+                customLabel={c.custom}
+                onChange={value => {
+                  invalidateChart();
+                  setCityText(value);
+                  if (value !== c.custom) setZone("");
+                }}
+              />
             </label>
             {city === "custom" && (
               <div className="cel-custom-location">
@@ -286,17 +276,15 @@ export default function AstrologyExperience({
                 </div>
                 <label>
                   {c.timezone}
-                  <input
+                  <BirthTimeZoneInput
+                    locale={locale}
+                    label={c.timezone}
                     name="timezone"
-                    list="astro-timezones"
+                    value={zone}
+                    onChange={value => { invalidateChart(); setZone(value); }}
                     placeholder={locale === "zh" ? "Asia/Shanghai" : locale === "zh-TW" ? "Asia/Taipei" : locale === "ru" ? "Europe/Moscow" : "Europe/London"}
-                    autoCapitalize="none"
-                    spellCheck={false}
-                    maxLength={80}
-                    required
                   />
                 </label>
-                <TimeZoneOptions />
                 <p className="cel-small cel-muted">{c.timezoneHelp}</p>
               </div>
             )}

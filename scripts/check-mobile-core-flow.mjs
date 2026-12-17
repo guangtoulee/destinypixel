@@ -82,10 +82,16 @@ try {
   console.log(`PASS ${width}px ${locale}: large card, modal/focus/scroll/reopen/history, private handoff, form, city validation, optional content`);
   await context.close();
  }
- // Verify the different city controls rather than conflating them.
+ // The birthplace is always editable, including in both partner fields.
  const page=await browser.newPage();await page.route("**/*",r=>r.request().method()==="GET"?r.continue():r.abort());
- await page.goto(`${base}/compatibility?locale=zh`);await expect(page.locator('select[name="city0"] option')).toHaveCount(13);
- await page.goto(`${base}/astrology?locale=zh`);await page.locator('select:has(option[value="custom"])').selectOption("custom");
+ await page.goto(`${base}/compatibility?locale=zh`);
+ await page.locator('input[name="city0"]').fill("石家");
+ await page.getByRole("option").filter({hasText:"石家庄"}).click();
+ await expect(page.locator('input[name="city0"]')).toHaveValue("石家庄");
+ await expect(page.locator('input[name="city1"]')).toHaveValue("");
+ await page.goto(`${base}/astrology?locale=zh`);
+ await page.locator('form input[role=combobox]').first().click();
+ await page.getByRole("option").filter({hasText:"输入经纬度"}).click();
  for(const name of ["latitude","longitude","timezone"])await expect(page.locator(`[name="${name}"]`)).toBeVisible();
- await page.close();console.log("PASS compatibility fixed list and astrology custom-coordinate controls remain available; no AI or account writes performed.");
+ await page.close();console.log("PASS compatibility city search and astrology custom-coordinate controls remain available; no AI or account writes performed.");
 }finally{await browser.close();}

@@ -33,7 +33,8 @@ import BrandSymbol from "@/components/brand-symbol";
 import { trackToolEvent } from "@/lib/analytics";
 import { calculateBaziEngine } from "@/lib/engines/bazi";
 import { BirthTimeValidationError } from "@/lib/engines/time";
-import { cities, cityDisplayName } from "@/lib/geo/cities";
+import { resolveCity } from "@/lib/geo/cities";
+import { BirthCityInput } from "../birth-city-input";
 import {
   reportLanguageOptions,
   type ReportLocale,
@@ -83,7 +84,7 @@ type BirthFormState = {
   birthDate: string;
   birthTime: string;
   gender: "male" | "female";
-  cityId: string;
+  cityName: string;
 };
 
 const initialForm: BirthFormState = {
@@ -91,7 +92,7 @@ const initialForm: BirthFormState = {
   birthDate: "",
   birthTime: "",
   gender: "female",
-  cityId: "",
+  cityName: "",
 };
 
 const metricIcons = {
@@ -337,9 +338,9 @@ export default function TotemExperience({
   function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormError("");
-    const city = cities.find((candidate) => candidate.id === form.cityId);
+    const city = resolveCity(form.cityName);
 
-    if (!form.birthDate || !form.birthTime || !form.gender || !form.cityId) {
+    if (!form.birthDate || !form.birthTime || !form.gender || !form.cityName) {
       setFormError(copy.form.errors.missing);
       return;
     }
@@ -631,21 +632,12 @@ export default function TotemExperience({
               <MapPin size={14} aria-hidden="true" />
               {copy.form.city}
             </span>
-            <select
-              value={form.cityId}
-              onChange={(event) =>
-                setForm((current) => ({
-                  ...current,
-                  cityId: event.target.value,
-                }))
-              }
-              required
-            >
-              <option value="">{copy.form.cityPlaceholder}</option>
-              {cities.map(city => (
-                <option key={city.id} value={city.id}>{cityDisplayName(city, locale)}</option>
-              ))}
-            </select>
+            <BirthCityInput
+              locale={locale}
+              label={copy.form.city}
+              value={form.cityName}
+              onChange={cityName => setForm(current => ({ ...current, cityName }))}
+            />
           </label>
 
           <p className={styles.cityNote}>{copy.form.cityNote}</p>

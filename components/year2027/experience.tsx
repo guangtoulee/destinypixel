@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { useRouter } from "next/navigation";
-import { cities, type City } from "@/lib/geo/cities";
+import { resolveCity, type City } from "@/lib/geo/cities";
+import { BirthCityInput, BirthTimeZoneInput } from "../birth-city-input";
 import { BirthTimeValidationError, birthTimeErrorMessage } from "@/lib/engines/time";
 import { calculateYear2027, year2027Calendar } from "@/lib/year2027/model";
 import { trackToolEvent } from "@/lib/analytics";
@@ -96,7 +97,7 @@ export function Year2027Experience({ initialLang }: { initialLang: Lang }) {
   const router = useRouter();
   const [birthDate, setBirthDate] = useState("");
   const [birthTime, setBirthTime] = useState("");
-  const [cityId, setCityId] = useState("");
+  const [cityText, setCityText] = useState("");
   const [unknownTime, setUnknownTime] = useState(false);
   const [latitude, setLatitude] = useState("");
   const [longitude, setLongitude] = useState("");
@@ -113,7 +114,8 @@ export function Year2027Experience({ initialLang }: { initialLang: Lang }) {
   const month = (result?.months ?? calendar)[monthIndex];
   const story = monthStories[monthIndex];
   const storyLang = lang === "zh" ? 0 : 1;
-  const selectedCity = cities.find(city => city.id === cityId);
+  const selectedCity = resolveCity(cityText);
+  const isCustom = cityText === copy.zh.custom || cityText === copy.en.custom;
   const dayIndex = result?.birth.dayMaster ? "甲乙丙丁戊己庚辛壬癸".indexOf(result.birth.dayMaster) : -1;
 
   useEffect(() => { document.documentElement.lang = lang === "zh" ? "zh-CN" : "en"; }, [lang]);
@@ -123,8 +125,21 @@ export function Year2027Experience({ initialLang }: { initialLang: Lang }) {
     url.searchParams.set("locale", next);
     router.replace(`${url.pathname}${url.search}${url.hash}`, { scroll: false });
   }
+  // WebKit and Node use different date/time separators ("at" vs ",").
+  // Keep hydration from replacing this page while a birth field is focused.
+  const timeFormatter = useMemo(() => new Intl.DateTimeFormat("en-GB", {
+    month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit",
+    hourCycle: "h23", timeZone: displayZone,
+  }), [displayZone]);
+
   function formatTime(value: string) {
-    return new Intl.DateTimeFormat(lang === "zh" ? "zh-CN" : "en-GB", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: displayZone }).format(new Date(value));
+    const { month, day, hour, minute } = Object.fromEntries(
+      timeFormatter.formatToParts(new Date(value)).map(part => [part.type, part.value]),
+    );
+    const clock = `${hour}:${minute}`;
+    if (lang === "zh") return `${Number(month)}月${Number(day)}日 ${clock}`;
+    const shortMonth = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sept", "Oct", "Nov", "Dec"][Number(month) - 1];
+    return `${Number(day)} ${shortMonth}, ${clock}`;
   }
   function scrollToResults() {
     requestAnimationFrame(() => resultRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }));
@@ -138,7 +153,7 @@ export function Year2027Experience({ initialLang }: { initialLang: Lang }) {
     await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
     try {
       let city: City | undefined = selectedCity;
-      if (cityId === "custom") {
+      if (isCustom) {
         const lat = Number(latitude), lon = Number(longitude), zone = timezone.trim();
         if (!latitude.trim() || !longitude.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 89.9 || Math.abs(lon) > 180 || zone.length > 80 || (!/^[A-Za-z_]+(?:\/[A-Za-z0-9_+\-]+){1,2}$/.test(zone) && zone !== "UTC")) throw new Error("INVALID_INPUT");
         // Validates the IANA identifier without using the current offset as a birth offset.
@@ -156,7 +171,7 @@ export function Year2027Experience({ initialLang }: { initialLang: Lang }) {
     } finally { setBusy(false); }
   }
   function clear() {
-    setBirthDate(""); setBirthTime(""); setCityId(""); setUnknownTime(false); setLatitude(""); setLongitude(""); setTimezone(""); setResult(null); setResultZone(""); setErrorCode(""); setDisplayZone("Asia/Shanghai");
+    setBirthDate(""); setBirthTime(""); setCityText(""); setUnknownTime(false); setLatitude(""); setLongitude(""); setTimezone(""); setResult(null); setResultZone(""); setErrorCode(""); setDisplayZone("Asia/Shanghai");
   }
 
   const zones = Array.from(new Set(["Asia/Shanghai", "UTC", ...(resultZone ? [resultZone] : [])]));
@@ -174,7 +189,7 @@ export function Year2027Experience({ initialLang }: { initialLang: Lang }) {
 
     <ZodiacRanking lang={lang} />
 
-    <section className={styles.formSection} id="your-year" aria-labelledby="form-title"><div className={styles.formPanel}><p className={styles.eyebrow}>{c.formLabel}</p><h2 id="form-title">{c.formTitle}</h2><p className={styles.formIntro}>{c.formIntro}</p><form onSubmit={submit} data-analytics-form="year_2027" aria-busy={busy}><fieldset disabled={busy} className={styles.fields}><legend className={styles.srOnly}>{c.formTitle}</legend><label>{c.date}<input type="date" min="1800-01-01" max="2100-12-31" value={birthDate} onChange={event => setBirthDate(event.target.value)} required /></label><div className={styles.timeField}><label>{c.time}<input type="time" value={unknownTime ? "" : birthTime} onChange={event => setBirthTime(event.target.value)} required={!unknownTime} disabled={unknownTime || busy} /></label><label className={styles.check}><input type="checkbox" checked={unknownTime} onChange={event => setUnknownTime(event.target.checked)} />{c.unknown}</label></div><label className={styles.fullField}>{c.city}<select value={cityId} onChange={event => setCityId(event.target.value)} required><option value="" disabled>{c.choose}</option>{cities.map(city => <option key={city.id} value={city.id}>{lang === "zh" ? city.aliases[0] : city.label}</option>)}<option value="custom">{c.custom}</option></select>{selectedCity && <small className={styles.zoneInfo}>{selectedCity.timezone} · {selectedCity.latitude.toFixed(4)}°, {selectedCity.longitude.toFixed(4)}°</small>}</label>{cityId === "custom" && <><label>{c.latitude}<input type="number" min="-89.9" max="89.9" step="any" value={latitude} onChange={event => setLatitude(event.target.value)} required /></label><label>{c.longitude}<input type="number" min="-180" max="180" step="any" value={longitude} onChange={event => setLongitude(event.target.value)} required /></label><label className={styles.fullField}>{c.timezone}<input placeholder="Asia/Shanghai" maxLength={80} value={timezone} onChange={event => setTimezone(event.target.value)} required autoComplete="off" /><small className={styles.fieldHelp}>{c.timezoneHelp}</small></label></>}</fieldset><p className={`${styles.timeNote} ${unknownTime ? styles.unknownNote : ""}`}><span aria-hidden="true">{unknownTime ? "◌" : "◷"}</span>{unknownTime ? c.unknownNote : c.knownNote}</p><button className={styles.darkButton} type="submit" disabled={busy}>{busy ? c.calculating : c.calculate}{busy ? <span className={styles.spinner} /> : <Arrow />}</button>{errorCode && <p className={styles.error} role="alert">{birthTimeErrorMessage(errorCode, lang) ?? c.invalid}</p>}<div className={styles.formFoot}><p>{c.privacy} <a href={`/privacy?locale=${lang}`}>{c.privacyLink} ↗</a></p><button type="button" onClick={clear} disabled={busy}>{c.clear}</button></div></form></div><aside className={styles.formAside}><div className={styles.asideArtwork} aria-hidden="true"><svg viewBox="0 0 280 300" fill="none"><path d="M140 18v264M37 150h206" stroke="currentColor" opacity=".2" /><circle cx="140" cy="150" r="102" stroke="currentColor" opacity=".35" /><ellipse cx="140" cy="150" rx="51" ry="102" stroke="currentColor" transform="rotate(35 140 150)" opacity=".6" /><ellipse cx="140" cy="150" rx="51" ry="102" stroke="currentColor" transform="rotate(-35 140 150)" opacity=".6" /><circle cx="140" cy="150" r="17" fill="currentColor" opacity=".8" /><circle cx="225" cy="94" r="5" fill="currentColor" /><path d="m54 225 2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="currentColor" /></svg></div><h3>{c.sideTitle}</h3><p>{c.sideText}</p><span className={styles.asideFoot}>{c.sideFoot}</span></aside></section>
+    <section className={styles.formSection} id="your-year" aria-labelledby="form-title"><div className={styles.formPanel}><p className={styles.eyebrow}>{c.formLabel}</p><h2 id="form-title">{c.formTitle}</h2><p className={styles.formIntro}>{c.formIntro}</p><form onSubmit={submit} data-analytics-form="year_2027" aria-busy={busy}><fieldset disabled={busy} className={styles.fields}><legend className={styles.srOnly}>{c.formTitle}</legend><label>{c.date}<input type="date" min="1800-01-01" max="2100-12-31" value={birthDate} onChange={event => setBirthDate(event.target.value)} required /></label><div className={styles.timeField}><label>{c.time}<input type="time" value={unknownTime ? "" : birthTime} onChange={event => setBirthTime(event.target.value)} required={!unknownTime} disabled={unknownTime || busy} /></label><label className={styles.check}><input type="checkbox" checked={unknownTime} onChange={event => setUnknownTime(event.target.checked)} />{c.unknown}</label></div><label className={styles.fullField}>{c.city}<BirthCityInput locale={lang} label={c.city} customLabel={c.custom} value={isCustom ? c.custom : cityText} onChange={setCityText} />{selectedCity && <small className={styles.zoneInfo}>{selectedCity.timezone} · {selectedCity.latitude.toFixed(4)}°, {selectedCity.longitude.toFixed(4)}°</small>}</label>{isCustom && <><label>{c.latitude}<input type="number" min="-89.9" max="89.9" step="any" value={latitude} onChange={event => setLatitude(event.target.value)} required /></label><label>{c.longitude}<input type="number" min="-180" max="180" step="any" value={longitude} onChange={event => setLongitude(event.target.value)} required /></label><label className={styles.fullField}>{c.timezone}<BirthTimeZoneInput locale={lang} label={c.timezone} placeholder="Asia/Shanghai" value={timezone} onChange={setTimezone} /><small className={styles.fieldHelp}>{c.timezoneHelp}</small></label></>}</fieldset><p className={`${styles.timeNote} ${unknownTime ? styles.unknownNote : ""}`}><span aria-hidden="true">{unknownTime ? "◌" : "◷"}</span>{unknownTime ? c.unknownNote : c.knownNote}</p><button className={styles.darkButton} type="submit" disabled={busy}>{busy ? c.calculating : c.calculate}{busy ? <span className={styles.spinner} /> : <Arrow />}</button>{errorCode && <p className={styles.error} role="alert">{birthTimeErrorMessage(errorCode, lang) ?? c.invalid}</p>}<div className={styles.formFoot}><p>{c.privacy} <a href={`/privacy?locale=${lang}`}>{c.privacyLink} ↗</a></p><button type="button" onClick={clear} disabled={busy}>{c.clear}</button></div></form></div><aside className={styles.formAside}><div className={styles.asideArtwork} aria-hidden="true"><svg viewBox="0 0 280 300" fill="none"><path d="M140 18v264M37 150h206" stroke="currentColor" opacity=".2" /><circle cx="140" cy="150" r="102" stroke="currentColor" opacity=".35" /><ellipse cx="140" cy="150" rx="51" ry="102" stroke="currentColor" transform="rotate(35 140 150)" opacity=".6" /><ellipse cx="140" cy="150" rx="51" ry="102" stroke="currentColor" transform="rotate(-35 140 150)" opacity=".6" /><circle cx="140" cy="150" r="17" fill="currentColor" opacity=".8" /><circle cx="225" cy="94" r="5" fill="currentColor" /><path d="m54 225 2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="currentColor" /></svg></div><h3>{c.sideTitle}</h3><p>{c.sideText}</p><span className={styles.asideFoot}>{c.sideFoot}</span></aside></section>
 
     {result && <section className={styles.resultSection} ref={resultRef} id="reading" aria-labelledby="result-title"><div className={styles.resultHeading}><div><p className={styles.eyebrow}>{c.yearLabel}</p><h2 id="result-title">{c.resultTitle}</h2><p>{c.resultNote}</p></div><span className={styles.resultBadge}>{result.timeKnown ? c.known : c.dateOnly}</span></div><div className={styles.basisGrid}><article className={styles.basisCard}><p className={styles.cardLabel}>01 / {c.baziBasis}</p><h3>{c.dayMaster}<strong>{result.birth.dayMaster ? lang === "zh" ? `${result.birth.dayMaster}日主` : `${stems[dayIndex]} · ${dayNames[dayIndex]}` : c.notCalculated}</strong></h3><dl className={styles.pillars}>{(["year", "month", "day", "hour"] as const).map((key, i) => <div key={key}><dt>{c.pillars[i]}</dt><dd>{result.birth.pillars[key] ? pillarName(result.birth.pillars[key]!, lang) : key === "hour" ? c.notCalculated : c.uncertain}</dd></div>)}</dl><p>{result.timeKnown ? c.knownBasis : c.unknownBasis}</p>{!result.birth.dayMaster && <p className={styles.boundaryNote}>{c.noDayMaster}</p>}{result.birth.solarTime && <div className={styles.calculationLine}><span>{c.solar}</span><code>{result.birth.solarTime.date} {result.birth.solarTime.time}</code><small>{result.birth.solarTime.totalCorrectionMinutes >= 0 ? "+" : ""}{result.birth.solarTime.totalCorrectionMinutes.toFixed(1)} {c.minute}</small></div>}</article><article className={styles.basisCard}><p className={styles.cardLabel}>02 / {c.skyBasis}</p><h3>{c.sun}<strong>{result.birth.sun ? lang === "zh" ? result.birth.sun.signCn : result.birth.sun.sign : c.notCalculated}</strong></h3>{result.birth.sun && <div className={styles.sunPosition}><span aria-hidden="true">☉</span><div><b>{result.birth.sun.longitude !== undefined ? `${result.birth.sun.longitude.toFixed(2)}°` : `${result.birth.sun.longitudeRange[0].toFixed(2)}° — ${result.birth.sun.longitudeRange[1].toFixed(2)}°`}</b><small>{result.timeKnown ? (lang === "zh" ? "地心热带黄经" : "Geocentric tropical longitude") : c.sunRange}</small></div></div>}<p>{result.timeKnown ? c.skyKnown : c.skyUnknown}</p>{!result.birth.sun && <p className={styles.boundaryNote}>{c.noSun}</p>}<p className={styles.omission}>{c.noAngles}</p>{result.birth.utc && <div className={styles.calculationLine}><span>{c.utc}</span><code>{result.birth.utc.replace("T", " ").replace(/:00Z$/, " UTC")}</code></div>}</article></div></section>}
 

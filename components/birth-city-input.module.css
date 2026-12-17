@@ -1,0 +1,75 @@
+.input[type="text"][role="combobox"] {
+  min-width: 0;
+  font-size: 16px;
+  cursor: text;
+  scroll-margin-block: 100px;
+}
+
+.panel {
+  position: fixed;
+  z-index: 1600;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 6px;
+  border: 1px solid #dcd3c6;
+  border-radius: 14px;
+  background: #fffefa;
+  color: #2d293c;
+  box-shadow: 0 12px 30px #36213921, 0 2px 7px #36213909;
+  font: 450 15px/1.45 var(--font-body, system-ui), sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+}
+
+.option,
+.message {
+  display: flex;
+  min-height: 46px;
+  padding: 11px 14px;
+  gap: 3px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+
+.option {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.option small {
+  color: #766880;
+  font-size: 12px;
+}
+
+.option[data-manual] {
+  position: sticky;
+  bottom: 0;
+  border-top: 1px solid #e6ddcf;
+  background: #fbf5ea;
+  color: #715329;
+  font-weight: 550;
+}
+
+.option[aria-selected="true"],
+.option:active {
+  background: #ede7f7;
+  color: #4f376a;
+}
+
+@media (hover: hover) {
+  .option:hover { background: #f2edf7; color: #4f376a }
+}
+
+.message {
+  font-size: 14px;
+  color: #685d70;
+}
+
+@media (max-height: 320px) {
+  .option[data-manual] { position: static }
+}

@@ -6,6 +6,7 @@ import { ArrowRight, CalendarDays, ChevronDown, Loader2, Orbit, ShieldCheck, Sun
 import { createFusionReportAction } from "@/app/actions";
 import { birthDateHandoffEvent, resumeBirthDate, updateBirthDateDraft, clearBirthDateDraft } from "@/lib/birth-date-handoff";
 import { mobileFlowCopy } from "@/lib/mobile-flow-copy";
+import { BirthCityInput } from "./birth-city-input";
 import { resolveCity } from "@/lib/geo/cities";
 import type { birthPanelCopy } from "@/lib/birth-panel-copy";
 import type { HomeReportOffer } from "@/lib/home-offer";
@@ -236,22 +237,20 @@ export default function BirthReportPanel({
               </div>
               <label className="white-field white-field--full">
                 <span>{text.hero.city}</span>
-                <input
+                <BirthCityInput
                   name="birthPlace"
-                  type="search"
+                  label={text.hero.city}
+                  locale={locale}
                   value={birthPlace}
-                  onChange={event => {
-                    const value = event.currentTarget.value;
+                  onChange={value => {
                     setBirthPlace(value);
                     setCityTouched(false);
-                    event.currentTarget.setCustomValidity(value.trim() && !resolveCity(value) ? flow.cityError : "");
+                    setFormError("");
                   }}
                   onBlur={() => setCityTouched(true)}
-                  aria-invalid={cityInvalid}
-                  aria-describedby={cityInvalid ? "report-city-help report-city-error" : "report-city-help"}
-                  list="white-city-options"
+                  invalid={cityInvalid}
+                  describedBy={cityInvalid ? "report-city-help report-city-error" : "report-city-help"}
                   placeholder={text.hero.cityPlaceholder}
-                  required
                 />
               </label>
               <div className="white-field white-field--full editorial-city-feedback">
@@ -259,12 +258,6 @@ export default function BirthReportPanel({
                 {cityInvalid && <p id="report-city-error" role="alert">{flow.cityError}</p>}
                 {matchedCity && <p role="status">{flow.cityMatched} {placeName}</p>}
               </div>
-              <datalist id="white-city-options">
-                {text.locations.map(city => (
-                  <option key={city.id} value={city.label}>{city.description}</option>
-                ))}
-              </datalist>
-
               <WhiteSubmitButton label={text.hero.submit} pendingLabel={text.hero.pending} />
             </form>
 

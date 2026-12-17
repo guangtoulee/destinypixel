@@ -131,7 +131,7 @@ try {
     const form = page.locator('form[data-analytics-form="year_2027"]');
     await form.locator('input[type="date"]').fill("1990-05-12");
     await form.locator('input[type="time"]').fill("08:30");
-    await form.locator("select").first().selectOption("beijing-cn");
+    await form.locator('input[role="combobox"]').first().fill("Beijing");
     await form.locator('button[type="submit"]').click();
     await expect(page.locator("#reading")).toBeVisible();
     await expect(page.locator("#reading")).toContainText(locale === "zh" ? "已提供出生时刻" : "Birth time provided");
@@ -199,7 +199,8 @@ try {
     await page.locator(`#zodiac-ranking a[href="/journal/ben-ming-nian-tai-sui${localeQuery}"]`).click();
     await expect(page).toHaveURL(`${base}/journal/ben-ming-nian-tai-sui${localeQuery}`);
     await expect(page.locator("html")).toHaveAttribute("lang", locale === "zh" ? "zh-CN" : "en");
-    await page.locator(`article a[href="/2027${localeQuery}#your-year"]`).first().click();
+    // The mobile contents drawer also contains this link, but starts closed.
+    await page.locator(`article a[href="/2027${localeQuery}#your-year"]:visible`).first().click();
     await expect(page).toHaveURL(`${base}/2027${localeQuery}#your-year`);
     await expect(page.locator('#your-year form')).toBeInViewport();
     await page.close();

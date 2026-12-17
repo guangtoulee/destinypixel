@@ -76,7 +76,7 @@ try {
         } else {
           await page.locator('input[name="date"]').fill("1990-05-15");
           await page.locator('input[name="time"]').fill("12:00");
-          await page.locator("form select").selectOption("london-uk");
+          await page.locator('form input[role="combobox"]').first().fill("London");
           const response = page.waitForResponse(response => response.url().endsWith("/api/astrology") && response.request().method() === "POST");
           await page.locator("form button.cel-button").click();
           const result = await response;
