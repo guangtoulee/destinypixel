@@ -61,6 +61,17 @@
   margin-top: 25px;
 }
 
+.ultra-birth-console .xp-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(10px, 4vw, 26px);
+  color-scheme: dark;
+}
+
+.ultra-birth-console .xp-field-row label {
+  min-width: 0;
+}
+
 .ultra-calibration-row {
   display: grid;
   grid-template-columns: 142px minmax(0, 1fr);
@@ -75,13 +86,19 @@
   border: 0;
 }
 
+.ultra-birth-console .xp-field-row span,
 .ultra-gender-field legend,
 .ultra-city-field > span {
-  margin: 0 0 9px;
-  color: rgba(203, 212, 232, 0.44);
-  font-size: 7px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  display: block;
+  margin: 0 0 7px;
+  color: rgba(220, 229, 249, 0.76);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.ultra-gender-field legend {
+  padding: 0;
 }
 
 .ultra-gender-field > div {
@@ -128,11 +145,15 @@
 }
 
 .ultra-city-field {
+  position: relative;
   min-width: 0;
 }
 
+.ultra-birth-console .xp-field-row input,
 .ultra-city-field input[type="text"] {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   height: 42px;
   padding: 0 25px 7px 2px;
   border: 0;
@@ -142,13 +163,18 @@
   color: rgba(245, 246, 250, 0.94);
   background: transparent;
   appearance: none;
-  font-family: "SF Mono", "Roboto Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font: 400 16px/1.25 "SF Pro Display", "Inter", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
   cursor: text;
   transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
+.ultra-birth-console .xp-field-row input {
+  padding-right: 0;
+  cursor: pointer;
+}
+
+.ultra-birth-console .xp-field-row input:focus,
 .ultra-city-field input[type="text"]:focus {
   border-color: var(--xp-gold);
   box-shadow: 0 7px 14px -12px var(--xp-gold);
@@ -392,20 +418,25 @@
   .ultra-birth-console {
     bottom: max(12px, env(safe-area-inset-bottom));
     width: calc(100% - 20px);
-    max-height: calc(100svh - 78px - env(safe-area-inset-top));
+    /* Keep the top of the form below the masthead when the keyboard opens. */
+    --console-height: calc(100svh - 66px - env(safe-area-inset-top) - max(12px, env(safe-area-inset-bottom)));
+    max-height: var(--console-height);
+    translate: -50% max(-48%, calc(100% - var(--console-height)));
     padding: 23px 19px 14px;
     overflow-y: auto;
     scrollbar-width: none;
+    background-color: rgba(3, 7, 17, 0.78);
   }
 
   .ultra-birth-console::-webkit-scrollbar { display: none; }
   .ultra-origin-heading h1 { font-size: clamp(26px, 7.4vw, 32px); }
   .ultra-origin-heading small { font-size: 5.5px; }
   .ultra-birth-console form { margin-top: 19px; }
-  .ultra-calibration-row { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .ultra-calibration-row { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+  .ultra-gender-field legend { letter-spacing: 0; }
   .ultra-gender-field > div,
-  .ultra-city-field input[type="text"] { height: 38px; }
-  .ultra-city-field input[type="text"] { font-size: 16px; }
+  .ultra-birth-console .xp-field-row input,
+  .ultra-city-field input[type="text"] { height: 40px; }
   .ultra-generate-button { height: 50px; margin-top: 18px; }
   .ultra-calculation-state { grid-template-columns: 1fr; gap: 5px; margin-top: 9px; }
   .ultra-calculation-state span { justify-content: center; }
@@ -439,10 +470,22 @@
 @media (max-width: 380px) {
   .ultra-birth-console { padding-right: 15px; padding-left: 15px; }
   .ultra-calibration-row { grid-template-columns: 104px minmax(0, 1fr); gap: 11px; }
+  .ultra-birth-console .xp-field-row span,
   .ultra-gender-field legend,
-  .ultra-city-field > span { letter-spacing: 0.1em; }
+  .ultra-city-field > span { letter-spacing: 0; font-size: 9px; }
+  .ultra-generate-button > b { display: none; }
   .ultra-core-heading h1 { font-size: 28px; }
   .ultra-pillar-grid { width: 176px; }
+}
+
+@media (max-width: 760px) and (max-height: 480px) {
+  .ultra-birth-console { padding-block: 15px 12px; }
+  .ultra-origin-heading > p,
+  .ultra-origin-heading small { display: none; }
+  .ultra-origin-heading h1 { font-size: 23px; }
+  .ultra-birth-console form { margin-top: 12px; }
+  .ultra-calibration-row,
+  .ultra-generate-button { margin-top: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

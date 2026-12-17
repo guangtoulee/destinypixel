@@ -46,10 +46,28 @@ try {
     assert.ok(await field.evaluate(el => el.type === "text" && !el.list && !el.readOnly));
     await field.tap();
     await expect(field).toHaveAttribute("aria-expanded", "true");
-    await field.fill("");
+    await expect(field).toBeFocused();
     const before = await field.elementHandle();
+    if (!safari && path === "/astrology" && locale === "zh") {
+      // Exercise Chrome's composition path as the keyboard changes the viewport.
+      const client = await context.newCDPSession(page);
+      await field.evaluate(el => {
+        el.addEventListener("blur", () => { el.dataset.lostFocus = "true"; }, { once: true });
+      });
+      for (const text of ["s", "shi", "shijia", "shijiazhuang"]) {
+        await client.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
+        if (text === "shi") await page.setViewportSize({ width: device.viewport.width, height: 440 });
+      }
+      await client.send("Input.insertText", { text: city });
+      await expect(field).toHaveValue(city);
+      await expect(field).toHaveAttribute("aria-expanded", "false");
+      await expect(field).toBeFocused();
+      assert.equal(await before.getAttribute("data-lost-focus"), null);
+      await client.detach();
+    }
+    await field.fill("");
     await page.setViewportSize({ width: device.viewport.width, height: 410 });
-    await field.scrollIntoViewIfNeeded();
+    await field.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
     await expect(field).toBeFocused();
     assert.ok(await before.evaluate(el => el === document.activeElement), "Keyboard resize must not replace the focused input");
 
@@ -58,6 +76,14 @@ try {
     assert.equal(await field.evaluate(el => el.validity.valid), false);
     const choice = page.getByRole("listbox").getByRole("option").filter({ hasText: city }).first();
     await expect(choice).toBeVisible();
+    // The keyboard can trigger a second layout pass after the resize event.
+    // A visible list can still sit directly on top of the insertion caret.
+    await expect.poll(() => field.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      const pop = document.getElementById(el.getAttribute("aria-controls")).parentElement.getBoundingClientRect();
+      const gap = Math.max(pop.top - r.bottom, r.top - pop.bottom);
+      return gap >= 4 && gap <= 8 && pop.top >= 0 && pop.bottom <= window.innerHeight + 1;
+    }), { message: "Suggestions must remain next to the input after keyboard resize" }).toBe(true);
     await field.dispatchEvent("compositionstart", { data: fragment });
     await field.press("ArrowDown");
     assert.equal(await field.getAttribute("aria-activedescendant"), null);

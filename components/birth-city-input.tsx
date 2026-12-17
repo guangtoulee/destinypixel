@@ -100,6 +100,10 @@ function EditableLocation({
       list.style.maxHeight = `${Math.min(290, Math.max(64, up ? roomAbove : roomBelow))}px`;
     }
     position();
+    // Mobile browsers can resolve svh and reflow a scrollable form *after*
+    // the keyboard resize event. Follow the actual layout until we close.
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(position);
+    for (let el: HTMLElement | null = field; el; el = el.parentElement) observer?.observe(el);
     const onScroll = (event: Event) => {
       if (event.target !== list) position();
     };
@@ -112,6 +116,7 @@ function EditableLocation({
     viewport?.addEventListener("resize", position);
     viewport?.addEventListener("scroll", position);
     return () => {
+      observer?.disconnect();
       document.removeEventListener("pointerdown", outside);
       window.removeEventListener("resize", position);
       window.removeEventListener("scroll", onScroll, true);
