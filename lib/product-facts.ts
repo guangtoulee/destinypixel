@@ -4,7 +4,19 @@ import { toTraditional, journalLanguageTags } from "@/lib/journal-locales";
 import { absoluteUrl } from "@/lib/seo";
 import { stickTypeOrder, stickTypeTotals } from "@/lib/sticks/catalog";
 
-export const productFactsUpdatedAt = "2026-09-30";
+export const productFactsUpdatedAt = "2026-12-17";
+export const placeSource = {
+  name: "GeoNames",
+  url: "https://www.geonames.org/",
+  license: "CC BY 4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  descriptions: {
+    en: "Search by place name to match coordinates and an IANA time zone. Check the region when names repeat. We adapted GeoNames data with alternate spellings, pinyin, district names and local clock choices. Coordinates are approximate and some villages are missing.",
+    zh: "输入出生地名即可匹配经纬度和 IANA 时区。同名时请核对所属地区。我们在 GeoNames 地名数据上整理了别名、拼音、区县和当地用时选项。坐标是当地参考点，部分村镇可能没有收录。",
+    "zh-TW": "輸入出生地名即可比對經緯度與 IANA 時區。同名時請核對所屬地區。我們在 GeoNames 地名資料上整理了別名、拼音、區縣與當地用時選項。座標是當地參考點，部分村鎮可能尚未收錄。",
+    ru: "По названию места подбираются координаты и часовой пояс IANA. Для одноимённых мест уточните регион. Мы обработали данные GeoNames, добавив варианты названий, пиньинь, районы и выбор местного времени. Координаты приблизительны. Некоторые деревни могут отсутствовать.",
+  },
+} as const;
 export const productFactsLocales = ["en", "zh", "zh-TW", "ru"] as const;
 export function productFactsHref(locale: ReportLocale) { return `/product-facts${locale === "en" ? "" : `?locale=${locale}`}`; }
 export function productFactsAlternates() { return Object.fromEntries([...productFactsLocales.map(l => [journalLanguageTags[l], absoluteUrl(productFactsHref(l))]), ["x-default", absoluteUrl("/product-facts")]]); }
@@ -13,13 +25,13 @@ type ProductDefinition = { id: string; path: string; locales: readonly ReportLoc
 const all = productFactsLocales;
 const products: ProductDefinition[] = [
   { id: "compatibility", path: "/compatibility", locales: all, pricing: "free",
-    en: ["BaZi relationship compatibility", "Compare day-pillar animals and five elements; add two recorded times for planetary comparisons.", "Two Gregorian birthdays and supported birth cities. Each birth time can be marked unknown. No default noon or invented hour pillar.", "DeepSeek explains derived chart data after calculation; it does not set the score. Usage limits apply.", "The current couple tool does not save a report."],
-    zh: ["八字情感匹配", "比较日柱动物与五行；双方时间已知时，再结合行星比较。", "双方公历生日、支持的出生城市；时辰分别可选未知。不补午时或时柱。", "DeepSeek 根据计算结果解读，不决定分数；设有使用限制。", "当前双人匹配不保存报告。"],
-    ru: ["Совместимость Ба-цзы", "Животные дня и пять элементов; с двумя временами добавляются планеты.", "Две григорианские даты и поддерживаемые города; время каждого можно отметить неизвестным. Полдень не подставляется.", "DeepSeek объясняет вычисленные данные, но не задаёт баллы. Действуют лимиты.", "Текущий инструмент пары не сохраняет отчёт."] },
+    en: ["BaZi relationship compatibility", "Compare day-pillar animals and five elements; add two recorded times for planetary comparisons.", "Two Gregorian birthdays and birthplaces from worldwide search. Choose the region for each person. Each birth time can be marked unknown. No default noon or invented hour pillar.", "DeepSeek explains derived chart data after calculation; it does not set the score. Usage limits apply.", "The current couple tool does not save a report."],
+    zh: ["八字情感匹配", "比较日柱动物与五行；双方时间已知时，再结合行星比较。", "双方公历生日、各自在全球地名库中匹配的出生地；时辰分别可选未知。不补午时或时柱。", "DeepSeek 根据计算结果解读，不决定分数；设有使用限制。", "当前双人匹配不保存报告。"],
+    ru: ["Совместимость Ба-цзы", "Животные дня и пять элементов; с двумя временами добавляются планеты.", "Две григорианские даты и места рождения из мирового справочника; время каждого можно отметить неизвестным. Полдень не подставляется.", "DeepSeek объясняет вычисленные данные, но не задаёт баллы. Действуют лимиты.", "Текущий инструмент пары не сохраняет отчёт."] },
   { id: "astrology", path: "/astrology", locales: all, pricing: "free",
-    en: ["Natal birth chart", "Tropical zodiac, Whole Sign houses, ten bodies and major aspects within a 6° orb.", "Gregorian date, recorded local time and supported birthplace. Unknown-time natal charts are not supported here.", "Positions are calculated without AI. The detailed DeepSeek explanation starts on request and has usage limits.", "Sign in or register to save the chart and generated explanation; saved records can be deleted."],
-    zh: ["本命星盘", "回归黄道、整宫制、十颗天体及 6° 容许度的主要相位。", "公历日期、已知当地时间与支持的出生地；本工具尚不提供未知时辰星盘。", "天体位置由计算引擎生成；点击后调用 DeepSeek 详解，设有使用限制。", "注册或登录可保存星盘与已生成解读；已存记录可删除。"],
-    ru: ["Натальная карта", "Тропический зодиак, цельнознаковые дома, десять тел и основные аспекты с орбисом 6°.", "Дата, известное местное время и поддерживаемый город. Здесь нет режима неизвестного времени.", "Положения вычисляются без ИИ; подробное объяснение DeepSeek запускается по запросу, с лимитами.", "Войдите или зарегистрируйтесь для сохранения карты и объяснения. Записи можно удалить."] },
+    en: ["Natal birth chart", "Tropical zodiac, Whole Sign houses, ten bodies and major aspects within a 6° orb.", "Gregorian date, recorded local time and birthplace. Search by name for coordinates and time zone or enter a verified custom location. Unknown-time natal charts are not supported here.", "Positions are calculated without AI. The detailed DeepSeek explanation starts on request and has usage limits.", "Sign in or register to save the chart and generated explanation; saved records can be deleted."],
+    zh: ["本命星盘", "回归黄道、整宫制、十颗天体及 6° 容许度的主要相位。", "公历日期、已知当地时间和出生地。搜地名自动匹配经纬度和时区，也可手动定位。暂不支持未知时辰星盘。", "天体位置由计算引擎生成；点击后调用 DeepSeek 详解，设有使用限制。", "注册或登录可保存星盘与已生成解读；已存记录可删除。"],
+    ru: ["Натальная карта", "Тропический зодиак, цельнознаковые дома, десять тел и основные аспекты с орбисом 6°.", "Дата, известное местное время и место рождения. Координаты и часовой пояс можно найти по названию или ввести вручную. Здесь нет режима неизвестного времени.", "Положения вычисляются без ИИ; подробное объяснение DeepSeek запускается по запросу, с лимитами.", "Войдите или зарегистрируйтесь для сохранения карты и объяснения. Записи можно удалить."] },
   { id: "tarot", path: "/tarot", locales: all, pricing: "free",
     guide: { slug: "pamela-colman-smith-tarot-artist", en: "Who drew the Rider–Waite–Smith cards?", zh: "韦特塔罗是谁画的？", ru: "Кто нарисовал карты Райдера–Уэйта–Смит?" },
     en: ["Tarot studio", "78 Rider–Waite–Smith cards; one-card, three-card, relationship, choice, Celtic Cross and a free table.", "No birth information. Shuffle, choose and reveal cards; a question is required for AI, detailed context is optional.", "Local card meanings need no AI. DeepSeek interprets revealed cards with the question and optional context on request; limits apply.", "Sign in or register to save a spread and its generated reading. Saved records can be deleted."],
@@ -30,9 +42,9 @@ const products: ProductDefinition[] = [
     zh: ["灵签问事", "五种签系，可随机抽签或按号查签；请阅读每签来源说明。", "选择签系与主题，可补充问题；无需出生时间。", "签来自本站签库，AI 另作解释；服务不可用时可显示本地解释。", "当前抽签工具未提供账号记录保存。"],
     ru: ["Китайские гадательные палочки", "Пять коллекций, случайный выбор или поиск по номеру. Источник указан у результата.", "Выберите коллекцию и тему; вопрос необязателен. Время рождения не нужно.", "Жребий берётся из библиотеки сайта, ИИ объясняет его отдельно. При сбое возможно локальное объяснение.", "В текущем инструменте нет сохранения в аккаунт."] },
   { id: "birth-map", path: "/#report", locales: all, pricing: "free-preview-optional-report",
-    en: ["Personal birth map", "A free calculated preview with an optional complete personal report.", "Birth date, known local time, supported city and the form’s requested profile fields. Unknown time is not supported in this full map.", "AI interprets the calculated chart; the complete report follows the current checkout and access rules.", "Sign in to retain reports in the account. The checkout page is authoritative for the current offer."],
-    zh: ["个人出生图谱", "免费计算预览，可选完整个人报告。", "出生日期、已知当地时间、支持城市及表单要求的资料；完整图谱不支持未知时辰。", "AI 解读已计算的图谱，完整报告遵循当前结算及访问规则。", "登录后可保留报告；实际可购买状态与价格以结算页为准。"],
-    ru: ["Личная карта рождения", "Бесплатный расчёт-предпросмотр и необязательный полный личный отчёт.", "Дата, известное местное время, город и данные формы. Полная карта не поддерживает неизвестный час.", "ИИ объясняет рассчитанную карту; полный отчёт подчиняется текущим правилам оплаты и доступа.", "Войдите для хранения отчётов. Актуальное предложение указано при оформлении."] },
+    en: ["Personal birth map", "A free calculated preview with an optional complete personal report.", "Birth date, known local time, birthplace from worldwide search and the form’s requested profile fields. Unknown time is not supported in this full map.", "AI interprets the calculated chart; the complete report follows the current checkout and access rules.", "Sign in to retain reports in the account. The checkout page is authoritative for the current offer."],
+    zh: ["个人出生图谱", "免费计算预览，可选完整个人报告。", "出生日期、已知当地时间、从全球地名库中选择的出生地及表单要求的资料；完整图谱不支持未知时辰。", "AI 解读已计算的图谱，完整报告遵循当前结算及访问规则。", "登录后可保留报告；实际可购买状态与价格以结算页为准。"],
+    ru: ["Личная карта рождения", "Бесплатный расчёт-предпросмотр и необязательный полный личный отчёт.", "Дата, известное местное время, место рождения из мирового справочника и данные формы. Полная карта не поддерживает неизвестный час.", "ИИ объясняет рассчитанную карту; полный отчёт подчиняется текущим правилам оплаты и доступа.", "Войдите для хранения отчётов. Актуальное предложение указано при оформлении."] },
   { id: "day-character", path: "/discover", locales: all, pricing: "free",
     en: ["Birthday character", "Find a civil-date Day Pillar and one of 60 original animal portraits.", "Gregorian birth date only. This is not a recovered full birth chart.", "Calendar calculation and portrait content do not need AI.", "A public date-based starting point, not a private saved full report."],
     zh: ["生日动物意象", "按民用日期查日柱，对应六十种本站原创动物意象。", "仅需公历生日；不等于补齐完整八字。", "历法计算与意象内容不依赖 AI。", "公开的日期入门体验，不是已保存的私人完整报告。"],
@@ -67,6 +79,7 @@ export function productCatalog(offer: PublicReportOffer) {
     products: products.map(p => ({ id: p.id, url: absoluteUrl(p.path), supportedLocales: p.locales, pricing: { model: p.pricing, ...(p.pricing === "free-preview-optional-report" ? { completeReport: reportOffer } : { amount: "0", currency: "USD" }) },
       translations: Object.fromEntries(productFactsLocales.map(locale => { const a = locale === "zh-TW" ? JSON.parse(toTraditional(JSON.stringify(p.zh))) as Edition : p[locale]; return [locale, { name: a[0], purpose: a[1], inputs: a[2], ai: a[3], saving: a[4], ...(p.guide ? { guide: { label: locale === "zh-TW" ? toTraditional(p.guide.zh).replaceAll("韋特", "偉特") : p.guide[locale], url: absoluteUrl(`/journal/${p.guide.slug}${locale === "en" ? "" : `?locale=${locale}`}`) } } : {}), url: absoluteUrl(p.path.includes("#") ? `/${locale === "en" ? "" : `?locale=${locale}`}#report` : `${p.path}${locale === "en" ? "" : `?locale=${locale}`}`) }]; })) })),
     compatibility: { birthTimeOptionalPerPerson: true, missingTimeDefault: null, unknownHourPillar: null, uncertainSolarTermPillars: "omitted", dateScoreUsesPlanetaryAspects: false, fullScoreWeights: { bazi: 0.3, astrology: 0.7 }, dateScoreWeights: { dayElements: 0.5, availableElementDistribution: 0.5 }, scale: { min: 60, max: 100, interpretation: "symbolic editorial index, not probability" }, translations: Object.fromEntries(productFactsLocales.map(l => { const t = compatibilityTimeCopy(l); return [l, { method: t.method, basis: t.basis, sky: t.skyNote, limits: t.note }]; })) },
+    birthplaceSearch: placeSource,
     fortuneSticks: { collections: stickTypeOrder.map(id => ({ id, entries: stickTypeTotals[id] })), sourceNotes: Object.fromEntries(productFactsLocales.map(l => [l, productFactsCopy(l).sourceNote])), detailsUrl: absoluteUrl("/journal/fortune-stick-number-and-edition") },
     policies: Object.fromEntries(productFactsLocales.map(l => { const c = productFactsCopy(l); return [l, { interpretation: c.boundary, privacy: c.privacy, catalogScope: c.scope }]; })) };
 }

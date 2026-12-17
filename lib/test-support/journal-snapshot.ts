@@ -14,6 +14,16 @@ const revisedGuides = new Set([
 ]);
 const hash = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 
+// The Dec 17 city-search instructions replace one section in the birth-input
+// guide. Replay its previous edition from 1face7b6 in the original receipt below,
+// retaining live citation checks. Also pin the complete, current set of guides.
+const previousBirthInputs = {
+  en: "cabc394e97385d869eb16485586910625f17e11c248c8d5630fedd289152ac87",
+  zh: "1cc69514f85b01b01b85d2e7d19bcb594209759859a77096ca5f8cb23c514545",
+  "zh-TW": "dc466053875e0724cbb703b82de9df99ed2f9a409abb3db9400311743e3e6c63",
+  ru: "76777d626cbd31cb634389219e202d6df5620018deb71458824ae7263cd3943e",
+};
+
 export function checkJournalSnapshot(editions: Record<string, unknown>, count: number) {
   const historical = journalArticles.filter(article => Object.hasOwn(editions, article.slug));
   assert.equal(historical.length, count);
@@ -40,7 +50,13 @@ export function checkJournalSnapshot(editions: Record<string, unknown>, count: n
       return [locale, [schema.dateModified, hash(article.translations[locale]), hash(schema.citation)]];
     })),
   ] as const).sort(([a], [b]) => a.localeCompare(b));
-  assert.equal(hash(receipts), "0f8df622956d6b05c5e97b3a898633abb56ccf1eebf4dc48cf3610db0d931a1d",
+  assert.equal(hash(receipts), "c9cdac2b51379b0746e373d8b7b9f50ee6f2edfb0f8f468c2128f9664a81970d",
+    "A reviewed guide changed after the global birthplace revision");
+  const previous = receipts.map(([slug, editions]) => slug !== "prepare-birth-date-time-place"
+    ? [slug, editions]
+    : [slug, Object.fromEntries(journalLocales.map(locale =>
+        [locale, ["2026-11-06", previousBirthInputs[locale], editions[locale][2]]]))]);
+  assert.equal(hash(previous), "0f8df622956d6b05c5e97b3a898633abb56ccf1eebf4dc48cf3610db0d931a1d",
     "A reviewed guide, its date or its citations changed after the pre-redesign receipt");
   return unchanged;
 }

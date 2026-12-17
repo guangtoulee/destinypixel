@@ -63,6 +63,11 @@ export default async function ProductFactsPage({ searchParams }: Props) {
         })}
       </div>
     <section className={styles.notes}><h2>{c.sources}</h2><p>{c.sourceNote}</p><a href={`/journal/fortune-stick-number-and-edition${locale === "en" ? "" : `?locale=${locale}`}`}>{locale === "zh-TW" ? "籤號與版本說明" : locale === "zh" ? "签号与版本说明" : locale === "ru" ? "Номера и версии жребиев" : "Stick numbers and editions"} →</a><h2>{c.limits}</h2><p>{c.boundary}</p><p>{c.privacy}</p></section>
+    <section id="birthplaces" className={styles.notes}>
+      <h2>{{ en: "Birthplace search", zh: "全球出生地搜索", "zh-TW": "全球出生地搜尋", ru: "Поиск места рождения" }[locale]}</h2>
+      <p>{catalog.birthplaceSearch.descriptions[locale]}</p>
+      <a href={catalog.birthplaceSearch.url}>{catalog.birthplaceSearch.name}</a> · <a href={catalog.birthplaceSearch.licenseUrl}>{catalog.birthplaceSearch.license}</a>
+    </section>
     <footer className={styles.footer}><p>{c.scope}</p><nav aria-label="Machine-readable facts"><a href="/api/products.json">products.json</a><a href="/api/ai-profile.json">ai-profile.json</a><a href="/.well-known/agent-products.json">agent-products.json</a><a href="/llms.txt">llms.txt</a></nav></footer>
     </div>
   </main>;

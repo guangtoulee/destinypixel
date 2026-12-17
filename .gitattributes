@@ -1,1 +1,3 @@
 public/jake/*.pdf binary
+public/places/*/*.json linguist-generated=true -diff
+data/places.bin binary

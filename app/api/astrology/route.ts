@@ -1,3 +1,4 @@
+import { serverCityById } from "@/lib/geo/server-city";
 import { natalReadingPayload } from "@/lib/celestial/natal-reading-ai";
 import { assertMutation, readBody, privateJson } from "@/lib/commerce/http";
 import { BirthTimeValidationError } from "@/lib/engines/time";
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
     assertMutation(request);
     const ip = celestialGuard(request),
       raw = await readBody(request),
-      { input, locale, mode } = parseNatalInput(raw);
+      { input, locale, mode } = parseNatalInput(raw, serverCityById(raw.cityId));
     let chart;
     try {
       chart = calculateNatalChart(input);

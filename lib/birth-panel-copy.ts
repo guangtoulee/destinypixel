@@ -2,7 +2,6 @@ import type { ReportLocale } from "./report-i18n";
 import { homeOfferCopy } from "./home-offer";
 import { birthFormFeedback } from "./birth-form-feedback";
 import { dayPillarCycle, pillarName } from "./day-pillar-library";
-import { cities, cityDisplayName } from "./geo/cities";
 import { toTraditional } from "./journal-locales";
 
 const copy = {
@@ -50,7 +49,7 @@ const copy = {
       "female": "女性",
       "male": "男性",
       "city": "出生城市",
-      "cityPlaceholder": "搜索城市，例如：石家庄",
+      "cityPlaceholder": "输入城市、区县或拼音",
       "submit": "生成我的出生图谱",
       "pending": "正在准备你的出生图谱…",
       "privacy": "你的报告保持私密，出生资料的使用方式见隐私说明。"
@@ -126,16 +125,8 @@ export function birthPanelCopy(locale: ReportLocale) {
   const language = locale === "zh-TW" ? "zh" : locale;
   const local = (text: string) => locale === "zh-TW" ? toTraditional(text) : text;
   const labels: typeof copy.en = locale === "zh-TW" ? JSON.parse(local(JSON.stringify(copy.zh))) : copy[language];
-  const locations = cities.map(city => {
-    const name = cityDisplayName(city, locale);
-    return {
-      id: city.id, label: city.label, name,
-      description: locale === "en" ? city.aliases.filter(a => /^[a-z]/i.test(a)).join(" / ") : name,
-    };
-  });
-
   return {
-    ...labels, locations, summary: summary[locale], offer: homeOfferCopy(locale),
+    ...labels, summary: summary[locale], offer: homeOfferCopy(locale),
     names: Object.fromEntries(dayPillarCycle.map(key => [key, pillarName(key, locale)])),
     errors: Object.fromEntries(
       ["missing-birth-name", "missing-birth-date", "missing-birth-time", "unsupported-birth-city"]

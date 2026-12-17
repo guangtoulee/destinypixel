@@ -4,7 +4,7 @@ import { elementConnection, type ElementConnection } from "./elements";
 import { calculateBaziEngine } from "@/lib/engines/bazi";
 import { calculateAstrologyEngine } from "@/lib/engines/astrology";
 import { stemElements } from "@/lib/core/mappings";
-import { cities } from "@/lib/geo/cities";
+import { serverCityById } from "@/lib/geo/server-city";
 import { BirthTimeValidationError, type BirthInput } from "@/lib/engines/time";
 import { normalizeReportLocale, type ReportLocale } from "@/lib/report-i18n";
 
@@ -25,7 +25,7 @@ export function parseCompatibilityInput(value: Record<string, unknown>): Compati
     if (!p || typeof p !== "object") throw new Error("INVALID_INPUT");
     const { birthDate, birthTime, cityId, timeKnown } = p as Record<string, unknown>;
     if (timeKnown !== undefined && typeof timeKnown !== "boolean") throw new Error("INVALID_INPUT");
-    if (typeof birthDate !== "string" || typeof cityId !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || (timeKnown !== false && (typeof birthTime !== "string" || !/^\d{2}:\d{2}$/.test(birthTime))) || !cities.some(c => c.id === cityId)) throw new Error("INVALID_INPUT");
+    if (typeof birthDate !== "string" || typeof cityId !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(birthDate) || (timeKnown !== false && (typeof birthTime !== "string" || !/^\d{2}:\d{2}$/.test(birthTime))) || !serverCityById(cityId)) throw new Error("INVALID_INPUT");
     if (birthDate > new Date().toISOString().slice(0, 10)) throw new BirthTimeValidationError("invalid-date-time", locale);
     return { birthDate, birthTime: timeKnown === false ? "" : birthTime as string, cityId, timeKnown: timeKnown !== false };
   }) as [PersonInput, PersonInput];
@@ -39,7 +39,7 @@ function portrait(person: PersonInput, locale: ReportLocale): Portrait {
     return { ...chart, animal: animalPortrait(chart.pillars.day, locale), planets: [], timeKnown: false };
   }
   // Gender affects luck-cycle direction only. No luck-cycle or gender inference is used here.
-  const input: BirthInput = { ...person, name: "", gender: "female", locale, city: cities.find(c => c.id === person.cityId)! };
+  const input: BirthInput = { ...person, name: "", gender: "female", locale, city: serverCityById(person.cityId)! };
   const bazi = calculateBaziEngine(input);
   const astro = calculateAstrologyEngine(input, bazi.trueSolarTime);
   return { timeKnown: true, animal: animalPortrait(bazi.pillars.day, locale), pillars: bazi.pillars, dayElement: stemElements[bazi.dayMaster], elements: bazi.elementBalance,

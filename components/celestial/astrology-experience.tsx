@@ -6,7 +6,7 @@ import { orbitLanguage } from "@/components/orbit/language";
 import { takeBirthDate } from "@/lib/birth-date-handoff";
 import type { OrbitData } from "@/lib/celestial/orbit-data";
 import { ArrowUpRight, Orbit, Sparkles } from "lucide-react";
-import { resolveCity } from "@/lib/geo/cities";
+import type { PlaceValue } from "@/lib/geo/place-search";
 import { BirthCityInput, BirthTimeZoneInput } from "../birth-city-input";
 import {
   parseNatalInput,
@@ -61,7 +61,7 @@ export default function AstrologyExperience({
   }, [enterOrbit]);
   const [chart, setChart] = useState(demo),
     [isDemo, setDemo] = useState(true),
-    [cityText, setCityText] = useState(""),
+    [place, setPlace] = useState<PlaceValue>({ text: "" }),
     [zone, setZone] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -95,7 +95,7 @@ export default function AstrologyExperience({
     try {
       const { buildOrbitData } = await import("@/lib/celestial/orbit-data");
       if (rev === revision.current) {
-        setOrbit(buildOrbitData(current, parseNatalInput(submitted).input));
+        setOrbit(buildOrbitData(current, parseNatalInput(submitted, place.city).input));
       }
     } catch {
       if (rev === revision.current) setOrbitError(true);
@@ -123,7 +123,7 @@ export default function AstrologyExperience({
     setBusy(false);
     setError("");
   }
-  const city = cityText === c.custom ? "custom" : resolveCity(cityText)?.id;
+  const city = place.manual ? "custom" : place.city?.id;
   function invalidateChart() {
     if (busy || !isDemo) resetResult();
     else if (error) setError("");
@@ -135,9 +135,11 @@ export default function AstrologyExperience({
       birthDate: data.get("date"),
       birthTime: data.get("time"),
       cityId: city,
-      latitude: Number(data.get("latitude")),
-      longitude: Number(data.get("longitude")),
-      timezone: data.get("timezone"),
+      ...(city === "custom" ? {
+        latitude: Number(data.get("latitude")),
+        longitude: Number(data.get("longitude")),
+        timezone: data.get("timezone"),
+      } : {}),
       locale,
     };
     resetResult();
@@ -239,12 +241,12 @@ export default function AstrologyExperience({
               <BirthCityInput
                 locale={locale}
                 label={c.city}
-                value={cityText}
+                value={place}
                 customLabel={c.custom}
                 onChange={value => {
                   invalidateChart();
-                  setCityText(value);
-                  if (value !== c.custom) setZone("");
+                  setPlace(value);
+                  if (!value.manual) setZone("");
                 }}
               />
             </label>

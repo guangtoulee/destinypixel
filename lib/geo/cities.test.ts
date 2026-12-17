@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { cities, cityDisplayName, resolveCity, suggestCities } from "./cities";
 import { calculateBaziEngine } from "../engines/bazi";
-test("report city entry recognizes curated names and aliases, not arbitrary typed cities",()=>{
+test("legacy name-only clients retain their twelve unambiguous preset IDs",()=>{
  assert.equal(cities.length,12);
  for(const text of ["深圳","杭州","乌鲁木齐","Unknown city","","  "]) assert.equal(resolveCity(text),undefined,text);
  for(const text of ["石家庄","Shijiazhuang","shijiazhuang-cn","Shijiazhuang, Hebei, China"]) assert.equal(resolveCity(text)?.id,"shijiazhuang-cn");
@@ -14,7 +14,7 @@ test("a recognized typed alias provides the actual city's coordinates to the loc
  assert.ok(result.pillars.day);assert.ok(result.trueSolarTime.isoLike);
 });
 
-test("every displayed report city round trips, partial names never choose a birthplace", () => {
+test("every legacy display name round trips, partial names never choose a birthplace", () => {
   for (const city of cities) {
     for (const locale of ["en", "zh", "zh-TW", "ru"] as const) {
       const label = cityDisplayName(city, locale);

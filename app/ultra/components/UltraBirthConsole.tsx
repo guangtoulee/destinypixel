@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
 import { BirthCityInput } from "@/components/birth-city-input";
-import { resolveCity } from "@/lib/geo/cities";
+import type { PlaceValue } from "@/lib/geo/place-search";
 import type {
   OracleRequest,
   OracleRequestState,
@@ -11,6 +10,8 @@ import type {
 
 type UltraBirthConsoleProps = {
   value: OracleRequest;
+  place: PlaceValue;
+  onPlaceChange: (place: PlaceValue) => void;
   state: OracleRequestState;
   error: string | null;
   onChange: (value: OracleRequest) => void;
@@ -20,6 +21,8 @@ type UltraBirthConsoleProps = {
 
 export function UltraBirthConsole({
   value,
+  place,
+  onPlaceChange,
   state,
   error,
   onChange,
@@ -27,7 +30,6 @@ export function UltraBirthConsole({
   onCancel,
 }: UltraBirthConsoleProps) {
   const calculating = state === "calculating";
-  const [city, setCity] = useState(() => resolveCity(value.birthplace)?.aliases[0] ?? "");
 
   return (
     <motion.section
@@ -112,11 +114,8 @@ export function UltraBirthConsole({
               locale="zh"
               label="出生城市"
               disabled={calculating}
-              value={city}
-              onChange={text => {
-                setCity(text);
-                onChange({ ...value, birthplace: resolveCity(text)?.id ?? "" });
-              }}
+              value={place}
+              onChange={onPlaceChange}
             />
             <i aria-hidden="true">⌖</i>
           </label>

@@ -58,8 +58,8 @@ try {
         await client.send("Input.imeSetComposition", { text, selectionStart: text.length, selectionEnd: text.length });
         if (text === "shi") await page.setViewportSize({ width: device.viewport.width, height: 440 });
       }
-      await client.send("Input.insertText", { text: city });
-      await expect(field).toHaveValue(city);
+      await client.send("Input.insertText", { text: city + "市" });
+      await expect(field).toHaveValue(city + "市");
       await expect(field).toHaveAttribute("aria-expanded", "false");
       await expect(field).toBeFocused();
       assert.equal(await before.getAttribute("data-lost-focus"), null);
@@ -96,6 +96,7 @@ try {
     await page.setViewportSize(device.viewport);
     await field.fill("Shang");
     assert.equal(await field.evaluate(el => el.validity.valid), false, "Editing clears a previous match");
+    await expect(page.getByRole("listbox").getByRole("option").filter({ hasText: /上海|Shanghai|Шанхай/ }).first()).toBeVisible();
     await field.press("ArrowDown");
     await expect(field).toHaveAttribute("aria-activedescendant", /.+/);
     await field.press("Enter");
@@ -108,7 +109,7 @@ try {
       await expect(second).toHaveValue("");
       await second.fill("NYC");
       await expect(field).toHaveValue("上海市");
-      assert.ok(await second.evaluate(el => el.validity.valid));
+      await expect.poll(() => second.evaluate(el => el.validity.valid)).toBe(true);
     }
     if (path === "/astrology" || path === "/2027") {
       await field.fill("Unknown city");
@@ -120,11 +121,103 @@ try {
       await field.fill("NYC");
       await expect(zone).toHaveCount(0);
     }
+    const selection = page.locator("form [data-place-match]").first();
+    const chooseRegion = async (query, area, zone) => {
+      await field.fill(query);
+      const option = page.getByRole("listbox").getByRole("option").filter({ hasText: area }).first();
+      await expect(option).toBeVisible();
+      assert.equal(await field.evaluate(el => el.validity.valid), false);
+      await option.tap();
+      await expect(selection).toContainText(zone);
+    };
+    if (path === "/") {
+      const id = page.locator('input[name="birthCityId"]');
+      await field.fill("河北省邯郸市馆陶县");
+      await expect(id).toHaveValue("gn-1800047");
+      await expect(selection).toContainText("115.2813°");
+      await field.fill("深圳");
+      await expect(id).toHaveValue("");
+      await chooseRegion("深圳", "广东", "Asia/Shanghai");
+      await expect(id).toHaveValue("gn-1795565");
+    } else if (path === "/astrology" && locale === "zh") {
+      await chooseRegion("长安区", "石家庄", "Asia/Shanghai");
+      await expect(selection).toContainText("河北");
+    } else if (path === "/compatibility") {
+      await chooseRegion("London", "加拿大", "America/Toronto");
+      await page.locator('input[name="city1"]').fill("Kathmandu");
+      await expect(page.locator("form [data-place-match]").nth(1)).toContainText("Asia/Kathmandu");
+      await expect(selection).toContainText("America/Toronto");
+    } else if (path === "/ultra") {
+      await chooseRegion("乌鲁木齐市", "新疆时间", "Asia/Urumqi");
+    } else {
+      const [query, zone] = locale === "ru" ? ["Уфа", "Asia/Yekaterinburg"]
+        : locale === "zh-TW" ? ["臺中市", "Asia/Taipei"]
+        : path === "/2027" ? ["Sydney, Australia", "Australia/Sydney"]
+        : path === "/tuteng" ? ["São Paulo, Brazil", "America/Sao_Paulo"]
+        : ["Nairobi", "Africa/Nairobi"];
+      await field.fill(query);
+      await expect(selection).toContainText(zone);
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
     assert.deepEqual(errors, [], path);
     await context.close();
-    console.log("PASS", path, locale, "typing, viewport, IME guard, tap, keyboard, validation");
+    console.log("PASS", path, locale, "typing, viewport, IME guard, tap, keyboard, validation, worldwide match");
   }
+  // Simulate a late first lookup and a transient failure without forwarding
+  // any example form submissions. Only numbered same-origin shards are fetched.
+  const context = await browser.newContext({ ...device, reducedMotion: "reduce", serviceWorkers: "block" });
+  const page = await context.newPage();
+  const errors = [];
+  const requests = [];
+  page.on("pageerror", error => errors.push(error.message));
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  let failNext = false;
+  await page.route("**/*", async route => {
+    const req = route.request();
+    const url = new URL(req.url());
+    if (url.origin !== base.origin || url.pathname.startsWith("/_vercel/")) return route.abort();
+    if (req.method() !== "GET") { errors.push("Unexpected request"); return route.abort(); }
+    if (url.pathname.startsWith("/places/")) {
+      if (!/^\/places\/[a-f0-9]{12}\/\d+\.json$/.test(url.pathname) || url.search ||
+        req.headers()["referer"] || req.headers()["cookie"]) errors.push("Invalid location request");
+      requests.push(url.pathname);
+      if (requests.length === 1) await gate;
+      if (failNext) {
+        failNext = false;
+        return route.fulfill({ status: 503, body: "Simulated failure" });
+      }
+    }
+    return route.continue();
+  });
+  await page.goto(new URL("/?locale=zh#report", base).href, { timeout: 30000 });
+  const field = page.locator('input[name="birthPlace"]');
+  const id = page.locator('input[name="birthCityId"]');
+  await field.tap();
+  await expect(field).toHaveAttribute("aria-expanded", "true");
+  await field.fill("深圳市");
+  await expect.poll(() => requests.length).toBe(1);
+  await field.fill("Seattle");
+  await expect(id).toHaveValue("gn-5809844");
+  const late = page.waitForResponse(r => new URL(r.url()).pathname === requests[0]);
+  release();
+  await (await late).finished();
+  await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+  await expect(id).toHaveValue("gn-5809844");
+  failNext = true;
+  await field.fill("馆陶");
+  await expect(page.getByRole("button", { name: /点此重试/ })).toBeVisible();
+  await expect(id).toHaveValue("");
+  await page.getByRole("button", { name: /点此重试/ }).tap();
+  await expect(id).toHaveValue("gn-1800047");
+  await expect(field).toBeFocused();
+  await field.fill("NoSuchCityTest656157");
+  await expect(page.getByText(/未找到地点/).first()).toBeVisible();
+  await expect(id).toHaveValue("");
+  await expect(field).toBeFocused();
+  assert.deepEqual(errors, []);
+  await context.close();
+  console.log("PASS late-response guard, retry, missing place and private shard URLs");
 } finally {
   await browser.close();
 }

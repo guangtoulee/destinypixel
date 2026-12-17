@@ -22,6 +22,8 @@ import type {
   ScenePhase,
 } from "@/app/xingpan/types";
 import type { DestinyChart } from "@/lib/destinyCalculator";
+import { resolveCity } from "@/lib/geo/cities";
+import type { PlaceValue } from "@/lib/geo/place-search";
 import { UltraBirthConsole } from "./UltraBirthConsole";
 import { UltraDestinyHud } from "./UltraDestinyHud";
 import { UltraSystemChrome } from "./UltraSystemChrome";
@@ -98,6 +100,7 @@ function bindChartCoordinates(profile: DestinyProfile, chart: DestinyChart): Des
 export default function UltraExperience() {
   const [phase, setPhase] = useState<ScenePhase>("void");
   const [birth, setBirth] = useState<OracleRequest>(initialBirth);
+  const [place, setPlace] = useState<PlaceValue>(() => ({ text: "上海", city: resolveCity(initialBirth.birthplace) }));
   const [profile, setProfile] = useState<DestinyProfile>(sampleDestinyProfile);
   const [chart, setChart] = useState<DestinyChart | null>(null);
   const [overview, setOverview] = useState("等待真实时间完成第一次呼吸。");
@@ -280,6 +283,11 @@ export default function UltraExperience() {
             <UltraBirthConsole
               key="ultra-birth-console"
               value={birth}
+              place={place}
+              onPlaceChange={next => {
+                setPlace(next);
+                setBirth(current => ({ ...current, birthplace: next.city?.id ?? "" }));
+              }}
               state={requestState}
               error={error}
               onChange={setBirth}

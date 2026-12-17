@@ -1,34 +1,55 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { cities, cityDisplayName, resolveCity, suggestCities } from "@/lib/geo/cities";
+import { cities, cityDisplayName, suggestCities } from "@/lib/geo/cities";
+import { findPlaces, type PlaceChoice, type PlaceValue, type PlaceResults } from "@/lib/geo/place-search";
 import type { ReportLocale } from "@/lib/report-i18n";
 import styles from "./birth-city-input.module.css";
 
 const copy = {
   zh: {
-    placeholder: "输入城市名、拼音或点选",
-    missing: "未找到该城市，请检查拼写或从支持的城市中选择。",
-    manual: "未找到该城市，可以手动输入坐标和时区。",
+    placeholder: "输入城市、区县名或拼音",
+    prompt: "搜索全球城市和区县 · 常用地点",
+    loading: "正在匹配地点…",
+    choose: "请选择对应的地区或当地用时",
+    refine: "有更多结果，可加上省份或国家",
+    missing: "未找到地点，请试试所属区县、附近城镇或其他拼写。",
+    manual: "未找到地点，可尝试区县名、其他拼写或手动定位。",
+    retry: "地点库暂时无法加载，请点此重试",
     zones: "可继续输入完整的 IANA 时区。",
   },
   "zh-TW": {
-    placeholder: "輸入城市名、拼音或點選",
-    missing: "找不到此城市，請檢查拼字或從支援的城市中選擇。",
-    manual: "找不到此城市，可以手動輸入座標和時區。",
+    placeholder: "輸入城市、區縣名或拼音",
+    prompt: "搜尋全球城市和區縣 · 常用地點",
+    loading: "正在比對地點…",
+    choose: "請選擇對應的地區或當地用時",
+    refine: "還有更多結果，可加上縣市或國家",
+    missing: "找不到地點，請試試所屬區縣、附近城鎮或其他拼法。",
+    manual: "找不到地點，可嘗試區縣名、其他拼法或手動定位。",
+    retry: "地點資料暫時無法載入，請點此重試",
     zones: "可繼續輸入完整的 IANA 時區。",
   },
   en: {
-    placeholder: "Type or choose a city",
-    missing: "City not found. Check the spelling or choose a supported city.",
-    manual: "City not found. You can enter coordinates and a time zone.",
+    placeholder: "Type a city, town or district",
+    prompt: "Search worldwide · Popular places",
+    loading: "Looking up places…",
+    choose: "Choose the right region or local clock",
+    refine: "More matches available. Add a state or country.",
+    missing: "Try a district, nearby town or another spelling.",
+    manual: "Try another spelling or enter coordinates manually.",
+    retry: "Place data unavailable. Tap to retry.",
     zones: "You can still enter the full IANA time zone.",
   },
   ru: {
-    placeholder: "Введите или выберите город",
-    missing: "Город не найден. Проверьте написание или выберите город из списка.",
-    manual: "Город не найден. Можно указать координаты и часовой пояс.",
+    placeholder: "Введите город, посёлок или район",
+    prompt: "Поиск по всему миру · Популярные места",
+    loading: "Ищем место…",
+    choose: "Уточните регион или местное время",
+    refine: "Есть ещё варианты. Добавьте регион или страну.",
+    missing: "Попробуйте указать район, ближайший город или другой вариант названия.",
+    manual: "Попробуйте другое написание или введите координаты вручную.",
+    retry: "Данные недоступны. Нажмите, чтобы повторить.",
     zones: "Можно ввести полное название часового пояса IANA.",
   },
 };
@@ -46,20 +67,25 @@ type InputProps = {
   placeholder?: string;
 };
 
-type Suggestion = { label: string; detail?: string; manual?: boolean };
+type Suggestion = { label: string; detail?: string; manual?: boolean; place?: PlaceChoice };
 
 type EditableProps = InputProps & {
   choices: (filter: string) => Suggestion[];
   exact: boolean;
   empty: string;
   validationMessage?: string;
+  notice?: string;
+  retry?: () => void;
+  onChoose?: (option: Suggestion) => void;
+  onComposing?: (active: boolean) => void;
+  credit?: boolean;
 };
 
 // Keep the same editable input mounted while Android resizes the visual viewport.
 // Only the suggestion panel moves; focus never follows a highlighted option.
 function EditableLocation({
   label, name, value, onChange, onBlur, disabled, placeholder, describedBy, invalid,
-  choices, exact, empty, validationMessage,
+  choices, exact, empty, validationMessage, notice, retry, onChoose, onComposing, credit,
 }: EditableProps) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -148,7 +174,8 @@ function EditableLocation({
   }
 
   function choose(option: Suggestion) {
-    onChange(option.label);
+    if (onChoose) onChoose(option);
+    else onChange(option.label);
     setActive(-1);
     setFilter(null);
   }
@@ -177,12 +204,13 @@ function EditableLocation({
       maxLength={80}
       placeholder={placeholder}
       value={value}
-      onCompositionStart={() => { composing.current = true; }}
-      onCompositionEnd={() => { composing.current = false; }}
+      onCompositionStart={() => { composing.current = true; onComposing?.(true); }}
+      onCompositionEnd={() => { composing.current = false; onComposing?.(false); }}
       onFocus={show}
       onClick={() => { if (!expanded) show(); }}
       onBlur={() => {
         composing.current = false;
+        onComposing?.(false);
         setFilter(null);
         onBlur?.();
       }}
@@ -195,6 +223,11 @@ function EditableLocation({
       onKeyDown={event => {
         // Enter/arrow keys belong to the IME while it is picking a character.
         if (composing.current || event.nativeEvent.isComposing || event.keyCode === 229) return;
+        if (retry && expanded && event.key === "Enter" && active < 0) {
+          event.preventDefault();
+          retry();
+          return;
+        }
         if (event.key === "Escape" && expanded) {
           event.preventDefault();
           event.stopPropagation();
@@ -219,48 +252,115 @@ function EditableLocation({
         className={styles.panel}
         onMouseDown={event => event.preventDefault()}
       >
-        {!hasMatches && <div className={styles.message} role="status">{empty}</div>}
+        {retry ? <button type="button" className={styles.retry} onClick={retry}>{empty}</button>
+          : (notice || !hasMatches) && <div className={styles.message} role="status">{notice || empty}</div>}
         <div id={id} role="listbox" aria-label={label}>
           {options.map((option, index) => (
             <div
               id={`${id}-${index}`}
-              key={option.label}
+              key={option.place?.city.id ?? option.label}
               role="option"
               className={styles.option}
               aria-selected={index === active}
               data-manual={option.manual || undefined}
               onClick={() => choose(option)}
             >
-              <span>{option.label}</span>
+              <span dir="auto">{option.label}</span>
               {option.detail && <small>{option.detail}</small>}
             </div>
           ))}
         </div>
+        {credit && <div className={styles.credit}>GeoNames · CC BY 4.0</div>}
       </div>,
       document.body,
     )}
   </>;
 }
 
-export function BirthCityInput(props: InputProps & { customLabel?: string }) {
-  const { value, customLabel, locale } = props;
+type CityInputProps = Omit<InputProps, "value" | "onChange"> & {
+  value: PlaceValue;
+  onChange: (value: PlaceValue) => void;
+  customLabel?: string;
+};
+type Lookup = { query: string; locale: ReportLocale; results?: PlaceResults };
+
+function quickChoices(filter: string, locale: ReportLocale): Suggestion[] {
+  return suggestCities(filter).map(city => {
+    const label = cityDisplayName(city, locale);
+    const area = city.label.split(", ").slice(1).join(", ");
+    return { label, detail: locale === "en" ? city.timezone : city.label, place: { text: label, city, area } };
+  });
+}
+
+export function BirthCityInput({ value, onChange, customLabel, ...props }: CityInputProps) {
+  const { locale } = props;
+  const { city, manual } = value;
   const t = copy[locale];
-  const message = customLabel ? t.manual : t.missing;
-  return <EditableLocation
-    {...props}
-    placeholder={props.placeholder ?? t.placeholder}
-    exact={Boolean(resolveCity(value)) || value === customLabel}
-    validationMessage={message}
-    empty={message}
-    choices={filter => {
-      const matches: Suggestion[] = suggestCities(filter).map(city => ({
-        label: cityDisplayName(city, locale),
-        detail: locale === "en" ? undefined : city.label.split(",")[0],
-      }));
-      if (customLabel) matches.push({ label: customLabel, manual: true });
-      return matches;
-    }}
-  />;
+  const query = value.text.trim();
+  const [snapshot, setSnapshot] = useState<Lookup>();
+  const [composing, setComposing] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const accept = useEffectEvent((place: PlaceChoice, original: string) => {
+    // Never let an old response replace a newer edit, an IME candidate or a tap.
+    if (composing || city || manual || query !== original) return;
+    const area = place.text === value.text ? place.area : [place.text, place.area].filter(Boolean).join(" · ");
+    onChange({ ...place, text: value.text, area });
+  });
+
+  useEffect(() => {
+    if (city || manual || !query || composing) return;
+    let stale = false;
+    const timer = setTimeout(async () => {
+      try {
+        const results = await findPlaces(query, locale);
+        if (stale) return;
+        setSnapshot({ query, locale, results });
+        if (results.unique) accept(results.unique, query);
+      } catch {
+        if (!stale) setSnapshot({ query, locale });
+      }
+    }, 130);
+    return () => { stale = true; clearTimeout(timer); };
+  }, [query, city, manual, composing, locale, retry]);
+
+  const current = snapshot?.locale === locale && snapshot.query === query ? snapshot : undefined;
+  const results = current?.results;
+  const failed = Boolean(current && !results && !city && !manual);
+  const exact = Boolean(city || manual);
+  const missing = customLabel ? t.manual : t.missing;
+  const message = failed ? t.retry : !current ? t.loading : results?.items.length ? t.choose : missing;
+  const notice = !query || manual || (city && !results) ? t.prompt
+    : results?.more ? t.refine : results?.ambiguous ? t.choose : undefined;
+  return <>
+    <EditableLocation
+      {...props}
+      value={manual && customLabel ? customLabel : value.text}
+      placeholder={props.placeholder ?? t.placeholder}
+      exact={exact}
+      validationMessage={message}
+      empty={message}
+      notice={notice}
+      credit
+      retry={failed ? () => { setSnapshot(undefined); setRetry(n => n + 1); } : undefined}
+      onComposing={setComposing}
+      onChange={text => onChange({ text })}
+      onChoose={option => {
+        if (option.place) onChange(option.place);
+        else if (option.manual && customLabel) onChange({ text: customLabel, manual: true });
+      }}
+      choices={filter => {
+        const matches: Suggestion[] = results
+          ? results.items.map(place => ({ label: place.text, detail: place.area, place }))
+          : !filter.trim() || failed ? quickChoices(filter, locale) : [];
+        if (customLabel) matches.push({ label: customLabel, manual: true });
+        return matches;
+      }}
+    />
+    {city && <small className={styles.match} role="status" data-place-match="">
+      <span>✓ {value.area || city.label} · <bdi>{city.timezone}</bdi></span>
+      <span>{city.latitude.toFixed(4)}°, {city.longitude.toFixed(4)}°</span>
+    </small>}
+  </>;
 }
 
 export function BirthTimeZoneInput(props: InputProps) {

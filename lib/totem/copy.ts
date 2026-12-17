@@ -38,7 +38,7 @@ const zh = {
     cityPlaceholder: "请选择城市",
     submit: "生成本命初相",
     privacy: "姓名、日期、时间和地点不会写入分享链接，也不会因生成图腾而发送给 AI。",
-    cityNote: "首版使用站内已校准城市；接近时辰边界的海外出生记录应谨慎解释。",
+    cityNote: "输入城市名或拼音，核对地区后即可带入时区与经纬度。接近时辰交界时，建议再核对出生记录。",
     errors: {
       missing: "请完整填写日期、时间、性别和城市。",
       range: "请输入 1800 年至今的有效日期与时间（计算范围上限为 2100 年）。",
@@ -155,7 +155,7 @@ const en: typeof zh = {
     cityPlaceholder: "Select a city",
     submit: "Generate natal form",
     privacy: "Name, date, time, and location are never put in the share link or sent to AI for this visualization.",
-    cityNote: "Version one uses calibrated cities in our index. Treat overseas records near an hour boundary cautiously.",
+    cityNote: "Search by place name. Check the region and local clock, especially near an hour boundary.",
     errors: {
       missing: "Complete the date, time, sex, and city fields.",
       range: "Enter a valid date and time from 1800 through today (supported through 2100).",
@@ -273,7 +273,7 @@ const ru: typeof zh = {
     cityPlaceholder: "Выберите город",
     submit: "Создать начальную форму",
     privacy: "Имя, дата, время и место не попадают в ссылку и не отправляются ИИ.",
-    cityNote: "Первая версия использует проверенные города из внутреннего списка.",
+    cityNote: "Найдите место по названию. Проверьте регион и местное время, особенно вблизи границы часа.",
     errors: {
       missing: "Заполните дату, время, пол и город.",
       range: "Введите корректные дату и время с 1800 года по сегодняшний день (расчёт поддерживается до 2100 года).",
@@ -474,7 +474,7 @@ export function explainTotemPart(part: TotemPart, locale: ReportLocale): PartExp
   const title = partTitle(part, locale);
   const element = part.element ? elementNames[key][part.element] : "";
   const pillar = part.pillar ? pillarNames[key][part.pillar] : "";
-  const module = part.functionModule ? functionNames[key][part.functionModule] : "";
+  const moduleName = part.functionModule ? functionNames[key][part.functionModule] : "";
   const resonance = part.resonance ? resonanceNames[key][part.resonance] : "";
   const tenGodList = part.tenGods?.join(key === "en" ? ", " : "、") ?? part.tenGod ?? "";
   const relationPillars = part.relationPillars
@@ -524,9 +524,9 @@ export function explainTotemPart(part: TotemPart, locale: ReportLocale): PartExp
       : part.kind === "element-flow"
         ? `连接${relationPillars ?? "两组柱位"}；依据明干、地支与五行关系判定为“${relationDetail}”。`
         : part.kind === "function-port"
-          ? `由十神 ${tenGodList || "未显"} 聚合成“${module}”功能模块；明干与藏干位置共同决定端口亮度。`
+          ? `由十神 ${tenGodList || "未显"} 聚合成“${moduleName}”功能模块；明干与藏干位置共同决定端口亮度。`
           : part.kind === "resonance-port" || part.kind === "practice-line"
-            ? `由${module || "相关功能"}与${element || "相关五行"}共同参与“${resonance}”通路。`
+            ? `由${moduleName || "相关功能"}与${element || "相关五行"}共同参与“${resonance}”通路。`
             : `${pillar}${part.stem ? `，天干或藏干为 ${part.stem}` : ""}${part.branch ? `，地支为 ${part.branch}` : ""}${part.tenGod ? `，十神为 ${part.tenGod}` : ""}${element ? `，五行属${element}` : ""}。`;
     const shape = part.kind === "boundary"
       ? "外壳先形成左右镜像的纵向纹章，再由四个地支改变冠角、肩部和尾部比例；差异来自结构，不是随意抖动坐标。"
@@ -590,9 +590,9 @@ export function explainTotemPart(part: TotemPart, locale: ReportLocale): PartExp
         : part.kind === "element-flow"
           ? `Связь ${relationPillars ?? "двух столпов"}: ${relationDetail}.`
           : part.kind === "function-port"
-            ? `Модуль «${module}» объединяет Десять Богов: ${tenGodList || "нет явного проявления"}.`
+            ? `Модуль «${moduleName}» объединяет Десять Богов: ${tenGodList || "нет явного проявления"}.`
           : part.resonance
-        ? `Маршрут «${resonance}» соединяет модуль «${module}» и элемент ${element}.`
+        ? `Маршрут «${resonance}» соединяет модуль «${moduleName}» и элемент ${element}.`
         : `${pillar || "Структурный слой"}${part.stem ? `, ствол ${part.stem}` : ""}${part.branch ? `, ветвь ${part.branch}` : ""}${element ? `, элемент ${element}` : ""}.`,
       shape: part.kind === "hidden-stem"
         ? "Число внутренних линий точно следует скрытым стволам земной ветви."
@@ -603,7 +603,7 @@ export function explainTotemPart(part: TotemPart, locale: ReportLocale): PartExp
       imbalance: part.state === "overload"
         ? "Слишком сильная концентрация вытесняет другие способы действия и превращает навык в повторение."
         : "При напряжении линия может уходить в обход, задерживать старт или требовать лишнего контроля.",
-      practice: `Выберите одно небольшое повторяемое действие для «${resonance || module || title}» на две недели и отмечайте расход энергии.`,
+      practice: `Выберите одно небольшое повторяемое действие для «${resonance || moduleName || title}» на две недели и отмечайте расход энергии.`,
     };
   }
 
@@ -616,9 +616,9 @@ export function explainTotemPart(part: TotemPart, locale: ReportLocale): PartExp
       : part.kind === "element-flow"
         ? `${relationPillars ?? "Two pillars"} are linked through ${relationDetail}, derived from their visible stems, branches, and elements.`
         : part.kind === "function-port"
-          ? `${module} aggregates ${tenGodList || "no strongly visible Ten God"}; visible and hidden positions set the port intensity.`
+          ? `${moduleName} aggregates ${tenGodList || "no strongly visible Ten God"}; visible and hidden positions set the port intensity.`
         : part.resonance
-          ? `${resonance} draws on ${module || "several functions"} and ${element || "several elements"}.`
+          ? `${resonance} draws on ${moduleName || "several functions"} and ${element || "several elements"}.`
           : `${pillar || "Structural layer"}${part.stem ? `; stem ${part.stem}` : ""}${part.branch ? `; branch ${part.branch}` : ""}${part.tenGod ? `; Ten God ${part.tenGod}` : ""}${element ? `; ${element}` : ""}.`,
     shape: part.kind === "boundary"
       ? "The shell begins as a bilateral vertical crest. The four branches alter its crown, shoulders, and tail, so difference comes from structure rather than coordinate noise."

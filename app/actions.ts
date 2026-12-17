@@ -9,6 +9,7 @@ import {
 } from "@/lib/engines/bazi";
 import { calculateAstrologyEngine } from "@/lib/engines/astrology";
 import { resolveCity } from "@/lib/geo/cities";
+import { serverCityById } from "@/lib/geo/server-city";
 import { pillarsDB, type PillarProfile } from "@/lib/pillars";
 import { currentMember, newGuestToken, guestHash, guestCookieName } from "@/lib/commerce/access";
 import { databaseRequest } from "@/lib/commerce/database";
@@ -31,8 +32,10 @@ export async function createFusionReportAction(formData: FormData) {
   const locale = normalizeReportLocale(readString(formData, "locale"));
   const birthDate = readString(formData, "birthDate");
   const birthTime = readString(formData, "birthTime");
-  const place = readString(formData, "birthPlace");
-  const city = resolveCity(place);
+  // Retain the name-only contract for already open forms from earlier releases.
+  const city = formData.has("birthCityId")
+    ? serverCityById(readString(formData, "birthCityId"))
+    : resolveCity(readString(formData, "birthPlace"));
 
   if (!birthDate) redirect(`/?locale=${locale}&error=missing-birth-date#report`);
   if (!birthTime) redirect(`/?locale=${locale}&error=missing-birth-time#report`);

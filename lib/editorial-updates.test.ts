@@ -110,7 +110,7 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
   "compatibility-without-birth-time": { previous: "2026-09-30", current: "2026-12-11" },
   "how-to-ask-fortune-sticks": { previous: "2026-09-20", current: "2026-11-13" },
   "fortune-stick-number-and-edition": { previous: "2026-10-09", current: "2026-11-10" },
-  "prepare-birth-date-time-place": { previous: "2026-09-14", current: "2026-11-06" },
+  "prepare-birth-date-time-place": { previous: "2026-09-14", current: "2026-12-17" },
   "five-element-bracelet-design": { previous: "2026-09-16", current: "2026-10-30" },
   "bazi-vs-chinese-zodiac-compatibility": { previous: "2026-09-20", current: "2026-10-13" },
   "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-12-15" },
@@ -122,17 +122,17 @@ const laterPublicEntries = new Map([
 ]);
 const laterJournalUrls = new Set(laterArticles.flatMap(article => journalArticleLocales(article).map(locale => absoluteUrl(journalHref(locale, article.slug)))));
 const retiredHistoricalEntry = absoluteUrl("/xingpan");
-const laterCelestialDates = new Map(
-  ["/astrology", "/tarot"].flatMap(path =>
+const laterToolDates = new Map(
+  ["/astrology", "/tarot", "/compatibility", "/product-facts"].flatMap(path =>
     journalLocales.map(locale => [
       absoluteUrl(locale === "en" ? path : `${path}?locale=${locale}`),
-      { previous: "2026-09-29", current: "2026-12-09" },
+      { previous: path === "/astrology" || path === "/tarot" ? "2026-09-29" : "2026-09-30", current: path === "/tarot" ? "2026-12-09" : "2026-12-17" },
     ] as const),
   ),
 );
 const afterFirstDates = new Map([
   ...practiceSlugs.flatMap(slug => practiceLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), "2026-10-08"] as const)),
-  ...[...laterCelestialDates].map(([url, dates]) => [url, dates.previous] as const),
+  ...[...laterToolDates].map(([url, dates]) => [url, dates.previous] as const),
   ...journalLocales.map(locale => [absoluteUrl(journalHref(locale)), "2026-10-09"] as const),
   ...Object.entries(laterSharedJournalDates).flatMap(([slug, dates]) => journalLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), dates.previous] as const)),
   ...journalLocales.map(locale => [absoluteUrl(journalHref(locale, "tarot-queen-of-swords")), "2026-10-08"] as const),
@@ -382,7 +382,7 @@ test("the original 75 journal date receipt stays intact while current editions u
   assert.equal(digest(baselineDates), baselineJournalDateHash, "shared article dates changed instead of applying an edition-specific revision");
   const entries = new Map(sitemap().map(entry => [entry.url, entry.lastModified ?? null]));
   assert.equal(entries.has(retiredHistoricalEntry), false, "the noindex Xingpan demo must stay out of the current sitemap");
-  for (const [url, dates] of laterCelestialDates) assert.equal(entries.get(url), dates.current, `${url}: current entry date`);
+  for (const [url, dates] of laterToolDates) assert.equal(entries.get(url), dates.current, `${url}: current entry date`);
   for (const [url, date] of laterPublicEntries) assert.equal(entries.get(url), date, `${url}: current later route`);
   for (const [slug, dates] of Object.entries(laterSharedJournalDates)) {
     assert.equal(journalArticles.find(article => article.slug === slug)?.updatedAt, dates.current, `${slug}: current shared revision`);

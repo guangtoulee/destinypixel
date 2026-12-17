@@ -3,7 +3,7 @@ import test from "node:test";
 import Module, { createRequire } from "node:module";
 import { birthFormFeedback } from "./birth-form-feedback";
 
-const writes: Array<{ path: string; options: { body: { p_payload: { birth: { birthDate: string; locale: string } } } } }> = [];
+const writes: Array<{ path: string; options: { body: { p_payload: { birth: { birthDate: string; locale: string; birthPlace: string; latitude: number; longitude: number; timezone: string } } } } }> = [];
 const savedCookies: unknown[][] = [];
 let storageFails = false;
 const loader = Module as unknown as { _load: (id: string, ...args: unknown[]) => unknown };
@@ -39,9 +39,18 @@ test("real report action completes for all four languages using mocked persisten
   assert.equal(write.options.body.p_payload.birth.locale,locale);
  } assert.equal(savedCookies.length,4); } finally {globalThis.fetch=fetch;}
 });
-test("missing date/time and unsupported cities identify the failed field before persistence",async()=>{
+test("report uses the confirmed global ID and ignores injected timezone and coordinate fields", async () => {
+  const data = form({ birthPlace: "guantao", birthCityId: "gn-1800047", latitude: "0", longitude: "0", timezone: "UTC" });
+  assert.equal(await destination(data), "/report/mock-private-report?locale=zh");
+  const birth = writes.at(-1)!.options.body.p_payload.birth;
+  assert.match(birth.birthPlace, /Guantao/i);
+  assert.equal(birth.latitude, 36.5405);
+  assert.equal(birth.longitude, 115.28132);
+  assert.equal(birth.timezone, "Asia/Shanghai");
+});
+test("missing date/time, unconfirmed places and forged location IDs are rejected before persistence",async()=>{
  const before=writes.length;
- for (const [values,code] of [[{birthDate:""},"missing-birth-date"],[{birthTime:""},"missing-birth-time"],[{birthPlace:"深圳"},"unsupported-birth-city"]] as const) {
+ for (const [values,code] of [[{birthDate:""},"missing-birth-date"],[{birthTime:""},"missing-birth-time"],[{birthPlace:"深圳"},"unsupported-birth-city"],[{birthCityId:""},"unsupported-birth-city"],[{birthCityId:"gn-1795565-xj"},"unsupported-birth-city"]] as const) {
   assert.equal(await destination(form(values)),`/?locale=zh&error=${code}#report`);
   for(const locale of ["en","zh","zh-TW","ru"] as const) assert.ok(birthFormFeedback(code,locale));
  }

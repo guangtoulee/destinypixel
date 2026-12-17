@@ -12,8 +12,8 @@ loader._load = function (id, ...args) {
 let createFusionReportAction: (data: FormData) => Promise<never>;
 try { ({ createFusionReportAction } = createRequire(import.meta.url)("../app/actions")); }
 finally { loader._load = originalLoad; }
-// Unknown places must exit before auth, rate limits, AI or database calls.
-test("unrecognized report cities redirect before any network or persistence",async()=>{
+// Legacy free text without a confirmed global ID must exit before auth, rate limits, AI or database calls.
+test("unconfirmed names outside the legacy set redirect before any network or persistence",async()=>{
  const originalFetch=globalThis.fetch;let calls=0;
  globalThis.fetch=async()=>{calls++;throw new Error("No network allowed in this regression");};
  try { for(const city of ["深圳","杭州","乌鲁木齐",""]) {

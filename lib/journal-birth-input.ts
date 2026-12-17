@@ -3,7 +3,7 @@ import type { JournalSourceArticle, JournalTranslation } from "@/lib/journal";
 export const birthInputArticle: JournalSourceArticle = {
   "slug": "prepare-birth-date-time-place",
   "publishedAt": "2026-09-11",
-  "updatedAt": "2026-11-06",
+  "updatedAt": "2026-12-17",
   "translations": {
     "en": {
       "title": "Birth time and birthplace: what to enter for astrology and BaZi",
@@ -179,9 +179,9 @@ export const birthInputArticle: JournalSourceArticle = {
         },
         {
           "id": "city-choice",
-          "title": "Choose a listed city or verify a custom location",
+          "title": "How to find your birthplace and check a match",
           "paragraphs": [
-            "Choose the full matching city, including its country, rather than where you live today. The personal BaZi form and compatibility form use a limited supported-city list. An unlisted town does not acquire verified coordinates because you type its name; a nearby city is a substitute and should be labelled as such.",
+            "Search for the town or district on your birth record. The same place search works in the BaZi map, compatibility and natal chart forms. For example, typing London can bring up both England and Ontario. Pick the right region or enter London, Ontario. Check the time zone under the field. Coordinates refer to a place within that locality, so a result does not identify the birth building.",
             "The standalone natal astrology form also offers a custom location. It requires latitude, longitude and an IANA zone such as America/New_York. West longitudes and south latitudes use negative numbers. A fixed “UTC−5” label cannot represent New York’s summer and historical rules, and coordinates alone do not determine the correct civil time zone. Check both location and zone before using this option.",
             "If you cannot verify these details, retain the real birthplace in your notes and contact us about support. Do not call a substitute-city chart precise. An IANA identifier may name a representative city for a larger region; verify the region’s rules instead of choosing a zone just because its name looks familiar."
           ]
@@ -396,9 +396,9 @@ export const birthInputArticle: JournalSourceArticle = {
         },
         {
           "id": "city-choice",
-          "title": "列表城市与自定义地点，分别怎么选",
+          "title": "怎样找到出生地并核对同名地点",
           "paragraphs": [
-            "选择完整匹配的出生城市及国家，不用现居地代替。个人八字表单和合盘表单使用有限的支持城市列表；输入一个不在列表里的城镇名字，并不会自动获得已核实的坐标。附近城市只能作为替代地点，需要明确记下这一点。",
+            "个人八字、合盘和星盘使用同一个全球地名库。按出生记录输入城市、区县名或拼音。例如搜“长安区”会同时看到西安和石家庄，选对所属城市，或直接输入“石家庄市长安区”。选中后，输入框下方会显示参考经纬度和时区。坐标代表该地的一处参考点，无法精确到出生医院。新疆地区若出现两种用时，请按出生记录实际使用的钟表时间选择。",
             "独立本命星盘还提供自定义地点，需要填写纬度、经度和 IANA 时区，例如 America/New_York。西经、南纬用负数。一个固定的“UTC−5”不能代表纽约夏季及历史上的全部规则，经纬度本身也不能确定当地民用时区。使用这一选项前，应同时核实坐标和时区。",
             "如果这些资料无法核实，请保留真实出生地的记录，联系我们补充支持，不要把替代城市的结果当成精确星盘。IANA 标识可能以一个代表城市命名，实际对应更大的地区；要核对地区适用的规则，而不是只挑名字熟悉的时区。"
           ]
@@ -616,9 +616,9 @@ export const birthInputRussian: JournalTranslation = {
     },
     {
       "id": "city-choice",
-      "title": "Выбор города или проверка собственного места",
+      "title": "Как найти место рождения и проверить совпадение",
       "paragraphs": [
-        "Выбирайте точный город и страну рождения, а не нынешнее место жительства. Личная форма Ба-цзы и форма совместимости используют ограниченный список городов. Ввод названия отсутствующего населённого пункта не добавляет проверенные координаты; соседний город остаётся заменой, которую нужно отметить.",
+        "В личной карте Ба-цзы, сравнении пары и натальной карте работает единый поиск по городам и районам мира. Введите название из записи о рождении. Например, для Лондона можно выбрать Англию или провинцию Онтарио в Канаде. Проверьте регион и часовой пояс под полем ввода. Координаты указывают на ориентир в населённом пункте и не определяют точное здание.",
         "В отдельной натальной карте есть также собственное место: требуются широта, долгота и зона IANA, например America/New_York. Западная долгота и южная широта задаются отрицательными числами. Фиксированное обозначение «UTC−5» не учитывает летние и исторические правила Нью-Йорка, а координаты сами по себе не определяют гражданский часовой пояс. Проверьте и координаты, и зону.",
         "Если проверить данные невозможно, сохраните реальное место в заметках и обратитесь к нам по поводу поддержки. Не считайте карту с заменой города точной. Идентификатор IANA может носить имя одного города, но описывать более широкую область; проверяйте правила региона, а не выбирайте знакомое название."
       ]

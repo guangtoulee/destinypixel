@@ -2,7 +2,7 @@ import { Temporal } from "@js-temporal/polyfill";
 import { Solar } from "lunar-javascript";
 import { planetaryPositionsAt } from "@/lib/engines/astrology";
 import { BirthTimeValidationError } from "@/lib/engines/time";
-import { cities } from "@/lib/geo/cities";
+import { serverCityById } from "@/lib/geo/server-city";
 import { branchElements, stemElements, type ElementName } from "@/lib/core/mappings";
 import type { ReportLocale } from "@/lib/report-i18n";
 
@@ -12,7 +12,7 @@ export function civilDateWindow(birthDate: string, cityId: string, locale: Repor
   try {
     const date = Temporal.PlainDate.from(birthDate);
     if (date.year < 1800 || date.year > 2100) throw new Error();
-    const zone = cities.find(c => c.id === cityId)?.timezone;
+    const zone = serverCityById(cityId)?.timezone;
     if (!zone) throw new Error();
     // Temporal selects the first real instant of a civil day, including midnight
     // transitions. A wholly skipped date must not become the following date.

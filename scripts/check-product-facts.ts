@@ -17,6 +17,8 @@ async function main(){
   const agent = await (await get("/.well-known/agent-products.json")).json();
   const profile = await (await get("/api/ai-profile.json")).json();
   assert.deepEqual(catalog,agent);
+  assert.deepEqual(profile.birthplaceSearch,catalog.birthplaceSearch);
+  assert.equal(catalog.birthplaceSearch.name,'GeoNames');
   assert.deepEqual(profile.productIds,catalog.products.map((p:{id:string})=>p.id));
   assert.equal(catalog.compatibility.missingTimeDefault,null);
   assert.equal(catalog.compatibility.dateScoreUsesPlanetaryAspects,false);
@@ -31,6 +33,7 @@ async function main(){
     assert.equal(links.find(a=>a.rel==="canonical")?.href,origin+path);
     assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
     assert.ok(visible.includes(productFactsCopy(l).title));
+    assert.ok(visible.includes(catalog.birthplaceSearch.descriptions[l]));
     for (const p of catalog.products) assert.ok(visible.includes(p.translations[l].inputs));
     for (const [lang,url] of Object.entries(productFactsAlternates())) assert.ok(links.some(a=>a.rel==="alternate" && a.hrefLang===lang && a.href===url));
     assert.ok(sitemap.includes(`<loc>${origin+path}</loc>`));

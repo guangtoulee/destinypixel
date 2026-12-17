@@ -73,6 +73,7 @@ export async function GET() {
     `AI profile: ${absoluteUrl("/api/ai-profile.json")}`,
     `Read-only agent catalog: ${absoluteUrl("/.well-known/agent-products.json")}`,
     ...catalog.products.map(p => { const t = p.translations.en, offer = "completeReport" in p.pricing ? p.pricing.completeReport : undefined; return `### ${t.name}\n${t.url}\n${t.purpose}\nInputs: ${t.inputs}\nAI: ${t.ai}\nSaving: ${t.saving}\nPricing: ${offer ? offer.available ? `Free preview; optional complete personal report ${offer.amount} USD, one-time.` : "Free preview; public complete-report checkout currently unavailable." : "Free, with usage limits where stated."}`; }),
+    catalog.birthplaceSearch.descriptions.en,
     compatibilityTimeCopy("en").method,
     "With both times known, the compatibility index blends BaZi (30%) and planetary comparisons (70%) across four dimensions. It does not compare houses or rising signs.",
     catalog.fortuneSticks.sourceNotes.en,

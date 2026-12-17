@@ -33,7 +33,7 @@ import BrandSymbol from "@/components/brand-symbol";
 import { trackToolEvent } from "@/lib/analytics";
 import { calculateBaziEngine } from "@/lib/engines/bazi";
 import { BirthTimeValidationError } from "@/lib/engines/time";
-import { resolveCity } from "@/lib/geo/cities";
+import type { PlaceValue } from "@/lib/geo/place-search";
 import { BirthCityInput } from "../birth-city-input";
 import {
   reportLanguageOptions,
@@ -84,7 +84,7 @@ type BirthFormState = {
   birthDate: string;
   birthTime: string;
   gender: "male" | "female";
-  cityName: string;
+  place: PlaceValue;
 };
 
 const initialForm: BirthFormState = {
@@ -92,7 +92,7 @@ const initialForm: BirthFormState = {
   birthDate: "",
   birthTime: "",
   gender: "female",
-  cityName: "",
+  place: { text: "" },
 };
 
 const metricIcons = {
@@ -338,9 +338,9 @@ export default function TotemExperience({
   function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setFormError("");
-    const city = resolveCity(form.cityName);
+    const city = form.place.city;
 
-    if (!form.birthDate || !form.birthTime || !form.gender || !form.cityName) {
+    if (!form.birthDate || !form.birthTime || !form.gender || !form.place.text.trim()) {
       setFormError(copy.form.errors.missing);
       return;
     }
@@ -635,8 +635,8 @@ export default function TotemExperience({
             <BirthCityInput
               locale={locale}
               label={copy.form.city}
-              value={form.cityName}
-              onChange={cityName => setForm(current => ({ ...current, cityName }))}
+              value={form.place}
+              onChange={place => setForm(current => ({ ...current, place }))}
             />
           </label>
 

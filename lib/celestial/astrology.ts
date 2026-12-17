@@ -181,7 +181,7 @@ export function calculateNatalChart(input: BirthInput): NatalChart {
     houseSystem: "whole-sign",
   };
 }
-export function parseNatalInput(raw: Record<string, unknown>): {
+export function parseNatalInput(raw: Record<string, unknown>, selected?: City): {
   input: BirthInput;
   locale: ReportLocale;
   mode: "calculate" | "interpret";
@@ -198,7 +198,7 @@ export function parseNatalInput(raw: Record<string, unknown>): {
     !/^(?:[01]\d|2[0-3]):[0-5]\d(?::00(?:\.0{1,3})?)?$/.test(raw.birthTime)
   )
     throw new BirthTimeValidationError("invalid-date-time", locale);
-  let city: City | undefined = cities.find((c) => c.id === raw.cityId);
+  let city = selected && selected.id === raw.cityId ? selected : cities.find((c) => c.id === raw.cityId);
   if (raw.cityId === "custom") {
     if (
       typeof raw.latitude !== "number" ||

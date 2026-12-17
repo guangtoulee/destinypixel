@@ -2,7 +2,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import { ArrowRight, Heart, Loader2, Sparkles } from "lucide-react";
-import { resolveCity } from "@/lib/geo/cities";
+import type { PlaceValue } from "@/lib/geo/place-search";
 import { BirthCityInput } from "./birth-city-input";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import type { ReportLocale } from "@/lib/report-i18n";
@@ -23,7 +23,7 @@ import styles from "./compatibility.module.css";
 export default function CompatibilityExperience({ locale, copy: c }: { locale: ReportLocale; copy: CompatibilityPanelCopy }) {
   const t = c.timing;
   const prefix = useId();
-  const [places, setPlaces] = useState(["", ""]);
+  const [places, setPlaces] = useState<PlaceValue[]>([{ text: "" }, { text: "" }]);
   const [unknown, setUnknown] = useState([false, false]);
   const [result, setResult] = useState<CompatibilityResult | null>(null);
   const [reading, setReading] = useState<PairReading | null>(null);
@@ -73,7 +73,7 @@ export default function CompatibilityExperience({ locale, copy: c }: { locale: R
     const controller = new AbortController(); requestRef.current = controller;
     const revision = ++latest.current;
     const data = new FormData(event.currentTarget);
-    const people = [0, 1].map(i => ({ birthDate: String(data.get(`date${i}`) || ""), birthTime: unknown[i] ? "" : String(data.get(`time${i}`) || ""), timeKnown: !unknown[i], cityId: resolveCity(places[i])?.id ?? "" })) as [PersonInput, PersonInput];
+    const people = [0, 1].map(i => ({ birthDate: String(data.get(`date${i}`) || ""), birthTime: unknown[i] ? "" : String(data.get(`time${i}`) || ""), timeKnown: !unknown[i], cityId: places[i].city?.id ?? "" })) as [PersonInput, PersonInput];
     const payload = { people, locale, consent: data.get("consent") === "on" };
     setBusy(true); setError(""); setResult(null); setReading(null); setAiState("idle");
     trackToolEvent("tool_start", "compatibility");

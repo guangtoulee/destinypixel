@@ -7,7 +7,7 @@ import { createFusionReportAction } from "@/app/actions";
 import { birthDateHandoffEvent, resumeBirthDate, updateBirthDateDraft, clearBirthDateDraft } from "@/lib/birth-date-handoff";
 import { mobileFlowCopy } from "@/lib/mobile-flow-copy";
 import { BirthCityInput } from "./birth-city-input";
-import { resolveCity } from "@/lib/geo/cities";
+import type { PlaceValue } from "@/lib/geo/place-search";
 import type { birthPanelCopy } from "@/lib/birth-panel-copy";
 import type { HomeReportOffer } from "@/lib/home-offer";
 import { contentLocale, type ReportLocale } from "@/lib/report-i18n";
@@ -55,16 +55,15 @@ export default function BirthReportPanel({
   const [birthDate, setBirthDate] = useState("");
   const [formError, setFormError] = useState(initialError ?? "");
   const [carriedBirthday, setCarriedBirthday] = useState(false);
-  const [birthPlace, setBirthPlace] = useState("");
+  const [birthPlace, setBirthPlace] = useState<PlaceValue>({ text: "" });
   const [cityTouched, setCityTouched] = useState(false);
   const flow = mobileFlowCopy[locale];
-  const matchedCity = birthPlace.trim() ? resolveCity(birthPlace) : undefined;
-  const cityInvalid = cityTouched && Boolean(birthPlace.trim()) && !matchedCity;
+  const matchedCity = birthPlace.city;
+  const cityInvalid = cityTouched && Boolean(birthPlace.text.trim()) && !matchedCity;
   const birthDateRef = useRef<string | null>(null);
   const birthDateInputRef = useRef<HTMLInputElement>(null);
   const [pillar, setPillar] = useState("");
   const cardName = text.names[pillar];
-  const placeName = text.locations.find(city => city.id === matchedCity?.id)?.name;
 
   useEffect(() => {
     let expiryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -180,7 +179,7 @@ export default function BirthReportPanel({
               if (!name.value.trim()) { reject("name", "missing-birth-name"); return; }
               if (!date.value || !date.checkValidity()) { reject("birthDate", "missing-birth-date"); return; }
               if (!time.value || !time.checkValidity()) { reject("birthTime", "missing-birth-time"); return; }
-              if (!resolveCity(birthPlace)) { setCityTouched(true); reject("birthPlace", "unsupported-birth-city"); return; }
+              if (!matchedCity) { setCityTouched(true); reject("birthPlace", "unsupported-birth-city"); return; }
               try { clearBirthDateDraft(window.sessionStorage); } catch { /* Clear before a valid report submission leaves this flow. */ }
             }}>
               {formError && <p id="report-form-error" role="alert" className="editorial-form-error">{formError}</p>}
@@ -236,6 +235,7 @@ export default function BirthReportPanel({
                 </div>
               </div>
               <label className="white-field white-field--full">
+                <input type="hidden" name="birthCityId" value={matchedCity?.id ?? ""} />
                 <span>{text.hero.city}</span>
                 <BirthCityInput
                   name="birthPlace"
@@ -256,7 +256,6 @@ export default function BirthReportPanel({
               <div className="white-field white-field--full editorial-city-feedback">
                 <p id="report-city-help">{flow.cityHelp}</p>
                 {cityInvalid && <p id="report-city-error" role="alert">{flow.cityError}</p>}
-                {matchedCity && <p role="status">{flow.cityMatched} {placeName}</p>}
               </div>
               <WhiteSubmitButton label={text.hero.submit} pendingLabel={text.hero.pending} />
             </form>

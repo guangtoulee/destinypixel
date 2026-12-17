@@ -132,6 +132,7 @@ try {
     await form.locator('input[type="date"]').fill("1990-05-12");
     await form.locator('input[type="time"]').fill("08:30");
     await form.locator('input[role="combobox"]').first().fill("Beijing");
+    await expect(form.locator("[data-place-match]")).toContainText("Asia/Shanghai");
     await form.locator('button[type="submit"]').click();
     await expect(page.locator("#reading")).toBeVisible();
     await expect(page.locator("#reading")).toContainText(locale === "zh" ? "已提供出生时刻" : "Birth time provided");

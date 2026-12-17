@@ -65,11 +65,56 @@
   .option:hover { background: #f2edf7; color: #4f376a }
 }
 
-.message {
-  font-size: 14px;
-  color: #685d70;
-}
+.message { color: #685d70; }
 
 @media (max-height: 320px) {
   .option[data-manual] { position: static }
 }
+
+.message, .credit {
+  background: #faf7f1;
+  font-size: 12px;
+  min-height: 0;
+  padding: 8px 14px;
+}
+
+.credit {
+  color: #6d6475;
+  text-align: right;
+  font-size: 11px;
+}
+
+.retry {
+  font: inherit;
+  color: #714481;
+  border: 0;
+  background: #f5f1ff;
+  cursor: pointer;
+  padding: 12px 14px;
+  width: 100%;
+  text-align: left;
+}
+
+.match[data-place-match] {
+  display: flex;
+  padding-top: 8px;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  justify-content: space-between;
+  min-width: 0;
+  font: 450 12px/1.5 var(--font-body, system-ui), sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+
+.match[data-place-match] > span {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+.match[data-place-match] > span:last-child { opacity: 0.8; }

@@ -17,6 +17,7 @@ import {
   type HeavenlyStem,
 } from "@/lib/core/mappings";
 import { cities, type City } from "@/lib/geo/cities";
+import { serverCityById } from "@/lib/geo/server-city";
 
 export type OracleGender = "male" | "female";
 
@@ -289,6 +290,7 @@ function resolveBirthCity(value: string) {
   const normalized = value.trim().toLowerCase();
 
   if (!normalized) return undefined;
+  if (normalized.startsWith("gn-")) return serverCityById(normalized);
 
   const findExact = (candidate: string) => cities.find((city) =>
     [city.id, city.label, ...city.aliases].some(
