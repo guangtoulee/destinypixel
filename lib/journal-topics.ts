@@ -28,6 +28,7 @@ const guideTopics: Record<string, readonly JournalTopic[]> = {
   "how-to-keep-tarot-journal": ["tarot-reading"],
   "why-the-four-fours-differ": ["tarot-reading"],
   "how-to-connect-three-tarot-cards": ["tarot-reading"],
+  "five-card-tarot-spreads": ["tarot-reading", "relationships"],
   "how-to-read-three-card-tarot": ["tarot-reading"],
   "tarot-from-game-to-occult-traditions": ["tarot-history"],
   "pamela-colman-smith-tarot-artist": ["tarot-history"],

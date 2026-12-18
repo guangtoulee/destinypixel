@@ -91,7 +91,7 @@ export function topicCopy(locale: ReportLocale) {
 
 export const topicGuides: Record<TopicKey, string[]> = {
   ...sectionGuides,
-  tarot: ["how-to-read-three-card-tarot", "how-to-ask-fortune-sticks", "yuelao-love-fortune-conversation", "pamela-colman-smith-tarot-artist"],
+  tarot: ["how-to-read-three-card-tarot", "five-card-tarot-spreads", "yuelao-love-fortune-conversation", "pamela-colman-smith-tarot-artist"],
   astrology: ["sun-moon-rising-signs-explained", "prepare-birth-date-time-place", "compatibility-without-birth-time"],
   iching: [], // Dedicated trigram and hexagram libraries supply this topic's reading links.
 };

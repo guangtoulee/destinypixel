@@ -238,6 +238,21 @@
 .editorialCards > p a { text-decoration:underline; }
 @media(max-width:650px) { .editorialCards > div { display:grid; grid-template-columns:repeat(2,minmax(0,150px)); gap:20px 16px; } }
 
+/* Keep a worked five-card example in reading order, like the narrow tarot table. */
+@media (max-width:650px) {
+  .editorialCards[data-card-count="5"] > div {
+    display:flex;
+    flex-wrap:wrap;
+    max-width:380px;
+    margin-inline:auto;
+    gap:14px 10px;
+  }
+  .editorialCards[data-card-count="5"] > div figure {
+    flex:0 0 calc((100% - 20px) / 3);
+    overflow-wrap:anywhere;
+  }
+}
+
 .topicTags { display:flex; flex-wrap:wrap; gap:7px; margin:18px 0; }
 .topicTags a { display:inline-flex; align-items:center; min-height:36px; max-width:100%; padding:6px 11px; border:1px solid #e0d7e6; border-radius:18px; font-size:12px; line-height:1.5; color:#574568; background:#f7f3f8; overflow-wrap:anywhere; }
 .topicTags a:hover { background:#eae0f0; }

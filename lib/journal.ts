@@ -3,6 +3,8 @@ import { birthInputArticle } from "@/lib/journal-birth-input";
 import type { Metadata } from "next";
 import { tarotEducationArticles } from "@/lib/journal-tarot-editorial";
 import { tarotMethodArticles } from "@/lib/journal-tarot-methods";
+import { fiveCardTarotArticle } from "@/lib/journal-five-card-tarot";
+import type { TarotLearningId } from "@/lib/tarot-learning/paths";
 import { tarotSuitArticle } from "@/lib/journal-tarot-suits";
 import { absoluteUrl, siteName } from "@/lib/seo";
 import { editorialModifiedAt } from "@/lib/editorial-updates";
@@ -61,6 +63,7 @@ export type JournalArticle = {
   kind?: "portrait" | "education";
   portraitDepth?: "full";
   relatedSlug?: string;
+  exampleCards?: readonly TarotLearningId[];
   /** Article-specific Traditional Chinese wording fixes applied after automatic conversion. */
   zhTwReplacements?: [string, string][];
   /** Dedicated social/schema image. */
@@ -336,7 +339,7 @@ export const journalArticles: JournalArticle[] = [{
   availableLocales: ["en", "zh"],
   // Internal fallbacks are never listed as additional authored editions.
   translations: { ...taiSuiArticle.translations, "zh-TW": taiSuiArticle.translations.zh, ru: taiSuiArticle.translations.en },
-}, tarotSuitArticle, ...tarotMethodArticles, ...tarotEducationArticles, ...journalSources.map((article) => {
+}, fiveCardTarotArticle, tarotSuitArticle, ...tarotMethodArticles, ...tarotEducationArticles, ...journalSources.map((article) => {
   const ru = pillarProfileRussian[article.slug] ?? (article.slug === moneyFortuneArticle.slug ? moneyFortuneRussian : article.slug === pamelaColmanSmithArticle.slug ? pamelaColmanSmithRussian : article.slug === threeCardTarotArticle.slug ? threeCardTarotRussian : article.slug === fiveElementsArticle.slug ? fiveElementsRussian : article.slug === loveFortuneArticle.slug ? loveFortuneRussian : searchGrowthRussian[article.slug] ?? journalRussian[article.slug]);
   if (!ru) throw new Error(`Missing Russian article: ${article.slug}`);
   let translations = { ...article.translations, "zh-TW": article.traditionalTranslation ?? applyReplacements(traditionalTranslation(article.translations.zh), article.zhTwReplacements), ru };

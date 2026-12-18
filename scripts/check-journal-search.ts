@@ -50,7 +50,7 @@ async function main() {
     }));
   }
   for (const product of ["compatibility","sticks","tarot"]) {
-    const target = selected.filter(a => product === "compatibility" ? /bazi-vs|without-birth|five-elements-relationship/.test(a.slug) : product === "tarot" ? a.slug === "how-to-read-three-card-tarot" : /fortune/.test(a.slug));
+    const target = selected.filter(a => product === "compatibility" ? /bazi-vs|without-birth|five-elements-relationship/.test(a.slug) : product === "tarot" ? ["how-to-read-three-card-tarot", "five-card-tarot-spreads"].includes(a.slug) : /fortune/.test(a.slug));
     for (const locale of journalLocales) {
       const page = await html(`/${product}?locale=${locale}`);
       for (const article of target) assert.ok(decode(page).includes(`href="${journalHref(locale,article.slug)}"`), `${product}/${locale}: article link missing`);

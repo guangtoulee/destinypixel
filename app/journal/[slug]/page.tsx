@@ -141,7 +141,7 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
               action={{ label: copy.action.label, href: toolEntry(copy.action.href) }} />
           )}
           <div className={`${styles.articleBody}${tarotGuide ? ` ${learn.prose}` : ""}`}>
-            {article.kind === "education" && <TarotEditorialCards slug={article.slug} locale={locale} />}
+            {article.kind === "education" && <TarotEditorialCards slug={article.slug} locale={locale} ids={article.exampleCards} />}
             {copy.takeaway && <div className={styles.takeaway}><span>{ui.takeaway}</span><p>{copy.takeaway}</p></div>}
             {["compatibility-without-birth-time", "bazi-vs-chinese-zodiac-compatibility", "five-elements-relationship-compatibility"].includes(article.slug) && (
               <CompatibilityQuickBridge
