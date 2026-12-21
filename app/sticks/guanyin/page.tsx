@@ -17,7 +17,7 @@ export async function generateMetadata({searchParams}: Props) {
   return makePageMetadata({
     path: guanyinPath, locale: (await searchParams).locale,
     title: "100 Guanyin Fortune Sticks by Number",
-    description: "Look up Guanyin sticks 1–100. Compare the Chinese verse and its English rendering, find the temple source and explore selected in-depth readings.",
+    description: "Look up Guanyin sticks 1–100. Read each Chinese poem with an English rendering, its story, a detailed interpretation and four questions.",
   });
 }
 

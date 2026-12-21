@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { absoluteUrl } from "@/lib/seo";
 import { guanyinLots, guanyinPath, guanyinLookup, guanyinSign, validLot } from "@/lib/sticks/guanyin";
-import { publishedGuanyin } from "@/lib/sticks/guanyin-publication";
+import { indexableGuanyin, publishedGuanyin } from "@/lib/sticks/guanyin-publication";
 import { guanyinGuides } from "@/lib/sticks/guanyin-guides";
 import { ShareLink } from "./share-link";
 import s from "../collection.module.css";
@@ -20,10 +21,10 @@ function lot(value: string) {
 }
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const { row, guide, url, title } = lot((await params).number);
+  const { n, row, guide, url, title } = lot((await params).number);
   return {
     title:{ absolute: title + " | DestinyPixel" }, description:row.meaning, alternates:{canonical:url},
-    robots: { index: Boolean(guide), follow:true },
+    robots: { index: indexableGuanyin.includes(n), follow:true },
     openGraph: {title, description:row.meaning, url, type:guide ? "article" : "website", locale:"en_US"},
   };
 }
@@ -75,10 +76,14 @@ export default async function Reading({params}: Props) {
         <p>Use this reading for cultural reflection. It cannot predict an outcome or replace professional care or advice. An AI interpretation runs only when you request it.</p>
         <div className={s.actions}>
           <a href={lookup.replace("#oracle-reading","#interpret")}>Explore lot {n} with AI ↗</a>
-          <a href="/sticks">Draw or look up a stick</a>
+          <Link href="/sticks">Draw or look up a stick</Link>
           <ShareLink url={url} />
         </div>
-        <nav className={s.related}><a href={guanyinPath+"#lot-"+n}>All 100 lots</a><a href="/journal/fortune-stick-number-and-edition">Compare editions</a><a href="/learn">Learning library</a></nav>
+        <nav className={s.related}>
+          <Link href={guanyinPath+"#lot-"+n}>All 100 lots</Link>
+          <Link href="/journal/fortune-stick-number-and-edition">Compare editions</Link>
+          <Link href="/learn">Learning library</Link>
+        </nav>
       </footer>
     </article>
     <SiteFooterV2 locale="en"/>

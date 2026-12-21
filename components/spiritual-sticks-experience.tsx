@@ -347,11 +347,14 @@ export default function SpiritualSticksExperience({
               {isInterpreting ? text.aiLoading : text.aiAction}
             </button>
           </div>
-          {reading.type === "guanyin" && <a className={styles.signIndex} href={locale === "en"
-            ? "/sticks/guanyin/" + reading.number
-            : "/sticks/guanyin?locale=" + locale + "#lot-" + reading.number}>
-            {{ en: "Compare the Chinese poem and English reading", zh: "核对原诗与签本", "zh-TW": "核對原詩與籤本", ru: "Сверить с оригиналом" }[locale]} →
-          </a>}
+          {reading.type === "guanyin" && <div className={styles.readingLinks}>
+            <a className={styles.signIndex} href={"/sticks/guanyin/" + reading.number} hrefLang="en">
+              {{ en: "Read the full story and interpretation", zh: "阅读本签英文详解", "zh-TW": "閱讀本籤英文詳解", ru: "Подробный разбор на английском" }[locale]} →
+            </a>
+            <a className={styles.signIndex} href={"/sticks/guanyin" + (locale === "en" ? "" : "?locale=" + locale) + "#lot-" + reading.number}>
+              {{ en: "All 100 lots and sources", zh: "核对原诗与签本", "zh-TW": "核對原詩與籤本", ru: "Сверить с оригиналом" }[locale]} →
+            </a>
+          </div>}
           <p className={styles.source}><strong>{text.sourceLabel}</strong>{reading.sourceNote}</p>
         </section>}
         {children}

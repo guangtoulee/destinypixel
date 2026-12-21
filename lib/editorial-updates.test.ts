@@ -1,4 +1,4 @@
-import { publishedGuanyin } from "./sticks/guanyin-publication";
+import { indexableGuanyin } from "./sticks/guanyin-publication";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
@@ -119,7 +119,7 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
 };
 const laterPublicEntries = new Map([
   [absoluteUrl("/tools?locale=zh-TW"), null], [absoluteUrl("/tools?locale=ru"), null],
-  ...publishedGuanyin.map(n => [absoluteUrl("/sticks/guanyin/" + n), "2026-12-21"] as const),
+  ...indexableGuanyin.map(n => [absoluteUrl("/sticks/guanyin/" + n), "2026-12-21"] as const),
   ...["/2027", "/sticks/guanyin", "/about", "/privacy", "/terms", "/contact"].flatMap(path => journalLocales.map(locale =>
     [absoluteUrl(locale === "en" ? path : path + "?locale=" + locale), "2026-12-21"] as const)),
   [absoluteUrl("/day-pillar?locale=ru"), "2026-12-21"], [absoluteUrl("/day-pillar?locale=zh-TW"), "2026-12-21"],

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { getStickSign } from "./catalog";
 import { guanyinLots, validLot, guanyinLookup } from "./guanyin";
-import { publishedGuanyin, eligible, guideWords, overlap, phrases } from "./guanyin-publication";
+import { indexableGuanyin, publishedGuanyin, eligible, guideWords, overlap, phrases } from "./guanyin-publication";
 import { guanyinGuides } from "./guanyin-guides";
 import sitemap from "@/app/sitemap";
 
@@ -34,11 +34,17 @@ test("the Guanyin edition has 100 independent poems, with matching localized rea
 });
 
 test("only verified long English readings qualify for the first sitemap cohort", () => {
-  assert.deepEqual(publishedGuanyin,guanyinLots.filter(row=>row.grade==="上籤").slice(0,20).map(row=>row.n));
+  assert.deepEqual(publishedGuanyin, guanyinLots.map(row => row.n));
+  assert.equal(new Set(Object.values(guanyinGuides).map(g => g.faq[0])).size, 100);
+  const paragraphs = Object.values(guanyinGuides).flatMap(g => g.reading);
+  assert.equal(new Set(paragraphs).size, paragraphs.length);
+  assert.deepEqual(indexableGuanyin,guanyinLots.filter(row=>row.grade==="上籤").slice(0,20).map(row=>row.n));
   const urls = new Set(sitemap().map(entry=>new URL(entry.url).pathname));
   for (const {n} of guanyinLots) {
-    assert.equal(urls.has("/sticks/guanyin/"+n),eligible(n));
-    if (!eligible(n)) continue;
+    assert.equal(urls.has("/sticks/guanyin/"+n),indexableGuanyin.includes(n));
+    assert.ok(eligible(n), "Check length, source or text similarity for Guanyin " + n);
+    assert.ok(guanyinGuides[n].reading.length >= 3);
+    assert.ok(guanyinGuides[n].questions.every(q => q.trim().endsWith("?")));
     const wc = guideWords(n).length;
     assert.ok(wc>=400 && wc<=700);
     assert.equal(guanyinGuides[n].questions.length,4);

@@ -32,7 +32,7 @@ DestinyPixel is a metaphysics and symbolic self-discovery website. Its tools inc
 - Five Elements Color and Crystal Bracelet Atelier: ${absoluteUrl("/atelier")}
 - Birth Totem / Totem Matrix interactive Bazi geometry: ${absoluteUrl("/tuteng")}
 - Bazi compatibility guide: ${absoluteUrl("/learn/bazi-love-compatibility")}
-- Guanyin index, 100 numbered lots with English renderings and selected editorial essays: ${absoluteUrl("/sticks/guanyin")}
+- Guanyin index, 100 numbered lots, each with an English rendering, story, detailed reading and questions: ${absoluteUrl("/sticks/guanyin")}
 - Guanyin fortune sticks guide: ${absoluteUrl("/learn/guanyin-fortune-sticks")}
 
 ## Editorial & Method Guides (Dynamic Inventory)

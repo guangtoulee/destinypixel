@@ -1,11 +1,36 @@
+import readings02 from "./guanyin-guides-02-33.json";
+import readings34 from "./guanyin-guides-34-60.json";
+import readings61 from "./guanyin-guides-61-80.json";
+import readings81 from "./guanyin-guides-81-100.json";
+
 // Story headings and verse order follow the Chinese Temples Committee edition.
 // All examples, readings, reflection questions and FAQs below are editorial.
-export const guanyinGuides: Record<number, {
+type Guide = {
   story: string;
   reading: string[];
   questions: [string, string, string, string];
   faq: [string, string];
-}> = {
+};
+
+function fromJson(rows: Record<string, {story: string; reading: string[]; questions: string[]; faq: string[]}>) {
+  const guides: Record<number, Guide> = {};
+  for (const [id, row] of Object.entries(rows)) {
+    const { questions, faq } = row;
+    if (questions.length !== 4 || faq.length !== 2) throw new Error("Incomplete Guanyin reading " + id);
+    guides[Number(id)] = {
+      ...row,
+      questions: [questions[0], questions[1], questions[2], questions[3]],
+      faq: [faq[0], faq[1]],
+    };
+  }
+  return guides;
+}
+
+export const guanyinGuides: Record<number, Guide> = {
+  ...fromJson(readings02),
+  ...fromJson(readings34),
+  ...fromJson(readings61),
+  ...fromJson(readings81),
   1: {
     story: "Zhongli attains the Way. The title gives us the end of a spiritual journey, while the first line of the poem takes us all the way back to the opening of heaven and earth. Put those two images side by side and a curious question appears. What would it mean to begin a project with a clear idea of the kind of person you hope to be when it ends?",
     reading: [
