@@ -2,7 +2,6 @@
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Bookmark, BookOpen, ChevronDown, Compass, Globe2, LayoutGrid, Menu, Orbit, UserRound } from "lucide-react";
-import { destinySupportHref } from "@/lib/support-contact";
 import { journalLanguageTags, languageNames, sectionHref } from "@/lib/locale-links";
 import type { ReportLocale } from "@/lib/report-i18n";
 import DirectoryFinder from "../directory-finder";
@@ -92,7 +91,7 @@ const navLabels = {
     learn: "使用指南",
     facts: "價格與計算說明",
     contact: "聯絡",
-    year2027: "2027 流年手冊（簡體）",
+    year2027: "2027 流年手冊",
     colRealms: "探索工具",
     colReference: "閱讀與說明",
     statement: "融合六十甲子日柱意象、西方回歸星盤、本命幾何靈構、山湖塔羅、五系靈籤與易經六爻的現代命理觀星台。",
@@ -118,7 +117,7 @@ const navLabels = {
     learn: "Руководство",
     facts: "Методы и цены",
     contact: "Связаться с нами",
-    year2027: "Гид 2027 (EN)",
+    year2027: "Гид 2027",
     colRealms: "Инструменты",
     colReference: "Материалы",
     statement:
@@ -343,7 +342,7 @@ export function SiteHeaderV2({
   const copy = getV2ChromeCopy(locale);
   const n = navigation[locale];
   const go = (path: string) => sectionHref(path, locale);
-  const year = locale === "zh" || locale === "zh-TW" ? "/2027?locale=zh" : "/2027";
+  const year = sectionHref("/2027", locale);
   const primary = [
     ["tarot", n.tarot], ["sticks", n.sticks], ["astrology", n.chart],
     ["compatibility", n.pair], ["journal", n.journal],
@@ -497,7 +496,7 @@ export function SiteHeaderV2({
 export function SiteFooterV2({ locale }: { locale: ReportLocale }) {
   const copy = getV2ChromeCopy(locale);
   const realms = getV2RealmItems(locale);
-  const yearHref = locale === "zh" || locale === "zh-TW" ? "/2027?locale=zh" : "/2027";
+  const yearHref = sectionHref("/2027", locale);
 
   return (
     <footer className={styles.footer}>
@@ -522,7 +521,7 @@ export function SiteFooterV2({ locale }: { locale: ReportLocale }) {
               </a>
             ))}
             <a href={sectionHref("/tuteng", locale)}>{copy.items.tuteng}</a>
-            <a href={yearHref} hrefLang={yearHref.includes("locale=zh") ? "zh-Hans" : "en"}>
+            <a href={yearHref} hrefLang={journalLanguageTags[locale]}>
               {copy.year2027}
             </a>
           </nav>
@@ -533,9 +532,7 @@ export function SiteFooterV2({ locale }: { locale: ReportLocale }) {
           <nav className={styles.footerNav} aria-label={copy.colReference}>
             <a href={sectionHref("/tools", locale)}>{copy.more}</a>
             <a href={sectionHref("/journal", locale)}>{copy.items.journal}</a>
-            <a href={sectionHref("/learn", locale)}>{copy.learn}</a>
-            <a href={sectionHref("/product-facts", locale)}>{copy.facts}</a>
-            <a href={destinySupportHref}>{copy.contact}</a>
+            <a href="/learn" hrefLang="en">{copy.learn}{locale !== "en" ? " · EN" : ""}</a>
           </nav>
         </div>
       </div>

@@ -112,7 +112,7 @@ export function year2027PillarsAt(utc: string | number | Date) {
   return { yearPillar: lunar.getYearInGanZhiExact(), monthPillar: lunar.getMonthInGanZhiExact() };
 }
 
-const tenGodCopy: Record<string, Omit<TenGodReading, "name">> = {
+export const tenGodCopy: Record<string, Omit<TenGodReading, "name">> = {
   比肩: { nameEn: "Peer", themeZh: "自主与平等协作", themeEn: "Autonomy and equal collaboration", questionZh: "哪件事需要自己作主，哪件事适合与同伴分工？", questionEn: "Where do you need autonomy, and where would a peer partnership help?" },
   劫财: { nameEn: "Companion", themeZh: "共享资源与界限", themeEn: "Shared resources and boundaries", questionZh: "共享时间、精力或资源之前，哪些界限值得先讲清？", questionEn: "Which boundaries should be clear before sharing time, energy, or resources?" },
   食神: { nameEn: "Expression", themeZh: "持续创作与生活节奏", themeEn: "Steady expression and everyday rhythm", questionZh: "什么小而持续的练习，能让想法自然变成作品？", questionEn: "What small, repeatable practice could turn an idea into something tangible?" },
@@ -140,7 +140,7 @@ export function year2027TenGod(dayMaster: HeavenlyStem, target: HeavenlyStem): T
   return { name, ...tenGodCopy[name] };
 }
 
-const seasonalQuestions = [
+export const seasonalQuestions = [
   ["回看正在延续的安排，选一件值得带入新年的事。", "Review what is already in motion and choose one commitment to carry forward."],
   ["把一次新的尝试拆成可以回看的小步骤。", "Break a new experiment into small steps you can review."],
   ["观察精力如何分配，给重要的事留出实际空间。", "Notice where your energy goes and make practical space for a priority."],
@@ -230,7 +230,7 @@ const aspects = [
 ] as const;
 const separation = (a: number, b: number) => Math.abs((((a - b) % 360) + 540) % 360 - 180);
 
-function transitReading(body: "Jupiter" | "Saturn", aspect: Year2027Transit["aspect"]) {
+export function transitReading(body: "Jupiter" | "Saturn", aspect: Year2027Transit["aspect"]) {
   const challenging = aspect === "square" || aspect === "opposition";
   return body === "Jupiter"
     ? { themeZh: challenging ? "扩展愿望与现实容量之间的调整" : "学习、探索与拓宽视角的象征", themeEn: challenging ? "Adjusting ambition to practical capacity" : "A symbol for learning, exploration, and perspective" }

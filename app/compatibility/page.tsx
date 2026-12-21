@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { toolPageSchema } from "@/lib/tool-page-schema";
+import { compatibilityConventions } from "@/lib/compatibility/conventions";
 import { compatibilityPanelCopy } from "@/lib/compatibility/panel-copy";
 import CompatibilityExperience from "@/components/compatibility-experience";
 import { ConnectionVisual } from "@/components/compatibility-home";
@@ -50,32 +52,15 @@ export default async function CompatibilityPage({ searchParams }: Props) {
     ...c.faqs.map((f) => ({ q: f.q, a: f.a })),
     ...searchCopy.faqs.map((f) => ({ q: f.question, a: f.answer })),
   ];
-  const schema = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "@id": `${pageUrl}#tool`,
-        name: c.title,
-        description: c.description,
-        url: pageUrl,
-        inLanguage: journalLanguageTags[locale],
-        applicationCategory: "LifestyleApplication",
-        operatingSystem: "Web",
-        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        inLanguage: journalLanguageTags[locale],
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: { "@type": "Answer", text: item.a },
-        })),
-      },
-    ],
-  };
+  const conventions = compatibilityConventions[locale];
+  const schema = toolPageSchema({
+    locale,
+    url: pageUrl,
+    title: c.title,
+    description: c.description,
+    heading: c.heading,
+    faqs: faqItems,
+  });
 
   return (
     <main className={styles.page} lang={journalLanguageTags[locale]} data-server-localized>
@@ -98,11 +83,21 @@ export default async function CompatibilityPage({ searchParams }: Props) {
             <h1>{c.heading}</h1>
             <p className={styles.lead}>{c.intro}</p>
           </section>
-          <ConnectionVisual labels={c} />
+          <ConnectionVisual labels={c} locale={locale} />
         </div>
 
         <CompatibilityExperience locale={locale} copy={c} />
 
+        <section className={styles.conventions} aria-labelledby="compatibility-method">
+          <div>
+            <h2 id="compatibility-method">{conventions.title}</h2>
+            <p>{conventions.body}</p>
+          </div>
+          <div>
+            <h3>{conventions.example}</h3>
+            <p>{conventions.result}</p>
+          </div>
+        </section>
         <ProductSearchContent product="compatibility" locale={locale}
           firstLesson={{ title: c.method, body: c.methodBody }}
           questions={c.faqs} faqTitle={c.faqTitle} />

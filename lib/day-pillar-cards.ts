@@ -6,7 +6,7 @@ import type { DayPillarInsight } from "./day-pillar-insights";
 import type { ReportLocale } from "./report-i18n";
 import { toTraditional } from "./journal-locales";
 
-export type DayPillarLocale = "en" | "zh";
+export type DayPillarLocale = ReportLocale;
 export type DayPillarCard = {
   pillar: string;
   slug: string;

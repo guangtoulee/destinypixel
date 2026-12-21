@@ -1,3 +1,4 @@
+import { InsightPageSchema } from "@/components/insight-page-schema";
 import { insightPanelCopy } from "@/lib/insight-panel-copy";
 import type { Metadata } from "next";
 import SymbolicInsightExperience from "@/components/symbolic-insight-experience";
@@ -24,10 +25,13 @@ export default async function OraclePage({
   const locale = normalizeReportLocale(params?.locale ?? "en");
   const mode = "oracle";
   return (
+    <>
+    <InsightPageSchema page="oracle" locale={locale} />
     <SymbolicInsightExperience
       panel={insightPanelCopy(locale, mode)}
       initialMode={mode}
       initialLocale={locale}
     />
+    </>
   );
 }

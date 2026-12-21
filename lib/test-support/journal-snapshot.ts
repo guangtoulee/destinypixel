@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { journalArticles, journalArticleSchema, journalLocales } from "../journal";
+import fortuneLookupBeforeIndex from "./fortune-lookup-20261110.json";
 
 // The October receipts describe 75 releases. Six guides were added later.
 // Eight non-pillar guides in the receipts were independently revised. Preserve
@@ -43,13 +44,37 @@ export function checkJournalSnapshot(editions: Record<string, unknown>, count: n
   }
   // Computed independently from 352fc9769e2bd4e311029ff114da99bc7e400372.
   // Sort by slug, retaining locale order, exact translation and citation order.
-  const receipts = revisions.map(article => [
+  // The fixture is the two changed strings per locale from 347ff9585.
+  // Remove only the added index link. Both receipts still use live citations.
+  const guideReceipts = (beforeGuanyinIndex: boolean) => revisions.map(article => [
     article.slug,
     Object.fromEntries(journalLocales.map(locale => {
       const schema = journalArticleSchema(article, locale)[0];
-      return [locale, [schema.dateModified, hash(article.translations[locale]), hash(schema.citation)]];
+      const copy = article.translations[locale];
+      if (beforeGuanyinIndex && article.slug === "fortune-stick-number-and-edition") {
+        assert.equal(schema.dateModified, "2026-12-21");
+        const prior = fortuneLookupBeforeIndex[locale];
+        const sections = copy.sections.map(section => {
+          if (section.id !== "step-7") return section;
+          assert.ok(section.steps && section.links);
+          assert.equal(section.links[1].href, "/sticks/guanyin" + (locale === "en" ? "" : "?locale=" + locale));
+          assert.notEqual(section.paragraphs[0], prior.intro);
+          assert.notEqual(section.steps[1], prior.lookup);
+          return {
+            ...section,
+            paragraphs: [prior.intro, ...section.paragraphs.slice(1)],
+            steps: section.steps.map((step, index) => index === 1 ? prior.lookup : step),
+            links: section.links.filter((_, index) => index !== 1),
+          };
+        });
+        return [locale, ["2026-11-10", hash({ ...copy, sections }), hash(schema.citation)]];
+      }
+      return [locale, [schema.dateModified, hash(copy), hash(schema.citation)]];
     })),
   ] as const).sort(([a], [b]) => a.localeCompare(b));
+  assert.equal(hash(guideReceipts(false)), "d5ce7cc0f14d7628f4569b2b0cd25004eb7b8ff0551b0d8ab30bfaa84ec879a2",
+    "A reviewed guide changed after the Guanyin index revision");
+  const receipts = guideReceipts(true);
   assert.equal(hash(receipts), "c9cdac2b51379b0746e373d8b7b9f50ee6f2edfb0f8f468c2128f9664a81970d",
     "A reviewed guide changed after the global birthplace revision");
   const previous = receipts.map(([slug, editions]) => slug !== "prepare-birth-date-time-place"

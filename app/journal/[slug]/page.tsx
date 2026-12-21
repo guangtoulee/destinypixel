@@ -18,6 +18,8 @@ import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import ArticlePillarImage from "@/components/article-pillar-image";
 import Markdown from "react-markdown";
+import { DayPillarPractice, DayPillarStructure } from "@/components/day-pillar-context";
+import { pillarContext } from "@/lib/day-pillar-context";
 import DayPillarPeople from "@/components/day-pillar-people";
 import TarotEditorialCards from "@/components/tarot-editorial-cards";
 import TarotEditorialLinks from "@/components/tarot-editorial-links";
@@ -102,6 +104,7 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
   const update = editorialUpdate(article.slug, locale);
   const library = pillarLibraryCopy(locale);
   const crossLink = pillarCrossLinkCopy(locale);
+  const context = article.pillar ? pillarContext(article.pillar, locale) : undefined;
   const tarotGuide = article.kind === "education" || ["how-to-read-three-card-tarot", "pamela-colman-smith-tarot-artist"].includes(article.slug);
   const topics = journalArticleTopics(article);
   const related = journalArticles.filter(candidate => candidate.slug !== article.slug && journalArticleLocales(candidate).includes(locale))
@@ -135,7 +138,11 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
         </header>
         <div className={`${styles.readingLayout}${tarotGuide ? ` ${learn.reading}` : ""}`}>
           {article.pillar ? (
-            <aside className={styles.contents}><p>{ui.contents}</p><nav aria-label={ui.sections}>{copy.sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}</nav></aside>
+            <aside className={styles.contents}><p>{ui.contents}</p><nav aria-label={ui.sections}>
+              {context && <a href="#pillar-structure">{context.title}</a>}
+              {copy.sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}
+              {context && <><a href="#pillar-practice">{context.practice}</a><a href="#pillar-faq">{context.faqTitle}</a></>}
+            </nav></aside>
           ) : (
             <ReadingContents title={ui.contents} label={ui.sections} sections={copy.sections.map(({ id, title }) => ({ id, title }))}
               action={{ label: copy.action.label, href: toolEntry(copy.action.href) }} />
@@ -149,6 +156,7 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
                 defaultUnknownTime={article.slug === "compatibility-without-birth-time"}
               />
             )}
+            {context && <DayPillarStructure data={context} />}
             {copy.sections.map((section) => <section className={styles.section} id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
               {section.bodyMarkdown && <div className={styles.markdown} data-editorial-section={section.id}><Markdown skipHtml>{section.bodyMarkdown}</Markdown></div>}
@@ -159,8 +167,13 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
               {section.people && <DayPillarPeople people={section.people} locale={locale} additional={Boolean(section.table)} />}
               {!section.bodyMarkdown && section.sources && <div className={styles.sources}><span>{ui.sources}</span>{section.sources.map((source) => <a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowUpRight size={14} aria-hidden="true" /></a>)}</div>}
             </section>)}
+            {context && <DayPillarPractice data={context} />}
             <div className={styles.articleAction}><p>{article.pillar ? crossLink.note : ui.try}</p><a data-pillar-card-link={article.pillar || undefined} href={article.pillar ? pillarCardHref(article.pillar, locale) : toolEntry(copy.action.href)}>{article.pillar ? `${crossLink.card} · ${pillarName(article.pillar, locale)}` : copy.action.label}<ArrowRight size={17} aria-hidden="true" /></a></div>
-            {article.pillar && <nav className={styles.pillarRelated} aria-label={library.related}><h2>{library.same}</h2>{dayPillarCycle.filter(p => p[0] === article.pillar![0] && p !== article.pillar).map(p => <a key={p} href={pillarArticleHref(p, locale)}>{p} · {pillarName(p, locale)}<ArrowRight size={14} aria-hidden="true" /></a>)}<a href={pillarLibraryHref(locale)}>{library.browse}</a></nav>}
+            {article.pillar && <nav className={styles.pillarRelated} aria-label={library.related}><h2>{library.same}</h2>{dayPillarCycle.filter(p => p[0] === article.pillar![0] && p !== article.pillar).map(p => <a key={p} href={pillarArticleHref(p, locale)}>{p} · {pillarName(p, locale)}<ArrowRight size={14} aria-hidden="true" /></a>)}
+              {context && <><h2>{context.sameBranchTitle}</h2>
+                {context.sameBranch.map(p => <a key={p} href={pillarArticleHref(p, locale)}>{p} · {pillarName(p, locale)}<ArrowRight size={14} aria-hidden="true" /></a>)}
+              </>}
+              <a href={pillarLibraryHref(locale)}>{library.browse}</a></nav>}
             <TarotEditorialLinks slug={article.slug} locale={locale} />
             <TarotMethodLinks slug={article.slug} locale={locale} />
             {article.kind !== "education" && related.length > 0 && <aside className={styles.related} data-topic-related><span>{journalTopicUi[locale].related}</span>{related.map(candidate => <a key={candidate.slug} href={journalHref(locale, candidate.slug)}>{candidate.translations[locale].title}<ArrowRight size={18} aria-hidden="true" /></a>)}</aside>}

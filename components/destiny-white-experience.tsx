@@ -1,7 +1,7 @@
 "use client";
 
 import { HomePortals } from "@/components/celestial/home-portals";
-import { destinySupportEmail, destinySupportHref, destinyTelegramHref } from "@/lib/support-contact";
+import { destinySupportHref, destinyTelegramHref } from "@/lib/support-contact";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -951,11 +951,11 @@ export default function DestinyWhiteExperience({
           </a>
           <a
             className="white-footer__contact"
-            href={destinySupportHref}
+            href={locale === "en" ? destinySupportHref : `${destinySupportHref}?locale=${locale}`}
             aria-label={copyLocale === "zh" ? localText("联系 DestinyPixel") : "Contact DestinyPixel"}
           >
             <Mail size={13} aria-hidden="true" />
-            {destinySupportEmail}
+            {copyLocale === "zh" ? localText("联系我们") : locale === "ru" ? "Связаться" : "Contact us"}
           </a>
           <a
             className="white-footer__contact"

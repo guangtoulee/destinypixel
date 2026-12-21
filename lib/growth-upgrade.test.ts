@@ -47,14 +47,17 @@ test("Traditional Chinese (zh-TW) tool metadata and search guides use native Tai
   assert.match(compatTw.description, /不知道出生時間也能測/);
 });
 
-test("sitemap removes /xingpan experiment and robots blocks legacy side-app aliases", () => {
+test("sitemap removes /xingpan experiment and side applications use response headers instead of a public directory", async () => {
   const urls = sitemap().map((e) => new URL(e.url).pathname);
   assert.ok(!urls.includes("/xingpan"));
   assert.ok(urls.includes("/astrology"));
 
   const rule = (robots().rules as Array<{ allow: string[]; disallow: string[] }>)[0];
-  for (const blocked of ["/canddy", "/zhongyi1", "/zhongyi2", "/ruilan"]) {
-    assert.ok(rule.disallow.includes(blocked), `Expected ${blocked} in robots disallow`);
+  const headers = await (await import("../next.config")).default.headers!();
+  for (const slug of "candy canddy jake english danci xiaoshou prompt juben daoyan zhenggu zhongyi1 zhongyi2 ruilan mazu meizhouma mv jiankangbao".split(" ")) {
+    assert.ok(!rule.disallow.some(path => path === "/" + slug || path.startsWith("/" + slug + "/")));
+    assert.ok(headers.some(h => h.source === "/" + slug + "/:path*" &&
+      h.headers.some(v => v.key === "X-Robots-Tag" && v.value === "noindex, nofollow")), slug);
   }
 });
 

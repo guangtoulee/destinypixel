@@ -1,5 +1,6 @@
 import { contentLocale } from "@/lib/report-i18n";
 import type { ContentLocale, ReportLocale } from "@/lib/report-i18n";
+import { guanyinSign } from "./guanyin";
 import { classicStickSeeds } from "@/lib/sticks/classic-source";
 
 export type StickType = "guanyin" | "guandi" | "yuelao" | "wealth" | "huangdaxian";
@@ -46,45 +47,6 @@ type LocalizedSeed = Record<
 >;
 
 const seeds: Partial<Record<StickType, Record<number, LocalizedSeed>>> = {
-  guanyin: {
-    33: {
-      zh: {
-        level: "中签",
-        title: "石中藏玉",
-        poem:
-          "石藏无价玉和珍，只管他乡外客寻。宛如持灯更觅火，不如收拾枉劳心。",
-        plain:
-          "这支签的核心不是“没有宝”，而是宝物就在近处，只是你把注意力放到了远方。若问合作、感情或事业，先检查自己已经拥有的资源、关系和方案，不要舍近求远。",
-        advice:
-          "先暂停盲目外求。把现有线索重新整理一遍，尤其是身边的人、已有方案和被你忽略的旧资源。",
-        sourceNote: "观音灵签第 33 签常见传统签诗；不同庙本可能有细微字句差异。",
-      },
-      en: {
-        level: "Middle",
-        title: "Jade Hidden In Stone",
-        poem:
-          "Precious jade is hidden in the stone; the seeker keeps searching far away. Carrying a lamp while looking for fire only wastes the heart.",
-        plain:
-          "The sign does not say the treasure is absent. It says the useful answer is already near you, but your attention is looking too far away.",
-        advice:
-          "Stop expanding the search for a moment. Re-check existing contacts, old plans, and resources you already control.",
-        sourceNote:
-          "Traditional Guanyin Stick 33 theme; wording varies across temple editions.",
-      },
-      ru: {
-        level: "Средний",
-        title: "Нефрит скрыт в камне",
-        poem:
-          "Драгоценный нефрит спрятан в камне; ищущий смотрит вдаль. Нести фонарь и искать огонь — пустая трата сердца.",
-        plain:
-          "Знак не говорит, что ценности нет. Он говорит, что ответ ближе, чем кажется, а внимание уходит слишком далеко.",
-        advice:
-          "Остановите внешний поиск и заново проверьте старые связи, планы и ресурсы, которые уже у вас есть.",
-        sourceNote:
-          "Традиционная тема 33-го жребия Гуаньинь; формулировки отличаются по храмовым версиям.",
-      },
-    },
-  },
   guandi: {
     33: {
       zh: {
@@ -251,8 +213,9 @@ const fallbackLevels: Record<ContentLocale, string[]> = {
   ru: ["Большая удача", "Хорошо", "Ровно", "Препятствие", "Ждать"],
 };
 
+type OtherCollection = Exclude<StickType, "guanyin">;
 const generatedThemes: Record<
-  StickType,
+  OtherCollection,
   Record<
     ContentLocale,
     Array<{
@@ -264,38 +227,6 @@ const generatedThemes: Record<
     }>
   >
 > = {
-  guanyin: {
-    zh: [
-      { title: "莲开见路", image: "莲心初开，雾散桥明", focus: "困局里有柔和转机", warning: "急着求成反而伤和气", action: "先把关系和情绪安顿好" },
-      { title: "瓶水润心", image: "净瓶一滴，枯枝回青", focus: "修复比争胜更重要", warning: "旧怨未清会拖慢进展", action: "主动释放一个不必要的执念" },
-      { title: "云中有灯", image: "云深不见路，灯在近人家", focus: "答案来自身边提醒", warning: "远处承诺未必真实", action: "先问可信的人，再做决定" },
-      { title: "渡口回舟", image: "渡口风平，回舟可安", focus: "暂停不是失败", warning: "硬过河容易失衡", action: "把风险降到可承受范围" },
-      { title: "柳枝拂尘", image: "柳枝轻拂，尘埃自落", focus: "问题需要温和整理", warning: "越解释越乱", action: "用简单事实说话" },
-      { title: "山门暂闭", image: "山门暂闭，香火未迟", focus: "时机还需等待", warning: "焦躁会误判他人态度", action: "等一个明确回应" },
-      { title: "月照归途", image: "月照归途，旧影成路", focus: "旧资源可以再用", warning: "不要忽略已经积累的善缘", action: "回看过去三个月的线索" },
-      { title: "雨后清泉", image: "雨过石阶，清泉自来", focus: "压力后会出现新空间", warning: "短期低落不代表结局", action: "先恢复体力和秩序" },
-    ],
-    en: [
-      { title: "Lotus Opens", image: "The lotus opens and a quiet bridge appears.", focus: "A gentle opening exists inside the difficulty.", warning: "Pushing too hard can damage trust.", action: "Stabilize emotion and relationship before acting." },
-      { title: "Water From The Vase", image: "One drop from the vase revives a dry branch.", focus: "Repair matters more than winning.", warning: "Unresolved resentment slows the matter.", action: "Release one unnecessary attachment." },
-      { title: "Lamp In The Cloud", image: "The road is hidden, but a lamp is close by.", focus: "The answer comes from nearby guidance.", warning: "Distant promises may not be solid.", action: "Ask a reliable person before deciding." },
-      { title: "Boat At The Crossing", image: "The ferry waits while the river settles.", focus: "Pause is not failure.", warning: "Forcing the crossing creates imbalance.", action: "Reduce risk to a manageable size." },
-      { title: "Willow Clears Dust", image: "A willow branch clears dust without noise.", focus: "The matter needs gentle sorting.", warning: "Over-explaining makes it worse.", action: "Speak through simple facts." },
-      { title: "Closed Mountain Gate", image: "The gate is closed, but incense is not late.", focus: "Timing still needs patience.", warning: "Anxiety can misread other people.", action: "Wait for one clear response." },
-      { title: "Moonlit Return", image: "The moon lights a path made by old shadows.", focus: "Old resources can become useful again.", warning: "Do not neglect accumulated goodwill.", action: "Review the last three months of clues." },
-      { title: "Spring After Rain", image: "After rain, clear water gathers on stone.", focus: "Space appears after pressure.", warning: "A low mood is not a final verdict.", action: "Restore body rhythm and order first." },
-    ],
-    ru: [
-      { title: "Лотос раскрывается", image: "Лотос раскрыт, и тихий мост виден в тумане.", focus: "В трудности есть мягкий выход.", warning: "Слишком сильное давление разрушит доверие.", action: "Сначала успокойте эмоции и отношения." },
-      { title: "Вода из сосуда", image: "Одна капля оживляет сухую ветвь.", focus: "Восстановление важнее победы.", warning: "Старая обида замедляет дело.", action: "Отпустите одну лишнюю привязанность." },
-      { title: "Лампа в облаке", image: "Дорога скрыта, но свет рядом.", focus: "Ответ приходит от близкого источника.", warning: "Дальние обещания ненадежны.", action: "Спросите надежного человека." },
-      { title: "Лодка у переправы", image: "Лодка ждет, пока река успокоится.", focus: "Пауза не является поражением.", warning: "Насилие над сроками нарушит равновесие.", action: "Снизьте риск до управляемого." },
-      { title: "Ива сметает пыль", image: "Ива очищает пыль без шума.", focus: "Нужно мягко разобрать ситуацию.", warning: "Лишние объяснения запутают дело.", action: "Говорите простыми фактами." },
-      { title: "Закрытые горные врата", image: "Врата закрыты, но благовоние не опоздало.", focus: "Сроки требуют терпения.", warning: "Тревога искажает чужие сигналы.", action: "Дождитесь ясного ответа." },
-      { title: "Лунная дорога домой", image: "Луна освещает путь старых следов.", focus: "Старые ресурсы снова полезны.", warning: "Не игнорируйте прежнюю добрую связь.", action: "Пересмотрите подсказки последних месяцев." },
-      { title: "Источник после дождя", image: "После дождя вода собирается на камне.", focus: "После давления появится пространство.", warning: "Упадок настроения не финал.", action: "Сначала восстановите ритм тела." },
-    ],
-  },
   guandi: {
     zh: [
       { title: "刀藏鞘中", image: "青龙入鞘，威在不发", focus: "力量要收住才有用", warning: "急于证明会伤局面", action: "先立规则，再动资源" },
@@ -426,7 +357,7 @@ const generatedThemes: Record<
   },
 };
 
-function generatedSignText(type: StickType, number: number, locale: ReportLocale) {
+function generatedSignText(type: OtherCollection, number: number, locale: ReportLocale) {
   const copyLocale = contentLocale(locale);
   const themes = generatedThemes[type][copyLocale];
   const theme = themes[(number - 1) % themes.length];
@@ -470,11 +401,11 @@ function generatedSignText(type: StickType, number: number, locale: ReportLocale
   };
 }
 
-function fallbackText(type: StickType, number: number, locale: ReportLocale) {
+function fallbackText(type: OtherCollection, number: number, locale: ReportLocale) {
   return generatedSignText(type, number, locale);
 }
 
-function classicText(type: StickType, number: number, locale: ReportLocale) {
+function classicText(type: OtherCollection, number: number, locale: ReportLocale) {
   const classic = classicStickSeeds[type]?.[number];
 
   if (!classic) {
@@ -502,7 +433,8 @@ export function getStickSign(
   locale: ReportLocale,
 ): StickSign {
   const total = stickTypeTotals[type];
-  const safeNumber = Math.min(Math.max(Math.round(number), 1), total);
+  const safeNumber = Number.isFinite(number) ? Math.min(Math.max(Math.round(number), 1), total) : 1;
+  if (type === "guanyin") return guanyinSign(safeNumber, locale);
   const seeded = seeds[type]?.[safeNumber]?.[contentLocale(locale)];
   const classic = classicText(type, safeNumber, locale);
   const sign = seeded ?? classic ?? fallbackText(type, safeNumber, locale);

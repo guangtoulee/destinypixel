@@ -66,6 +66,14 @@
   margin: 0 0 22px;
   text-wrap: balance;
 }
+.hero[data-mode="birth"] .copy h1:lang(en) {
+  font-size: clamp(37px, 3.9vw, 56px);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+@media (max-width: 600px) {
+  .hero[data-mode="birth"] .copy h1:lang(en) { font-size: clamp(28px, 8.1vw, 39px); }
+}
 .copy h1 em { color: var(--accent); font-weight: 400; }
 .copy h1:lang(zh) {
   font: 600 clamp(39px, 4.05vw, 62px)/1.26 "Songti SC", "Songti TC", "Noto Serif CJK SC", "STSong", serif;

@@ -117,3 +117,8 @@
   .footer > div { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .cardSurface { transform: none !important; transition: none; } .glint { background: none; } .spin { animation: none; } }
+
+.footer, .resultHeading { flex-wrap: wrap; }
+.page:lang(ru) .introduction h1 { font-size: clamp(30px, 3.4vw, 48px); }
+.page:lang(ru) .primary { white-space: normal; }
+.page:lang(ru) .readingTitle { flex-wrap: wrap; }

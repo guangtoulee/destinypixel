@@ -167,6 +167,8 @@ test("relationship and oracle campaigns preserve attribution without either pers
 test("public educational pages are grouped separately from tools and private reports", () => {
   assert.equal(analyticsPage("/learn/what-is-bazi-birth-chart"), "/learn/[slug]");
   assert.equal(analyticsPage("/insights/bazi-love-compatibility"), "/insights/[slug]");
+  assert.equal(analyticsPage("/sticks/guanyin/100"), "/sticks/guanyin/[number]");
+  assert.equal(analyticsPage("/sticks/guanyin/private"), "other");
   assert.equal(analyticsPage("/insights/guanyin-fortune-sticks"), "/insights/[slug]");
   assert.equal(analyticsPage("/insights-private"), "other");
 });

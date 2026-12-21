@@ -149,7 +149,7 @@ export function HomeHero({ locale, pillars, copy: c }: Props) {
             <Sparkle fill="currentColor" size={14} aria-hidden />
             {mode === "birth" ? c.label : c.labels[mode === "pair" ? 0 : 1]}
           </p>
-          <h1 id="welcome">{heading[0]}<br /><em>{heading[1]}</em></h1>
+          <h1 id="welcome">{heading[0]}{locale === "en" ? " " : <br />}<em>{heading[1]}</em></h1>
           <p className={styles.intro}>{c[`${mode}Intro`]}</p>
           <div role="tablist" className={styles.tabs} aria-label={c.mode} onKeyDown={moveTab}>
             {modes.map(key => (
@@ -315,7 +315,7 @@ function Stage({ locale, copy: c, pillars, mode, matched, preview, example, show
               const side = neighbor(dir);
               const Icon = dir < 0 ? ChevronLeft : ChevronRight;
               return <div className={styles.side} data-side={dir} key={dir}>
-                <Image alt="" src={archetypePosterPath(side.slug)} width={300} height={400}
+                <Image alt={side.pillar + " · " + side.slug.replaceAll("-", " ")} src={archetypePosterPath(side.slug)} width={300} height={400}
                   unoptimized draggable={false} />
                 <button type="button" aria-label={dir < 0 ? c.previous : c.next} onClick={() => show(side.pillar)}>
                   <Icon size={21} aria-hidden />
@@ -333,7 +333,7 @@ function Stage({ locale, copy: c, pillars, mode, matched, preview, example, show
           <div aria-hidden className={styles.still} key={mode}>
             {(mode === "ask" ? ["moon", "star", "sun"].map(key => `/tarot/rws/${key}.webp`)
               : ["gui_chou", "gui_mao"].map(archetypePosterPath)).map(src =>
-              <Image key={src} src={src} alt="" width={300} height={400} draggable={false} />
+              <Image key={src} src={src} alt={mode === "ask" ? c.ask : c.pair} width={300} height={400} draggable={false} />
             )}
           </div>
         )}

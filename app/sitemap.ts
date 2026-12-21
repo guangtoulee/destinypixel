@@ -1,9 +1,10 @@
+import { publishedGuanyin } from "@/lib/sticks/guanyin-publication";
+import { trustSitemap } from "@/lib/trust-pages";
 import { hexagramSitemap } from "@/lib/hexagram-learning/metadata";
 import { trigramSitemap } from "@/lib/trigram-learning/metadata";
 import { ichingSitemap } from "@/lib/iching/metadata";
 import { tarotLearningSitemap } from "@/lib/tarot-learning/metadata";
 import { productFactsLocales, productFactsHref, productFactsAlternates, productFactsUpdatedAt } from "@/lib/product-facts";
-import { celestialContentUpdatedAt } from "@/lib/celestial/search-content";
 import { celestialLocales, celestialHref, celestialAlternates } from "@/lib/celestial/copy";
 import { getPillarImagePath } from "@/lib/archetype-assets";
 import { compatibilityLocales, compatibilityHref, compatibilityAlternates } from "@/lib/compatibility/copy";
@@ -16,7 +17,9 @@ import { editorialModifiedAt } from "@/lib/editorial-updates";
 
 /** Main-site product + content only. Test/side apps stay out of the index. */
 const publicRoutes = [
+  { path: "/sticks/guanyin", priority: 0.88, changeFrequency: "monthly" as const },
   { path: routeSeo.home.path, priority: 1, changeFrequency: "weekly" as const },
+  { path: "/day-pillar", priority: 0.85, changeFrequency: "monthly" as const },
   { path: "/2027", priority: 0.92, changeFrequency: "monthly" as const },
   { path: routeSeo.tools.path, priority: 0.9, changeFrequency: "monthly" as const },
   { path: routeSeo.learn.path, priority: 0.82, changeFrequency: "weekly" as const },
@@ -59,6 +62,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
       return variants.map((path) => ({
         url: absoluteUrl(path),
+        ...(["/", "/sticks", "/sticks/guanyin", "/atelier", "/day-pillar", "/2027"].includes(route.path) ? { lastModified: "2026-12-21" } : {}),
         changeFrequency: route.changeFrequency,
         priority: route.priority,
         alternates: languages
@@ -74,21 +78,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }));
     });
 
-    const dayPillarLanguages = {
-      en: absoluteUrl("/day-pillar"),
-      "zh-Hans": absoluteUrl("/day-pillar?locale=zh"),
-      "x-default": absoluteUrl("/day-pillar"),
-    };
-    const dayPillarRoutes: MetadataRoute.Sitemap = [
-      dayPillarLanguages.en,
-      dayPillarLanguages["zh-Hans"],
-    ].map((url) => ({
-      url,
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-      alternates: { languages: dayPillarLanguages },
-    }));
-
     const guideRoutes: MetadataRoute.Sitemap = seoGuides.map((guide) => ({
       url: absoluteUrl(seoGuidePath(guide)),
       ...(guide.updatedAt ? { lastModified: guide.updatedAt } : {}),
@@ -96,14 +85,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.78,
     }));
     const discoveryLanguages = Object.fromEntries(Object.entries(discoveryAlternates()).map(([l, href]) => [l, absoluteUrl(href)]));
-    const discoveryRoutes: MetadataRoute.Sitemap = discoveryLocales.map(locale => ({url:absoluteUrl(discoveryHref(locale)),lastModified:"2026-09-30",priority:0.9,changeFrequency:"monthly",alternates:{languages:discoveryLanguages}}));
+    const discoveryRoutes: MetadataRoute.Sitemap = discoveryLocales.map(locale => ({url:absoluteUrl(discoveryHref(locale)),lastModified:"2026-12-21",priority:0.9,changeFrequency:"monthly",alternates:{languages:discoveryLanguages}}));
     const compatibilityLanguages = Object.fromEntries(Object.entries(compatibilityAlternates()).map(([l, href]) => [l, absoluteUrl(href)]));
-    const compatibilityRoutes: MetadataRoute.Sitemap = compatibilityLocales.map(locale => ({ url: absoluteUrl(compatibilityHref(locale)), lastModified: productFactsUpdatedAt, priority: 0.92, changeFrequency: "monthly", alternates: { languages: compatibilityLanguages } }));
-    const celestialRoutes: MetadataRoute.Sitemap = ["/astrology", "/tarot"].flatMap(path => celestialLocales.map(locale => ({url:absoluteUrl(celestialHref(path,locale)),lastModified:path === "/astrology" ? productFactsUpdatedAt : celestialContentUpdatedAt,priority:0.87,changeFrequency:"monthly",alternates:{languages:Object.fromEntries(Object.entries(celestialAlternates(path)).map(([l,href])=>[l,absoluteUrl(href)]))}})));
+    const compatibilityRoutes: MetadataRoute.Sitemap = compatibilityLocales.map(locale => ({ url: absoluteUrl(compatibilityHref(locale)), lastModified: "2026-12-21", priority: 0.92, changeFrequency: "monthly", alternates: { languages: compatibilityLanguages } }));
+    const celestialRoutes: MetadataRoute.Sitemap = ["/astrology", "/tarot"].flatMap(path => celestialLocales.map(locale => ({url:absoluteUrl(celestialHref(path,locale)),lastModified:path === "/astrology" ? "2026-12-17" : "2026-12-21",priority:0.87,changeFrequency:"monthly",alternates:{languages:Object.fromEntries(Object.entries(celestialAlternates(path)).map(([l,href])=>[l,absoluteUrl(href)]))}})));
     const factsRoutes: MetadataRoute.Sitemap = productFactsLocales.map(locale => ({ url: absoluteUrl(productFactsHref(locale)), lastModified: productFactsUpdatedAt, priority: 0.5, changeFrequency: "monthly", alternates: { languages: productFactsAlternates() } }));
     const peaceLanguages = { en: absoluteUrl("/taisui"), "zh-Hans": absoluteUrl("/taisui?locale=zh"), "x-default": absoluteUrl("/taisui") };
     const peaceRoutes: MetadataRoute.Sitemap = [peaceLanguages.en, peaceLanguages["zh-Hans"]].map(url => ({ url, lastModified: "2026-10-21", changeFrequency: "monthly", priority: 0.7, alternates: { languages: peaceLanguages } }));
-    return [...factsRoutes, ...celestialRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...dayPillarRoutes, ...discoveryRoutes, ...guideRoutes];
+    return [...publishedGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: "2026-12-21" })), ...factsRoutes, ...celestialRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
   } catch {
     // Never 500 the sitemap — fall back to homepage only
     return [

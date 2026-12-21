@@ -1,4 +1,8 @@
 declare module "lunar-javascript" {
+  export const LunarUtil: {
+    NAYIN: Readonly<Record<string, string>>;
+    ZHI_HIDE_GAN: Readonly<Record<string, readonly string[]>>;
+  };
   export const Solar: {
     fromYmdHms(
       year: number,

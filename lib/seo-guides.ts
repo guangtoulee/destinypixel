@@ -180,14 +180,14 @@ export const seoGuides: SeoGuide[] = [
   {
     section: "learn",
     slug: "guanyin-fortune-sticks",
-    updatedAt: "2026-10-11",
+    updatedAt: "2026-12-21",
     title: "Guanyin Fortune Sticks Online: How to Draw & Read | DestinyPixel",
     description:
       "Try an online Guanyin-inspired fortune-stick draw. Learn how to ask a question, read the source label and distinguish traditional verses from modern reflections.",
     h1: "Guanyin fortune sticks online: how to draw and read one",
     paragraphs: [
       "Guanyin fortune sticks are a form of Chinese temple divination in which a numbered stick points to a verse. DestinyPixel offers a 100-number Guanyin-inspired draw: bring one concrete question, receive a result, and read its source note before interpreting it.",
-      "The current collection mixes selected traditional entries with DestinyPixel’s original modern reflections. It is not a complete transcription of any temple’s 100-stick book, and a translated interface does not always contain a translation of the corresponding Chinese verse. A matching number alone does not establish that two texts belong to the same edition.",
+      "For lots 1–100 we follow the Chinese Temples Committee of Hong Kong for the Chinese verse, grade and story title. DestinyPixel provides a free English rendering for each verse and original questions for reflection. A matching number alone cannot identify the edition of a paper slip.",
     ],
     readingPaths: {
       title: "Choose your next step",
@@ -210,8 +210,8 @@ export const seoGuides: SeoGuide[] = [
       ],
       lookup: {
         label: "Look up a Guanyin number on DestinyPixel",
-        href: "/sticks?locale=en&type=guanyin",
-        note: "Open “Already drew offline?” and compare the text and Source note with your slip. This retrieves our entry, which may be a modern reflection.",
+        href: "/sticks?type=guanyin",
+        note: "Select “I have a number” and compare the first line with your slip. The Guanyin index links each poem to its source.",
       },
     },
     faqAsH2: true,
@@ -219,7 +219,7 @@ export const seoGuides: SeoGuide[] = [
       {
         question: "What are Guanyin fortune sticks?",
         answer:
-          "In a Guanyin fortune-stick tradition, a numbered draw leads to a verse and interpretation; wording and numbering can vary by edition. DestinyPixel provides a 100-number online experience containing both selected traditional entries and original modern reflections, identified in the result’s source note.",
+          "A number points to a verse in a particular collection. Our Guanyin readings pair the Chinese Temples Committee edition with a separate DestinyPixel rendering and commentary.",
       },
       {
         question:
@@ -235,12 +235,12 @@ export const seoGuides: SeoGuide[] = [
       {
         question: "How should you read the result?",
         answer:
-          "Check whether the source note identifies a traditional entry or an original modern reflection, then read the text in relation to your question. Optional AI interpretation adds reflection; it does not authenticate a verse or guarantee an outcome.",
+          "Compare the traditional Chinese verse with the English rendering, then read the personal reflection separately. Optional AI interpretation cannot authenticate a verse or guarantee an outcome.",
       },
       {
         question: "Already drew a stick at a temple—can I look up the number?",
         answer:
-          "You can open this site’s entry for a number, but it may be an original modern reflection rather than your temple’s verse. For an offline draw, compare the actual poem and named edition; use the temple’s own booklet when they do not match.",
+          "Yes, compare the actual poem and named edition with your printed slip. If the words differ, use your temple’s booklet as your reference.",
         link: { label: "Match your number to the right poem and edition", href: "/journal/fortune-stick-number-and-edition" },
       },
       {
@@ -251,12 +251,12 @@ export const seoGuides: SeoGuide[] = [
     ],
     cta: {
       label: "Draw Guanyin sticks",
-      href: "/sticks?locale=en&type=guanyin",
+      href: "/sticks?type=guanyin",
     },
     ctas: [
       {
         label: "Draw Guanyin sticks",
-        href: "/sticks?locale=en&type=guanyin",
+        href: "/sticks?type=guanyin",
       },
       { label: "Browse all tools", href: "/tools" },
       {
@@ -269,7 +269,7 @@ export const seoGuides: SeoGuide[] = [
       "Temple sticks here are symbolic and reflective. They are not medical, legal, or financial advice, and they do not guarantee an outcome.",
     related: [
       { label: "I Ching vs Tarot", href: "/insights/i-ching-vs-tarot" },
-      { label: "Temple sticks beginner steps", href: "/learn#sticks" },
+      { label: "Guanyin 1–100 · Compare poems by number", href: "/sticks/guanyin" },
     ],
   },
   {

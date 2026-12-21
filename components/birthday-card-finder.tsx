@@ -15,7 +15,7 @@ import { trackToolEvent } from "@/lib/analytics";
 import { dayPillarSharePath } from "@/lib/day-pillar-share";
 import styles from "./discovery.module.css";
 
-type FinderCard = DayPillarCard & { pinyin: string; master: string; animal: string; article: string };
+type FinderCard = DayPillarCard & { pinyin: string; master: string; animal: string; article: string; palette: string };
 export default function BirthdayCardFinder({locale,copy,cards,initialCard,articleLabel}:{
   locale:ReportLocale;
   copy:DiscoveryCopy["finder"];
@@ -23,6 +23,12 @@ export default function BirthdayCardFinder({locale,copy,cards,initialCard,articl
   initialCard?:FinderCard;
   articleLabel:string;
 }) {
+ const [limit, paletteLabel] = {
+   en: ["One Day Pillar cannot tell you which elements are strong or missing. Preview the full chart with time and place, or try a palette inspired by your Day Master.", "Try these bracelet colours"],
+   zh: ["仅看日柱无法判断全盘五行强弱。可补充出生时间与地点预览完整命盘，或从日主的颜色试搭手串。","试搭日主配色手串"],
+   "zh-TW": ["僅看日柱無法判斷全盤五行強弱。可補充出生時間與地點預覽完整命盤，或從日主的顏色試搭手串。","試搭日主配色手串"],
+   ru: ["По одному столпу дня нельзя оценить баланс пяти стихий. Укажите время и место для полной карты или попробуйте цвета стихии дня.", "Подобрать цвета браслета"],
+ }[locale];
  const [revealedDate,setRevealedDate]=useState("");
  const flow=mobileFlowCopy[locale];
  const [card,setCard]=useState<FinderCard|null>(initialCard??null);
@@ -59,7 +65,10 @@ export default function BirthdayCardFinder({locale,copy,cards,initialCard,articl
          {{ en: "See this card in motion", zh: "看这张卡动起来", "zh-TW": "看這張卡動起來", ru: "Оживить карту" }[locale]}
        </a>
      )}
-   </div></div><dl className={styles.calendarFacts}><div><dt>{copy.pillarLabel}</dt><dd>{card.pillar}{locale==="en"||locale==="ru"?<small>{card.pinyin}</small>:null}</dd></div><div><dt>{copy.masterLabel}</dt><dd>{card.pillar[0]}<small>{card.master}</small></dd></div><div><dt>{copy.animalLabel}</dt><dd>{card.animal}</dd></div></dl><DayPillarReading insight={card.insight} locale={locale} growth={card.growth}/><div className={styles.resultActions}><button type="button" onClick={()=>void shareCard()}><Copy size={14}/>{copy.share}</button><a href={`${home}#report`} onClick={()=>{try{if(revealedDate)offerBirthDate(window.sessionStorage,revealedDate);}catch{}}}>{copy.full}<ArrowRight size={14}/></a></div>{revealedDate&&<p className={styles.handoffNote}>{flow.continueNote}</p>}{<a className={styles.storyLink} data-pillar-article-link={card.pillar} href={card.article}>{card.pillar} · {articleLabel}<ArrowRight size={15}/></a>}{share&&<div className={styles.share}><p role="status">{shareMessage}</p><input aria-label={copy.share} value={share} readOnly onFocus={e=>e.target.select()}/></div>}</>:<div className={styles.empty}><Sparkles size={25}/><h2>{copy.prompt}</h2><p>{copy.promptBody}</p></div>}
+   </div></div><dl className={styles.calendarFacts}><div><dt>{copy.pillarLabel}</dt><dd>{card.pillar}{locale==="en"||locale==="ru"?<small>{card.pinyin}</small>:null}</dd></div><div><dt>{copy.masterLabel}</dt><dd>{card.pillar[0]}<small>{card.master}</small></dd></div><div><dt>{copy.animalLabel}</dt><dd>{card.animal}</dd></div></dl><DayPillarReading insight={card.insight} locale={locale} growth={card.growth}/>
+   <p className={styles.handoffNote}>{limit}</p>
+   <a className={styles.storyLink} href={sectionHref("/atelier",locale) + (locale === "en" ? "?" : "&") + "element=" + card.palette}>{paletteLabel}<ArrowRight size={15}/></a>
+   <div className={styles.resultActions}><button type="button" onClick={()=>void shareCard()}><Copy size={14}/>{copy.share}</button><a href={`${home}#report`} onClick={()=>{try{if(revealedDate)offerBirthDate(window.sessionStorage,revealedDate);}catch{}}}>{copy.full}<ArrowRight size={14}/></a></div>{revealedDate&&<p className={styles.handoffNote}>{flow.continueNote}</p>}{<a className={styles.storyLink} data-pillar-article-link={card.pillar} href={card.article}>{card.pillar} · {articleLabel}<ArrowRight size={15}/></a>}{share&&<div className={styles.share}><p role="status">{shareMessage}</p><input aria-label={copy.share} value={share} readOnly onFocus={e=>e.target.select()}/></div>}</>:<div className={styles.empty}><Sparkles size={25}/><h2>{copy.prompt}</h2><p>{copy.promptBody}</p></div>}
   </div>
  </section>;
 }

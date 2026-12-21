@@ -69,7 +69,7 @@ test("all 60 encyclopedia entries and original cards map to the same pillar in e
 
       const cardHref = pillarCardHref(pillar, locale);
       const cardUrl = new URL(cardHref, "https://www.destinypixel.com");
-      assert.equal(cardUrl.pathname, locale === "zh-TW" || locale === "ru" ? "/discover" : "/day-pillar");
+      assert.equal(cardUrl.pathname, "/day-pillar");
       assert.equal(cardUrl.searchParams.get("locale") ?? "en", locale);
       assert.equal(cardUrl.searchParams.get("pillar"), card.slug);
       assert.deepEqual([...cardUrl.searchParams.keys()], locale === "en" ? ["pillar"] : ["locale", "pillar"]);

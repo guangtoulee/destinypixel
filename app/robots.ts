@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, siteUrl } from "@/lib/seo";
+import { absoluteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -15,45 +15,10 @@ export default function robots(): MetadataRoute.Robots {
           "/account",
           "/admin",
           "/checkout/",
-          // Side/test apps — not main DestinyPixel product
-          "/candy",
-          "/candy/",
-          "/canddy",
-          "/canddy/",
-          "/jake",
-          "/jake/",
-          "/english",
-          "/english/",
-          "/danci",
-          "/danci/",
-          "/xiaoshou",
-          "/xiaoshou/",
-          "/prompt",
-          "/prompt/",
-          "/juben",
-          "/juben/",
-          "/daoyan",
-          "/daoyan/",
-          "/zhenggu",
-          "/zhenggu/",
-          "/zhongyi1",
-          "/zhongyi1/",
-          "/zhongyi2",
-          "/zhongyi2/",
-          "/ruilan",
-          "/ruilan/",
-          "/mazu",
-          "/mazu/",
-          "/meizhouma",
-          "/meizhouma/",
-          "/mv",
-          "/mv/",
-          "/jiankangbao",
-          "/jiankangbao/",
         ],
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
-    host: siteUrl,
+    host: absoluteUrl("/"),
   };
 }

@@ -1,5 +1,4 @@
 import { journalTopicHref, type JournalTopic } from "@/lib/journal-topics";
-import { destinySupportHref } from "@/lib/support-contact";
 import { getJournalArticle, journalArticleLocales, journalHref, type JournalLocale } from "@/lib/journal";
 import { journalLanguageLabels, journalLanguageTags, languageNames, journalUi, journalToolsHref } from "@/lib/journal-locales";
 import styles from "@/app/journal/journal.module.css";
@@ -50,7 +49,6 @@ export function JournalFooter({ locale }: { locale: JournalLocale }) {
       <nav aria-label={ui.footerNav}>
         <a href={journalHref(locale)}>{ui.all}</a>
         <a href={journalToolsHref(locale)}>{ui.toolDirectory}</a>
-        <a href={destinySupportHref}>{ui.contact}</a>
       </nav>
     </footer>
   );

@@ -7,7 +7,8 @@ import { journalLanguageTags } from "@/lib/journal-locales";
 import { SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { hexagramCatalog } from "@/lib/hexagram-learning/metadata";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
-import { ichingCopy, ichingBranches, ichingTrigrams } from "@/lib/iching/copy";
+import { toolPageSchema } from "@/lib/tool-page-schema";
+import { ichingCopy, ichingBranches, ichingFaqs, ichingTrigrams } from "@/lib/iching/copy";
 import { ichingHref, trigramLibraryHref } from "@/lib/iching/paths";
 import { ichingMetadata } from "@/lib/iching/metadata";
 import { absoluteUrl } from "@/lib/seo";
@@ -35,17 +36,16 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function IChingPage({ searchParams }: Props) {
   const locale = normalizeReportLocale((await searchParams)?.locale ?? "en");
   const c = ichingCopy(locale);
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: c.title,
-    description: c.description,
+  const faqs = ichingFaqs(locale);
+  const schema = toolPageSchema({
+    locale,
     url: absoluteUrl(ichingHref(locale)),
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Web",
-    inLanguage: journalLanguageTags[locale],
-    isAccessibleForFree: true,
-  };
+    title: c.title,
+    description: c.description,
+    heading: c.heading,
+    category: "EducationalApplication",
+    faqs,
+  });
 
   return (
     <main className={pageStyles.page} lang={journalLanguageTags[locale]} data-server-localized>
@@ -121,6 +121,12 @@ export default async function IChingPage({ searchParams }: Props) {
         <h2>{c.scopeTitle}</h2>
         <p>{c.scope}</p>
         <p>{c.note}</p>
+        {faqs.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
         <details>
           <summary>{c.yarrowTitle}</summary>
           <p>{c.yarrowBody}</p>

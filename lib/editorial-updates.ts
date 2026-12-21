@@ -30,10 +30,21 @@ import wheelRevision from "@/content/wheel-update-20261110/revisions.json";
 import hermitRevision from "@/content/hermit-update-20261111/revisions.json";
 import strengthRevision from "@/content/strength-update-20261112/revisions.json";
 import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
+import { dayPillarCycle, pillarArticleSlug } from "./day-pillar-library";
 import type { ReportLocale } from "@/lib/report-i18n";
 
 type Revision = { notes: Partial<Record<ReportLocale, string>> };
-const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [tarotReadingPracticeBatch4, tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
+const portraitNotes: Record<ReportLocale, string> = {
+  en: "Added hidden stems, Na Yin, relationship and work exercises, a 2027 Ding Wei prompt and a colour palette for this pillar.",
+  zh: "补充藏干与纳音对照、婚恋及职场练习、2027 丁未年提示与日干配色。",
+  "zh-TW": "補充藏干與納音對照、婚戀及職場練習、2027 丁未年提示與日干配色，並附上公開生日對照。",
+  ru: "Добавлены скрытые стволы, На-инь, сверенные даты рождения, упражнения для отношений и работы, ориентир на 2027 год и палитра.",
+};
+const portraitRevision = {
+  updatedAt: "2026-12-21",
+  articles: Object.fromEntries(dayPillarCycle.map(pillar => [pillarArticleSlug(pillar), { notes: portraitNotes }])),
+};
+const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [portraitRevision, tarotReadingPracticeBatch4, tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
 
 /** A date applies only to the language actually edited in this revision. */
 export function editorialUpdate(slug: string, locale: ReportLocale) {

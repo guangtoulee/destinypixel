@@ -61,7 +61,15 @@ const vesselArt = {
   sizes: "(max-width: 640px) 215px, 320px",
 };
 
+const vesselLabels = {
+  en: { cup: "Bamboo fortune sticks in a jade-green vessel with gold clouds", tray: "A single stick and two crescent-shaped divination blocks on the tray" },
+  zh: { cup: "浅玉色描金祥云签筒中的竹签", tray: "托盘上摆着一支竹签和一对月牙形筊杯" },
+  "zh-TW": { cup: "淺玉色描金祥雲籤筒中的竹籤", tray: "托盤上擺著一支竹籤和一對月牙形筊杯" },
+  ru: { cup: "Бамбуковые палочки в нефритово-зелёном сосуде с золотыми облаками", tray: "На подносе одна палочка и две деревянные полукруглые плашки для гадания" },
+};
+
 export function OracleStage({
+  locale,
   name,
   caption,
   drawId = 0,
@@ -71,6 +79,7 @@ export function OracleStage({
   compact = false,
   readLabel,
 }: {
+  locale: ReportLocale;
   name: string;
   caption: string;
   drawId?: number;
@@ -103,8 +112,8 @@ export function OracleStage({
       <div className={styles.stageArtwork} key={drawId}>
         <div className={styles.vessel}>
           {/* Split the existing artwork at the foot of the cup so the tray stays on the altar. */}
-          {drawId > 0 && <Image {...vesselArt} alt="" className={styles.tray} />}
-          <Image {...vesselArt} alt="" className={styles.cup} />
+          {drawId > 0 && <Image {...vesselArt} alt={vesselLabels[locale].tray} className={styles.tray} />}
+          <Image {...vesselArt} alt={vesselLabels[locale].cup} className={styles.cup} />
         </div>
         <Incense />
         {number && (
@@ -217,7 +226,7 @@ export function OracleHome({ locale }: { locale: ReportLocale }) {
           <p>{text.lead}</p>
         </div>
         <div className={styles.homeSanctuary}>
-          <OracleStage name={text.stage} caption={text.caption} compact />
+          <OracleStage locale={locale} name={text.stage} caption={text.caption} compact />
           <div className={styles.homeInvitation}>
             <p className={styles.eyebrow}>{text.label}</p>
             <h3>{text.invitation}</h3>

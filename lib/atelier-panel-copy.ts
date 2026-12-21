@@ -4,7 +4,7 @@ import { contentLocale, type ReportLocale } from "./report-i18n";
 
 const atelierCopy = {
   en: {
-    eyebrow: "Five Element bracelet studio", title: "Find a rhythm in colour.",
+    eyebrow: "Find a rhythm in colour.", title: "Design a Five Elements Crystal Bracelet",
     lead: "Tap a stone to add one bead. Tap a bead on the bracelet to remove it.",
     fit: "Adjust fit", gender: "Wrist style", female: "Smaller wrist", male: "Larger wrist",
     beadSize: "Bead size", beadCount: "Target count",
@@ -16,7 +16,7 @@ const atelierCopy = {
     failed: "Image unavailable. Please try again.", note: "Colours and element labels are design references. Percentages use only the beads you have placed.",
   },
   zh: {
-    eyebrow: "五行手串工坊", title: "一颗一颗，配出你的颜色。",
+    eyebrow: "一颗一颗，配出你的颜色。", title: "五行水晶手串设计工坊",
     lead: "点晶石加一颗，点手串上的珠子就能取下。",
     fit: "调整尺寸", gender: "佩戴风格", female: "偏细腕", male: "偏宽腕", beadSize: "珠径", beadCount: "目标颗数",
     hint: "尺寸仅供搭配参考。减少颗数会从末尾取下多余的珠子，可撤销。",
@@ -27,7 +27,7 @@ const atelierCopy = {
     failed: "图片暂时无法生成，请重试。", note: "五行分类用于配色参考。占比只统计已经放入的珠子。",
   },
   ru: {
-    eyebrow: "Мастерская пяти стихий", title: "Подберите цвета для браслета.",
+    eyebrow: "Подберите цвета для браслета.", title: "Браслет пяти стихий из натуральных камней",
     lead: "Нажмите на камень, чтобы добавить бусину. Нажмите на бусину в браслете, чтобы убрать её.",
     fit: "Размер", gender: "Посадка", female: "Уже", male: "Шире",
     beadSize: "Диаметр бусины", beadCount: "Число бусин",

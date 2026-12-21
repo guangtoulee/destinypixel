@@ -1,3 +1,4 @@
+import { publishedGuanyin } from "./sticks/guanyin-publication";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
@@ -41,7 +42,7 @@ import { editorialModifiedAt, editorialUpdate } from "./editorial-updates";
 import { hexagramMetadata, hexagramModifiedAt } from "./hexagram-learning/metadata";
 import { hexagramIds } from "./hexagram-learning/identity";
 import { hexagramHref } from "./hexagram-learning/paths";
-import { journalArticles, journalArticleLocales, journalArticleSchema, journalHref, journalLocales, journalMetadata } from "./journal";
+import { journalArticles, journalArticleLocales, journalArticleSchema, journalHref, journalLocales, journalMetadata, type JournalTranslation } from "./journal";
 import type { ReportLocale } from "./report-i18n";
 import { absoluteUrl } from "./seo";
 import { loadTarotLearningArticle } from "./tarot-learning/content";
@@ -87,8 +88,9 @@ const practiceBatch4Slugs = ["tarot-seven-of-pentacles"];
 const practiceSlugs = [...practiceBatch1Slugs, ...practiceBatch2Slugs, ...practiceBatch3Slugs, ...practiceBatch4Slugs];
 const practiceLocales: ReportLocale[] = ["en", "zh", "zh-TW"];
 const isReadingPractice = (slug: string, locale: ReportLocale) => practiceSlugs.includes(slug) && practiceLocales.includes(locale);
-const isRevised = (slug: string, locale: ReportLocale) => isReadingPractice(slug, locale) || slug === "how-to-read-three-card-tarot" || isChariotZh(slug, locale) || isStrengthZh(slug, locale) || isHermitZh(slug, locale) || isWheelZh(slug, locale) || isJusticeZh(slug, locale) || isDeathZh(slug, locale) || isWorldZh(slug, locale) || isTemperanceZh(slug, locale) || isDevilZh(slug, locale) || isTowerZh(slug, locale) || isJudgementZh(slug, locale) || slug === "tarot-queen-of-swords" || (slug === "tarot-two-of-pentacles" || slug === "tarot-two-of-swords" || slug === "tarot-king-of-pentacles" || slug === "tarot-seven-of-cups" || slug === "tarot-eight-of-swords" || slug === "how-to-read-three-card-tarot" || slug === "tarot-star" || slug === "tarot-hanged-man" || revisedSlugs.includes(slug)) && revisedLocales.includes(locale);
-const expectedDate = (slug: string, locale: ReportLocale, previous: string) => isReadingPractice(slug, locale) ? (practiceBatch4Slugs.includes(slug) ? "2026-12-15" : practiceBatch3Slugs.includes(slug) ? "2026-12-14" : "2026-12-11") : slug === "how-to-read-three-card-tarot" ? "2026-12-04" : isChariotZh(slug, locale) ? "2026-11-13" : isStrengthZh(slug, locale) ? "2026-11-12" : isHermitZh(slug, locale) ? "2026-11-11" : slug === "tarot-two-of-pentacles" && revisedLocales.includes(locale) ? "2026-11-10" : isWheelZh(slug, locale) ? "2026-11-10" : isJusticeZh(slug, locale) ? "2026-11-09" : isHangedManPollackZh(slug, locale) ? "2026-11-08" : isDeathZh(slug, locale) ? "2026-11-07" : isWorldZh(slug, locale) ? "2026-11-06" : isTemperanceZh(slug, locale) ? "2026-11-05" : isDevilZh(slug, locale) || isTowerZh(slug, locale) ? "2026-11-04" : isJudgementZh(slug, locale) || isMoonZh(slug, locale) || isSunZh(slug, locale) ? "2026-11-03" : slug === "tarot-queen-of-swords" ? "2026-10-23" : !isRevised(slug, locale) ? previous : slug === "tarot-two-of-swords" ? "2026-11-06" : slug === "tarot-king-of-pentacles" ? "2026-11-05" : slug === "tarot-seven-of-cups" ? "2026-11-03" : slug === "tarot-eight-of-swords" ? "2026-11-02" : slug === "how-to-read-three-card-tarot" ? "2026-11-07" : slug === "tarot-star" ? "2026-10-25" : slug === "tarot-hanged-man" ? "2026-10-24" : secondRevisionSlugs.includes(slug) ? "2026-10-12" : "2026-10-11";
+const portraitSlugs = new Set([...peopleSlugs, ...secondPeopleSlugs, "jia-zi-day-pillar", "yi-chou-day-pillar"]);
+const isRevised = (slug: string, locale: ReportLocale) => portraitSlugs.has(slug) || isReadingPractice(slug, locale) || slug === "how-to-read-three-card-tarot" || isChariotZh(slug, locale) || isStrengthZh(slug, locale) || isHermitZh(slug, locale) || isWheelZh(slug, locale) || isJusticeZh(slug, locale) || isDeathZh(slug, locale) || isWorldZh(slug, locale) || isTemperanceZh(slug, locale) || isDevilZh(slug, locale) || isTowerZh(slug, locale) || isJudgementZh(slug, locale) || slug === "tarot-queen-of-swords" || (slug === "tarot-two-of-pentacles" || slug === "tarot-two-of-swords" || slug === "tarot-king-of-pentacles" || slug === "tarot-seven-of-cups" || slug === "tarot-eight-of-swords" || slug === "how-to-read-three-card-tarot" || slug === "tarot-star" || slug === "tarot-hanged-man" || revisedSlugs.includes(slug)) && revisedLocales.includes(locale);
+const expectedDate = (slug: string, locale: ReportLocale, previous: string) => portraitSlugs.has(slug) ? "2026-12-21" : isReadingPractice(slug, locale) ? (practiceBatch4Slugs.includes(slug) ? "2026-12-15" : practiceBatch3Slugs.includes(slug) ? "2026-12-14" : "2026-12-11") : slug === "how-to-read-three-card-tarot" ? "2026-12-04" : isChariotZh(slug, locale) ? "2026-11-13" : isStrengthZh(slug, locale) ? "2026-11-12" : isHermitZh(slug, locale) ? "2026-11-11" : slug === "tarot-two-of-pentacles" && revisedLocales.includes(locale) ? "2026-11-10" : isWheelZh(slug, locale) ? "2026-11-10" : isJusticeZh(slug, locale) ? "2026-11-09" : isHangedManPollackZh(slug, locale) ? "2026-11-08" : isDeathZh(slug, locale) ? "2026-11-07" : isWorldZh(slug, locale) ? "2026-11-06" : isTemperanceZh(slug, locale) ? "2026-11-05" : isDevilZh(slug, locale) || isTowerZh(slug, locale) ? "2026-11-04" : isJudgementZh(slug, locale) || isMoonZh(slug, locale) || isSunZh(slug, locale) ? "2026-11-03" : slug === "tarot-queen-of-swords" ? "2026-10-23" : !isRevised(slug, locale) ? previous : slug === "tarot-two-of-swords" ? "2026-11-06" : slug === "tarot-king-of-pentacles" ? "2026-11-05" : slug === "tarot-seven-of-cups" ? "2026-11-03" : slug === "tarot-eight-of-swords" ? "2026-11-02" : slug === "how-to-read-three-card-tarot" ? "2026-11-07" : slug === "tarot-star" ? "2026-10-25" : slug === "tarot-hanged-man" ? "2026-10-24" : secondRevisionSlugs.includes(slug) ? "2026-10-12" : "2026-10-11";
 const modifiedTime = (metadata: Metadata) => metadata.openGraph && "modifiedTime" in metadata.openGraph ? metadata.openGraph.modifiedTime : undefined;
 
 // Membership independently checked against `git archive 179c14e1f6d5bf19a244adeaef84d13ba79ce4b1`:
@@ -109,7 +111,7 @@ const laterArticles = journalArticles.filter(article => !historicalJournalSlugs.
 const laterSharedJournalDates: Record<string, { previous: string; current: string }> = {
   "compatibility-without-birth-time": { previous: "2026-09-30", current: "2026-12-11" },
   "how-to-ask-fortune-sticks": { previous: "2026-09-20", current: "2026-11-13" },
-  "fortune-stick-number-and-edition": { previous: "2026-10-09", current: "2026-11-10" },
+  "fortune-stick-number-and-edition": { previous: "2026-10-09", current: "2026-12-21" },
   "prepare-birth-date-time-place": { previous: "2026-09-14", current: "2026-12-17" },
   "five-element-bracelet-design": { previous: "2026-09-16", current: "2026-10-30" },
   "bazi-vs-chinese-zodiac-compatibility": { previous: "2026-09-20", current: "2026-10-13" },
@@ -117,19 +119,23 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
 };
 const laterPublicEntries = new Map([
   [absoluteUrl("/tools?locale=zh-TW"), null], [absoluteUrl("/tools?locale=ru"), null],
-  [absoluteUrl("/2027"), null], [absoluteUrl("/2027?locale=zh"), null],
+  ...publishedGuanyin.map(n => [absoluteUrl("/sticks/guanyin/" + n), "2026-12-21"] as const),
+  ...["/2027", "/sticks/guanyin", "/about", "/privacy", "/terms", "/contact"].flatMap(path => journalLocales.map(locale =>
+    [absoluteUrl(locale === "en" ? path : path + "?locale=" + locale), "2026-12-21"] as const)),
+  [absoluteUrl("/day-pillar?locale=ru"), "2026-12-21"], [absoluteUrl("/day-pillar?locale=zh-TW"), "2026-12-21"],
   [absoluteUrl("/taisui"), "2026-10-21"], [absoluteUrl("/taisui?locale=zh"), "2026-10-21"],
 ]);
 const laterJournalUrls = new Set(laterArticles.flatMap(article => journalArticleLocales(article).map(locale => absoluteUrl(journalHref(locale, article.slug)))));
 const retiredHistoricalEntry = absoluteUrl("/xingpan");
-const laterToolDates = new Map(
-  ["/astrology", "/tarot", "/compatibility", "/product-facts"].flatMap(path =>
+const laterToolDates = new Map([
+  [absoluteUrl("/learn/guanyin-fortune-sticks"), { previous: "2026-10-11", current: "2026-12-21" }] as const,
+  ...["/astrology", "/tarot", "/compatibility", "/product-facts", "/discover", "/iching"].flatMap(path =>
     journalLocales.map(locale => [
       absoluteUrl(locale === "en" ? path : `${path}?locale=${locale}`),
-      { previous: path === "/astrology" || path === "/tarot" ? "2026-09-29" : "2026-09-30", current: path === "/tarot" ? "2026-12-09" : "2026-12-17" },
+      { previous: path === "/astrology" || path === "/tarot" ? "2026-09-29" : path === "/iching" ? "2026-10-11" : "2026-09-30", current: path === "/astrology" ? "2026-12-17" : "2026-12-21" },
     ] as const),
   ),
-);
+]);
 const afterFirstDates = new Map([
   ...practiceSlugs.flatMap(slug => practiceLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), "2026-10-08"] as const)),
   ...[...laterToolDates].map(([url, dates]) => [url, dates.previous] as const),
@@ -163,10 +169,17 @@ const afterFirstDates = new Map([
 // listed later additions and dates, then the second rollout for the first check.
 const secondBaselineArticles: Record<string, Record<ReportLocale, { dateModified: string }>> = secondBatchPreviousEditions.articles;
 const beforeSecondDates = new Map(secondRevisionSlugs.flatMap(slug => revisedLocales.map(locale => [absoluteUrl(journalHref(locale, slug)), slug === "day-pillars" ? "2026-10-11" : secondBaselineArticles[slug][locale].dateModified] as const)));
+const beforePortraitRefresh = new Map([...portraitSlugs].flatMap(slug => journalLocales.map(locale => [
+  absoluteUrl(journalHref(locale, slug)),
+  secondPeopleSlugs.includes(slug) && revisedLocales.includes(locale) ? "2026-10-12" : secondBaselineArticles[slug][locale].dateModified,
+] as const)));
+const redatedTools = new Set(["/", "/sticks", "/atelier", "/day-pillar"].flatMap(path =>
+  journalLocales.map(locale => absoluteUrl(locale === "en" ? path : path + "?locale=" + locale))));
 const secondBatchSitemap = () => [...sitemap(), { url: retiredHistoricalEntry }]
   .filter(entry => !laterPublicEntries.has(entry.url) && !laterJournalUrls.has(entry.url))
   .map(entry => {
-    const previous = afterFirstDates.get(entry.url);
+    if (redatedTools.has(entry.url)) return { ...entry, lastModified: undefined };
+    const previous = beforePortraitRefresh.get(entry.url) ?? afterFirstDates.get(entry.url);
     return previous ? { ...entry, lastModified: previous } : entry;
   });
 const firstBatchSitemap = () => secondBatchSitemap()
@@ -447,8 +460,9 @@ test("Ding You preserves the serialized published Traditional Chinese and Russia
     ru: "3e96f2a4315f57e2a9aa0b748b030cb0e3b7de1803b958d8baa141b3a8a7b8ff",
   };
   for (const locale of ["zh-TW", "ru"] as const) {
-    assert.equal(digest(article.translations[locale]), preservedHashes[locale], `${locale}: published edition changed`);
-    assert.equal(editorialUpdate(article.slug, locale), undefined);
-    assert.equal(journalArticleSchema(article, locale)[0].dateModified, "2026-10-05");
+    const copy: JournalTranslation = article.translations[locale];
+    assert.equal(digest({ ...copy, sections: copy.sections.filter(section => section.id !== "famous-birthdays") }), preservedHashes[locale], `${locale}: published edition changed`);
+    assert.equal(editorialUpdate(article.slug, locale)?.updatedAt, "2026-12-21");
+    assert.equal(journalArticleSchema(article, locale)[0].dateModified, "2026-12-21");
   }
 });

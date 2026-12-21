@@ -4,10 +4,10 @@ import type { ReportLocale } from "@/lib/report-i18n";
 const en = {
   label: "BaZi  ·  Chinese astrology", labels: ["BaZi  ·  Compatibility", "Tarot  ·  Sticks  ·  I Ching"],
   birth: "My birthday", pair: "For two", ask: "A question", mode: "What would you like to explore?",
-  birthTitle: ["Find your", "birth archetype."],
+  birthTitle: ["Explore BaZi Day Pillars,", "Tarot & Chinese Fortune Sticks"],
   pairTitle: ["How do you", "fit together?"],
   askTitle: ["What’s on", "your mind?"],
-  birthIntro: "Each birthday maps to one of 60 BaZi Day Pillars. Discover the animal and element behind yours.",
+  birthIntro: "Find your birth archetype. Enter your birthday to meet one of 60 animal portraits and discover the element behind yours.",
   pairIntro: "Compare your Five Elements. Enter both birthdays, then confirm your birth cities and any times you know.",
   askIntro: "Keep one question in mind. Choose a card spread, a single sign or a closer look at how things might change.",
   date: "Date of birth", today: "Try an example", todayCard: "Today’s example", enterBirth: "Use my birthday", sampleLink: "Explore this card", reveal: "Reveal my card", busy: "Finding your card…",

@@ -62,10 +62,10 @@ const editions: Record<string, Record<typeof journalLocales[number], { translati
 const digest = (value: unknown) => createHash("sha256").update(JSON.stringify(value)).digest("hex");
 const fileDigest = (path: string) => createHash("sha256").update(readFileSync(new URL(path, import.meta.url))).digest("hex");
 
-function beforeSecondBatch(copy: JournalTranslation): JournalTranslation {
+function beforeSecondBatch(copy: JournalTranslation, hadFirstBatch: boolean): JournalTranslation {
   return { ...copy, sections: copy.sections.flatMap(section => {
     if (!section.people) return [section];
-    const retained = section.people.filter(person => !newIds.has(person.id));
+    const retained = section.people.filter(person => hadFirstBatch && !newIds.has(person.id));
     if (retained.length) return [{ ...section, people: retained }];
     const original: JournalSection = { ...section };
     delete original.people;
@@ -123,23 +123,25 @@ test("all 38 approved Nobel Facts birthdays fill exactly the previously uncovere
 test("all 75 receipts check out, including pillar translations and citations after removing the second batch", () => {
   const unchanged = checkJournalSnapshot(editions, baseline.journalCount);
   const newSourceUrls = new Set(secondPeople.flatMap(person => person.sources.map(source => source.url)));
+  const allSourceUrls = new Set(verifiedDayPillarPeople.flatMap(person => person.sources.map(source => source.url)));
   for (const article of unchanged) {
     for (const locale of journalLocales) {
       const copy = article.translations[locale];
-      const restored = locale === "en" || locale === "zh" ? beforeSecondBatch(copy) : copy;
+      const hadFirstBatch = locale === "en" || locale === "zh";
+      const restored = beforeSecondBatch(copy, hadFirstBatch);
       assert.equal(digest(restored), editions[article.slug][locale].translationSha256, `${article.slug}/${locale}: pre-second-batch body changed`);
       const schema = journalArticleSchema(article, locale)[0];
-      const previousCitations = schema.citation.filter(url => !newSourceUrls.has(url));
+      const previousCitations = schema.citation.filter(url => !(hadFirstBatch ? newSourceUrls : allSourceUrls).has(url));
       assert.equal(digest(previousCitations), editions[article.slug][locale].citationSha256, `${article.slug}/${locale}: previous citation order/duplicates changed`);
-      const edited = (locale === "en" || locale === "zh") && editedSlugs.includes(article.slug);
-      assert.equal(schema.dateModified, edited ? "2026-10-12" : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: wrong edition date`);
+      const edited = editedSlugs.includes(article.slug);
+      assert.equal(schema.dateModified, article.pillar ? "2026-12-21" : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: wrong edition date`);
       const newPeople = copy.sections.flatMap(section => section.people ?? []).filter(person => newIds.has(person.id));
       assert.equal(newPeople.length, edited ? 1 : 0, `${article.slug}/${locale}: new person outside approved scope`);
     }
   }
 });
 
-test("zh/en each show 68 distinct people across all 60 pillars and four-language legacy data brings the total to 70", () => {
+test("all four editions each show 68 distinct people across all 60 pillars and four-language legacy data brings the total to 70", () => {
   const globalLegacyDates = new Set<string>();
   const structuredDates = new Set(verifiedDayPillarPeople.map(person => person.birthDate));
   assert.equal(structuredDates.size, 60);
@@ -159,12 +161,12 @@ test("zh/en each show 68 distinct people across all 60 pillars and four-language
         assert.equal(structuredDates.has(date), false, `${article.slug}/${locale}: repeated legacy birthday`);
       }
     }
-    assert.equal(covered, locale === "en" || locale === "zh" ? 60 : 4, locale);
-    assert.equal(structuredIds.length, locale === "en" || locale === "zh" ? 60 : 0, locale);
+    assert.equal(covered, 60, locale);
+    assert.equal(structuredIds.length, 60, locale);
     assert.equal(new Set(structuredIds).size, structuredIds.length, `${locale}: duplicate structured person`);
     assert.equal(legacyDates.length, 8, locale);
     assert.equal(new Set(legacyDates).size, 8, locale);
-    assert.equal(structuredIds.length + legacyDates.length, locale === "en" || locale === "zh" ? 68 : 8, locale);
+    assert.equal(structuredIds.length + legacyDates.length, 68, locale);
   }
   assert.equal(globalLegacyDates.size, 10);
   assert.equal(verifiedDayPillarPeople.length + globalLegacyDates.size, 70);

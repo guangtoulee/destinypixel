@@ -61,26 +61,26 @@ test("birthday source links accept HTTPS and reject executable, relative and cre
   for (const url of ["javascript:alert(1)", "data:text/html,unsafe", "http://example.com", "//example.com", "/journal", "https://user:secret@example.com/birthday", "not a URL"]) assert.equal(isSafeBirthdaySource(url), false, url);
 });
 
-test("only matched zh/en entries receive structured people; other languages remain untouched", () => {
-  const addedIds: Record<"en" | "zh", string[]> = { en: [], zh: [] };
+test("all four editions use exactly the sourced people for their pillar", () => {
+  const addedIds: Record<typeof journalLocales[number], string[]> = { en: [], zh: [], "zh-TW": [], ru: [] };
   for (const pillar of dayPillarCycle) {
     const article = journalArticles.find(item => item.pillar === pillar)!;
     assert.equal(article.slug, pillarArticleSlug(pillar));
     for (const locale of journalLocales) {
       const copy = article.translations[locale];
       const people = copy.sections.flatMap(section => section.people ?? []);
-      const expected = locale === "en" || locale === "zh" ? peopleForPillar(pillar) : [];
+      const expected = peopleForPillar(pillar);
       assert.deepEqual(people.map(person => person.id), expected.map(person => person.id), `${pillar}/${locale}`);
       assert.equal(new Set(people.map(person => person.id)).size, people.length, `${pillar}/${locale}: duplicate person`);
       assert.deepEqual(withDayPillarPeople(copy, pillar, locale), copy, `${pillar}/${locale}: repeated assembly duplicated content`);
-      if (locale === "en" || locale === "zh") addedIds[locale].push(...people.map(person => person.id));
+      addedIds[locale].push(...people.map(person => person.id));
       if (!expected.length) {
         assert.deepEqual(withDayPillarPeople(copy, pillar, locale), copy, `${pillar}/${locale}: an unedited edition changed`);
         if (!legacyPillars.includes(pillar)) assert.ok(!copy.sections.some(section => section.id === "famous-birthdays"), `${pillar}/${locale}: empty famous-person section`);
       }
     }
   }
-  for (const locale of ["en", "zh"] as const) assert.deepEqual(addedIds[locale].sort(), verifiedDayPillarPeople.map(person => person.id).sort());
+  for (const locale of journalLocales) assert.deepEqual(addedIds[locale].sort(), verifiedDayPillarPeople.map(person => person.id).sort());
 });
 
 test("a matching legacy name and date prevent a new structured record from being displayed twice", () => {
@@ -96,24 +96,24 @@ test("a matching legacy name and date prevent a new structured record from being
   }
 });
 
-test("the original batch still covers 22 pillars, full zh/en coverage is 60 and zh-TW/ru retain the original four", () => {
+test("the original batch still covers 22 pillars, the four current editions each cover 60", () => {
   assert.equal(new Set([...Object.values(expectedPillars), ...legacyPillars]).size, 22);
   for (const locale of journalLocales) {
     const covered = journalArticles.filter(article => article.pillar && article.translations[locale].sections.some(section => section.id === "famous-birthdays" && ((section.people?.length ?? 0) > 0 || (section.table?.rows.length ?? 0) > 0))).map(article => article.pillar!);
-    const expected = locale === "en" || locale === "zh" ? [...dayPillarCycle] : legacyPillars;
-    assert.equal(covered.length, locale === "en" || locale === "zh" ? 60 : 4, locale);
+    const expected = [...dayPillarCycle];
+    assert.equal(covered.length, 60, locale);
     assert.deepEqual(covered.sort(), expected.sort(), locale);
   }
 });
 
-test("all 75 receipt entries are accounted for and original pillar translations and zh-TW/ru dates survive", () => {
+test("all 75 receipt entries are accounted for and original texts survive alongside the new edition dates", () => {
   assert.equal(previousEditions.baseCommit, "f54c97098cfed468d7e3145bd730c41c0b27fdb7");
   for (const article of checkJournalSnapshot(editions, previousEditions.journalCount)) {
     for (const locale of journalLocales) {
       const copy = article.translations[locale];
-      const retained = locale === "en" || locale === "zh" ? originalTranslation(copy) : copy;
+      const retained = originalTranslation(copy);
       assert.equal(digest(retained), editions[article.slug][locale].translationSha256, `${article.slug}/${locale}: original translation changed`);
-      if (locale === "zh-TW" || locale === "ru") assert.equal(journalArticleSchema(article, locale)[0].dateModified, editions[article.slug][locale].dateModified, `${article.slug}/${locale}: unedited date changed`);
+      assert.equal(journalArticleSchema(article, locale)[0].dateModified, article.pillar ? "2026-12-21" : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: incorrect revision date`);
     }
   }
 });

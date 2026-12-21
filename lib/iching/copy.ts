@@ -2,8 +2,8 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import { toTraditional } from "@/lib/journal-locales";
 
 const en = {
-  title: "I Ching & six-line casting", description: "Cast three coins, enter your six lines, or explore the time and number methods of Plum Blossom Numerology. See every input, changing line and hexagram.",
-  eyebrow: "THE BOOK OF CHANGES", heading: "Six lines.\nA different perspective.", intro: "Build a hexagram from the bottom up. Explore the traditional methods, then read the images as a starting point for reflection.",
+  title: "Free I Ching Six-Line Casting Online", description: "Cast three coins, enter your six lines, or explore the time and number methods of Plum Blossom Numerology. See every input, changing line and hexagram.",
+  eyebrow: "Six lines. A different perspective.", heading: "I Ching Six-Line Casting", intro: "Build a hexagram from the bottom up. Explore the traditional methods, then read the images as a starting point for reflection.",
   methods: "Choose a casting method", coins: "Three coins", coinsSub: "Six separate simulated tosses", manual: "Enter your own lines", manualSub: "Coin faces or values 6–9", time: "Lunar date & time", timeSub: "Plum Blossom Numerology", numbers: "Two counts & hour", numbersSub: "Plum Blossom Numerology",
   question: "What would you like to reflect on?", optional: "Optional", questionPlaceholder: "A situation, a choice, or one clear question…", privacy: "Your question stays on this screen. It does not enter the calculation or get sent to a server.",
   coinsTitle: "Three coins · six tosses", coinsIntro: "Each coin has two equally likely faces: marked face = 2, reverse = 3. Add all three values for one line. The first toss is the bottom line.",
@@ -21,7 +21,7 @@ const en = {
 export type IChingCopy = typeof en;
 const zh: IChingCopy = {
   title: "易经与六爻起卦", description: "模拟三铜钱、手动录入六爻，或使用梅花易数时间与数字起卦。逐项查看原始输入、动爻、本卦与变卦，并阅读卦象科普。",
-  eyebrow: "易经 · 从一爻开始", heading: "六爻成卦，\n换个角度看眼前。", intro: "由下往上，记录每一爻。了解传统起卦方法，再把卦象当作思考处境的起点。",
+  eyebrow: "六爻成卦，换个角度看眼前。", heading: "易经六爻在线起卦", intro: "由下往上，记录每一爻。了解传统起卦方法，再把卦象当作思考处境的起点。",
   methods: "选择起卦方式", coins: "模拟三铜钱", coinsSub: "逐次投掷 · 六次成卦", manual: "手动录入六爻", manualSub: "铜钱结果或 6–9 四态", time: "年月日时起卦", timeSub: "梅花易数 · 农历时间法", numbers: "两组计数起卦", numbersSub: "梅花易数 · 计数加时辰",
   question: "你想思考什么？", optional: "选填", questionPlaceholder: "一个处境、一个选择，或一个清楚的问题……", privacy: "问题只留在当前页面，不参与起卦计算，也不发送到服务器。",
   coinsTitle: "三铜钱 · 六次成卦", coinsIntro: "每枚钱的两面等概率出现：字面记 2，背面记 3。三枚相加得到一爻，第一次投掷是最下面的初爻。",
@@ -37,8 +37,8 @@ const zh: IChingCopy = {
   invalid: "请检查日期，并完成所有必填输入。", unsupported: "请选择 1900–2100 年之间的有效日期。", invalidCount: "请输入两组 1 至 1,000,000,000 的正整数，并选择有效时辰。", noCrypto: "当前浏览器无法使用安全随机数，请改用手动录入。",
 };
 const ru: IChingCopy = {
-  title: "И-цзин и шесть линий", description: "Бросьте три монеты, введите шесть линий или попробуйте методы даты и чисел из «Нумерологии цветущей сливы». Все исходные данные и изменения видны.",
-  eyebrow: "КНИГА ПЕРЕМЕН", heading: "Шесть линий.\nДругой взгляд.", intro: "Постройте гексаграмму снизу вверх. Изучите традиционные методы и используйте образы как отправную точку для размышления.",
+  title: "И-цзин онлайн — построение гексаграммы", description: "Бросьте три монеты, введите шесть линий или попробуйте методы даты и чисел из «Нумерологии цветущей сливы». Все исходные данные и изменения видны.",
+  eyebrow: "Шесть линий. Другой взгляд.", heading: "И-цзин онлайн по шести линиям", intro: "Постройте гексаграмму снизу вверх. Изучите традиционные методы и используйте образы как отправную точку для размышления.",
   methods: "Выберите метод", coins: "Три монеты", coinsSub: "Шесть отдельных бросков", manual: "Ввести свои линии", manualSub: "Стороны монет или числа 6–9", time: "Дата и время", timeSub: "Нумерология цветущей сливы", numbers: "Два числа и час", numbersSub: "Нумерология цветущей сливы",
   question: "Над чем вы хотите подумать?", optional: "Необязательно", questionPlaceholder: "Ситуация, выбор или один ясный вопрос…", privacy: "Вопрос остаётся на этом экране. Он не участвует в расчёте и не отправляется на сервер.",
   coinsTitle: "Три монеты · шесть бросков", coinsIntro: "У каждой монеты две равновероятные стороны: сторона с надписью = 2, оборот = 3. Сумма трёх монет даёт одну линию. Первый бросок — нижняя линия.",
@@ -53,8 +53,24 @@ const ru: IChingCopy = {
   yarrowTitle: "А стебли тысячелистника?", yarrowBody: "Процедура Великого расширения начинается с 50 стеблей: один откладывают, в работе остаётся 49. На каждом этапе их делят на две кучки, откладывают один стебель, отсчитывают обе кучки группами по четыре и отделяют остатки. Три этапа дают одну линию, а шесть линий требуют восемнадцати этапов. Это отдельная процедура с иными вероятностями состояний линий. Здесь мы объясняем метод; инструмент пока не моделирует деление стеблей.", yarrowSource: "Комментарий к присоединённым изречениям, часть 1 (китайский оригинал)",
   invalid: "Проверьте дату и заполните обязательные поля.", unsupported: "Выберите действительную дату между 1900 и 2100 годами.", invalidCount: "Введите два целых числа от 1 до 1 000 000 000 и выберите часовую ветвь.", noCrypto: "В браузере недоступен безопасный генератор случайных чисел. Используйте ручной ввод.",
 };
-const traditional = Object.fromEntries(Object.entries(zh).map(([key, value]) => [key, toTraditional(value)])) as IChingCopy;
+const traditional = {
+  ...(Object.fromEntries(Object.entries(zh).map(([key, value]) => [key, toTraditional(value)])) as IChingCopy),
+  heading: "易經六爻線上起卦",
+};
 export function ichingCopy(locale: ReportLocale): IChingCopy { return locale === "zh-TW" ? traditional : locale === "zh" ? zh : locale === "ru" ? ru : en; }
+const faqLabels = {
+  en: ["How do I enter a six-line cast I made at home?", "Which lines change in a three-coin reading?", "What happens if all six lines are stable?"],
+  zh: ["自己摇好的六爻按什么顺序录入？", "三枚铜钱起卦，哪些爻会变？", "六爻都不动，变卦怎么看？"],
+  "zh-TW": ["自己搖好的六爻要依什麼順序輸入？", "三枚銅錢起卦，哪些爻會變？", "六爻都不動，變卦怎麼看？"],
+  ru: ["В каком порядке вводить шесть линий после гадания дома?", "Какие линии меняются при броске трёх монет?", "Что будет, если все шесть линий постоянные?"],
+} as const;
+
+export function ichingFaqs(locale: ReportLocale) {
+  const [entry, change, stable] = faqLabels[locale];
+  const c = ichingCopy(locale);
+  return [{ q: entry, a: c.manualIntro }, { q: change, a: c.lineRule }, { q: stable, a: c.noChange }];
+}
+
 const branches = {
   en: ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"],
   zh: ["子", "丑", "寅", "卯", "辰", "巳", "午", "未", "申", "酉", "戌", "亥"],

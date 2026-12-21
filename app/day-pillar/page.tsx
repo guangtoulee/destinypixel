@@ -1,75 +1,55 @@
 import type { Metadata } from "next";
 import DayPillarExperience from "@/components/day-pillar-experience";
-import { getPillarImagePath } from "@/lib/archetype-assets";
-import { getDayPillarCards, type DayPillarLocale } from "@/lib/day-pillar-cards";
+import { birthdayMeta } from "@/lib/day-pillar-card-copy";
+import { getDayPillarCards } from "@/lib/day-pillar-cards";
+import { dayPillarSharePath } from "@/lib/day-pillar-share";
+import { journalLanguageTags, journalLocales, journalOgLocales, sectionHref } from "@/lib/locale-links";
+import { normalizeReportLocale } from "@/lib/report-i18n";
+import { absoluteUrl, makePageMetadata, siteName } from "@/lib/seo";
 
 type Props = { searchParams?: Promise<{ locale?: string; pillar?: string }> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const params = await searchParams;
-  const zh = params?.locale === "zh";
-  const locale: DayPillarLocale = zh ? "zh" : "en";
+  const locale = normalizeReportLocale(params?.locale ?? "");
   const cards = getDayPillarCards(locale);
-  const sharedCard = params?.pillar ? cards.find(card => card.slug === params.pillar) : undefined;
-
-  const baseTitle = zh
-    ? "免费日柱意象卡｜60甲子与自我观察 | DestinyPixel"
-    : "Free Birthday Character Card | DestinyPixel";
-  const title = sharedCard
-    ? `${sharedCard.pillar} · ${sharedCard.name} | DestinyPixel`
-    : baseTitle;
-  const baseDescription = zh
-    ? "输入公历生日，免费探索六十甲子日柱的性格反差、感情模式与事业发力点，找到你的意象卡。无需登录；出生时间和地点可进一步校准图谱。"
-    : "Find your free birthday character and explore personality, relationship patterns and work strengths. Meet the Oceanic Sequoia, Dewy Rabbit and more. No login needed.";
-  const description = sharedCard
-    ? `${sharedCard.essence.slice(0, 145)}…`
-    : baseDescription;
-  const canonicalUrl = zh ? "/day-pillar?locale=zh" : "/day-pillar";
-  const shareUrl = sharedCard
-    ? `${canonicalUrl}${zh ? "&" : "?"}pillar=${sharedCard.slug}`
-    : canonicalUrl;
-  const imageUrl = sharedCard ? sharedCard.image : getPillarImagePath("癸卯");
-  const imageAlt = sharedCard
-    ? `${sharedCard.pillar} · ${sharedCard.name}`
-    : zh
-      ? "癸卯 · 雨露灵兔"
-      : "Gui Mao · The Dewy Rabbit";
-
+  const shared = cards.find(card => card.slug === params?.pillar);
+  const [title, description] = birthdayMeta[locale];
+  const metadata = makePageMetadata({ path: "/day-pillar", title, description, locale });
+  const image = shared ?? cards.find(card => card.pillar === "癸卯")!;
+  // Keep one canonical page per language. Only social previews change with the public card.
+  const preview = shared ? {
+    title: `${shared.pillar} · ${shared.name} | ${siteName}`,
+    description: shared.insight.headline,
+  } : {};
   return {
-    title: { absolute: title },
-    description,
-    alternates: {
-      canonical: canonicalUrl,
-      languages: {
-        en: "/day-pillar",
-        "zh-Hans": "/day-pillar?locale=zh",
-        "x-default": "/day-pillar",
-      },
-    },
+    ...metadata,
     openGraph: {
-      title,
-      description,
-      url: shareUrl,
-      type: "website",
-      locale: zh ? "zh_CN" : "en_US",
-      alternateLocale: [zh ? "en_US" : "zh_CN"],
-      images: [{ url: imageUrl, width: 1200, height: 1600, alt: imageAlt }],
+      ...metadata.openGraph, ...preview,
+      url: shared ? dayPillarSharePath(locale, shared.slug) : sectionHref("/day-pillar", locale),
+      alternateLocale: journalLocales.filter(key => key !== locale).map(key => journalOgLocales[key]),
+      images: [{ url: image.image, alt: `${image.pillar} · ${image.name}` }],
     },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [imageUrl],
-    },
+    twitter: { ...metadata.twitter, ...preview, card: "summary_large_image", images: [image.image] },
   };
 }
 
 export default async function DayPillarPage({ searchParams }: Props) {
   const params = await searchParams;
-  const locale: DayPillarLocale = params?.locale === "zh" ? "zh" : "en";
+  const locale = normalizeReportLocale(params?.locale ?? "");
   const cards = getDayPillarCards(locale);
   const sharedCard = cards.find(card => card.slug === params?.pillar);
-  return (
+  const [name, description] = birthdayMeta[locale];
+  const url = absoluteUrl(sectionHref("/day-pillar", locale));
+  const schema = {
+    "@context": "https://schema.org", "@type": "WebApplication", "@id": `${url}#application`,
+    name, description, url, inLanguage: journalLanguageTags[locale],
+    applicationCategory: "LifestyleApplication", operatingSystem: "Web",
+    isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    publisher: { "@type": "Organization", name: siteName, url: absoluteUrl("/") },
+  };
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <DayPillarExperience
       key={`${locale}:${sharedCard?.slug ?? "sample"}`}
       locale={locale}
@@ -77,5 +57,5 @@ export default async function DayPillarPage({ searchParams }: Props) {
       initialPillar={sharedCard?.pillar ?? "癸卯"}
       isShared={Boolean(sharedCard)}
     />
-  );
+  </>;
 }

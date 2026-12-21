@@ -39,11 +39,13 @@ export default function SpiritualSticksExperience({
   initialLocale = "en",
   panel: { text, systems: localizedSystems },
   initialType = "guanyin",
+  initialNumber,
   children,
 }: {
   initialLocale?: ReportLocale;
   panel: ReturnType<typeof stickPanelCopy>;
   initialType?: StickType;
+  initialNumber?: number;
   children?: ReactNode;
 }) {
   const router = useRouter();
@@ -72,7 +74,7 @@ export default function SpiritualSticksExperience({
   const [selectedType, setSelectedType] = useState<StickType>(initialType);
   const [topicIndex, setTopicIndex] = useState(defaultTopicIndex[initialType]);
   const [question, setQuestion] = useState("");
-  const [rawReading, setReading] = useState<StickSign | null>(null);
+  const [rawReading, setReading] = useState<StickSign | null>(() => initialNumber ? getStickSign(initialType, initialNumber, locale) : null);
   const reading = localized(rawReading);
   const [drawId, setDrawId] = useState(0);
   const [lookup, setLookup] = useState(false);
@@ -129,14 +131,23 @@ export default function SpiritualSticksExperience({
     setDrawId(0);
 
     const url = new URL(window.location.href);
+    url.searchParams.delete("number");
     url.searchParams.set("type", nextType);
     url.searchParams.set("locale", locale);
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
   }
 
+  function clearImportedNumber() {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("number")) return;
+    url.searchParams.delete("number");
+    window.history.replaceState(null, "", url.pathname + url.search);
+  }
+
   function drawStick() {
     if (busy) return;
 
+    clearImportedNumber();
     trackToolEvent("tool_start", "temple_sticks");
     setDrawId(id => id + 1);
     setReading(createReading(locale, selectedType));
@@ -155,6 +166,7 @@ export default function SpiritualSticksExperience({
     const number = Number(lookupNumber);
     if (!Number.isInteger(number) || number < 1 || number > selectedSystem.count) return;
 
+    clearImportedNumber();
     trackToolEvent("tool_start", "temple_sticks");
     setDrawId(0);
     setReading(getStickSign(selectedType, number, locale));
@@ -183,7 +195,6 @@ export default function SpiritualSticksExperience({
           number: reading.number,
           topic: selectedTopic,
           question,
-          sign: reading,
         }),
       });
 
@@ -211,7 +222,7 @@ export default function SpiritualSticksExperience({
         <a
           key={option.value}
           className={styles.languageLink}
-          href={`/sticks?locale=${option.value}&type=${selectedType}`}
+          href={`/sticks?${option.value === "en" ? "" : "locale=" + option.value + "&"}type=${selectedType}`}
           aria-current={locale === option.value ? "page" : undefined}
           aria-disabled={busy || undefined}
           onClick={(event) => {
@@ -240,8 +251,8 @@ export default function SpiritualSticksExperience({
           <h1>{text.heroTitle}</h1>
           <p>{text.heroLead}</p>
         </div>
-        <section id="draw-a-sign" className={styles.ritual} aria-label={text.heroEyebrow}>
-          <div className={styles.paths} role="group" aria-label={text.heroEyebrow}>
+        <section id="draw-a-sign" className={styles.ritual} aria-label={text.heroTitle}>
+          <div className={styles.paths} role="group" aria-label={text.heroTitle}>
             <button type="button" disabled={busy} aria-pressed={!lookup} onClick={() => setLookup(false)}>{ui.draw}</button>
             <button type="button" disabled={busy} aria-pressed={lookup} onClick={() => setLookup(true)}>{ui.find}</button>
           </div>
@@ -257,6 +268,7 @@ export default function SpiritualSticksExperience({
           </div>
           <div className={styles.ritualBody} data-lookup={lookup}>
             <OracleStage
+              locale={locale}
               name={selectedSystem.name}
               count={selectedSystem.count}
               caption={reading ? `${text.reveal} · ${reading.number} · ${reading.level}` : lookup ? text.lookupTitle : text.ritualIdle}
@@ -327,7 +339,7 @@ export default function SpiritualSticksExperience({
             <div className={styles.plain}><small>{text.plainLabel}</small><p>{reading.plain}</p></div>
           </div>
           <div className={styles.advice}><strong>{text.adviceLabel}</strong><span>{reading.advice}</span></div>
-          <div className={styles.ai}>
+          <div className={styles.ai} id="interpret">
             <strong>{text.aiTitle}</strong>
             <p aria-live="polite" aria-busy={isInterpreting}>{localized(aiText) || text.aiEmpty}</p>
             <button className={styles.secondary} type="button" disabled={busy} onClick={interpretReading}>
@@ -335,6 +347,11 @@ export default function SpiritualSticksExperience({
               {isInterpreting ? text.aiLoading : text.aiAction}
             </button>
           </div>
+          {reading.type === "guanyin" && <a className={styles.signIndex} href={locale === "en"
+            ? "/sticks/guanyin/" + reading.number
+            : "/sticks/guanyin?locale=" + locale + "#lot-" + reading.number}>
+            {{ en: "Compare the Chinese poem and English reading", zh: "核对原诗与签本", "zh-TW": "核對原詩與籤本", ru: "Сверить с оригиналом" }[locale]} →
+          </a>}
           <p className={styles.source}><strong>{text.sourceLabel}</strong>{reading.sourceNote}</p>
         </section>}
         {children}

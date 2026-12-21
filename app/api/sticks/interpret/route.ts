@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const type = normalizeStickType(body.type);
   const locale = normalizeStickLocale(body.locale);
   const number = normalizeStickNumber(body.number, type);
-  const sign = body.sign ?? getStickSign(type, number, locale);
+  const sign = getStickSign(type, number, locale);
   const topic = typeof body.topic === "string" ? body.topic : "";
   const question = typeof body.question === "string" ? body.question : "";
 

@@ -6,7 +6,8 @@ export type DocumentLanguageTag = "en" | "zh-CN" | "zh-TW" | "ru";
 const reportPaths = new Set([
   "/", "/white", "/tuteng", "/palm", "/face", "/oracle", "/sticks",
   "/astrology", "/tarot", "/compatibility", "/atelier", "/insights",
-  "/discover", "/iching", "/product-facts",
+  "/discover", "/iching", "/product-facts", "/tools", "/2027", "/day-pillar",
+  "/about", "/privacy", "/terms", "/contact", "/sticks/guanyin",
 ]);
 
 /** Use the resolved route tree, including when a host rewrites / to another site. */
@@ -16,7 +17,7 @@ export function resolvedDocumentPath(segments: readonly string[]): string {
 
 export function queryDocumentLocalePolicy(pathname: string): QueryLocalePolicy | null {
   if (pathname === "/journal" || pathname.startsWith("/journal/")) return "journal";
-  if (pathname === "/tools" || pathname === "/day-pillar" || pathname === "/2027" || pathname === "/taisui") return "english-chinese";
+  if (pathname === "/taisui") return "english-chinese";
   return reportPaths.has(pathname) ? "report" : null;
 }
 

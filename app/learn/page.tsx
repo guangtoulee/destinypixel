@@ -2,7 +2,7 @@ import { destinySupportHref } from "@/lib/support-contact";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Compass } from "lucide-react";
-import { makePageMetadata, routeSeo } from "@/lib/seo";
+import { absoluteUrl, makePageMetadata, routeSeo } from "@/lib/seo";
 import { seoGuidePath, seoGuidesFor } from "@/lib/seo-guides";
 import styles from "./learn.module.css";
 
@@ -49,7 +49,7 @@ const guides = [
     steps: ["Select a tradition before drawing or searching. A number belongs to a particular collection; the same number in another collection can have different text.", "Draw a stick, or enter your existing number in the lookup field and search.", "Read the displayed stick text. For a question-specific interpretation, enter your question and use the separate AI interpretation action."],
     result: "A stick number and text, with an optional AI interpretation of your question.",
     limit: "Printed temple editions can differ. Check against the edition you received if the wording differs. A symbolic draw cannot confirm outcomes or replace practical judgment.",
-    related: [{ href: "/learn/guanyin-fortune-sticks", label: "Guanyin fortune sticks guide", key: "sticks" }],
+    related: [{ href: "/learn/guanyin-fortune-sticks", label: "Guanyin fortune sticks guide", key: "sticks" }, { href: "/sticks/guanyin/1", label: "Read Guanyin lot 1", key: "guanyin-lot-1" }],
   },
   {
     id: "iching", number: "05", title: "Build and understand a six-line hexagram", tool: "I Ching · six-line casting", href: "/iching",
@@ -75,6 +75,13 @@ const articles = [...seoGuidesFor("learn"), ...seoGuidesFor("insights")];
 export default function LearnPage() {
   return (
     <main className={styles.page} lang="en">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org", "@type": "CollectionPage", inLanguage: "en",
+        url: absoluteUrl("/learn"), name: routeSeo.learn.title, description: routeSeo.learn.description,
+        mainEntity: { "@type": "ItemList", itemListElement: guides.map((g, i) => ({
+          "@type":"ListItem", position:i+1, name:g.title, url:absoluteUrl(g.href),
+        })) },
+      }).replace(/</g, "\\u003c") }} />
       <header className={styles.header}>
         <Link className={styles.brand} href="/"><span aria-hidden="true" />DestinyPixel</Link>
         <nav aria-label="Main navigation"><Link href="/">Home</Link><Link href="/tools">All tools</Link><Link href="/learn" aria-current="page">Getting started</Link><Link href="/journal">Journal</Link></nav>
@@ -105,7 +112,7 @@ export default function LearnPage() {
               <dl className={styles.outcome}><div><dt>What you get</dt><dd>{guide.result}</dd></div><div><dt>Keep in mind</dt><dd>{guide.limit}</dd></div></dl>
               <div className={styles.toolLinks}>
                 <Link href={guide.href} data-analytics-tool={guide.id} data-analytics-location="learn">Open {guide.tool}<ArrowRight size={15} aria-hidden="true" /></Link>
-                {guide.related?.map((item) => <Link href={item.href} key={item.key} data-analytics-tool={item.key} data-analytics-location="learn">{item.label}<ArrowRight size={15} aria-hidden="true" /></Link>)}
+                {guide.related?.map((item) => <Link href={item.href} key={item.key} data-analytics-tool={item.key === "guanyin-lot-1" ? undefined : item.key} data-analytics-location="learn">{item.label}<ArrowRight size={15} aria-hidden="true" /></Link>)}
               </div>
             </section>
           ))}

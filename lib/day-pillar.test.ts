@@ -63,10 +63,10 @@ test("a complete cycle resolves to all sixty cards in four languages and existin
 test("share paths allow only a controlled public archetype and locale", () => {
   assert.equal(dayPillarSharePath("en", "gui_mao"), "/day-pillar?pillar=gui_mao");
   assert.equal(dayPillarSharePath("zh", "ding_hai"), "/day-pillar?locale=zh&pillar=ding_hai");
-  assert.equal(dayPillarSharePath("zh-TW", "ding_you"), "/discover?locale=zh-TW&pillar=ding_you");
-  assert.equal(dayPillarSharePath("ru", "ding_you"), "/discover?locale=ru&pillar=ding_you");
+  assert.equal(dayPillarSharePath("zh-TW", "ding_you"), "/day-pillar?locale=zh-TW&pillar=ding_you");
+  assert.equal(dayPillarSharePath("ru", "ding_you"), "/day-pillar?locale=ru&pillar=ding_you");
   for (const locale of journalLocales) {
-    const pathname = locale === "zh-TW" || locale === "ru" ? "/discover" : "/day-pillar";
+    const pathname = "/day-pillar";
     const fallback = `${pathname}${locale === "en" ? "" : `?locale=${locale}`}`;
     for (const input of ["1982-03-21", "gui_mao&birthDate=1982-03-21", "gui_mao?locale=zh", "https://example.com", "gui_zi", "unknown", "__proto__", "../gui_mao"]) {
       assert.equal(dayPillarSharePath(locale, input), fallback, `${locale}/${input}`);

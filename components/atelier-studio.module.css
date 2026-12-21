@@ -20,6 +20,68 @@ main.page::before { content:none; }
 }
 .intro h1 { font:500 clamp(31px,3.6vw,46px)/1.28 var(--title); margin:9px 0; text-wrap:balance; }
 .intro p, .reading p, .settings p { margin:0; color:var(--muted); line-height:1.7; font-size:15px; }
+.intro a { color:var(--purple); text-decoration:underline; text-underline-offset:3px }
+.chart {
+  width:min(1120px, 100% - clamp(32px,9vw,92px));
+  margin:0 auto;
+  border-top:1px solid var(--line);
+  padding-top:clamp(26px,3.5vw,48px);
+  scroll-margin-top:12px;
+  font:400 15px/1.75 var(--font-sans);
+  overflow-wrap:anywhere;
+}
+.chart h2 { margin:0; font:600 clamp(23px,2.3vw,33px)/1.35 var(--font-display); text-wrap:balance }
+.chart > p { margin:14px 0 24px; max-width:82ch; color:var(--muted) }
+.chart table { width:100%; table-layout:fixed; border-collapse:collapse; text-align:left }
+.chart tr { border-bottom:1px solid var(--line) }
+.chart th { text-align:left; font-weight:500 }
+.chart th:first-child { width:22%; padding-right:12px }
+.chart thead th { padding-bottom:10px; color:var(--gold); font-size:14px }
+.chart td, .chart tbody th { padding-block:18px }
+.chart small { display:block; font-size:14px; color:var(--muted); line-height:1.5 }
+.chart button {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:0;
+  min-height:44px;
+  color:var(--purple);
+  background:none;
+  font:inherit;
+  border:none;
+  cursor:pointer;
+  touch-action:manipulation;
+  text-align:left;
+}
+.chart button svg { flex-shrink:0 }
+.chart button:focus-visible { outline:2px solid var(--purple); outline-offset:4px }
+.chart tbody button { font:500 clamp(18px,2vw,23px)/1.3 var(--title); text-decoration:underline; text-underline-offset:4px }
+.pairing { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(14px,3vw,40px); align-items:center }
+.pairing ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none }
+.pairing li { text-align:center; font-size:13px; line-height:1.4 }
+.pairing .jewel { margin:0 auto 9px; width:46px; box-shadow:0 5px 11px #38294326 }
+.pairing p { margin:0; font-size:14px; color:var(--muted) }
+.chartActions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 22px; margin-top:22px }
+.chartActions button { font-size:14px }
+.chartActions button:first-child { background:var(--purple); color:#fff; padding:8px 18px; border-radius:22px }
+.chartActions button:disabled { opacity:.65; cursor:wait }
+.chartActions input { color:var(--muted); width:min(100%,390px); border:1px solid var(--line); padding:10px; border-radius:10px }
+@media (max-width:800px) {
+  .pairing { grid-template-columns:1fr }
+  .chart th:first-child { width:28% }
+  .chart tbody th { vertical-align:top }
+}
+@media (max-width:540px) {
+  .chart th:first-child { width:32%; padding-right:7px }
+  .chart td, .chart tbody th { padding-block:14px }
+  .chart thead th, .chart small { font-size:13px }
+  .chart tbody button { font-size:16px; gap:2px }
+  .chart tbody button svg { width:13px }
+  .pairing li { display:flex; gap:10px; align-items:center; text-align:left }
+  .pairing ul { grid-template-columns:1fr }
+  .pairing .jewel { width:27px; flex:none; margin:0 }
+  .chartActions { gap:6px 16px }
+}
 .studio button {
   border:0;
   color:inherit;

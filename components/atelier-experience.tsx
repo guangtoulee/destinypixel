@@ -2,14 +2,16 @@
 
 import { useEffect, useReducer, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { ChevronDown, Download, RotateCcw, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Download, Link2, RotateCcw, SlidersHorizontal, Sparkles, Undo2 } from "lucide-react";
 import { SiteHeaderV2 } from "./v2/site-chrome";
+import { crystalTrio } from "@/lib/atelier-chart";
+import type { CrystalChartCopy } from "@/lib/atelier-guide";
 import type { AtelierPanelCopy } from "@/lib/atelier-panel-copy";
 import { journalLanguageTags, sectionHref } from "@/lib/locale-links";
 import { elementStyle, energyElements, gemstoneLibrary, type EnergyElement, type Gemstone } from "@/lib/energy-style";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { beadFits, beadLayout, braceletPalette, editBracelet, startingBoard, stoneById } from "@/lib/bracelet-board";
-import { exportBracelet, paintGem } from "./atelier-drawing";
+import { exportBracelet, exportCrystalChart, paintGem } from "./atelier-drawing";
 import styles from "./atelier-studio.module.css";
 
 // Normalize geometry before rendering so server and browser math stay in sync.
@@ -38,10 +40,77 @@ function downloadBlob(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
+type ChartProps = { chart: CrystalChartCopy; chartUrl: string; panel: AtelierPanelCopy };
+
+function CrystalChart({ panel, chart, chartUrl, choose }: ChartProps & { choose: (element: EnergyElement) => void }) {
+  const [exporting, setExporting] = useState<"idle" | "busy" | "error">("idle");
+  const [copy, setCopy] = useState<"idle" | "done" | "manual">("idle");
+
+  async function saveChart() {
+    setExporting("busy");
+    try {
+      downloadBlob(await exportCrystalChart(panel, chart, chartUrl), "destinypixel-five-elements.png");
+      setExporting("idle");
+    } catch {
+      setExporting("error");
+    }
+  }
+
+  async function copyLink() {
+    try {
+      await navigator.clipboard.writeText(chartUrl);
+      setCopy("done");
+    } catch {
+      setCopy("manual");
+    }
+  }
+
+  return (
+    <section id="crystal-guide" aria-labelledby="chart-title" className={styles.chart}>
+      <h2 id="chart-title">{chart.title}</h2>
+      <p>{chart.intro}</p>
+      <table aria-labelledby="chart-title">
+        <thead>
+          <tr><th scope="col">{chart.element}</th><th scope="col">{chart.stones}</th></tr>
+        </thead>
+        <tbody>
+          {crystalTrio.map(({ element, ids }) => (
+            <tr key={element}>
+              <th scope="row">
+                <button type="button" aria-controls="choose-stones" onClick={() => choose(element)}>
+                  {panel.elements[element]}<ArrowUpRight aria-hidden size={15} />
+                </button>
+                <small>{chart.colors[element]}</small>
+              </th>
+              <td>
+                <div className={styles.pairing}>
+                  <ul>{ids.map(id => (
+                    <li key={id}><Jewel stone={stoneById.get(id)!} />{panel.stones[id].name}</li>
+                  ))}</ul>
+                  <p>{chart.pairing[element]}</p>
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className={styles.chartActions}>
+        <button type="button" onClick={saveChart} disabled={exporting === "busy"}>
+          <Download size={16} aria-hidden />{exporting === "busy" ? panel.copy.downloading : chart.download}
+        </button>
+        <button type="button" aria-live="polite" onClick={copyLink}>
+          <Link2 size={16} aria-hidden />{copy === "done" ? chart.copied : chart.link}
+        </button>
+        {copy === "manual" && <input readOnly aria-label={chart.link} value={chartUrl} onFocus={e => e.target.select()} />}
+        {exporting === "error" && <p role="alert">{panel.copy.failed}</p>}
+      </div>
+    </section>
+  );
+}
+
 export default function AtelierExperience({
-  panel, initialLocale: locale, initialFocus = "All", children,
-}: {
-  panel: AtelierPanelCopy;
+  panel, chart, chartUrl, initialLocale: locale, initialFocus = "All", children,
+}: ChartProps & {
   initialLocale: ReportLocale;
   initialFocus?: EnergyElement | "All";
   children?: ReactNode;
@@ -59,7 +128,7 @@ export default function AtelierExperience({
   const full = ids.length >= count;
   const empty = !ids.length;
   const fit = `${c[style]} · ${size} mm · ${count}`;
-  const filterSuffix = focus === "All" ? "" : `focus=${focus}`;
+  const filterSuffix = focus === "All" ? "" : `element=${focus}`;
 
   useEffect(() => {
     document.documentElement.lang = journalLanguageTags[locale];
@@ -69,6 +138,13 @@ export default function AtelierExperience({
   function languageLink(target: ReportLocale) {
     const path = sectionHref("/atelier",target);
     return filterSuffix ? `${path}${target === "en" ? "?" : "&"}${filterSuffix}` : path;
+  }
+
+  function chooseElement(element: EnergyElement) {
+    setFocus(element);
+    const tray = document.getElementById("choose-stones");
+    tray?.focus({ preventScroll: true });
+    tray?.scrollIntoView({ block: "start" });
   }
 
   async function downloadImage() {
@@ -94,7 +170,7 @@ export default function AtelierExperience({
         <div className={styles.intro}>
           <span><Sparkles size={15} aria-hidden />{c.eyebrow}</span>
           <h1>{c.title}</h1>
-          <p>{c.lead}</p>
+          <p>{c.lead} <a href="#crystal-guide">{chart.title}</a></p>
         </div>
         <div className={styles.workspace}>
           <aside className={styles.preview} aria-label={c.creation}>
@@ -198,7 +274,7 @@ export default function AtelierExperience({
                 </ol>
               </>}
             </details>
-            <section id="choose-stones" className={styles.pick}>
+            <section id="choose-stones" tabIndex={-1} className={styles.pick}>
               <h2>{c.archive}</h2>
               <div className={styles.filters} role="group" aria-label={c.filter}>
                 {(["All", ...energyElements] as const).map(item =>
@@ -225,6 +301,7 @@ export default function AtelierExperience({
           </div>
         </div>
       </section>
+      <CrystalChart panel={panel} chart={chart} chartUrl={chartUrl} choose={chooseElement} />
       {children}
     </main>
   );

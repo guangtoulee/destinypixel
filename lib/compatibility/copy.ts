@@ -3,9 +3,9 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import { toTraditional } from "@/lib/journal-locales";
 
 const en = {
-  title: "Free BaZi Compatibility Calculator & Birth Charts | DestinyPixel",
+  title: "Free BaZi Compatibility & Birth Chart Calculator | DestinyPixel",
   description: "Compare two birth charts with Bazi and astrology. Explore personality, communication, affection and everyday rhythm, with a free score and AI relationship insights.",
-  eyebrow: "FREE BAZI & BIRTH CHART COMPATIBILITY", heading: "A little closer.\nA little more understood.",
+  eyebrow: "A little closer. A little more understood.", heading: "BaZi & Astrology Relationship Compatibility Calculator",
   intro: "Do you need closeness at different moments, or show care in different ways? Enter both birth dates, known times and cities for a free BaZi and astrology comparison, with a symbolic score and conversation prompts.",
   homeTitle: "You care about each other.\nWhy do you keep missing the point?", homeIntro: "One of you wants reassurance; the other starts solving the problem. Compare your BaZi elements, animal portraits and birth charts for a new way to discuss communication, affection and daily life.",
   nav: "Compatibility", cta: "Explore how we connect", badge: "Free · No account needed", people: ["Person A", "Person B"], date: "Birth date", time: "Local birth time", city: "Birth city", choose: "Select a city", timeNote: "Use the time recorded at birth. If you do not know it, do not guess: the Moon and hour pillar can change. Supported cities are listed below.",
@@ -27,7 +27,7 @@ const en = {
 export type CompatibilityCopy = typeof en;
 const zh: CompatibilityCopy = {
   title: "免费八字合婚与星盘配对测试 | DestinyPixel", description: "输入两人的出生资料，免费比较八字与星盘，查看性格、沟通、感情表达和日常节奏的适配评分，获得 DeepSeek 双人相处解读。",
-  eyebrow: "免费八字合婚 · 五行配对 · 星盘合盘", heading: "从心动，\n到更懂彼此。", intro: "你们需要陪伴的时刻相同吗？表达关心的方式又有什么不同？填写双方生日、已知出生时间与城市，免费查看八字五行与星盘的相处对比、象征性评分和沟通提示。", homeTitle: "明明在意，\n为什么还是说不到一起？", homeIntro: "一个想先被安慰，一个急着解决问题。用两人的八字五行、日柱动物与星盘，换个角度看看沟通和感情表达的差异，也找到可以一起聊的话题。", nav: "感情适配", cta: "看看我们的相处方式", badge: "免费体验 · 无需注册", people: ["你", "TA"], date: "公历出生日期", time: "当地出生时间", city: "出生城市", choose: "请选择城市", timeNote: "请使用出生记录中的当地时间。不知道时辰时请勿随意填写，月亮位置与时柱可能因此变化。目前支持下方列出的城市。",
+  eyebrow: "从心动，到更懂彼此。", heading: "八字五行与星盘配对", intro: "你们需要陪伴的时刻相同吗？表达关心的方式又有什么不同？填写双方生日、已知出生时间与城市，免费查看八字五行与星盘的相处对比、象征性评分和沟通提示。", homeTitle: "明明在意，\n为什么还是说不到一起？", homeIntro: "一个想先被安慰，一个急着解决问题。用两人的八字五行、日柱动物与星盘，换个角度看看沟通和感情表达的差异，也找到可以一起聊的话题。", nav: "感情适配", cta: "看看我们的相处方式", badge: "免费体验 · 无需注册", people: ["你", "TA"], date: "公历出生日期", time: "当地出生时间", city: "出生城市", choose: "请选择城市", timeNote: "请使用出生记录中的当地时间。不知道时辰时请勿随意填写，月亮位置与时柱可能因此变化。目前支持下方列出的城市。",
   submit: "看看我们的相处图谱", loading: "正在比较两人的出生图谱…", consent: "我已获得双方同意，可以使用这些出生资料。", privacy: "出生资料通过加密连接提交计算，不保存为报告。免费 AI 解读仅向 DeepSeek 发送计算后的图谱，不发送生日、城市或姓名。", privacyLink: "隐私说明", invalid: "请核对两人的出生日期、时间、城市，并确认已获得同意。", failed: "暂时未能完成测算。填写的资料已保留，请稍后再试。", limit: "请求较频繁，请稍后再试。",
   result: "你们的相处图谱", score: "相处契合指数", scoreNote: "采用积极呈现的 60–100 分象征性量表，不是关系成功率、科学测验或感情判决。", comparisons: "读懂彼此，也看见差异。", dimensions: ["性格底色", "沟通方式", "感情表达", "日常节奏"], bodies: { Sun: "太阳", Moon: "月亮", Mercury: "水星", Venus: "金星", Mars: "火星" }, pillars: ["年柱", "月柱", "日柱", "时柱"], bazi: "八字四柱", day: "日干五行", elements: { Wood: "木", Fire: "火", Earth: "土", Metal: "金", Water: "水" },
   traits: {
@@ -44,7 +44,7 @@ const zh: CompatibilityCopy = {
 };
 const ru: CompatibilityCopy = {
   title: "Совместимость по Бацзы — бесплатный калькулятор | DestinyPixel", description: "Сравните совместимость по Бацзы и натальным картам: пять элементов, общение и выражение чувств. Нужны даты, время и города рождения обоих. Бесплатно, без регистрации.",
-  eyebrow: "СОВМЕСТИМОСТЬ ПО БА-ЦЗЫ И КАРТАМ РОЖДЕНИЯ", heading: "Чуть ближе.\nЧуть понятнее друг другу.", intro: "Когда вам нужна близость и как вы проявляете заботу? Введите даты, известное время и города рождения обоих: получите бесплатное сравнение Ба-цзы и натальных карт, символический индекс и темы для разговора.", homeTitle: "Вы дорожите друг другом.\nПочему вас не слышат?", homeIntro: "Одному нужна поддержка, другой сразу ищет решение. Сравните элементы Ба-цзы, образы животных и натальные карты, чтобы обсудить различия в общении и выражении чувств.", nav: "Совместимость", cta: "Понять, как мы общаемся", badge: "Бесплатно · Без регистрации", people: ["Человек А", "Человек Б"], date: "Дата рождения", time: "Местное время рождения", city: "Город рождения", choose: "Выберите город", timeNote: "Укажите время из записи о рождении. Не угадывайте: положение Луны и столп часа могут измениться. Доступные города перечислены в списке.",
+  eyebrow: "Чуть ближе. Чуть понятнее друг другу.", heading: "Совместимость по Ба-цзы и натальным картам", intro: "Когда вам нужна близость и как вы проявляете заботу? Введите даты, известное время и города рождения обоих: получите бесплатное сравнение Ба-цзы и натальных карт, символический индекс и темы для разговора.", homeTitle: "Вы дорожите друг другом.\nПочему вас не слышат?", homeIntro: "Одному нужна поддержка, другой сразу ищет решение. Сравните элементы Ба-цзы, образы животных и натальные карты, чтобы обсудить различия в общении и выражении чувств.", nav: "Совместимость", cta: "Понять, как мы общаемся", badge: "Бесплатно · Без регистрации", people: ["Человек А", "Человек Б"], date: "Дата рождения", time: "Местное время рождения", city: "Город рождения", choose: "Выберите город", timeNote: "Укажите время из записи о рождении. Не угадывайте: положение Луны и столп часа могут измениться. Доступные города перечислены в списке.",
   submit: "Сравнить наши карты", loading: "Сравниваем карты рождения…", consent: "У меня есть согласие обоих людей на использование этих данных.", privacy: "Данные передаются по защищённому соединению для расчёта и не сохраняются как отчёт. DeepSeek получает только рассчитанные карты, без дат рождения, городов и имён.", privacyLink: "Конфиденциальность", invalid: "Проверьте даты, время, города и подтвердите согласие.", failed: "Не удалось выполнить расчёт. Введённые данные сохранены в форме; попробуйте ещё раз чуть позже.", limit: "Слишком много запросов. Подождите немного.", result: "КАРТА ВАШЕЙ СВЯЗИ", score: "Индекс созвучия", scoreNote: "Позитивная символическая шкала от 60 до 100. Это не вероятность успеха, не научный тест и не приговор отношениям.", comparisons: "Два взгляда. Один диалог.", dimensions: ["Характер", "Общение", "Проявления любви", "Повседневный ритм"], bodies: { Sun: "Солнце", Moon: "Луна", Mercury: "Меркурий", Venus: "Венера", Mars: "Марс" }, pillars: ["Год", "Месяц", "День", "Час"], bazi: "Четыре столпа", day: "Элемент дня", elements: { Wood: "Дерево", Fire: "Огонь", Earth: "Земля", Metal: "Металл", Water: "Вода" },
   traits: {
     fire: ["Вам может быть близка инициативность и свобода действовать.", "Возможно, вы говорите прямо и ждёте ясного ответа.", "Вы можете выражать любовь через инициативу и общие приключения.", "Движение и новые впечатления могут помочь вам восстановиться."],
@@ -58,7 +58,7 @@ const ru: CompatibilityCopy = {
 const traditional: CompatibilityCopy = {
   ...(JSON.parse(toTraditional(JSON.stringify(zh))) as CompatibilityCopy),
   title: "免費八字合盤與星盤配對：雙人契合度與關係解讀（未知出生時間可測）| DestinyPixel",
-  eyebrow: "免費八字合盤 · 五行配對 · 星盤合盤",
+  eyebrow: "從心動，到更懂彼此。", heading: "八字合盤與星盤配對",
   badge: "免費體驗 · 免註冊",
 };
 export function compatibilityCopy(locale: ReportLocale): CompatibilityCopy { const base = ({ en, zh, "zh-TW": traditional, ru })[locale], t = compatibilityTimeCopy(locale); return { ...base, description: t.description, intro: t.intro, timeNote: t.timeNote, methodBody: `${t.method} ${base.methodBody}`, faqs: base.faqs.map((f, i) => i === 2 ? { ...f, a: t.faq } : f) }; }

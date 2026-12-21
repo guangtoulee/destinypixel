@@ -2,10 +2,10 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import { toTraditional } from "@/lib/journal-locales";
 
 const en = {
-  title: "Free Day Pillar & Day Master Calculator | DestinyPixel",
+  title: "Free BaZi Day Pillar & Day Master Calculator | DestinyPixel",
   description: "Find your BaZi Day Pillar, Day Master element and day animal from your Gregorian birth date. Explore a free character card and reading. No account needed.",
   home: "DestinyPixel", journal: "Read the stories", eyebrow: "FREE BAZI DAY PILLAR CALCULATOR",
-  heading: "Find your Day Pillar.\nMeet your character.",
+  heading: "BaZi Day Pillar Calculator",
   intro: "What is your Day Master element? Enter your birth date to see your BaZi Day Pillar and day animal, then explore its personality, relationship and work themes through a free character card.",
   features: ["Free to discover", "No account needed", "Ready in a moment"],
   preview: "A glimpse of the collection", previewBody: "From the gentle Dew Rabbit to the bold Sun Horse, every character holds a different kind of possibility.",

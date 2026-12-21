@@ -13,17 +13,17 @@ export type ToolEvent = (typeof toolEvents)[number];
 
 const publicPaths = new Set([
   "/", "/2027", "/taisui", "/tools", "/learn", "/tuteng", "/palm", "/face", "/oracle",
-  "/sticks", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/prompt", "/prompt/articles", "/juben",
+  "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/prompt", "/prompt/articles", "/juben",
   "/daoyan", "/image", "/english", "/danci", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
 ]);
 
 const mainSitePaths = new Set([
   "/", "/2027", "/taisui", "/white", "/tools", "/learn", "/tuteng", "/palm", "/face",
-  "/oracle", "/sticks", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
+  "/oracle", "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
 ]);
 
 export function isMainSitePath(pathname: string): boolean {
-  return mainSitePaths.has(pathname) || ["/report/", "/journal/", "/learn/", "/insights/"].some((prefix) => pathname.startsWith(prefix));
+  return /^\/sticks\/guanyin\/(?:[1-9]\d?|100)$/.test(pathname) || mainSitePaths.has(pathname) || ["/report/", "/journal/", "/learn/", "/insights/"].some((prefix) => pathname.startsWith(prefix));
 }
 
 /** Explicit QA opt-out, remembered only in this tab. No identity or fingerprint. */
@@ -66,6 +66,7 @@ export function trackToolEvent(event: ToolEvent, tool: AnalyticsTool, reason?: A
 
 export function analyticsPage(pathname: string): string {
   if (publicPaths.has(pathname)) return pathname;
+  if (/^\/sticks\/guanyin\/(?:[1-9]\d?|100)$/.test(pathname)) return "/sticks/guanyin/[number]";
   if (["/account", "/service", "/privacy", "/checkout/paypal/return", "/checkout/paypal/cancel"].includes(pathname)) return pathname;
   if (pathname.startsWith("/journal/")) return "/journal/[slug]";
   if (pathname.startsWith("/learn/")) return "/learn/[slug]";

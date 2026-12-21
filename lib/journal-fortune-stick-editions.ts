@@ -10,7 +10,7 @@ export const fortuneStickEditionsArticle: JournalSourceArticle = {
   slug: "fortune-stick-number-and-edition",
   relatedSlug: "how-to-ask-fortune-sticks",
   publishedAt: "2026-09-20",
-  updatedAt: "2026-11-10",
+  updatedAt: "2026-12-21",
   zhTwReplacements: [["簽", "籤"], ["鐘離", "鍾離"]],
   translations: {
     en: {
@@ -110,11 +110,11 @@ export const fortuneStickEditionsArticle: JournalSourceArticle = {
         },
         {
           id: "step-7", title: "7. How to look up a number on DestinyPixel",
-          paragraphs: ["Open the fortune-stick tool. Its ranges are 1–100 for Guanyin, Guandi and Wong Tai Sin, and 1–60 for Yuelao and the Wealth Gods. These are product ranges, not a claim about every temple. The library includes selected traditional material and original modern reflections; it is not a complete edition of 100 traditional Guanyin poems.", "Checking an existing number does not require a new draw or an AI request. A translated interface also does not guarantee a line-by-line translation: some language views use a modern adaptation where the Chinese view contains a traditional text. If an exact temple translation is your aim, compare the source before treating the language switch as one."],
-          links: [{ text: "fortune-stick tool", href: "/sticks" }],
+          paragraphs: ["Open the fortune-stick tool. Its ranges are 1–100 for Guanyin, Guandi and Wong Tai Sin, and 1–60 for Yuelao and the Wealth Gods. These are product ranges, not a claim about every temple. For Guanyin, the 100 Chinese poems follow Hong Kong’s Chinese Temples Committee. The Guanyin index pairs each opening line with a source link. The other collections use different source material.", "Checking an existing number does not require a new draw or an AI request. A translated interface also does not guarantee a line-by-line translation: some language views use a modern adaptation where the Chinese view contains a traditional text. If an exact temple translation is your aim, compare the source before treating the language switch as one."],
+          links: [{ text: "fortune-stick tool", href: "/sticks" }, { text: "Guanyin index", href: "/sticks/guanyin" }],
           steps: [
             "Choose the named collection before entering the number.",
-            "Expand “Already drew offline?” and enter a whole number within the displayed range.",
+            "Choose “I have a number” and enter a whole number within the displayed range.",
             "Select “Find this stick”, then read the entry and its “Source note”.",
             "Compare the displayed text with your slip. A matching number retrieves our entry; it does not authenticate your paper.",
           ],
@@ -225,11 +225,11 @@ export const fortuneStickEditionsArticle: JournalSourceArticle = {
         },
         {
           id: "step-7", title: "7. 在本站怎样按号码查签？",
-          paragraphs: ["打开抽签工具，观音、关帝、黄大仙可查1—100号，月老与财神可查1—60号。这些是本站产品的编号范围，不代表每座庙的安排。资料库包含部分传统材料和本站原创的现代签意，并不是完整的一百首传统观音签诗底本。", "查已有号码不必重新抽签，也不用先请求AI。切换语言不必然得到逐句翻译：部分条目的中文版显示传统文字，其他语言显示现代改写。若需要原纸签的准确译文，先对来源，不要把切换语言自动等同于翻译原文。"],
-          links: [{ text: "抽签工具", href: "/sticks?locale=zh" }],
+          paragraphs: ["打开抽签工具，观音、关帝、黄大仙可查1—100号，月老与财神可查1—60号。这些是本站产品的编号范围，不代表每座庙的安排。观音一百签的原诗采用香港华人庙宇委员会所载版本，可在观音签目录中按首句核对出处。其余签系各有来源。", "查已有号码不必重新抽签，也不用先请求AI。切换语言不必然得到逐句翻译：部分条目的中文版显示传统文字，其他语言显示现代改写。若需要原纸签的准确译文，先对来源，不要把切换语言自动等同于翻译原文。"],
+          links: [{ text: "抽签工具", href: "/sticks?locale=zh" }, { text: "观音签目录", href: "/sticks/guanyin?locale=zh" }],
           steps: [
             "先选签系，再输入号码。",
-            "展开“线下已经抽到签？”，在页面显示的范围内输入整数。",
+            "点击“已有签号”，在页面显示的范围内输入整数。",
             "点击“查这支签”，读结果和下方的“签文来源”。",
             "将显示文字与手中签纸比较。号码相同只表示找到了本站条目，不能认证原纸签。",
           ],
@@ -343,11 +343,11 @@ export const fortuneStickEditionsRussian: JournalTranslation = {
     },
     {
       id: "step-7", title: "7. Как найти номер на DestinyPixel?",
-      paragraphs: ["Откройте инструмент жребиев. Диапазоны сайта — 1–100 для Гуаньинь, Гуаньди и Вонг Тай Сина, 1–60 для Юэлао и богов богатства. Это устройство продукта, а не всех храмовых сборников. Библиотека содержит отдельные традиционные материалы и оригинальные современные размышления; она не является полным изданием ста традиционных стихов Гуаньинь.", "Для проверки номера не нужно тянуть новый жребий или обращаться к ИИ. Смена языка также не гарантирует построчный перевод: некоторые языковые версии используют современную адаптацию там, где китайская показывает традиционный текст. Если нужен точный перевод вашего листка, сначала сравните источники."],
-      links: [{ text: "инструмент жребиев", href: "/sticks?locale=ru" }],
+      paragraphs: ["Откройте инструмент жребиев. Диапазоны сайта — 1–100 для Гуаньинь, Гуаньди и Вонг Тай Сина, 1–60 для Юэлао и богов богатства. Это устройство продукта, а не всех храмовых сборников. В указателе Гуаньинь сверяйте первые строки всех ста стихов по ссылкам на сборник Комитета китайских храмов Гонконга. В других коллекциях источники отличаются.", "Для проверки номера не нужно тянуть новый жребий или обращаться к ИИ. Смена языка также не гарантирует построчный перевод: некоторые языковые версии используют современную адаптацию там, где китайская показывает традиционный текст. Если нужен точный перевод вашего листка, сначала сравните источники."],
+      links: [{ text: "инструмент жребиев", href: "/sticks?locale=ru" }, { text: "указателе Гуаньинь", href: "/sticks/guanyin?locale=ru" }],
       steps: [
         "Сначала выберите сборник, затем вводите номер.",
-        "Раскройте «Уже вытянули офлайн?» и введите целое число в указанном диапазоне.",
+        "Нажмите «Знаю номер» и введите целое число в указанном диапазоне.",
         "Нажмите «Найти жребий», прочитайте результат и примечание «Источник».",
         "Сверьте слова с листком. Одинаковый номер открывает нашу запись, но не подтверждает её тождество вашему документу.",
       ],

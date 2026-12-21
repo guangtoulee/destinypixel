@@ -1,3 +1,4 @@
+import { absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import { currentProductCatalog } from "@/lib/product-facts-server";
 import { productFactsCopy, productFactsHref, productFactsAlternates, productFactsLocales } from "@/lib/product-facts";
@@ -23,7 +24,15 @@ export default async function ProductFactsPage({ searchParams }: Props) {
   const more = {
     en: "Inputs, AI & saving", zh: "填写资料、AI 与保存", "zh-TW": "填寫資料、AI 與儲存", ru: "Данные, ИИ и сохранение",
   }[locale];
+  const list = {
+    "@context": "https://schema.org", "@type": "CollectionPage", name: c.title, description: c.intro,
+    url: absoluteUrl(productFactsHref(locale)), inLanguage: journalLanguageTags[locale],
+    mainEntity: { "@type": "ItemList", numberOfItems: catalog.products.length,
+      itemListElement: catalog.products.map((p,i) => ({ "@type": "ListItem", position: i+1,
+        name: p.translations[locale].name, url: p.translations[locale].url })) },
+  };
   return <main className={styles.page} lang={journalLanguageTags[locale]} data-server-localized>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(list).replace(/</g, "\\u003c") }} />
     <SiteHeaderV2 locale={locale} basePath="/product-facts" locales={productFactsLocales} />
     <div className={styles.content}>
       <section className={styles.hero}>

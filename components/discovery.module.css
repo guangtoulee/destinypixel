@@ -310,3 +310,6 @@
 }
 .motionLink svg { flex:none; }
 .revealed .motionLink:hover { color:white; background:#43375c; }
+
+.method { max-width: 780px; margin: 36px auto 12px; padding: 0 22px; color:#594958; line-height:1.75; overflow-wrap:anywhere }
+.method h2 { font: 500 clamp(23px,3vw,32px)/1.25 Georgia,serif; margin-bottom: 12px }

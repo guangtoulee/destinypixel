@@ -1,3 +1,4 @@
+import { trustPaths, trustMetadata, type TrustPath } from "@/lib/trust-pages";
 import { hexagramNumber } from "@/lib/hexagram-learning/identity";
 import { hexagramMetadata } from "@/lib/hexagram-learning/metadata";
 import { trigramIdFromSlug } from "@/lib/trigram-learning/identity";
@@ -36,7 +37,7 @@ test("English and invalid locale aliases do not create duplicate canonical URLs"
   assert.equal(canonicalPagePath("/tools", "ru"), "/tools?locale=ru");
   assert.equal(canonicalPagePath("/tools", "zh-TW"), "/tools?locale=zh-TW");
   assert.equal(canonicalPagePath("/tools", "invalid"), "/tools");
-  assert.equal(canonicalPagePath("/2027", "ru"), "/2027");
+  assert.equal(canonicalPagePath("/2027", "ru"), "/2027?locale=ru");
 });
 
 test("language alternates only claim translations that exist in initial HTML", () => {
@@ -84,8 +85,7 @@ test("every advertised language variant has a reciprocal canonical sitemap entry
         ? trigramMetadata(normalizeJournalLocale(url.searchParams.get("locale") ?? undefined),trigramIdFromSlug(url.pathname.split("/")[2] ?? "")).alternates?.canonical
         : url.pathname === "/journal" || url.pathname.startsWith("/journal/")
         ? journalMetadata(normalizeJournalLocale(url.searchParams.get("locale") ?? undefined), getJournalArticle(url.pathname.split("/")[2])).alternates?.canonical
-        : url.pathname === "/day-pillar"
-          ? `/day-pillar${url.searchParams.get("locale") === "zh" ? "?locale=zh" : ""}`
+        : trustPaths.some(path => path === url.pathname) ? trustMetadata(url.pathname as TrustPath, normalizeReportLocale(url.searchParams.get("locale") ?? "en")).alternates?.canonical
         : url.pathname === "/product-facts" ? productFactsHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
         : url.pathname === "/compatibility" ? compatibilityHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
         : url.pathname === "/discover" ? discoveryHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
@@ -101,17 +101,19 @@ test("every advertised language variant has a reciprocal canonical sitemap entry
   assert.ok(byUrl.has(absoluteUrl("/atelier")));
   const traditionalEntries = entries.filter((entry) => entry.url.includes("locale=zh-TW"));
   assert.ok(traditionalEntries.length > 0);
-  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/iching", "/product-facts"].includes(new URL(entry.url).pathname))));
+  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/iching", "/product-facts", "/2027", "/day-pillar", "/about", "/contact", "/privacy", "/terms", "/sticks/guanyin"].includes(new URL(entry.url).pathname))));
 });
 
-test("day pillar sitemap lists only two reciprocal language pages, never personal or shared-card variants", () => {
+test("day pillar sitemap lists all four reciprocal language pages, never personal or shared-card variants", () => {
   const entries = sitemap().filter((entry) => new URL(entry.url).pathname === "/day-pillar");
   const expected = {
     en: absoluteUrl("/day-pillar"),
     "zh-Hans": absoluteUrl("/day-pillar?locale=zh"),
+    "zh-Hant": absoluteUrl("/day-pillar?locale=zh-TW"),
+    ru: absoluteUrl("/day-pillar?locale=ru"),
     "x-default": absoluteUrl("/day-pillar"),
   };
-  assert.deepEqual(entries.map((entry) => entry.url).sort(), [expected.en, expected["zh-Hans"]].sort());
+  assert.deepEqual(entries.map((entry) => entry.url).sort(), [...new Set(Object.values(expected))].sort());
   for (const entry of entries) {
     assert.deepEqual(entry.alternates?.languages, expected);
     assert.deepEqual([...new URL(entry.url).searchParams.keys()].filter((key) => key !== "locale"), []);
@@ -121,7 +123,7 @@ test("day pillar sitemap lists only two reciprocal language pages, never persona
 test("sitemap modification dates describe content rather than request time", () => {
   const entries = sitemap();
   const promptEntries = promptSitemap();
-  assert.equal(entries.find((entry) => entry.url === absoluteUrl("/"))?.lastModified, undefined);
+  assert.equal(entries.find((entry) => entry.url === absoluteUrl("/"))?.lastModified, "2026-12-21");
   assert.equal(promptEntries.find((entry) => entry.url === absoluteUrl("/prompt/about"))?.lastModified, undefined);
   for (const entry of promptEntries.filter((entry) => /\/prompt\/(case|article)\//.test(entry.url))) {
     assert.ok(entry.lastModified instanceof Date);

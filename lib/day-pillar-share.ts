@@ -12,8 +12,5 @@ export function dayPillarSharePath(locale: ReportLocale, slug: string): string {
   const query = new URLSearchParams();
   if (locale !== "en") query.set("locale", locale);
   if (isPublicDayPillarSlug(slug)) query.set("pillar", slug);
-  // The illustrated day-pillar experience has zh/en editions; discovery also
-  // renders the same public cards in Traditional Chinese and Russian.
-  const path = locale === "zh-TW" || locale === "ru" ? "/discover" : "/day-pillar";
-  return `${path}${query.size ? `?${query}` : ""}`;
+  return `/day-pillar${query.size ? `?${query}` : ""}`;
 }

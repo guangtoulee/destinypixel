@@ -1,3 +1,17 @@
+.signIndex {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 44px;
+  margin: 16px auto 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.signIndex:hover { text-decoration-thickness: 2px; }
 .home, .page { --ink: #294a43; --muted: #697c73; --gold: #aa8450; --line: #dbdfd2; --paper: #fffdf7; color: var(--ink); }
 .home { padding: 76px 0 80px; background: radial-gradient(ellipse at 10% 42%, #eaf0e1 0, transparent 52%), radial-gradient(ellipse at 95% 5%, #faf0df 0, transparent 48%), #f9faf5; border-block: 1px solid #e4e8dc; }
 .container { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
@@ -277,7 +291,7 @@
 }
 .intro .eyebrow::after { transform: scaleX(-1); }
 .intro h1, .form h2, .resultHeading h2, .poem p { font-family: var(--display); }
-.intro h1 { font-size: clamp(32px, 3.5vw, 48px); margin: 6px 0; letter-spacing: -.022em; }
+.intro h1 { font-size: clamp(32px, 3.5vw, 48px); margin: 6px auto; max-width: 32ch; text-wrap: balance; letter-spacing: -.022em; }
 .page:lang(zh) .intro h1 { letter-spacing: .03em; }
 .intro > p:last-child { font-size: 14px; max-width: 720px; text-wrap: pretty; }
 .ritual, .result { border-color: var(--line); box-shadow: 0 18px 52px #4533560c, 0 3px 8px #88673808; }

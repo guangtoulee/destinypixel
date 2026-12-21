@@ -1,3 +1,6 @@
+import { getProductSearchContent } from "@/lib/product-search-content";
+import { toolPageSchema } from "@/lib/tool-page-schema";
+import { stems, elementNames } from "@/lib/day-pillar-library";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Check } from "lucide-react";
@@ -76,21 +79,28 @@ export default async function Discover({ searchParams }: Props) {
       master: local(display.stemMeaning),
       animal: local(display.animal),
       article: pillarArticleHref(card.pillar, locale),
+      palette: elementNames.en[Math.floor(stems.indexOf(card.pillar[0]) / 2)],
     };
   });
   const initialCard = cards.find(card => card.slug === params?.pillar);
 
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: copy.title,
-    description: copy.description,
+  const method = {
+    en: "How we calculate the Day Pillar",
+    zh: "日柱的计算约定",
+    "zh-TW": "日柱的計算約定",
+    ru: "Как рассчитывается столп дня",
+  }[locale];
+  const methodText = {
+    en: "We convert the Gregorian date with lunar-javascript, changing days at local civil midnight. For example, 1990-01-01 gives 丙寅 (Bing Yin). Some schools start the next day at 23:00. This date-only card makes no true solar time adjustment. For a birth near midnight, compare the recorded time and location in the full chart preview.",
+    zh: "用 lunar-javascript 将公历日期换算为干支，按当地民用午夜换日。例如 1990-01-01 为丙寅（Bing Yin）。有些流派按 23:00 子初换日。仅用日期的卡片不校正真太阳时，临近午夜出生时，可在完整命盘预览中结合出生时间和地点核对。",
+    "zh-TW": "用 lunar-javascript 將公曆日期換算為干支，按當地民用午夜換日。例如 1990-01-01 為丙寅（Bing Yin）。有些流派按 23:00 子初換日。僅用日期的卡片不校正真太陽時，臨近午夜出生時，可在完整命盤預覽中結合出生時間和地點核對。",
+    ru: "Библиотека lunar-javascript переводит григорианскую дату в цикл знаков. Сутки меняются в местную гражданскую полночь. Например, 1990-01-01 даёт 丙寅 (Бин Инь). В некоторых школах отсчёт начинается в 23:00. Карточка без времени рождения не учитывает истинное солнечное время. Для рождения около полуночи сверьте время и место в полной карте.",
+  }[locale];
+  const schema = toolPageSchema({
+    locale, title: copy.title, description: copy.description, heading: copy.heading,
     url: absoluteUrl(discoveryHref(locale)),
-    inLanguage: journalLanguageTags[locale],
-    applicationCategory: "LifestyleApplication",
-    operatingSystem: "Web",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  };
+    faqs: [...copy.faqs, ...getProductSearchContent("discovery", locale).faqs.map(({question, answer}) => ({q: question, a: answer}))],
+  });
 
   return (
     <main className={styles.page} lang={journalLanguageTags[locale]} data-server-localized>
@@ -148,6 +158,9 @@ export default async function Discover({ searchParams }: Props) {
         />
       </div>
 
+      <section className={styles.method}>
+        <h2>{method}</h2><p>{methodText}</p>
+      </section>
       <p className={styles.libraryBanner}>
         <a href={pillarLibraryHref(locale)}>{pillarLibraryCopy(locale).browse} →</a>
       </p>

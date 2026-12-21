@@ -19,6 +19,12 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const noindex = [
+      "/candy/:path*",
+      "/canddy/:path*",
+      "/jake/:path*",
+      "/zhongyi1/:path*",
+      "/jiankangbao/:path*",
+      "/work/:path*",
       "/blender/:path*",
       "/ocean/:path*",
       "/report/:path*",
@@ -75,26 +81,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/black", destination: "/", permanent: true },
-      {
-        source: "/candy",
-        destination: "https://www.packom.store/whole",
-        permanent: true,
-      },
-      {
-        source: "/candy/:path*",
-        destination: "https://www.packom.store/whole",
-        permanent: true,
-      },
-      {
-        source: "/jake",
-        destination: "https://www.packom.store/jake",
-        permanent: true,
-      },
-      {
-        source: "/jake/:path*",
-        destination: "https://www.packom.store/jake/:path*",
-        permanent: true,
-      },
     ];
   },
   async rewrites() {

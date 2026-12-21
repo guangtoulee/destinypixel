@@ -1,4 +1,3 @@
-import { destinySupportEmail } from "@/lib/support-contact";
 import { absoluteUrl } from "@/lib/seo";
 import { journalArticles } from "@/lib/journal";
 import { currentProductCatalog } from "@/lib/product-facts-server";
@@ -33,6 +32,7 @@ DestinyPixel is a metaphysics and symbolic self-discovery website. Its tools inc
 - Five Elements Color and Crystal Bracelet Atelier: ${absoluteUrl("/atelier")}
 - Birth Totem / Totem Matrix interactive Bazi geometry: ${absoluteUrl("/tuteng")}
 - Bazi compatibility guide: ${absoluteUrl("/learn/bazi-love-compatibility")}
+- Guanyin index, 100 numbered lots with English renderings and selected editorial essays: ${absoluteUrl("/sticks/guanyin")}
 - Guanyin fortune sticks guide: ${absoluteUrl("/learn/guanyin-fortune-sticks")}
 
 ## Editorial & Method Guides (Dynamic Inventory)
@@ -47,12 +47,12 @@ Birth Totem / 本命灵构 is DestinyPixel's original visualization layer. It ma
 PRODUCT_FACTS
 
 ## Supported Languages
-Core self-discovery pages support English, Simplified Chinese, Traditional Chinese, and Russian. The astrology, tarot, I Ching, compatibility and fortune-stick pages and existing Journal articles provide server-rendered editions in all four languages: the default English URL, ?locale=zh, ?locale=zh-TW and ?locale=ru. The Tai Sui guide, 2027 feature and peace lamp provide English and Simplified Chinese only. Article language alternates and the sitemap list only authored editions. Other core pages may use browser-side Traditional Chinese conversion. The tool directory and free Day Pillar tool currently provide English and Simplified Chinese. The beginner guide is English-only; do not assume that every tool shares the Journal's language coverage.
+Core self-discovery pages support English, Simplified Chinese, Traditional Chinese, and Russian. The astrology, tarot, I Ching, compatibility and fortune-stick pages and existing Journal articles provide server-rendered editions in all four languages: the default English URL, ?locale=zh, ?locale=zh-TW and ?locale=ru. The Tai Sui guide and peace lamp provide English and Simplified Chinese only. Article language alternates and the sitemap list only authored editions. Other core pages may use browser-side Traditional Chinese conversion. The tool directory, 2027 calendar, Birthday Character Card and trust pages support all four languages. The beginner guide is English-only; do not assume that every tool shares the Journal's language coverage.
 
 The 2027 stars are a modern editorial comparison, not a traditional calculation formula, statistical probability, scientifically validated forecast or complete personal Bazi reading. The personal calendar runs from January to December and switches Bazi years at Lichun. It supports unknown birth time with explicit omissions and does not calculate luck pillars (Da Yun). The peace lamp sends no wishes to a server and promises no change in fortune.
 
 ## Contact
-Product feedback and collaboration: ${destinySupportEmail}
+Product feedback and collaboration: ${absoluteUrl("/contact")}
 
 ## Privacy And Indexing
 Generated personal reports under /report/ are private and should not be indexed. Public search engines and AI crawlers should use the guide, homepage, and studio pages as the canonical context.

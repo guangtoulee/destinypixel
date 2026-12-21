@@ -1,4 +1,7 @@
 import { beadLayout, stoneById, type Bracelet } from "@/lib/bracelet-board";
+import { crystalTrio } from "@/lib/atelier-chart";
+import type { CrystalChartCopy } from "@/lib/atelier-guide";
+import type { AtelierPanelCopy } from "@/lib/atelier-panel-copy";
 import type { Gemstone } from "@/lib/energy-style";
 
 type Context = CanvasRenderingContext2D;
@@ -86,6 +89,66 @@ export function paintGem(ctx: Context, stone: Gemstone, x: number, y: number, r:
   ctx.arc(0,0,.91,-2.52,-1.26);
   ctx.stroke();
   ctx.restore();
+}
+
+// The public chart never takes an editor state, a birth date or a visitor URL.
+export function exportCrystalChart(panel: AtelierPanelCopy, chart: CrystalChartCopy, publicUrl: string): Promise<Blob> {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1440;
+  canvas.height = 1800;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("Canvas unavailable");
+  const paper = ctx.createLinearGradient(0, 0, 1440, 1800);
+  paper.addColorStop(0, "#f7e9cc");
+  paper.addColorStop(.42, "#fffdf7");
+  paper.addColorStop(1, "#efe8f5");
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, 1440, 1800);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = "#ad885c99";
+  ctx.strokeRect(34, 34, 1372, 1732);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#835522";
+  ctx.font = "bold 44px Georgia, serif";
+  ctx.fillText("DestinyPixel", 720, 128);
+  ctx.fillStyle = "#332344";
+  ctx.font = "64px Georgia, serif";
+  ctx.fillText(chart.title, 720, 228, 1240);
+
+  for (const [row, { element, ids }] of crystalTrio.entries()) {
+    const y = 308 + 251 * row;
+    ctx.fillStyle = "#b59c7d77";
+    ctx.fillRect(94, y, 1252, 2);
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#412e55";
+    ctx.font = "52px Georgia, serif";
+    ctx.fillText(panel.elements[element], 108, y + 112, 310);
+    ctx.fillStyle = "#665976";
+    ctx.font = "28px system-ui, sans-serif";
+    ctx.fillText(chart.colors[element], 108, y + 164, 310);
+    ctx.textAlign = "center";
+    for (const [col, id] of ids.entries()) {
+      const x = 575 + col * 307;
+      const stone = stoneById.get(id)!;
+      ctx.save();
+      ctx.shadowColor = "#38294355";
+      ctx.shadowOffsetY = 9;
+      ctx.shadowBlur = 15;
+      disk(ctx, x, y + 104, 64, stone.color);
+      ctx.restore();
+      paintGem(ctx, stone, x, y + 104, 64);
+      ctx.fillStyle = "#342843";
+      ctx.fillText(panel.stones[id].name, x, y + 218, 282);
+    }
+  }
+  ctx.fillStyle = "#5a486b";
+  ctx.font = "26px system-ui, sans-serif";
+  ctx.fillText(chart.chartNote, 720, 1625, 1190);
+  ctx.fillStyle = "#71512c";
+  ctx.font = "32px Georgia, serif";
+  ctx.fillText(publicUrl.replace(/^https:\/\//, ""), 720, 1700, 1210);
+  return new Promise((resolve, reject) => canvas.toBlob(blob =>
+    blob ? resolve(blob) : reject(new Error("PNG unavailable")), "image/png"));
 }
 
 export function exportBracelet(board: Bracelet, name: (stone: Gemstone) => string, fit: string): Promise<Blob> {

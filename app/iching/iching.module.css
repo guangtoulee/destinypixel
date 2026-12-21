@@ -395,23 +395,25 @@
 }
 
 .scope details {
-  margin-top: 18px;
+  margin-top: 4px;
+  border-top: 1px solid #a67b4638;
   color: #65523D;
 }
 
 .scope summary {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
+  line-height: 1.5;
   cursor: pointer;
-  padding-block: 4px;
+  padding-block: 12px;
 }
 
 .scope details p {
-  font-size: 11.5px;
+  font-size: 13px;
   line-height: 1.9;
   max-width: 850px;
   color: #6B5945;
-  margin: 8px 0 0;
+  margin: 0 0 12px;
 }
 
 .scope details a {

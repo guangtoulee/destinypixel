@@ -53,7 +53,7 @@ export default function HomeGateway({
     };
   });
 
-  const yearHref = locale === "zh" || locale === "zh-TW" ? "/2027?locale=zh" : "/2027";
+  const yearHref = sectionHref("/2027", locale);
 
   return (
     <main className={styles.home} lang={journalLanguageTags[locale]} data-server-localized>
@@ -70,7 +70,7 @@ export default function HomeGateway({
         <div className={styles.cards}>
           {(["tarot", "sticks", "astrology", "compatibility"] as const).map(key => (
             <a key={key} href={sectionHref(`/${key}`, locale)} data-home-path={key}>
-              <ObservatoryPlate room={key} />
+              <ObservatoryPlate room={key} locale={locale} />
               <h3>{c[key][0]}<ArrowUpRight size={17} strokeWidth={1.6} aria-hidden /></h3>
               <p>{c[key][1]}</p>
             </a>
@@ -83,7 +83,7 @@ export default function HomeGateway({
           ] as const).map(([key, Icon]) => (
             <a key={key} href={key === "year" ? yearHref : sectionHref(`/${key}`, locale)}
               data-analytics-entry={key === "year" ? "home" : undefined}
-              hrefLang={key === "year" ? (locale.startsWith("zh") ? "zh-Hans" : "en") : undefined}
+              hrefLang={key === "year" ? journalLanguageTags[locale] : undefined}
               data-home-path={key}>
               <Icon size={17} strokeWidth={1.6} aria-hidden />{c[key]}
             </a>

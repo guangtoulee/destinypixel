@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { journalLocales, journalLanguageTags, journalOgLocales } from "@/lib/journal-locales";
 import { absoluteUrl, siteName } from "@/lib/seo";
+import { toolPageUpdatedAt } from "@/lib/tool-page-schema";
 import { ichingCopy } from "./copy";
 import { ichingHref } from "./paths";
 
@@ -19,5 +20,5 @@ export function ichingMetadata(locale: ReportLocale): Metadata {
   };
 }
 export function ichingSitemap() {
-  return journalLocales.map(locale => ({ url: absoluteUrl(ichingHref(locale)), lastModified: "2026-10-11", changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages: ichingAlternates() } }));
+  return journalLocales.map(locale => ({ url: absoluteUrl(ichingHref(locale)), lastModified: toolPageUpdatedAt, changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages: ichingAlternates() } }));
 }

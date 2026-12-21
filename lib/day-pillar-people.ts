@@ -40,7 +40,6 @@ function identityName(value: string) {
 
 /** Called after the published Traditional Chinese/Russian editions are built. */
 export function withDayPillarPeople(copy: JournalTranslation, pillar: string, locale: JournalLocale): JournalTranslation {
-  if (locale !== "en" && locale !== "zh") return copy;
   const existing = copy.sections.find(section => section.id === "famous-birthdays");
   const rows = existing?.table?.rows ?? [];
   const people = peopleForPillar(pillar).filter(person =>
@@ -50,6 +49,6 @@ export function withDayPillarPeople(copy: JournalTranslation, pillar: string, lo
   if (!people.length) return copy;
   const sections = existing
     ? copy.sections.map(section => section === existing ? { ...section, people: [...(section.people ?? []), ...people] } : section)
-    : [...copy.sections, { id: "famous-birthdays", title: locale === "zh" ? "同日柱人物：公历生日对照" : "People with this Day Pillar: published birthday matches", paragraphs: [], people }];
+    : [...copy.sections, { id: "famous-birthdays", title: { zh: "同日柱人物：公历生日对照", "zh-TW": "同日柱人物：國曆生日對照", ru: "Люди с таким же столпом дня", en: "People with this Day Pillar: published birthday matches" }[locale], paragraphs: [], people }];
   return { ...copy, sections };
 }

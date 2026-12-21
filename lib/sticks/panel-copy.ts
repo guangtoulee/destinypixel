@@ -163,10 +163,10 @@ const systems: Record<
 const copy: Record<ContentLocale, StickCopy> = {
   en: {
     navHome: "Home",
-    heroEyebrow: "Free Chinese fortune sticks · Kau Cim online",
-    heroTitle: "A quiet moment for your question.",
+    heroEyebrow: "A quiet moment for your question.",
+    heroTitle: "Draw Chinese Fortune Sticks Online (Guanyin & Kau Cim)",
     heroLead:
-      "Choose a tradition. Draw one stick or look up a number to read its verse and meaning.",
+      "Choose a tradition, then draw a stick for free or look up a number. Read the source note and explore the meaning.",
     questionLabel: "Your question",
     questionPlaceholder: "Write one clear question. Example: Should I accept this offer?",
     topicLabel: "Topic",
@@ -213,8 +213,8 @@ const copy: Record<ContentLocale, StickCopy> = {
   },
   zh: {
     navHome: "返回首页",
-    heroEyebrow: "免费在线抽签 · 求签小殿",
-    heroTitle: "静心一刻，为心事求一签。",
+    heroEyebrow: "静心一刻，为心事求一签。",
+    heroTitle: "免费在线抽签与观音灵签查询",
     heroLead:
       "选一座签堂，抽一支签。手上已有签号，也可以直接查签文和解意。",
     questionLabel: "你想问的事",
@@ -263,10 +263,10 @@ const copy: Record<ContentLocale, StickCopy> = {
   },
   ru: {
     navHome: "На главную",
-    heroEyebrow: "Храмовые жребии · Один вопрос · Один знак",
-    heroTitle: "Момент тишины для вашего вопроса.",
+    heroEyebrow: "Момент тишины для вашего вопроса.",
+    heroTitle: "Китайские жребии онлайн и палочки Гуаньинь",
     heroLead:
-      "Выберите традицию. Вытяните жребий или введите его номер, чтобы прочитать стих и толкование.",
+      "Выберите традицию. Вытяните жребий бесплатно или введите номер, чтобы узнать источник текста и прочитать толкование.",
     questionLabel: "Ваш вопрос",
     questionPlaceholder: "Напишите один конкретный вопрос. Например: стоит ли принимать это предложение?",
     topicLabel: "Тема",
@@ -327,8 +327,8 @@ export function stickPanelCopy(locale: ReportLocale) {
   const copyLocale = contentLocale(locale);
   const text = locale === "zh-TW" ? {
     ...localized(copy[copyLocale]),
-    heroEyebrow: "免費線上抽籤 · 求籤小殿",
-    heroTitle: "靜心一刻，為心事求一籤。",
+    heroEyebrow: "靜心一刻，為心事求一籤。",
+    heroTitle: "免費線上抽籤與觀音靈籤查詢",
     heroLead: "選一座籤堂，抽一支籤。手上已有籤號，也可以直接查籤文和解意。",
     lookupTitle: "已經抽到籤了嗎？", lookupLabel: "籤號", lookupAction: "查這支籤",
     ritualIdle: "心裡只留一個問題，然後抽一支籤。", draw: "開始求籤", redraw: "再求一籤",

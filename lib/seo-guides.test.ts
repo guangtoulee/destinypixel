@@ -59,7 +59,7 @@ test("BaZi learn page keeps AEO structure, tool CTAs, and no Ultra links", () =>
   assert.match(seoGuideFaqAnswerText(guide.faqs[3]!), /prepare-birth-date-time-place/);
 });
 
-test("Guanyin guide distinguishes the mixed source collection from a temple lookup", () => {
+test("Guanyin guide distinguishes the Chinese edition from the English rendering", () => {
   const guide = getSeoGuide("learn", "guanyin-fortune-sticks");
   assert.ok(guide);
   assert.equal(
@@ -72,8 +72,8 @@ test("Guanyin guide distinguishes the mixed source collection from a temple look
   );
   assert.equal(guide.h1, "Guanyin fortune sticks online: how to draw and read one");
   assert.equal(guide.faqAsH2, true);
-  assert.match(guide.paragraphs.join(" "), /not a complete transcription/i);
-  assert.match(guide.paragraphs.join(" "), /does not always contain a translation/i);
+  assert.match(guide.paragraphs.join(" "), /Chinese Temples Committee/i);
+  assert.match(guide.paragraphs.join(" "), /English rendering for each verse/i);
   assert.deepEqual(
     guide.faqs.map((faq) => faq.question),
     [
@@ -91,17 +91,17 @@ test("Guanyin guide distinguishes the mixed source collection from a temple look
   }
   const ctas = seoGuideCtas(guide);
   assert.equal(ctas[0]?.label, "Draw Guanyin sticks");
-  assert.equal(ctas[0]?.href, "/sticks?locale=en&type=guanyin");
+  assert.equal(ctas[0]?.href, "/sticks?type=guanyin");
   assert.deepEqual(
     ctas.map((cta) => cta.href),
-    ["/sticks?locale=en&type=guanyin", "/tools", "/oracle"],
+    ["/sticks?type=guanyin", "/tools", "/oracle"],
   );
   assert.match(ctas[2]?.note ?? "", /different tool/i);
   assert.ok(guide.disclaimer);
   assert.match(guide.disclaimer, /symbolic|reflective/i);
   assert.match(guide.disclaimer, /not medical, legal, or financial/i);
   assert.match(guide.disclaimer, /do not guarantee/i);
-  assert.match(guide.faqs[4]!.answer, /original modern reflection/i);
+  assert.match(guide.faqs[4]!.answer, /printed slip/i);
   assert.match(guide.faqs[4]!.answer, /actual poem and named edition/i);
   const blob = JSON.stringify(guide);
   assert.doesNotMatch(blob, /\/ultra/i);

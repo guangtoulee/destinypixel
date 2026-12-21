@@ -21,6 +21,7 @@ import { pamelaColmanSmithArticle, pamelaColmanSmithRussian } from "@/lib/journa
 import { pillarProfileArticles, pillarProfileRussian } from "@/lib/journal-pillar-profiles";
 import { taiSuiArticle } from "@/lib/journal-tai-sui";
 import { getPillarImagePath } from "@/lib/archetype-assets";
+import { pillarFaqSchema } from "@/lib/day-pillar-context";
 import { withDayPillarPeople, type DayPillarPerson } from "@/lib/day-pillar-people";
 import { pillarLibraryHref, pillarLibraryCopy } from "@/lib/day-pillar-library";
 import { journalLocales, journalLanguageTags, journalOgLocales, journalUi, journalHomeHref, toTraditional, type JournalLocale } from "@/lib/journal-locales";
@@ -346,7 +347,7 @@ export const journalArticles: JournalArticle[] = [{
   if (article.slug === threeCardTarotArticle.slug) {
     translations = { en: withTarotSpreadChoice(translations.en, "en"), zh: withTarotSpreadChoice(translations.zh, "zh"), "zh-TW": withTarotSpreadChoice(translations["zh-TW"], "zh-TW"), ru: withTarotSpreadChoice(translations.ru, "ru") };
   }
-  return { ...article, updatedAt: article.updatedAt > "2026-09-14" ? article.updatedAt : "2026-09-14", translations: article.pillar ? { ...translations, en: withDayPillarPeople(translations.en, article.pillar, "en"), zh: withDayPillarPeople(translations.zh, article.pillar, "zh") } : translations };
+  return { ...article, updatedAt: article.updatedAt > "2026-09-14" ? article.updatedAt : "2026-09-14", translations: article.pillar ? { ...translations, en: withDayPillarPeople(translations.en, article.pillar, "en"), zh: withDayPillarPeople(translations.zh, article.pillar, "zh"), "zh-TW": withDayPillarPeople(translations["zh-TW"], article.pillar, "zh-TW"), ru: withDayPillarPeople(translations.ru, article.pillar, "ru") } : translations };
 })];
 
 export function journalAlternates(slug?: string): Record<string, string> {
@@ -399,5 +400,6 @@ export function journalArticleSchema(article: JournalArticle, locale: JournalLoc
   return [
     { "@context": "https://schema.org", "@type": "Article", "@id": `${url}#article`, headline: copy.title, description: copy.description, mainEntityOfPage: url, inLanguage: journalLanguageTags[locale], datePublished: article.publishedAt, dateModified: editorialModifiedAt(article.slug, locale, article.updatedAt), ...(article.image ? { image: [absoluteUrl(article.image.src)] } : article.pillar ? { image: [absoluteUrl(getPillarImagePath(article.pillar))] } : {}), ...(article.about ? { about: { ...article.about, ...(article.about.image ? { image: absoluteUrl(article.about.image) } : {}) } } : {}), author: { "@type": "Organization", name: siteName, url: absoluteUrl("/") }, publisher: { "@type": "Organization", name: siteName, url: absoluteUrl("/") }, citation: [...originalCitations, ...birthdayCitations], isAccessibleForFree: true },
     { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: journalUi[locale].home, item: home }, { "@type": "ListItem", position: 2, name: journalUi[locale].journal, item: absoluteUrl(journalHref(locale)) }, { "@type": "ListItem", position: 3, name: copy.title, item: url }] },
+    ...(article.pillar ? [pillarFaqSchema(article.pillar, locale, url, journalLanguageTags[locale])] : []),
   ] as const;
 }

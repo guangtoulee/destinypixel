@@ -9,7 +9,7 @@ const inputs = ["en", "zh", "zh-TW", "ru", "cn", "tw", "zh-Hans", "zh-Hant", "zh
 
 test("document language follows the actual report and article locale normalizers", () => {
   for (const locale of inputs) {
-    for (const path of ["/", "/tarot", "/astrology", "/product-facts", "/discover"]) {
+    for (const path of ["/", "/tarot", "/astrology", "/product-facts", "/discover", "/tools", "/day-pillar", "/2027", "/about", "/privacy", "/contact", "/terms", "/sticks/guanyin"]) {
       assert.equal(queryDocumentLanguage(path, locale), tags[normalizeReportLocale(locale)], `${path}?locale=${locale}`);
     }
     for (const path of ["/journal", "/journal/tarot-cards", "/journal/sun-moon-rising-signs-explained"]) {
@@ -18,8 +18,8 @@ test("document language follows the actual report and article locale normalizers
   }
 });
 
-test("the two-language directory and day-pillar page do not acquire unsupported translations", () => {
-  for (const path of ["/tools", "/day-pillar", "/2027", "/taisui"]) {
+test("the Tai Sui page stays bilingual", () => {
+  for (const path of ["/taisui"]) {
     for (const locale of inputs) assert.equal(queryDocumentLanguage(path, locale), locale === "zh" ? "zh-CN" : "en", `${path}?locale=${locale}`);
     assert.equal(queryDocumentLanguage(path, null), "en");
   }

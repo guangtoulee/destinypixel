@@ -34,6 +34,20 @@ export function proxy(request: NextRequest) {
   const host = request.headers.get("host")?.split(":")[0].toLowerCase();
   const { pathname } = request.nextUrl;
 
+  // Next's config-level external redirects discard custom response headers.
+  // Keep both legacy destinations and their query strings while excluding
+  // the redirect responses themselves from the main site's search inventory.
+  const moved = /^\/(candy|jake)(\/.*)?$/i.exec(pathname);
+  if (moved) {
+    const destination = new URL("https://www.packom.store");
+    destination.pathname = moved[1].toLowerCase() === "candy" ? "/whole" : "/jake" + (moved[2] ?? "");
+    destination.search = request.nextUrl.search;
+    const response = NextResponse.redirect(destination, 308);
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    response.headers.set("Referrer-Policy", "no-referrer");
+    return response;
+  }
+
   // The optimizer fetches public images internally, outside the museum cookie paths.
   // Deny optimization of private model images while leaving all other images unchanged.
   if (pathname === "/_next/image") {

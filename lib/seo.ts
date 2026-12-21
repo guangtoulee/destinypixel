@@ -9,7 +9,7 @@ export const siteUrl =
 export const siteName = "DestinyPixel";
 
 export const defaultSeoDescription =
-  "Explore 60 BaZi Day Pillar portraits, Mountain-Lake Tarot, Chinese fortune sticks, tropical birth charts, I Ching casting, and relationship compatibility on DestinyPixel.";
+  "Free BaZi Day Pillar calculator, 78-card Tarot, Guanyin fortune sticks, I Ching casting, compatibility readings, and five-element bracelet design.";
 
 export const seoKeywordClusters = [
   "birth chart reading",
@@ -78,7 +78,7 @@ export const seoKeywordClusters = [
 export const routeSeo = {
   home: {
     path: "/",
-    title: "DestinyPixel | 60 Day Pillars, Tarot, Fortune Sticks, Birth Chart & Synastry",
+    title: "DestinyPixel: Free BaZi, Tarot & Fortune Sticks",
     description: defaultSeoDescription,
     keywords: [
       "multidimensional birth map",
@@ -154,7 +154,7 @@ export const routeSeo = {
   },
   oracle: {
     path: "/oracle",
-    title: "Question Oracle | Tarot Cards & Liuyao-Inspired Time Reading",
+    title: "Question Oracle · Tarot & Liuyao Reading",
     description:
       "Ask one clear question and receive a visual Tarot and hexagram-style reading with direct guidance for love, career, money, timing, and decisions.",
     keywords: [
@@ -169,9 +169,9 @@ export const routeSeo = {
   },
   sticks: {
     path: "/sticks",
-    title: "Free Chinese Fortune Sticks Online | Guanyin & Kau Cim",
+    title: "Free Guanyin Fortune Sticks & Kau Cim Online",
     description:
-      "Draw a free Chinese fortune stick, explore five oracle traditions, and read its meaning. Guanyin, Guandi, Yuelao and more, with optional AI interpretation.",
+      "Draw a free Guanyin fortune stick or look up a Kau Cim number. Compare five traditions, check the source of the text and explore an optional AI reading.",
     keywords: [
       "temple sticks oracle",
       "Guanyin sticks",
@@ -202,9 +202,9 @@ export const routeSeo = {
   },
   atelier: {
     path: "/atelier",
-    title: "Celestial Atelier | Five Elements Colors & Crystal Bracelet Workshop",
+    title: "Five Elements Crystal Bracelet Builder",
     description:
-      "Build a symbolic crystal bracelet from five-element color guidance: choose gemstones, bead size, wrist style, and receive an energy balance analysis.",
+      "Explore Metal, Wood, Water, Fire & Earth gemstone colors. Arrange a symbolic five-element crystal bracelet bead by bead and download your custom design.",
     keywords: [
       "five elements colors",
       "crystal bracelet builder",
@@ -304,7 +304,7 @@ export function absoluteUrl(path = "/") {
 }
 
 // Only advertise Traditional Chinese where the initial HTML is translated.
-const traditionalServerPaths = new Set(["/", "/sticks", "/atelier", "/tools"]);
+const traditionalServerPaths = new Set(["/", "/sticks", "/sticks/guanyin", "/atelier", "/tools", "/2027", "/day-pillar"]);
 
 export function languageAlternates(path: string) {
   if (!hasLocalizedSeo(path)) return undefined;

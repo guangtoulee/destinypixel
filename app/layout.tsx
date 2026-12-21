@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { TrustFooter } from "@/components/trust-footer";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { Suspense } from "react";
 import { DocumentLanguage } from "@/components/document-language";
@@ -91,6 +92,7 @@ export default function RootLayout({
         <Suspense fallback={null}><DocumentLanguage /></Suspense>
         <TraditionalChineseBridge />
         {children}
+        <TrustFooter />
         <SiteAnalytics />
       </body>
     </DocumentHtml>

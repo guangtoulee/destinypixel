@@ -196,7 +196,7 @@ const en = {
   tarotTitle:
     "Free Online Tarot Reading & Card Spreads | DestinyPixel",
   tarotDescription:
-    "Free online tarot reading with 78 cards. Choose a three-card, love or Celtic Cross spread, explore upright and reversed meanings, and request an optional AI reading.",
+    "Choose your own cards from a 78-card tarot deck. Try a free three-card, relationship or Celtic Cross spread, read each meaning or ask for an AI reading.",
   tarotEyebrow: "A LITTLE SPACE FOR A DIFFERENT PERSPECTIVE",
   tarotHeading: "Free online tarot.\nYour question. Your cards.",
   tarotIntro:
@@ -797,9 +797,9 @@ const ru: CelestialCopy = {
       "Два полюса просят равновесия. Дайте место обоим, а не только одной стороне.",
   },
   tarotTitle:
-    "Таро онлайн бесплатно: тасуйте, выбирайте карты и расклады | DestinyPixel",
+    "Таро онлайн бесплатно — карты и расклады | DestinyPixel",
   tarotDescription:
-    "Полная колода из 78 карт. Выбирайте, перемещайте и открывайте карты самостоятельно. Свободный стол, расклады на одну и три карты, отношения и Кельтский крест с толкованием ИИ по желанию.",
+    "Вытяните карты из колоды Таро в 78 карт. Попробуйте расклад на три карты, на отношения или Кельтский крест. Толкование ИИ по желанию.",
   tarotEyebrow: "ПРОСТРАНСТВО ДЛЯ ДРУГОГО ВЗГЛЯДА",
   tarotHeading: "Таро онлайн бесплатно.\nВыберите свои карты.",
   tarotIntro:

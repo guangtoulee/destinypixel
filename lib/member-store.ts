@@ -3,11 +3,11 @@ import { promisify } from "node:util";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import type { ReportLocale } from "@/lib/report-i18n";
-import { destinySupportEmail } from "@/lib/support-contact";
 import {
   assertMemberStoreAvailable, getMemberDatabaseConfig, MemberAuthError,
   memberAuthDatabaseRequest, normalizeMemberEmail, validateMemberName, validateMemberPassword,
 } from "@/lib/member-auth-security";
+import { destinySupportEmail } from "@/lib/support-inbox.server";
 
 export const destinyMemberSessionCookie = "dp_member_session";
 export const destinyMemberSessionDays = 45;

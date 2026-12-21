@@ -7,6 +7,7 @@ import {
 import { absoluteUrl } from "@/lib/seo";
 import { journalLanguageTags } from "@/lib/locale-links";
 import { CelestialSearchContent } from "./search-content";
+import { toolPageUpdatedAt } from "@/lib/tool-page-schema";
 import { celestialContentUpdatedAt, celestialSearchContent } from "@/lib/celestial/search-content";
 import SiteFunctionLinks from "@/components/site-function-links";
 import "./celestial.css";
@@ -56,7 +57,7 @@ export function CelestialPageFrame({
         name: title,
         description,
         inLanguage: journalLanguageTags[locale],
-        dateModified: celestialContentUpdatedAt,
+        dateModified: astro ? celestialContentUpdatedAt : toolPageUpdatedAt,
         mainEntity: { "@id": `${url}#tool` },
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },

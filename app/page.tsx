@@ -1,13 +1,12 @@
 import { currentHomeReportOffer } from "@/lib/product-facts-server";
 import { homeOffers } from "@/lib/home-offer";
-import { destinySupportEmail } from "@/lib/support-contact";
 import type { Metadata } from "next";
 import HomeGateway from "@/components/home-gateway";
 import BirthReportPanel from "@/components/birth-report-panel";
 import { birthPanelCopy } from "@/lib/birth-panel-copy";
 import { birthFormFeedback } from "@/lib/birth-form-feedback";
 import { normalizeReportLocale } from "@/lib/report-i18n";
-import { absoluteUrl, makePageMetadata, routeSeo, siteName } from "@/lib/seo";
+import { absoluteUrl, canonicalPagePath, languageAlternates, makePageMetadata, routeSeo, siteName } from "@/lib/seo";
 
 export const maxDuration = 60;
 
@@ -17,7 +16,9 @@ export async function generateMetadata({
   searchParams?: Promise<{ locale?: string }>;
 }): Promise<Metadata> {
   const params = await searchParams;
-  return makePageMetadata({ ...routeSeo.home, locale: params?.locale });
+  // Next strips the final slash from origin-only alternate URLs. Emit these
+  // links in the page so React hoists exactly the same URLs as the sitemap.
+  return { ...makePageMetadata({ ...routeSeo.home, locale: params?.locale }), alternates: null };
 }
 
 export default async function Home({
@@ -58,11 +59,10 @@ export default async function Home({
       name: siteName,
       url: absoluteUrl("/"),
       logo: absoluteUrl("/icon.svg"),
-      email: destinySupportEmail,
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        email: destinySupportEmail,
+        url: absoluteUrl(initialLocale === "en" ? "/contact" : `/contact?locale=${initialLocale}`),
         availableLanguage: ["English", "Simplified Chinese", "Traditional Chinese", "Russian"],
       },
     },
@@ -95,6 +95,10 @@ export default async function Home({
 
   return (
     <>
+      <link rel="canonical" href={absoluteUrl(canonicalPagePath("/", initialLocale))} />
+      {Object.entries(languageAlternates("/") ?? {}).map(([lang, href]) =>
+        <link key={lang} rel="alternate" hrefLang={lang} href={absoluteUrl(href)} />
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
