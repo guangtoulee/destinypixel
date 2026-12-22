@@ -451,28 +451,11 @@ export function Sheets({
                   <p>{card.imageNote}</p>
                 </div>
               </div>
-              {[false, true].map((r) => (
-                <div className="ts-meaning" key={String(r)} data-active={panel.reversed === r}>
-                  <strong>{r ? c.reversed : c.upright}</strong>
-                  <p>{r ? card.reversed : card.upright}</p>
-                </div>
-              ))}
-              <h3>{c.prompts}</h3>
-              {(
-                [
-                  ["love", Heart],
-                  ["work", BriefcaseBusiness],
-                  ["reflection", Sparkles],
-                ] as const
-              ).map(([k, Icon]) => (
-                <div className="ts-prompt" key={k}>
-                  <strong>
-                    <Icon />
-                    {c[k]}
-                  </strong>
-                  <p>{card[k]}</p>
-                </div>
-              ))}
+              <Reading card={card} c={c} reversed={!!panel.reversed} />
+              <details key={card.id} className="ts-compare">
+                <summary>{panel.reversed ? c.compareUpright : c.compareReversed}</summary>
+                <Reading card={card} c={c} reversed={!panel.reversed} comparison />
+              </details>
               <small>{c.source}</small>
             </>
           )}
@@ -480,5 +463,42 @@ export function Sheets({
         </div>
       </section>
     </dialog>
+  );
+}
+
+// Keep the drawn card (including its artwork) fixed when comparing meanings.
+function Reading({
+  card,
+  c,
+  reversed,
+  comparison = false,
+}: {
+  card: StudioCard;
+  c: Copy;
+  reversed: boolean;
+  comparison?: boolean;
+}) {
+  return (
+    <>
+      <div className="ts-meaning" data-active={!comparison}>
+        <strong>{reversed ? c.reversed : c.upright}</strong>
+        <p>{reversed ? card.reversed : card.upright}</p>
+      </div>
+      {(
+        [
+          ["love", "loveRev", Heart],
+          ["work", "workRev", BriefcaseBusiness],
+          ["reflection", "reflectionRev", Sparkles],
+        ] as const
+      ).map(([key, reverseKey, Icon]) => (
+        <div className="ts-prompt" key={key}>
+          <strong>
+            <Icon />
+            {c[key]}
+          </strong>
+          <p>{card[reversed ? reverseKey : key]}</p>
+        </div>
+      ))}
+    </>
   );
 }

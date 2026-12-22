@@ -26,9 +26,6 @@ for (const locale of ["en", "zh", "zh-TW"] as const) {
       assert.equal(readFileSync(`public${card.image}`).toString("ascii", 8, 12), "WEBP");
       assert.equal(card.id, article.cardId);
       assert.equal(card.name, article.nameLocalized);
-      assert.equal(card.imageNote, article.hook);
-      assert.equal(card.upright, article.quickTake.upright);
-      assert.equal(card.reversed, article.quickTake.reversed);
       assert.notEqual(card.upright, card.reversed);
       assert.deepEqual(card.symbols, article.keywords, card.id);
       assert.ok(card.symbols.length > 0);
@@ -37,7 +34,17 @@ for (const locale of ["en", "zh", "zh-TW"] as const) {
 
   test(`studio guide includes complete, card-specific contexts in ${locale}`, async () => {
     const cards = await getStudioGuide(locale);
-    for (const field of ["love", "work", "reflection"] as const) {
+    for (const field of [
+      "imageNote",
+      "upright",
+      "reversed",
+      "love",
+      "loveRev",
+      "work",
+      "workRev",
+      "reflection",
+      "reflectionRev",
+    ] as const) {
       assert.equal(new Set(cards.map((card) => card[field])).size, 78);
     }
     for (const card of cards) {
@@ -50,12 +57,28 @@ for (const locale of ["en", "zh", "zh-TW"] as const) {
         card.love,
         card.work,
         card.reflection,
+        card.loveRev,
+        card.workRev,
+        card.reflectionRev,
       ]) {
         assert.ok(text.trim(), card.id);
         assert.equal(/\p{Script=Han}/u.test(text), locale !== "en", card.id);
       }
-      for (const prompt of [card.love, card.work, card.reflection]) {
-        assert.match(prompt, locale === "en" ? /[.?]$/ : /[。？]$/, card.id);
+      assert.notEqual(card.love, card.loveRev, card.id);
+      assert.notEqual(card.work, card.workRev, card.id);
+      assert.notEqual(card.reflection, card.reflectionRev, card.id);
+      for (const prompt of [card.reflection, card.reflectionRev]) {
+        assert.match(prompt, locale === "en" ? /[?]$/ : /？$/, card.id);
+      }
+      for (const interpretation of [
+        card.upright,
+        card.reversed,
+        card.love,
+        card.loveRev,
+        card.work,
+        card.workRev,
+      ]) {
+        assert.doesNotMatch(interpretation, /[?？]$/, card.id);
       }
     }
   });

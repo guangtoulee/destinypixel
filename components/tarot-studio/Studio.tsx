@@ -407,9 +407,9 @@ export function Studio({ locale, copy: c, cards }: Props) {
                   <span className="ts-flip">
                     <span className="ts-back" />
                     {piece.up && (
-                      <span className="ts-face" data-reversed={piece.reversed}>
+                      <span className="ts-face">
                         {/* eslint-disable-next-line @next/next/no-img-element -- the local WebP is also the offline cache key */}
-                        <img draggable={false} alt="" src={card.image} />
+                        <img draggable={false} alt="" src={card.image} data-reversed={piece.reversed} />
                       </span>
                     )}
                   </span>

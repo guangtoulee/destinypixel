@@ -294,6 +294,18 @@
 .ts-prompt svg {
   width: 16px;
 }
+.ts-compare {
+  border-block: 1px solid var(--line);
+  margin: 2px 0 16px;
+}
+.ts-compare summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--gold);
+}
+.ts-compare[open] summary {
+  padding-bottom: 3px;
+}
 .ts-split {
   display: flex;
   justify-content: center;
