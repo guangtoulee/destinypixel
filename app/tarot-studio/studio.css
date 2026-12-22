@@ -1,0 +1,854 @@
+html:has(.ts-desk),
+body:has(.ts-desk) {
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #101e2d;
+}
+.ts-desk {
+  --gold: #edcc93;
+  --pale: #fff2d7;
+  --line: #f4d59e42;
+  --sky: #102333;
+  --muted: #ccd5d5;
+  --serif: "Baskerville", "Iowan Old Style", "Times New Roman", "Songti SC", STSong, serif;
+  position: fixed;
+  inset: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--pale);
+  background:
+    linear-gradient(180deg, #07121ec9 0%, #07182735 34%, #0a162321 50%, #071826aa 70%, #061422ed 100%),
+    url("/tarot-studio/lake.webp") center center/cover #101e2d;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom)
+    max(16px, env(safe-area-inset-left));
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ts-desk button,
+.ts-desk a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    opacity 0.2s;
+}
+.ts-desk button:focus-visible,
+.ts-desk a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+.ts-desk button:disabled {
+  cursor: default;
+}
+.ts-desk button:disabled:not(.ts-pick, .ts-piece, .ts-slot, .ts-label) {
+  opacity: 0.45;
+}
+.ts-desk svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.ts-desk img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.ts-frame {
+  max-width: 1240px;
+  height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ts-header,
+.ts-header nav,
+.ts-logo,
+.ts-actions,
+.ts-count,
+.ts-modes,
+.ts-hints {
+  display: flex;
+  align-items: center;
+}
+.ts-header {
+  justify-content: space-between;
+  width: 100%;
+  height: clamp(61px, 8.5dvh, 90px);
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+.ts-logo {
+  gap: 8px;
+}
+.ts-logo i {
+  background: url("/tarot-studio/mark.svg") center/contain no-repeat;
+  aspect-ratio: 1;
+  width: 40px;
+}
+.ts-logo h1 {
+  font: 500 21px/1.12 var(--serif);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  margin: 0;
+}
+.ts-desk[data-lang="en"] .ts-logo h1 {
+  letter-spacing: 0;
+  font-size: 22px;
+}
+.ts-logo small {
+  display: block;
+  color: var(--gold);
+  font: 500 8px/1 var(--font-sans);
+  letter-spacing: 0.24em;
+  margin-top: 6px;
+}
+.ts-header nav button {
+  width: 39px;
+  height: 43px;
+  color: #f6ebd6;
+  border-radius: 18px;
+}
+.ts-header nav .ts-journal {
+  width: auto;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  height: 35px;
+  color: var(--gold);
+  background: #1225319e;
+  margin-left: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ts-journal svg {
+  width: 16px;
+}
+.ts-modes {
+  margin-top: clamp(12px, 2.3dvh, 25px);
+  background: #09192799;
+  border: 1px solid var(--line);
+  padding: 4px;
+  width: min(100%, 420px);
+  border-radius: 32px;
+  flex: none;
+}
+.ts-modes button {
+  flex: 1;
+  min-height: 37px;
+  border-radius: 26px;
+  color: #f5e8d2;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.ts-modes svg {
+  width: 16px;
+  height: 16px;
+}
+.ts-modes button[aria-pressed="true"],
+.ts-desk .ts-primary {
+  background: linear-gradient(110deg, #ebc88f, #f8e5ba 53%, #e5bf83);
+  color: #192632;
+  box-shadow:
+    0 3px 12px #02121c4d,
+    inset 0 1px #fff4d899;
+  font-weight: 600;
+}
+.ts-desk .ts-question {
+  position: relative;
+  flex: none;
+  margin-top: 8px;
+  gap: 9px;
+  padding: 0 16px;
+  max-width: min(100%, 610px);
+  height: 46px;
+  color: #f9ebd5;
+  letter-spacing: 0.045em;
+}
+.ts-question svg {
+  width: 16px;
+  color: var(--gold);
+}
+.ts-question span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-bottom: 1px dashed #ebd4a45e;
+  padding: 4px 1px;
+}
+.ts-play {
+  --card: min(26vw, 21dvh, 166px);
+  --gap: clamp(10px, 3.4vw, 40px);
+  --row: calc(var(--card) + var(--gap));
+  --fan: min(23vw, 17.9dvh * 0.59, 115px);
+  --pitch: min(6.25vw, 36px);
+  --bow: min(1.48px, 0.18dvh);
+  --tilt: 5.3deg;
+  width: 100%;
+  position: relative;
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr) 49px calc(var(--fan) * 1.71 + 43px) 44px;
+  touch-action: none;
+  overscroll-behavior: none;
+  isolation: isolate;
+}
+.ts-play * {
+  touch-action: none !important;
+  -webkit-touch-callout: none;
+}
+.ts-play[data-mode="today"] {
+  --card: min(38vw, 16dvh, 210px);
+  --row: 0px;
+}
+.ts-play[data-mode="free"] {
+  --card: min(21vw, 14dvh, 133px);
+}
+.ts-area {
+  position: relative;
+  margin: auto;
+  width: min(100%, 980px);
+  height: 100%;
+}
+.ts-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(144vw, 70dvh, 820px);
+  aspect-ratio: 1;
+  background: url("/tarot-studio/sky.svg") center/contain;
+  opacity: 0.38;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, transparent 10%, #000 34%, #000 68%, transparent 90%);
+}
+.ts-cell,
+.ts-desk .ts-piece,
+.ts-size,
+.ts-ghost {
+  position: absolute;
+  left: calc(50% - var(--card) * 0.5 + (var(--slot, 1) - 1) * var(--row));
+  top: calc(50% - var(--card) * 0.85455 - 14px);
+  width: var(--card);
+  aspect-ratio: 220/376;
+  border-radius: calc(var(--card) * 0.063);
+}
+.ts-size {
+  visibility: hidden;
+  pointer-events: none;
+}
+.ts-desk .ts-slot {
+  width: 100%;
+  height: 100%;
+  color: #f4d39b;
+  flex-direction: column;
+  gap: 13px;
+  position: relative;
+  border-radius: inherit;
+  border: 1px solid #f3d198a8;
+  box-shadow:
+    inset 0 0 24px #04162655,
+    0 6px 20px #03122026;
+  background: linear-gradient(160deg, #102334a8, #0f283b77);
+  backdrop-filter: blur(3px);
+}
+.ts-slot b {
+  font: 400 calc(var(--card) * 0.25) / 1 var(--serif);
+  letter-spacing: 0.04em;
+}
+.ts-slot svg {
+  width: calc(var(--card) * 0.21);
+  height: auto;
+  stroke-width: 1.15;
+}
+.ts-slot:before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px dashed #ecd3a24f;
+  border-radius: 4px;
+}
+.ts-slot i {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+  width: 13%;
+  aspect-ratio: 1;
+  border-radius: 3px 0 0 0;
+}
+.ts-slot i:last-child {
+  top: auto;
+  left: auto;
+  bottom: 5px;
+  right: 5px;
+  transform: rotate(180deg);
+}
+.ts-desk .ts-label {
+  position: absolute;
+  bottom: -40px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  font: 500 17px var(--serif);
+  letter-spacing: 0.1em;
+  text-shadow:
+    0 1px 5px #071520,
+    0 1px 4px #071520;
+}
+.ts-desk[data-lang="en"] .ts-label {
+  letter-spacing: 0.015em;
+  font-size: 19px;
+}
+.ts-cell:is([data-drop], [data-selected="true"]) .ts-slot {
+  background: #aa875347;
+  border-color: #ffe5ab;
+  box-shadow:
+    0 0 0 3px #f9d69a63,
+    inset 0 0 22px #ffe89d52;
+}
+.ts-cell:is([data-drop], [data-selected="true"]) .ts-label {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.ts-cell[data-filled="true"] .ts-slot > * {
+  opacity: 0;
+}
+.ts-space {
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  color: var(--gold);
+  font-size: 28px;
+}
+.ts-space i {
+  height: 1px;
+  width: 72px;
+  background: linear-gradient(90deg, transparent, var(--line));
+}
+.ts-space i:last-child {
+  transform: rotate(180deg);
+}
+.ts-play[data-mode="free"] .ts-piece {
+  left: calc((100% - var(--card)) * var(--x));
+  top: calc((100% - var(--card) * 1.70909) * var(--y));
+}
+.ts-desk .ts-piece,
+.ts-ghost {
+  cursor: grab;
+  perspective: 960px;
+  z-index: 2;
+  box-shadow:
+    0 2px 3px #030d18aa,
+    0 8px 14px #020d184d;
+}
+.ts-flip,
+.ts-back,
+.ts-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.ts-flip {
+  transform-style: preserve-3d;
+  transition: transform 0.48s cubic-bezier(0.28, 0.68, 0.28, 1);
+}
+[data-up="true"] .ts-flip,
+.ts-face {
+  transform: rotateY(180deg);
+}
+.ts-back,
+.ts-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.ts-back {
+  background: url("/tarot-studio/back.svg") center/100% 100% no-repeat #0f2934;
+}
+.ts-face {
+  background: #faf0da;
+  padding: 3px;
+}
+.ts-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  border-radius: 3px;
+}
+.ts-desk img[data-reversed="true"] {
+  transform: rotate(180deg);
+}
+.ts-desk .ts-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  cursor: grabbing;
+  will-change: transform;
+  box-shadow:
+    0 5px 8px #030f1b99,
+    0 24px 34px #040e1eb3;
+  pointer-events: none;
+}
+.ts-hints {
+  justify-content: space-between;
+  color: #fff4dc;
+  gap: 4px;
+  margin: auto;
+  width: min(100%, 500px);
+  font-size: 13px;
+  text-shadow: 0 1px 5px #03151f;
+  text-align: center;
+}
+.ts-hints button,
+.ts-count button {
+  width: 42px;
+  height: 42px;
+  flex: none;
+  color: var(--gold);
+  border-radius: 50%;
+}
+.ts-hints svg {
+  width: 18px;
+}
+.ts-hints span:not(:first-of-type),
+.ts-play:is([data-hand="return"], [data-hand="place"]) .ts-hints span:first-of-type {
+  display: none;
+}
+.ts-play[data-hand="return"] .ts-hints span:nth-of-type(2),
+.ts-play[data-hand="place"] .ts-hints span:nth-of-type(3) {
+  display: block;
+  color: var(--gold);
+}
+.ts-deck {
+  display: grid;
+  place-items: start center;
+  padding-top: 8px;
+  position: relative;
+}
+.ts-fan {
+  position: relative;
+  width: 100%;
+  max-width: 690px;
+  height: 100%;
+}
+.ts-desk .ts-pick {
+  width: var(--fan);
+  aspect-ratio: 220/376;
+  position: absolute;
+  left: calc(50% - var(--fan) * 0.5);
+  top: 0;
+  z-index: calc(15 - var(--depth));
+  border-radius: calc(var(--fan) * 0.063);
+  cursor: grab;
+  box-shadow:
+    0 1px 2px #040b13,
+    0 5px 12px #04101ca6;
+  transform: translate3d(calc(var(--i) * var(--pitch)), calc(var(--down) * var(--bow)), 0)
+    rotate(calc(var(--i) * var(--tilt)));
+  transition: transform 0.37s cubic-bezier(0.2, 0.72, 0.22, 1);
+}
+.ts-fan[data-stacked="true"] .ts-pick {
+  transform: translate3d(calc(var(--i) * 1px), calc(var(--depth) * 1.2px + 12px), 0)
+    rotate(calc(var(--i) * 0.8deg));
+  pointer-events: none;
+}
+.ts-fan[data-stacked="true"] .ts-pick[data-center="true"] {
+  pointer-events: auto;
+}
+.ts-count {
+  justify-content: center;
+  gap: 3px;
+  align-self: center;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  font-size: 12px;
+}
+.ts-count b {
+  font: normal 18px var(--serif);
+  font-variant-numeric: tabular-nums;
+}
+.ts-count button {
+  width: 40px;
+}
+.ts-count svg {
+  width: 16px;
+}
+.ts-actions {
+  justify-content: space-between;
+  flex: none;
+  width: min(100%, 600px);
+  height: clamp(76px, 10.2dvh, 100px);
+  border-top: 1px solid var(--line);
+  gap: 4px;
+}
+.ts-actions button {
+  height: 50px;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  border-radius: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.ts-actions svg {
+  color: var(--gold);
+  width: 22px;
+  height: 22px;
+}
+.ts-actions button.ts-primary {
+  flex: 1.8;
+  flex-direction: row;
+  border-radius: 30px;
+  font-size: 15px;
+  margin-left: 7px;
+}
+.ts-primary svg {
+  color: inherit;
+  width: 19px;
+}
+.ts-toast {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 18px;
+  background: #0d2335f2;
+  border: 1px solid var(--line);
+  color: var(--gold);
+  border-radius: 36px;
+  z-index: 12;
+  white-space: nowrap;
+  pointer-events: none;
+}
+@media (max-width: 699px) {
+  .ts-pick[data-outer="true"] {
+    display: none;
+  }
+}
+@media (min-width: 700px) {
+  .ts-desk {
+    padding-left: max(36px, env(safe-area-inset-left));
+    padding-right: max(36px, env(safe-area-inset-right));
+  }
+  .ts-play {
+    --pitch: min(4.6vw, 44px);
+    --bow: 1px;
+    --tilt: 3.65deg;
+    --card: min(20vw, 14dvh, 178px);
+    grid-template-rows: minmax(0, 1fr) 52px calc(var(--fan) * 1.71 + 55px) 43px;
+  }
+  .ts-header nav {
+    gap: 9px;
+  }
+  .ts-header nav .ts-journal {
+    padding: 0 16px;
+    height: 40px;
+  }
+  .ts-logo h1,
+  .ts-desk[data-lang="en"] .ts-logo h1 {
+    font-size: 26px;
+  }
+  .ts-logo i {
+    width: 47px;
+  }
+  .ts-hints {
+    font-size: 14px;
+  }
+  .ts-actions button {
+    flex-direction: row;
+    font-size: 15px;
+    gap: 10px;
+  }
+  .ts-actions button.ts-primary {
+    flex: 1.3;
+  }
+}
+@media (min-width: 1020px) {
+  .ts-modes {
+    position: absolute;
+    top: calc(env(safe-area-inset-top) + clamp(30px, 4.25dvh, 45px));
+    transform: translateY(-50%);
+    margin: 0;
+  }
+  .ts-play {
+    --card: min(17dvh, 180px);
+    --fan: min(12.4dvh, 128px);
+  }
+  .ts-play[data-mode="today"] {
+    --card: min(19dvh, 205px);
+  }
+  .ts-question {
+    font-size: 16px;
+  }
+}
+@media (max-width: 405px) {
+  .ts-desk[data-lang="en"] .ts-header nav .ts-journal svg {
+    display: none;
+  }
+  .ts-desk[data-lang="en"] .ts-logo h1 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 374px) {
+  .ts-desk {
+    padding-inline: 10px;
+  }
+  .ts-header nav button {
+    width: 33px;
+  }
+  .ts-header nav .ts-journal {
+    padding: 0 8px;
+  }
+  .ts-header nav .ts-journal svg {
+    display: none;
+  }
+  .ts-logo i {
+    width: 31px;
+  }
+  .ts-logo h1,
+  .ts-desk[data-lang="en"] .ts-logo h1 {
+    font-size: 18px;
+  }
+  .ts-modes button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  .ts-actions button.ts-primary {
+    font-size: 13px;
+  }
+}
+@media (max-height: 760px) {
+  .ts-header {
+    height: 56px;
+  }
+  .ts-modes {
+    margin-top: 8px;
+    padding: 3px;
+  }
+  .ts-modes button {
+    min-height: 33px;
+  }
+  .ts-desk .ts-question {
+    height: 38px;
+    margin: 2px 0;
+  }
+  .ts-play {
+    --card: min(25.8vw, 13dvh);
+    --fan: min(22vw, 10.4dvh);
+    --bow: 1px;
+    --pitch: min(7vw, 40px);
+    grid-template-rows: minmax(0, 1fr) 40px calc(var(--fan) * 1.71 + 30px) 37px;
+  }
+  .ts-play[data-mode="today"] {
+    --card: min(34vw, 14dvh);
+  }
+  .ts-actions {
+    height: 64px;
+  }
+}
+@media (min-width: 700px) and (max-height: 760px) {
+  .ts-play {
+    --pitch: min(4.6vw, 40px);
+    --bow: 0.58px;
+    --tilt: 2.7deg;
+    grid-template-rows: minmax(0, 1fr) 40px calc(var(--fan) * 1.71 + 47px) 37px;
+  }
+}
+@media (min-width: 1020px) and (max-height: 760px) {
+  .ts-modes {
+    margin-top: 0;
+    top: calc(env(safe-area-inset-top) + 28px);
+  }
+  .ts-play {
+    --card: 16dvh;
+    --fan: 12dvh;
+  }
+  .ts-play[data-mode="today"] {
+    --card: 18dvh;
+  }
+}
+@media (max-height: 630px) and (orientation: portrait) {
+  .ts-play {
+    --card: min(24vw, 12.2dvh);
+    --fan: 9dvh;
+    --pitch: 6.2vw;
+  }
+  .ts-play[data-mode="today"] {
+    --card: 12.6dvh;
+  }
+  .ts-label {
+    font-size: 14px !important;
+    bottom: -35px !important;
+  }
+  .ts-actions {
+    height: 58px;
+  }
+}
+@media (max-height: 635px) and (orientation: landscape) {
+  .ts-frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 174px;
+    grid-template-rows: 49px 48px 1fr 105px;
+    column-gap: 12px;
+  }
+  .ts-header {
+    grid-column: 1/3;
+    height: 100%;
+  }
+  .ts-logo i {
+    width: 31px;
+  }
+  .ts-logo small {
+    display: none;
+  }
+  .ts-modes {
+    grid-column: 2;
+    grid-row: 2/4;
+    align-self: start;
+    flex-direction: column;
+    margin-top: 5px;
+    border-radius: 19px;
+    position: static;
+    transform: none;
+  }
+  .ts-modes button {
+    width: 100%;
+    min-height: 32px;
+  }
+  .ts-desk .ts-question {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    justify-self: center;
+  }
+  .ts-actions {
+    grid-column: 2;
+    grid-row: 4;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .ts-actions button {
+    flex-direction: column;
+    height: 42px;
+    font-size: 12px;
+  }
+  .ts-actions button.ts-primary {
+    flex: 1 0 100%;
+    margin: 7px 0;
+  }
+  .ts-play {
+    grid-column: 1;
+    grid-row: 3/5;
+    height: 100%;
+    --card: min(12vw, 18dvh);
+    --pitch: 3vw;
+    --gap: 2vw;
+    --bow: 0.14px;
+    --tilt: 2.6deg;
+    --fan: 10.6dvh;
+    grid-template-rows: 1fr 34px calc(var(--fan) * 1.71 + 27px);
+  }
+  .ts-play[data-mode="today"],
+  .ts-play[data-mode="free"] {
+    --card: 18dvh;
+  }
+  .ts-deck {
+    padding-top: 2px;
+  }
+  .ts-count {
+    display: none;
+  }
+  .ts-label {
+    font-size: 13px !important;
+    bottom: -31px !important;
+  }
+  .ts-cell,
+  .ts-desk .ts-piece {
+    top: calc(50% - var(--card) * 0.85455 - 9px);
+  }
+  .ts-hints button {
+    height: 32px;
+  }
+}
+@media (hover: hover) {
+  .ts-header nav button:hover,
+  .ts-hints button:hover,
+  .ts-actions button:not(.ts-primary):hover {
+    background-color: #f5dda214;
+  }
+  .ts-fan[data-stacked="false"] .ts-pick:hover {
+    translate: 0 -7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ts-desk * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ts-count [data-progress] {
+  font-size: 0;
+}
+.ts-count [data-progress] b {
+  display: none;
+}
+.ts-count [data-progress]:after {
+  content: attr(data-progress);
+  font: normal 17px var(--serif);
+}
+.ts-flip {
+  transform: rotateY(0);
+}
+.ts-flip .ts-back {
+  transform: rotateY(0deg);
+}
+.ts-desk [data-up="true"] .ts-flip .ts-back {
+  visibility: hidden;
+  transition: visibility 0s 0.24s;
+}
+.ts-ghost .ts-flip {
+  transition: none;
+}
+@media (max-width: 699px) and (orientation: portrait) {
+  .ts-play[data-mode="three"] {
+    --card: max(
+      65px,
+      min(26vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 260px) * 0.208))
+    );
+  }
+  .ts-play[data-mode="today"] {
+    --card: max(
+      68px,
+      min(38vw, calc((100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 260px) * 0.232))
+    );
+  }
+}

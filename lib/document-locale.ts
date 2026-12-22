@@ -1,4 +1,4 @@
-type QueryLocalePolicy = "report" | "journal" | "english-chinese";
+type QueryLocalePolicy = "studio" | "report" | "journal" | "english-chinese";
 export type DocumentLanguageTag = "en" | "zh-CN" | "zh-TW" | "ru";
 
 // Only pages that already render from searchParams belong here. Static pages
@@ -16,6 +16,7 @@ export function resolvedDocumentPath(segments: readonly string[]): string {
 }
 
 export function queryDocumentLocalePolicy(pathname: string): QueryLocalePolicy | null {
+  if (pathname === "/tarot-studio") return "studio";
   if (pathname === "/journal" || pathname.startsWith("/journal/")) return "journal";
   if (pathname === "/taisui") return "english-chinese";
   return reportPaths.has(pathname) ? "report" : null;
@@ -27,8 +28,8 @@ export function queryDocumentLanguage(pathname: string, locale: string | null | 
   if (policy === "english-chinese") return locale === "zh" ? "zh-CN" : "en";
   if (!policy) return "en";
   if (locale === "zh" || locale === "cn" || (policy === "journal" && locale === "zh-Hans")) return "zh-CN";
-  if (locale === "zh-TW" || locale === "zh-Hant" || (policy === "report" && locale === "tw")) return "zh-TW";
-  return locale === "ru" ? "ru" : "en";
+  if (locale === "zh-TW" || locale === "zh-Hant" || ((policy === "report" || policy === "studio") && locale === "tw")) return "zh-TW";
+  return locale === "ru" && policy !== "studio" ? "ru" : "en";
 }
 
 /** Preserve existing browser-only synchronization outside the SSR locale guard. */

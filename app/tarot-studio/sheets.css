@@ -1,0 +1,332 @@
+/* Bottom sheets share the same ink and warm brass as the table. */
+.ts-sheet {
+  width: min(100%, 580px);
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  max-width: none;
+  max-height: 100dvh;
+  overflow: visible;
+  border: none;
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+.ts-sheet::backdrop {
+  background: #020a1396;
+  backdrop-filter: blur(3px);
+}
+.ts-sheet > section {
+  background: linear-gradient(147deg, #1b3546, #102332 52%, #0a1c2c);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  box-shadow: 0 -18px 55px #04122055;
+  display: flex;
+  flex-direction: column;
+  max-height: 88dvh;
+  animation: ts-in 0.26s cubic-bezier(0.23, 0.7, 0.24, 1);
+}
+@keyframes ts-in {
+  from {
+    transform: translateY(60px);
+    opacity: 0.35;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.ts-sheethead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding: 13px 10px 4px;
+  touch-action: none;
+  flex: none;
+}
+.ts-sheethead:before {
+  position: absolute;
+  top: 8px;
+  content: "";
+  width: 34px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ebd9b361;
+  left: calc(50% - 17px);
+}
+.ts-sheethead > div,
+.ts-sheethead button {
+  width: 42px;
+  height: 42px;
+  color: var(--gold);
+}
+.ts-sheet h2,
+.ts-sheet h3 {
+  font: 500 21px/1.35 var(--serif);
+  margin: 0;
+  letter-spacing: 0.025em;
+}
+.ts-sheet h3 {
+  margin: 14px 0;
+}
+.ts-content {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 16px;
+  padding: 20px 21px max(24px, calc(env(safe-area-inset-bottom) + 12px));
+  line-height: 1.68;
+  overflow-wrap: anywhere;
+}
+.ts-content p {
+  color: #dce5e4;
+  margin: 10px 0 16px;
+}
+.ts-content small {
+  display: block;
+  color: #bac9ca;
+  font-size: 12px;
+}
+.ts-content :is(strong, b, label) {
+  color: var(--gold);
+  font-weight: 500;
+}
+.ts-content input,
+.ts-content textarea {
+  width: 100%;
+  display: block;
+  margin: 8px 0 18px;
+  font: 400 16px/1.5 var(--font-sans);
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--pale);
+  padding: 12px 14px;
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+  outline: none;
+  background: #03121d63;
+  accent-color: var(--gold);
+}
+.ts-content input:focus,
+.ts-content textarea:focus {
+  border-color: var(--gold);
+}
+.ts-content input[type="range"] {
+  height: 45px;
+  touch-action: none;
+  margin: 0;
+  padding: 0;
+}
+.ts-content textarea {
+  height: clamp(90px, 16dvh, 155px);
+  resize: vertical;
+}
+.ts-content button.ts-primary,
+.ts-pair button {
+  width: 100%;
+  min-height: 48px;
+  gap: 9px;
+  border-radius: 24px;
+  font-size: 15px;
+}
+.ts-pair {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ts-pair button:not(.ts-primary) {
+  border: 1px solid var(--line);
+}
+.ts-content .ts-danger,
+.ts-content [role="alert"] {
+  color: #ffb5a5;
+}
+.ts-desk .ts-row {
+  width: 100%;
+  padding: 15px 0;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: 16px;
+}
+.ts-row svg {
+  color: var(--gold);
+}
+.ts-row:first-child {
+  padding-top: 0;
+}
+.ts-record > div:first-child {
+  min-width: 0;
+  flex: 1;
+}
+.ts-record b {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 4px;
+}
+.ts-minis {
+  display: flex;
+  align-items: start;
+  gap: 13px;
+  width: 100%;
+  overflow: auto;
+  padding-bottom: 10px;
+  overscroll-behavior: contain;
+}
+.ts-minis button {
+  display: flex;
+  flex: 0 0 calc((100% - 26px) / 3);
+  flex-direction: column;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.ts-minis img {
+  width: min(80%, 74px);
+  aspect-ratio: 220/376;
+  border-radius: 5px;
+  box-shadow: 0 3px 9px #03112080;
+}
+.ts-record .ts-minis {
+  width: auto;
+  gap: 2px;
+  padding: 0 1px;
+}
+.ts-record .ts-minis img {
+  width: 29px;
+  border-radius: 2px;
+}
+.ts-notes {
+  white-space: pre-wrap;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.ts-search {
+  position: relative;
+  display: block;
+}
+.ts-search svg {
+  position: absolute;
+  left: 12px;
+  top: 15px;
+}
+.ts-content .ts-search input {
+  padding-left: 43px;
+  margin-top: 0;
+}
+.ts-grid {
+  display: grid;
+  gap: 20px 12px;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+}
+.ts-grid button {
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.ts-grid img {
+  width: min(100%, 100px);
+  aspect-ratio: 220/376;
+  border-radius: 6px;
+}
+.ts-detail {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 39% 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.ts-detail h3 {
+  font-size: 24px;
+  margin: 3px 0 6px;
+}
+.ts-detail p {
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 8px 0 0;
+}
+.ts-art img {
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  box-shadow: 0 6px 22px #03132193;
+}
+.ts-detail[data-zoom="true"] {
+  display: flex;
+  flex-direction: column;
+}
+.ts-detail[data-zoom="true"] img {
+  width: auto;
+  max-width: 100%;
+  max-height: 72dvh;
+  object-fit: contain;
+}
+.ts-meaning {
+  background: #09182752;
+  border: 1px solid #d3deec23;
+  border-radius: 14px;
+  padding: 12px 15px;
+  margin: 10px 0;
+}
+.ts-meaning[data-active="true"] {
+  border-color: #f0ca8b99;
+  background: #b6986121;
+}
+.ts-meaning p,
+.ts-prompt p {
+  margin: 4px 0 0;
+}
+.ts-prompt {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.ts-prompt strong {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ts-prompt svg {
+  width: 16px;
+}
+.ts-split {
+  display: flex;
+  justify-content: center;
+  gap: 52px;
+}
+.ts-split div {
+  text-align: center;
+  font: normal 22px var(--serif);
+  color: var(--gold);
+}
+.ts-split i {
+  display: block;
+  margin-bottom: 19px;
+  width: clamp(35px, 10dvh, 78px);
+  aspect-ratio: 220/376;
+  background: url("/tarot-studio/back.svg") center/contain no-repeat;
+  border-radius: 5px;
+}
+
+.ts-replay {
+  position: relative;
+  border-radius: 14px;
+  background:
+    linear-gradient(#05131e42, #08182961),
+    url("/tarot-studio/lake.webp") center/cover;
+  aspect-ratio: 1.45;
+  margin: 0 auto 16px;
+  border: 1px solid var(--line);
+}
+.ts-replay img {
+  position: absolute;
+  width: 20%;
+  border-radius: 4px;
+  aspect-ratio: 220/376;
+  box-shadow: 0 3px 8px #07152082;
+}
