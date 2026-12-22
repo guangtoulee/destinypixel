@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { journalArticles, journalArticleSchema, journalLocales } from "../journal";
+import { beforeTarotDraw } from "../tarot-spread-choice.test-helpers";
 import fortuneLookupBeforeIndex from "./fortune-lookup-20261110.json";
 
 // The October receipts describe 75 releases. Six guides were added later.
@@ -51,6 +52,10 @@ export function checkJournalSnapshot(editions: Record<string, unknown>, count: n
     Object.fromEntries(journalLocales.map(locale => {
       const schema = journalArticleSchema(article, locale)[0];
       const copy = article.translations[locale];
+      if (article.slug === "how-to-read-three-card-tarot") {
+        assert.equal(schema.dateModified, "2026-12-22");
+        return [locale, ["2026-12-04", hash(beforeTarotDraw(copy, locale)), hash(schema.citation)]];
+      }
       if (beforeGuanyinIndex && article.slug === "fortune-stick-number-and-edition") {
         assert.equal(schema.dateModified, "2026-12-21");
         const prior = fortuneLookupBeforeIndex[locale];

@@ -1,5 +1,5 @@
 import { beforeTarotSpreadChoice } from "@/lib/tarot-spread-choice.test-helpers";
-import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
+import drawRevision from "@/content/tarot-draw-20261222/revisions.json";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -118,7 +118,7 @@ test("historical content is preserved while the later four-language revision sup
   assert.equal(entries.length, 4);
   assert.equal(new Set(entries.map(entry => entry.url)).size, 4);
   for (const locale of journalLocales) {
-    const date = spreadChoiceRevision.updatedAt;
+    const date = drawRevision.updatedAt;
     assert.equal(editorialUpdate(slug, locale)?.updatedAt, date);
     assert.ok(editorialUpdate(slug, locale)?.note.trim());
     const metadata = journalMetadata(locale, guide), graph = metadata.openGraph;

@@ -1,0 +1,114 @@
+{
+  "en": {
+    "description": "Learn to read a three-card tarot spread with a relationship example. See how to choose cards online, replace just the middle card and read all three together.",
+    "shortcut": "Already at the table? See how to replace the middle card without turning it over.",
+    "shortcutText": "replace the middle card",
+    "section": {
+      "id": "try-it",
+      "title": "6. How to choose tarot cards online and replace just one",
+      "paragraphs": [
+        "On the free tarot table, choose the three-card spread. The number beside the fan tells you how many cards are left in the deck. You start with 78, even if you see only 15 backs on your phone. Each back points to a different place in the deck. Those places are spread out, so the second back from the left needn’t be the second card in the deck.",
+        "For a practice round, leave the question blank. Check that position I is selected and tap a back once. If you skipped Shuffle, the table shuffles before dealing from the spot you picked. The next empty position lights up. Pick twice more, or drag a back to a particular position. You now have three cards face down and 75 left in the deck.",
+        "Suppose your finger slipped on the second draw. Tap the words “What is present” under the middle card. Look for the gold outline and “Selected position 2”. Tapping the card itself turns it over. Tapping it again opens its short meaning.",
+        "Now tap another back in the fan. Only II changes. The new card lands face down and the old one goes to the bottom of the deck. The count stays at 75 because one card came out and one went back. If you tapped “Return to deck” first, you’ll see 76 and an empty space. Fill it to get back to 75.",
+        "The cards in the example above were chosen to teach a reading. Your draw will vary. If you meant to choose the middle card but its meaning surprises you, try finishing this sentence before drawing again. “The fact I can check today is …” In the dating example, fewer messages are observable. The reason for the silence is still open."
+      ],
+      "figures": [{
+        "src": "/journal/three-card-tarot/position-ii-en.jpg",
+        "width": 724, "height": 1422, "afterParagraph": 2,
+        "alt": "Three face-down cards on a phone. A gold outline marks II, What is present. The fan shows 75 remaining.",
+        "caption": "With II selected, your next tap in the fan replaces the middle card. I and III stay in place."
+      }],
+      "links": [{ "text": "free tarot table", "href": "/tarot#tarot-spreads" }],
+      "steps": [
+        "Reveal one card at a time or choose “Reveal All”. Read each card against the words underneath it. Short meanings are available without an account.",
+        "AI plays no part in the draw. For an optional AI reading, reveal all three cards, enter your question and request the reading. Details are optional. Replacing a card clears the previous AI text on the table.",
+        "Save a reading you want to keep before switching spreads. Confirming a different spread clears the table."
+      ]
+    }
+  },
+  "zh": {
+    "description": "用一个约会的例子，读懂三张塔罗牌的牌位、正逆位和前后联系。对着手机牌桌图学在线选牌，手滑选错第二张也能单独换掉。",
+    "shortcut": "已经抽好牌了？看图学会只换中间那张，换之前不用翻牌。",
+    "shortcutText": "只换中间那张",
+    "section": {
+      "id": "try-it",
+      "title": "6. 在线怎么选牌？第二张点错了怎么换？",
+      "paragraphs": [
+        "打开免费塔罗牌桌，选择「三张牌 · 来路与下一步」。手机上只看到一小排牌背，怎么会有 78 张？看牌扇旁的数字就知道牌堆还剩多少张。屏幕上即使只排出 15 个牌背，每个也都对应牌堆里不同的位置。这些位置分散在牌堆里，从左数第二个牌背未必对应牌堆第二张。",
+        "先空着问题练一次。确认当前牌位是 I，轻点一下牌扇中的任一牌背。如果没按过「洗牌」，系统会先洗匀，再从你选的位置取牌。下一个空位会亮起，再选两次就能放满。想指定位置，也可以把牌背直接拖过去。此时桌上扣着三张牌，牌堆还剩 75 张。",
+        "假设刚才第二次手滑了。点中间那张牌下方的「II 当下的状态」，等金色边框移到中间，再看下方是否写着「当前牌位 2」。如果手指点在牌上，牌就翻开了，再点一次会弹出简明牌义。",
+        "现在去牌扇里另点一个牌背。只有第二张换成了新牌，仍然背面朝上。旧牌回到牌堆底部，一出一进，所以余牌数还是 75。如果先点了「放回牌堆」，中间会空出来，余牌变成 76 张。再补一张，就回到 75 张了。",
+        "前面的三张牌是为了讲解而挑的，自己抽到的组合会不同。如果手没滑，只是翻开后觉得牌义出乎意料，先试着补完这句话：“我今天能确认的事实是……”回到约会的例子，消息变少了可以核对，对方为什么少回消息还得问。"
+      ],
+      "figures": [{
+        "src": "/journal/three-card-tarot/position-ii-zh.jpg",
+        "width": 724, "height": 1332, "afterParagraph": 2,
+        "alt": "手机牌桌上三张牌都未翻开，金框选中第二个牌位「当下的状态」，牌扇旁显示 75 张待选。",
+        "caption": "金框在 II，此时再点牌扇就只换中间那张，左右两张保持原样。"
+      }],
+      "links": [{ "text": "免费塔罗牌桌", "href": "/tarot?locale=zh#tarot-spreads" }],
+      "steps": [
+        "逐张翻牌，或点「一键翻开全部」。对照每张牌下方的文字来读，查看简明牌义无需登录。",
+        "AI 不参与选牌。需要 AI 详解时，翻开全部三张牌，填好问题，再主动请求解读。详细情况可以留空。换牌会清除当前牌桌上的旧解读。",
+        "想保留这次牌阵，先保存再切换。确认换到其他牌阵后，桌上的牌会清空。"
+      ]
+    }
+  },
+  "zh-TW": {
+    "description": "跟著約會的實例，讀懂三張塔羅牌的牌位、正逆位和彼此的關聯。對照手機畫面練習線上選牌，第二張點錯了也能單獨換掉。",
+    "shortcut": "三張牌都抽好了？看圖學會只換中間那張，換之前不用翻牌。",
+    "shortcutText": "只換中間那張",
+    "section": {
+      "id": "try-it",
+      "title": "6. 線上怎麼選牌？第二張點錯了怎麼換？",
+      "paragraphs": [
+        "打開免費塔羅牌桌，選「三張牌 · 來路與下一步」。手機上只看到一小排牌背，怎麼會有 78 張？牌扇旁的數字顯示整副牌還剩幾張。畫面上即使只排出 15 個牌背，每個也都對應牌堆中不同的位置。這些位置分散在整疊牌裡，從左邊數來的第二個牌背，未必對應牌堆的第二張。",
+        "第一次練習可以先把問題留白。確認目前選到牌位 I，輕點牌扇裡的任一張牌背。若還沒按過「洗牌」，系統會先洗勻，再從你選的位置取牌。下一個空位會亮起，再選兩次就能排滿。也可以直接把牌拖到指定的牌位。此時桌上三張牌都還沒翻開，牌堆剩下 75 張。",
+        "假設抽第二張時手滑了。點中間那張牌下方的「II 當下的狀態」，等金色外框移到中間，確認下方顯示「當前牌位 2」。如果直接點牌，牌就會翻開，再點一次會跳出簡短的牌義說明。",
+        "接著從牌扇另選一張。只有第二張換成新牌，牌背仍然朝上。原來那張回到牌堆底下，一進一出，所以還是剩 75 張。如果先按了「放回牌堆」，中間會空出來，剩下的牌會增加到 76 張。補上一張，就回到 75 張了。",
+        "前面的牌是為了示範而選的，你抽到的組合可能不同。如果沒有點錯，只是翻開後覺得牌義出乎意料，先試著寫完這句話：「我今天能確認的事是……」回到約會的例子，訊息變少了可以核對，對方為什麼少回訊息還得問。"
+      ],
+      "figures": [{
+        "src": "/journal/three-card-tarot/position-ii-zh-TW.jpg",
+        "width": 724, "height": 1332, "afterParagraph": 2,
+        "alt": "手機牌桌上的三張牌都還沒翻開，金框選中第二個牌位「當下的狀態」，牌扇旁顯示 75 張待選。",
+        "caption": "金框在 II，這時再點牌扇就只換中間那張，左右兩張維持原樣。"
+      }],
+      "links": [{ "text": "免費塔羅牌桌", "href": "/tarot?locale=zh-TW#tarot-spreads" }],
+      "steps": [
+        "一張一張翻牌，或按「一鍵翻開全部」。對照牌下方的文字來讀，不用登入就能查看簡短牌義。",
+        "AI 不參與選牌。想看 AI 詳解，先翻開全部三張牌，填好問題，再按下解讀按鈕。詳細情況可以留白。換牌會清除目前牌桌上的舊解讀。",
+        "想保留這次的牌陣，請先儲存再切換。確認換到其他牌陣後，桌上的牌會清空。"
+      ]
+    }
+  },
+  "ru": {
+    "description": "Как выбрать три карты Таро онлайн и прочитать расклад на примере отношений. На снимке экрана видно, куда нажать, чтобы заменить только среднюю карту.",
+    "shortcut": "Уже выложили карты? Посмотрите, как заменить среднюю карту, не открывая её.",
+    "shortcutText": "как заменить среднюю карту",
+    "section": {
+      "id": "try-it",
+      "title": "6. Как выбрать карты Таро онлайн и заменить только вторую?",
+      "paragraphs": [
+        "Откройте бесплатный стол Таро и выберите расклад «Три карты · путь». Почему на телефоне может быть видно всего 15 рубашек, если в колоде 78 карт? Число рядом с веером показывает, сколько карт осталось в колоде. Каждая рубашка в веере соответствует своему месту в колоде. Между этими местами есть промежутки, поэтому вторая карта слева в веере может оказаться совсем не второй в колоде.",
+        "Для тренировки оставьте поле вопроса пустым. Убедитесь, что выбрана позиция I, и один раз коснитесь любой рубашки в веере. Если вы ещё не нажимали «Перемешать», колода сначала перемешается, а затем карта с выбранного места ляжет на стол. Подсветится следующая свободная позиция. Выберите ещё две карты. Можно и перетянуть карту в нужную позицию. Теперь на столе лежат три закрытые карты, в колоде осталось 75.",
+        "Допустим, во второй раз вы случайно коснулись соседней карты. Нажмите на подпись «II Что происходит сейчас» под средней картой. Золотая рамка переместится в центр. Проверьте, что выбрана позиция 2. Если нажать на саму карту, она откроется. Повторное нажатие покажет её краткое значение.",
+        "Выберите другую рубашку в веере. Новая карта ляжет в позицию II лицевой стороной вниз, прежняя уйдёт под низ колоды. Одна карта ушла, другая вернулась, поэтому счётчик по-прежнему показывает 75. Если сначала нажать «Вернуть в колоду», середина опустеет и останется 76 карт. Заполните пустое место, и снова увидите 75.",
+        "Карты в примере выше подобраны для урока. У вас может получиться другой расклад. Если вы выбрали именно ту карту, которую хотели, но её значение вас удивило, прежде чем тянуть ещё одну, закончите фразу «Сегодня я точно знаю, что…». В примере со свиданиями можно проверить, что сообщений стало меньше. Чтобы узнать причину, придётся спросить."
+      ],
+      "figures": [{
+        "src": "/journal/three-card-tarot/position-ii-ru.jpg",
+        "width": 724, "height": 1490, "afterParagraph": 2,
+        "alt": "Три закрытые карты на экране телефона. Золотой рамкой выделена позиция II «Что происходит сейчас». В колоде осталось 75 карт.",
+        "caption": "Пока выделена позиция II, выбор карты в веере заменит среднюю карту. Карты I и III останутся на месте."
+      }],
+      "links": [{ "text": "бесплатный стол Таро", "href": "/tarot?locale=ru#tarot-spreads" }],
+      "steps": [
+        "Открывайте карты по очереди или нажмите «Открыть все карты». Читайте каждую карту с учётом подписи под ней. Краткие значения доступны без регистрации.",
+        "ИИ не участвует в выборе карт. Если хотите получить разбор от ИИ, откройте все три карты, введите вопрос и запросите толкование. Подробности можно пропустить. При замене карты прежний разбор исчезнет со стола.",
+        "Сохраните расклад, если хотите к нему вернуться. При смене расклада после подтверждения стол очистится."
+      ]
+    }
+  }
+}

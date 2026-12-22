@@ -1,4 +1,4 @@
-import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
+import drawRevision from "@/content/tarot-draw-20261222/revisions.json";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
@@ -121,7 +121,7 @@ test("the immutable October 30 receipt survives the later four-language spread-c
   assert.equal(entries.length, 4);
   assert.equal(new Set(entries.map(entry => entry.url)).size, 4);
   for (const locale of journalLocales) {
-    const date: string = spreadChoiceRevision.updatedAt;
+    const date: string = drawRevision.updatedAt;
     const update = editorialUpdate(slug, locale);
     assert.equal(update?.updatedAt, date);
     assert.ok(update?.note.trim());
