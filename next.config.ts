@@ -55,6 +55,8 @@ const nextConfig: NextConfig = {
       "/mv/:path*",
       "/zhongyi2",
       "/zhongyi2/:path*",
+      "/game1",
+      "/game1/:path*",
       "/ruilan",
       "/ruilan/:path*",
     ];
@@ -86,6 +88,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/zhongyi2", destination: "/zhongyi2/index.html" },
+      { source: "/game1", destination: "/game1/index.html" },
       { source: "/ruilan", destination: "/ruilan/index.html" },
     ];
   },

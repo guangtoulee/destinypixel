@@ -1,0 +1,447 @@
+.panel.atlas {
+  --sky: #8fe9df;
+  --line: #94b8e035;
+  --muted: #a0b7d3;
+  padding: 24px 34px 20px;
+  width: 966px;
+  background:
+    radial-gradient(ellipse at 5% 1%, #20344b 0, transparent 50%),
+    linear-gradient(120deg, #101d33fa, #0c1123fa);
+}
+.atlas header,
+.atlas footer,
+.atlas .routeButtons,
+.atlas .levels,
+.atlas nav,
+.atlas h3,
+.path > div {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.atlas header span,
+.atlas footer span,
+.atlas h3 small {
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+.atlas header button,
+.atlas footer button,
+.atlas h3 small {
+  margin-left: auto;
+}
+.atlas nav {
+  gap: 0;
+  margin: 15px 0 21px;
+  border-bottom: 1px solid var(--line);
+}
+.atlas nav button {
+  position: relative;
+  flex: 1;
+  height: 49px;
+  color: #c0cfe2;
+  font-size: 17px;
+  letter-spacing: 1.2px;
+}
+.atlas nav button.current {
+  color: var(--sky);
+  font-weight: 600;
+  background: linear-gradient(transparent, #53ffe609);
+}
+.atlas nav button.current:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  width: 65%;
+  height: 3px;
+  background: var(--sky);
+  box-shadow: 0 0 17px #62f9ee7a;
+}
+.atlasBody,
+.study aside {
+  overflow: auto;
+  touch-action: pan-y;
+  scrollbar-color: #577189 #0c1627;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.atlasBody {
+  height: 432px;
+}
+.atlas h3 {
+  color: #ffe1bd;
+  margin: 0 0 13px;
+  font-size: 19px;
+}
+.atlas p,
+.atlas h3 + p {
+  margin: 7px 0 10px;
+  color: #c1d2e8;
+  font-size: 15px;
+  line-height: 1.65;
+}
+.atlas footer {
+  padding-top: 15px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.atlas footer button,
+.atlas .routeButtons button,
+.atlas .levels button,
+.study button {
+  font-size: 15px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  background: #b0d7ff0b;
+  color: #d9e5f8;
+}
+.atlas .current:not(nav button),
+.atlas footer button {
+  background: #20424e;
+  color: #a9fff0;
+}
+.atlas button:hover:not(.current) {
+  background-color: #759bb736;
+}
+.mapPage {
+  display: grid;
+  grid-template-columns: 0.96fr 1fr;
+  gap: 32px;
+}
+.palaces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 15px;
+}
+.palaces button {
+  height: 92px;
+  border-radius: 7px;
+  gap: 4px;
+  flex-direction: column;
+  background: color-mix(in srgb, var(--el) 5%, #0b172c);
+  border: 1px solid color-mix(in srgb, var(--el) 19%, transparent);
+}
+.palaces button.chosen {
+  border-color: var(--el);
+  background: color-mix(in srgb, var(--el) 15%, #0b172c);
+  box-shadow: inset 0 0 16px #c9ffeb12;
+}
+.palaces small,
+.palaces span {
+  color: #b7cadc;
+  font-size: 13px;
+}
+.palaces b {
+  color: var(--el);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 2px;
+}
+.yao {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.yao i {
+  width: 24px;
+  height: 4px;
+  background: currentColor;
+}
+.yao i.yin {
+  background: linear-gradient(90deg, currentColor 40%, transparent 40% 60%, currentColor 60%);
+}
+.mapPage strong {
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--sky);
+}
+.path {
+  margin-bottom: 12px;
+}
+.path > div {
+  height: 45px;
+  gap: 12px;
+  border-bottom: 1px solid #acbfe51a;
+  padding: 0 10px;
+  color: #d5e1f2;
+}
+.path em {
+  font: 15px monospace;
+  color: #92a9cb;
+}
+.path b {
+  font-size: 16px;
+  min-width: 94px;
+}
+.path span {
+  font-size: 15px;
+}
+.path small {
+  margin-left: auto;
+}
+.path .next {
+  background: linear-gradient(90deg, #63ffe31e, #7bf7e404);
+  color: var(--sky);
+  border-radius: 7px;
+}
+.routeButtons {
+  margin-top: 14px;
+}
+.routeButtons button {
+  flex: 1;
+  height: 44px;
+}
+.ten,
+.load {
+  margin: 15px 0 23px;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+.load {
+  grid-template-columns: repeat(6, 1fr);
+  margin-bottom: 13px;
+}
+.ten div,
+.load div {
+  display: grid;
+  text-align: center;
+  gap: 5px;
+  font-size: 15px;
+  background: #90ceff0e;
+  padding: 9px 0;
+  border-radius: 6px;
+}
+.ten .me,
+.load div:nth-child(3) {
+  background: #27f0cd15;
+  box-shadow: inset 0 0 0 1px #60e7db50;
+}
+.ten b {
+  font-size: 22px;
+}
+.ten small,
+.load small {
+  color: var(--muted);
+}
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  gap: 6px;
+  color: var(--sky);
+}
+.links span {
+  padding: 5px 9px;
+  background: #62dedf15;
+  border-radius: 5px;
+}
+.study {
+  display: grid;
+  grid-template-columns: 253px 1fr;
+  gap: 26px;
+  height: 100%;
+}
+.study aside {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 7px;
+  min-height: 0;
+}
+.study button {
+  justify-content: flex-start;
+  padding: 10px 11px;
+  font-size: 14px;
+  flex: none;
+}
+.study > section > div {
+  display: grid;
+  grid-template-columns: 143px 1fr;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.55;
+  gap: 11px;
+  color: #d0ddec;
+  min-height: 46px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.study > section b {
+  color: #a4efe2;
+  font-weight: 500;
+}
+.levels button {
+  flex: 1;
+}
+.beasts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.beasts section {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 7px;
+  background: #d4eaff09;
+  border-radius: 8px;
+}
+.beasts canvas {
+  width: 68px;
+  height: 66px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.beasts b {
+  font-size: 16px;
+  color: #ffe2be;
+}
+.beasts p {
+  margin: 5px 0 0;
+  font-size: 13px;
+}
+.portrait .panel.atlas {
+  width: 640px;
+  padding: 22px 24px;
+}
+.portrait .atlasBody {
+  height: 797px;
+}
+.portrait .atlas nav button {
+  font-size: 16px;
+  letter-spacing: 0;
+}
+.portrait .mapPage {
+  display: block;
+}
+.portrait .mapPage section + section {
+  margin-top: 20px;
+}
+.portrait .path > div {
+  height: 40px;
+}
+.portrait .palaces button {
+  height: 85px;
+}
+.portrait .ten {
+  grid-template-columns: repeat(5, 1fr);
+}
+.portrait .load {
+  grid-template-columns: repeat(3, 1fr);
+}
+.portrait .study {
+  grid-template-columns: 1fr;
+  grid-template-rows: 210px 1fr;
+  gap: 20px;
+}
+.portrait .study aside {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.portrait .study button {
+  font-size: 16px;
+}
+.portrait .beasts {
+  grid-template-columns: 1fr 1fr;
+}
+.portrait .levels {
+  gap: 7px;
+}
+.portrait .levels button {
+  padding: 12px 5px;
+}
+
+.study table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-size: 15px;
+}
+.study th,
+.study td {
+  height: 46px;
+  border-bottom: 1px solid #a8d7f32b;
+}
+.study th,
+.study tr:first-child {
+  color: var(--sky);
+  font-weight: 600;
+  background: #a4f6d40a;
+}
+.study section.interactive > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 0;
+  gap: 14px;
+  border: none;
+  text-align: center;
+}
+.study .interactive h3 {
+  margin-bottom: 0;
+}
+.study .interactive h3 button {
+  color: #f8c795;
+  padding: 6px 10px;
+}
+.interactive .dial {
+  position: relative;
+  width: 100%;
+  max-width: 286px;
+  margin: auto;
+}
+.dial svg {
+  width: 100%;
+  display: block;
+}
+.study .dial button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 41px;
+  height: 41px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--col);
+  background: #111e32;
+  border: 1px solid #729cb360;
+  font:
+    600 21px 'Songti SC',
+    serif;
+}
+.study .element button {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+}
+.study .dial button:hover,
+.study .dial button[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--col) 18%, #0c1e2b);
+  box-shadow: 0 0 19px color-mix(in srgb, var(--col) 25%, transparent);
+  border-color: var(--col);
+}
+.disks .key {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+  color: #5ef2c0;
+  margin: 7px 0;
+}
+.disks .key span + span {
+  color: #ff896f;
+}
+.disks .pairs {
+  grid-template-columns: 1fr 1fr;
+}
+.study .interactive p {
+  text-align: center;
+  margin: 9px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}

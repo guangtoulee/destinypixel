@@ -25,5 +25,5 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules", "zhenggu-src"]
+  "exclude": ["node_modules", "zhenggu-src", "game1-src"]
 }
