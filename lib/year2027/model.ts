@@ -113,16 +113,16 @@ export function year2027PillarsAt(utc: string | number | Date) {
 }
 
 export const tenGodCopy: Record<string, Omit<TenGodReading, "name">> = {
-  比肩: { nameEn: "Peer", themeZh: "自主与平等协作", themeEn: "Autonomy and equal collaboration", questionZh: "哪件事需要自己作主，哪件事适合与同伴分工？", questionEn: "Where do you need autonomy, and where would a peer partnership help?" },
-  劫财: { nameEn: "Companion", themeZh: "共享资源与界限", themeEn: "Shared resources and boundaries", questionZh: "共享时间、精力或资源之前，哪些界限值得先讲清？", questionEn: "Which boundaries should be clear before sharing time, energy, or resources?" },
-  食神: { nameEn: "Expression", themeZh: "持续创作与生活节奏", themeEn: "Steady expression and everyday rhythm", questionZh: "什么小而持续的练习，能让想法自然变成作品？", questionEn: "What small, repeatable practice could turn an idea into something tangible?" },
-  伤官: { nameEn: "Challenging expression", themeZh: "表达判断与检验惯例", themeEn: "Voice and questioning conventions", questionZh: "如何表达不同意见，同时保留证据与沟通空间？", questionEn: "How can you express a different view while making room for evidence and dialogue?" },
-  偏财: { nameEn: "Flexible resources", themeZh: "选择机会与资源预算", themeEn: "Options and resource budgeting", questionZh: "面对新选项，怎样先设时间与资源预算再尝试？", questionEn: "Before exploring an option, what time and resource budget can you set?" },
-  正财: { nameEn: "Steady resources", themeZh: "日常管理与可持续投入", themeEn: "Stewardship and sustainable effort", questionZh: "哪项日常管理可以更清楚、更可持续？", questionEn: "Which everyday commitment would benefit from clearer, more sustainable management?" },
-  七杀: { nameEn: "Challenge", themeZh: "压力下的选择与支援", themeEn: "Choices and support under pressure", questionZh: "面对要求时，哪一步可以拆小，哪些支援可以主动寻求？", questionEn: "Which demanding task can you break down, and what support can you seek?" },
-  正官: { nameEn: "Responsibility", themeZh: "责任与清楚的约定", themeEn: "Responsibility and clear agreements", questionZh: "哪些责任需要明确范围、期限与共同约定？", questionEn: "Which responsibility needs a clearer scope, deadline, or agreement?" },
-  偏印: { nameEn: "Exploratory learning", themeZh: "换角度学习与整合", themeEn: "Learning from another angle", questionZh: "换一种资料或视角后，原来的理解会如何改变？", questionEn: "How might another source or perspective change your understanding?" },
-  正印: { nameEn: "Supportive learning", themeZh: "学习、支持与整理", themeEn: "Learning, support, and integration", questionZh: "哪些知识需要整理，哪种支持值得主动接受？", questionEn: "What knowledge needs organizing, and what support could you accept?" },
+  比肩: { nameEn: "Peer", themeZh: "自主拍板与同侪分工", themeEn: "Autonomy and equal collaboration", questionZh: "哪块核心阵地必须自己拍板，哪块适合找平级战友分工？", questionEn: "Where do you need autonomy, and where would a peer partnership help?" },
+  劫财: { nameEn: "Companion", themeZh: "资源共担与利益分明", themeEn: "Shared resources and boundaries", questionZh: "真金白银和精力入局前，最容易扯皮的权责在哪一栏？", questionEn: "Which boundaries should be clear before sharing time, energy, or resources?" },
+  食神: { nameEn: "Expression", themeZh: "慢火手艺与长效产出", themeEn: "Steady expression and everyday rhythm", questionZh: "哪件顺手的小功夫，坚持做下去能直接变成拿得出手的作品？", questionEn: "What small, repeatable practice could turn an idea into something tangible?" },
+  伤官: { nameEn: "Challenging expression", themeZh: "锐利发声与破旧立新", themeEn: "Voice and questioning conventions", questionZh: "怎么亮出尖锐看法的同时，把实锤证据和落地台阶一并递出去？", questionEn: "How can you express a different view while making room for evidence and dialogue?" },
+  偏财: { nameEn: "Flexible resources", themeZh: "机会筛选与试错止损", themeEn: "Options and resource budgeting", questionZh: "新风口摆在眼前，能承受的最高时间与资金试错线是多少？", questionEn: "Before exploring an option, what time and resource budget can you set?" },
+  正财: { nameEn: "Steady resources", themeZh: "主业深耕与稳健留存", themeEn: "Stewardship and sustainable effort", questionZh: "哪项每天都在做的实务，理顺一环就能让现金流更稳？", questionEn: "Which everyday commitment would benefit from clearer, more sustainable management?" },
+  七杀: { nameEn: "Challenge", themeZh: "高压破局与借力扛责", themeEn: "Choices and support under pressure", questionZh: "硬指标压顶时，哪一步能先拆解止血，哪路外援可以果断调用？", questionEn: "Which demanding task can you break down, and what support can you seek?" },
+  正官: { nameEn: "Responsibility", themeZh: "规则契约与履约口碑", themeEn: "Responsibility and clear agreements", questionZh: "眼下扛着的责任里，哪一项的交付标准、期限和权责还含糊着？", questionEn: "Which responsibility needs a clearer scope, deadline, or agreement?" },
+  偏印: { nameEn: "Exploratory learning", themeZh: "冷门切口与认知重塑", themeEn: "Learning from another angle", questionZh: "跳出惯常套路、换一套底层参照系后，手头的死结会怎么松动？", questionEn: "How might another source or perspective change your understanding?" },
+  正印: { nameEn: "Supportive learning", themeZh: "系统沉淀与善用靠山", themeEn: "Learning, support, and integration", questionZh: "哪些零散经验该收编成方法论，哪位前辈或平台的支持该坦然接住？", questionEn: "What knowledge needs organizing, and what support could you accept?" },
 };
 
 const produces: Record<ElementName, ElementName> = { Wood: "Fire", Fire: "Earth", Earth: "Metal", Metal: "Water", Water: "Wood" };
@@ -142,17 +142,17 @@ export function year2027TenGod(dayMaster: HeavenlyStem, target: HeavenlyStem): T
 
 export const seasonalQuestions = [
   ["回看正在延续的安排，选一件值得带入新年的事。", "Review what is already in motion and choose one commitment to carry forward."],
-  ["把一次新的尝试拆成可以回看的小步骤。", "Break a new experiment into small steps you can review."],
-  ["观察精力如何分配，给重要的事留出实际空间。", "Notice where your energy goes and make practical space for a priority."],
-  ["整理反馈，把一项模糊的期待变成清楚的约定。", "Review feedback and turn a vague expectation into a clear agreement."],
-  ["在增加投入前，先确认自己可以持续的节奏。", "Before adding commitments, identify a pace you can sustain."],
-  ["选择一件可以完成并展示的小成果。", "Choose one modest piece of work you can finish and share."],
-  ["做一次中途盘点，允许计划根据实际情况调整。", "Take stock halfway through and let your plans respond to reality."],
-  ["想清楚哪些合作需要更明确的分工。", "Identify which collaboration needs clearer roles."],
-  ["回到学习与练习，检验一条自己常用的假设。", "Return to learning and practice; examine an assumption you often rely on."],
-  ["梳理资源与时间，减少一项不必要的消耗。", "Review time and resources and reduce one avoidable drain."],
-  ["为需要支持的事找到一个具体的求助方式。", "Find a concrete way to ask for support with something that needs it."],
-  ["记录这一年的变化，为下一阶段保留可用的经验。", "Record what changed this year and carry useful lessons into the next stage."],
+  ["把新开局的构想拆成可验证的小动作，看真实水花再加码。", "Break a new experiment into small steps you can review."],
+  ["核对精力流向，把被琐事挤占的黄金时段抢回来给主业。", "Notice where your energy goes and make practical space for a priority."],
+  ["汇总一线反馈，把双方含糊其辞的期待落成白纸黑字的约定。", "Review feedback and turn a vague expectation into a clear agreement."],
+  ["在加码投入或接新活前，先算清自己能扛住的周转上限。", "Before adding commitments, identify a pace you can sustain."],
+  ["从喧嚣里摘出一件能彻底收口的小成果，稳稳落袋展示。", "Choose one modest piece of work you can finish and share."],
+  ["做一次年中硬核复盘，根据真实账面与体感果断调校下半年打法。", "Take stock halfway through and let your plans respond to reality."],
+  ["理清核心合作里的分工死角，别让模糊地带继续消耗默契。", "Identify which collaboration needs clearer roles."],
+  ["拿实战结果检验一条自己笃信已久的经验，不合时宜就换掉。", "Return to learning and practice; examine an assumption you often rely on."],
+  ["清查一遍时间与资金账本，砍掉一项性价比最低的隐形漏损。", "Review time and resources and reduce one avoidable drain."],
+  ["针对卡壳的难关，拟一个具体到人、具体到事的求助方案。", "Find a concrete way to ask for support with something that needs it."],
+  ["把全年踩过的坑与攒下的经验归档封存，清仓迎接下一局。", "Record what changed this year and carry useful lessons into the next stage."],
 ] as const;
 
 export function year2027Calendar(): Year2027Month[] {
@@ -233,8 +233,8 @@ const separation = (a: number, b: number) => Math.abs((((a - b) % 360) + 540) % 
 export function transitReading(body: "Jupiter" | "Saturn", aspect: Year2027Transit["aspect"]) {
   const challenging = aspect === "square" || aspect === "opposition";
   return body === "Jupiter"
-    ? { themeZh: challenging ? "扩展愿望与现实容量之间的调整" : "学习、探索与拓宽视角的象征", themeEn: challenging ? "Adjusting ambition to practical capacity" : "A symbol for learning, exploration, and perspective" }
-    : { themeZh: challenging ? "审视责任、界限与可持续的节奏" : "结构、耐心与长期练习的象征", themeEn: challenging ? "Reviewing responsibilities, limits, and sustainable pace" : "A symbol for structure, patience, and sustained practice" };
+    ? { themeZh: challenging ? "野心与现实承载力拉锯，防摊子铺太大导致资源稀释。" : "顺风扩圈的窗口，利学习升级、拓宽版图与放大既有优势。", themeEn: challenging ? "Adjusting ambition to practical capacity" : "A symbol for learning, exploration, and perspective" }
+    : { themeZh: challenging ? "规则与承压大考，逼着你砍掉冗余、重新划定权责底线。" : "结构、耐心与长期练习的象征", themeEn: challenging ? "Reviewing responsibilities, limits, and sustainable pace" : "A symbol for structure, patience, and sustained practice" };
 }
 
 /** Compare one real transit snapshot with the known Sun or its date-only range. */
