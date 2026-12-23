@@ -65,6 +65,7 @@ export function Sheets({
   const dialog = useRef<HTMLDialogElement>(null);
   const [trail, setTrail] = useState<NonNullable<Panel>[]>([]);
   const finger = useRef<number | null>(null);
+  const pressedInSheet = useRef(false);
   const [zoom, setZoom] = useState(false);
   const [point, setPoint] = useState(Math.floor(board.deck.length / 2));
   const [error, setError] = useState("");
@@ -233,6 +234,17 @@ export function Sheets({
       ref={dialog}
       className="ts-sheet"
       aria-labelledby="ts-title"
+      onPointerDownCapture={() => {
+        pressedInSheet.current = true;
+      }}
+      onClickCapture={(e) => {
+        // A card opens this dialog on pointerup. Mobile browsers can retarget
+        // the following click to the artwork. Keep keyboard activations (detail 0).
+        if (e.detail > 0 && !pressedInSheet.current) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
       onCancel={(e) => {
         e.preventDefault();
         back();

@@ -6,11 +6,14 @@ import { tarotCards } from "@/lib/celestial/tarot-meanings";
 import { tarotDeck } from "@/lib/oracle/cast";
 import type { TarotLearningArticle } from "@/lib/tarot-learning/content";
 import { getStudioGuide } from "./guide";
+import keywords from "./readings/keywords.json";
 
 for (const locale of ["en", "zh", "zh-TW"] as const) {
   test(`studio guide matches every deck face and published article in ${locale}`, async () => {
     const cards = await getStudioGuide(locale);
     const deck = tarotCards(locale);
+    const studioKeywords = new Map(Object.entries(keywords));
+    assert.equal(studioKeywords.size, deck.length);
     assert.equal(cards.length, 78);
     assert.equal(new Set(cards.map((card) => card.image)).size, 78);
     assert.deepEqual(
@@ -27,8 +30,10 @@ for (const locale of ["en", "zh", "zh-TW"] as const) {
       assert.equal(card.id, article.cardId);
       assert.equal(card.name, article.nameLocalized);
       assert.notEqual(card.upright, card.reversed);
-      assert.deepEqual(card.symbols, article.keywords, card.id);
-      assert.ok(card.symbols.length > 0);
+      // The Studio has its own search terms, independent of the public articles.
+      assert.deepEqual(card.symbols, studioKeywords.get(article.cardId)?.[locale], card.id);
+      assert.equal(card.symbols.length, 3, card.id);
+      assert.equal(new Set(card.symbols).size, 3, card.id);
     }
   });
 
@@ -83,6 +88,12 @@ for (const locale of ["en", "zh", "zh-TW"] as const) {
     }
   });
 }
+
+test("the Studio preserves the separately edited Traditional Chinese text", async () => {
+  const cards = await getStudioGuide("zh-TW");
+  assert.match(cards.find((card) => card.id === "fool")!.imageNote, /白玫瑰輕拈指尖/);
+  assert.deepEqual(cards.find((card) => card.id === "star")!.symbols, ["希望", "澄澈", "療癒"]);
+});
 
 test("Studio uses three server languages without narrowing the original Tarot route", async () => {
   const { queryDocumentLanguage } = await import("../document-locale");

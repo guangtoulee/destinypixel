@@ -1,938 +1,1328 @@
 {
   "fool": {
     "zh": [
-      "出发",
-      "好奇",
+      "启程",
+      "无畏",
+      "未知"
+    ],
+    "zh-TW": [
+      "啟程",
+      "無畏",
       "未知"
     ],
     "en": [
-      "Beginnings",
-      "Curiosity",
+      "Leap of faith",
+      "Innocence",
       "The unknown"
     ]
   },
   "magician": {
     "zh": [
-      "主动",
-      "整合",
-      "表达"
+      "显化",
+      "掌控",
+      "创造"
+    ],
+    "zh-TW": [
+      "顯化",
+      "掌控",
+      "創造"
     ],
     "en": [
-      "Initiative",
-      "Coordination",
-      "Expression"
+      "Manifestation",
+      "Mastery",
+      "Agency"
     ]
   },
   "high-priestess": {
     "zh": [
-      "观察",
       "直觉",
-      "保留"
+      "静观",
+      "潜藏"
+    ],
+    "zh-TW": [
+      "直覺",
+      "靜觀",
+      "潛藏"
     ],
     "en": [
-      "Observation",
       "Intuition",
-      "Reserve"
+      "Stillness",
+      "Hidden truth"
     ]
   },
   "empress": {
     "zh": [
+      "丰饶",
       "滋养",
-      "创造",
-      "丰盛"
+      "感官"
+    ],
+    "zh-TW": [
+      "豐饒",
+      "滋養",
+      "感官"
     ],
     "en": [
+      "Abundance",
       "Nurture",
-      "Creativity",
-      "Abundance"
+      "Sensuality"
     ]
   },
   "emperor": {
     "zh": [
       "秩序",
-      "责任",
+      "权威",
       "边界"
     ],
+    "zh-TW": [
+      "秩序",
+      "權威",
+      "邊界"
+    ],
     "en": [
-      "Order",
-      "Responsibility",
+      "Structure",
+      "Authority",
       "Boundaries"
     ]
   },
   "hierophant": {
     "zh": [
       "传承",
-      "学习",
-      "共同规范"
+      "信念",
+      "规制"
+    ],
+    "zh-TW": [
+      "傳承",
+      "信念",
+      "規制"
     ],
     "en": [
       "Tradition",
-      "Learning",
-      "Shared standards"
+      "Mentorship",
+      "Conviction"
     ]
   },
   "lovers": {
     "zh": [
-      "吸引",
-      "坦诚",
-      "选择"
+      "契合",
+      "抉择",
+      "坦诚"
+    ],
+    "zh-TW": [
+      "契合",
+      "抉擇",
+      "坦誠"
     ],
     "en": [
-      "Attraction",
-      "Openness",
-      "Choice"
+      "Alignment",
+      "Choice",
+      "Devotion"
     ]
   },
   "chariot": {
     "zh": [
-      "方向",
-      "协调",
-      "推进"
+      "驾驭",
+      "意志",
+      "突围"
+    ],
+    "zh-TW": [
+      "駕馭",
+      "意志",
+      "突圍"
     ],
     "en": [
-      "Direction",
-      "Coordination",
-      "Progress"
+      "Willpower",
+      "Momentum",
+      "Conquest"
     ]
   },
   "strength": {
     "zh": [
+      "柔韧",
       "勇气",
-      "耐心",
-      "自我调节"
+      "驯服"
+    ],
+    "zh-TW": [
+      "柔韌",
+      "勇氣",
+      "馴服"
     ],
     "en": [
-      "Courage",
-      "Patience",
-      "Self-regulation"
+      "Inner strength",
+      "Compassion",
+      "Composure"
     ]
   },
   "hermit": {
     "zh": [
       "独处",
-      "探究",
-      "指引"
+      "内省",
+      "寻光"
+    ],
+    "zh-TW": [
+      "獨處",
+      "內省",
+      "尋光"
     ],
     "en": [
       "Solitude",
-      "Inquiry",
-      "Guidance"
+      "Contemplation",
+      "Inner light"
     ]
   },
   "wheel": {
     "zh": [
-      "转折",
-      "周期",
-      "应变"
+      "流转",
+      "契机",
+      "无常"
+    ],
+    "zh-TW": [
+      "流轉",
+      "契機",
+      "無常"
     ],
     "en": [
-      "Turning points",
+      "Turning tide",
       "Cycles",
-      "Adaptability"
+      "Destiny"
     ]
   },
   "justice": {
     "zh": [
-      "公平",
-      "证据",
-      "责任"
+      "衡平",
+      "因果",
+      "明断"
+    ],
+    "zh-TW": [
+      "衡平",
+      "因果",
+      "明斷"
     ],
     "en": [
-      "Fairness",
-      "Evidence",
-      "Responsibility"
+      "Equilibrium",
+      "Accountability",
+      "Truth"
     ]
   },
   "hanged-man": {
     "zh": [
-      "暂停",
+      "悬置",
       "换位",
-      "取舍"
+      "舍得"
+    ],
+    "zh-TW": [
+      "懸置",
+      "換位",
+      "捨得"
     ],
     "en": [
-      "Pause",
-      "Perspective",
-      "Trade-offs"
+      "Surrender",
+      "New angle",
+      "Suspension"
     ]
   },
   "death": {
     "zh": [
-      "结束",
-      "转变",
-      "告别"
+      "终结",
+      "蜕变",
+      "新生"
+    ],
+    "zh-TW": [
+      "終結",
+      "蛻變",
+      "新生"
     ],
     "en": [
-      "Endings",
-      "Transformation",
-      "Farewell"
+      "Ending",
+      "Metamorphosis",
+      "Renewal"
     ]
   },
   "temperance": {
     "zh": [
       "调和",
-      "分寸",
-      "整合"
+      "节律",
+      "交融"
+    ],
+    "zh-TW": [
+      "調和",
+      "節律",
+      "交融"
     ],
     "en": [
-      "Harmony",
-      "Proportion",
-      "Integration"
+      "Alchemy",
+      "Moderation",
+      "Flow"
     ]
   },
   "devil": {
     "zh": [
-      "欲望",
-      "依赖",
-      "代价"
+      "执念",
+      "沉溺",
+      "枷锁"
+    ],
+    "zh-TW": [
+      "執念",
+      "沉溺",
+      "枷鎖"
     ],
     "en": [
-      "Desire",
-      "Dependence",
-      "Cost"
+      "Temptation",
+      "Attachment",
+      "Shadow"
     ]
   },
   "tower": {
     "zh": [
-      "突变",
-      "暴露",
-      "重建"
+      "惊雷",
+      "崩塌",
+      "破妄"
+    ],
+    "zh-TW": [
+      "驚雷",
+      "崩塌",
+      "破妄"
     ],
     "en": [
-      "Disruption",
-      "Exposure",
-      "Rebuilding"
+      "Upheaval",
+      "Awakening",
+      "Shattered illusion"
     ]
   },
   "star": {
     "zh": [
       "希望",
-      "滋养",
-      "坦诚"
+      "澄澈",
+      "疗愈"
+    ],
+    "zh-TW": [
+      "希望",
+      "澄澈",
+      "療癒"
     ],
     "en": [
-      "Hope",
-      "Nourishment",
-      "Honesty"
+      "Starlight",
+      "Healing",
+      "Quiet hope"
     ]
   },
   "moon": {
     "zh": [
-      "不确定",
-      "想象",
-      "辨认"
+      "迷雾",
+      "潜影",
+      "幽微"
+    ],
+    "zh-TW": [
+      "迷霧",
+      "潛影",
+      "幽微"
     ],
     "en": [
-      "Uncertainty",
-      "Imagination",
-      "Discernment"
+      "Illusion",
+      "Subconscious",
+      "Night path"
     ]
   },
   "sun": {
     "zh": [
       "明朗",
-      "活力",
-      "喜悦"
+      "生机",
+      "坦荡"
+    ],
+    "zh-TW": [
+      "明朗",
+      "生機",
+      "坦蕩"
     ],
     "en": [
-      "Clarity",
+      "Radiance",
       "Vitality",
-      "Joy"
+      "Pure joy"
     ]
   },
   "judgement": {
     "zh": [
-      "觉醒",
-      "回应",
-      "更新"
+      "感召",
+      "清算",
+      "觉醒"
+    ],
+    "zh-TW": [
+      "感召",
+      "清算",
+      "覺醒"
     ],
     "en": [
-      "Awakening",
-      "Response",
-      "Renewal"
+      "Reckoning",
+      "Calling",
+      "Rebirth"
     ]
   },
   "world": {
     "zh": [
-      "完成",
-      "整合",
-      "衔接"
+      "圆满",
+      "统合",
+      "新章"
+    ],
+    "zh-TW": [
+      "圓滿",
+      "統合",
+      "新章"
     ],
     "en": [
-      "Completion",
-      "Integration",
-      "Transition"
+      "Wholeness",
+      "Fulfillment",
+      "New horizon"
     ]
   },
   "ace-of-wands": {
     "zh": [
-      "起念",
-      "活力",
-      "试做"
+      "火种",
+      "冲动",
+      "破土"
+    ],
+    "zh-TW": [
+      "火種",
+      "衝動",
+      "破土"
     ],
     "en": [
       "Spark",
-      "Energy",
-      "Experiment"
+      "Impulse",
+      "First move"
     ]
   },
   "two-of-wands": {
     "zh": [
-      "选择",
-      "视野",
-      "筹划"
+      "远眺",
+      "权衡",
+      "谋篇"
+    ],
+    "zh-TW": [
+      "遠眺",
+      "權衡",
+      "謀篇"
     ],
     "en": [
-      "Choice",
-      "Perspective",
-      "Planning"
+      "Vantage point",
+      "Ambition",
+      "Crossroads"
     ]
   },
   "three-of-wands": {
     "zh": [
-      "展开",
-      "反馈",
-      "协作"
+      "远航",
+      "拓展",
+      "候音"
+    ],
+    "zh-TW": [
+      "遠航",
+      "拓展",
+      "候音"
     ],
     "en": [
+      "Horizon",
       "Expansion",
-      "Feedback",
-      "Cooperation"
+      "Foresight"
     ]
   },
   "four-of-wands": {
     "zh": [
-      "安定",
-      "庆祝",
-      "归属"
+      "欢庆",
+      "落脚",
+      "同乐"
+    ],
+    "zh-TW": [
+      "歡慶",
+      "落腳",
+      "同樂"
     ],
     "en": [
-      "Stability",
-      "Celebration",
-      "Belonging"
+      "Homecoming",
+      "Milestone",
+      "Celebration"
     ]
   },
   "five-of-wands": {
     "zh": [
-      "分歧",
-      "竞争",
-      "磨合"
+      "交锋",
+      "碰撞",
+      "切磋"
+    ],
+    "zh-TW": [
+      "交鋒",
+      "碰撞",
+      "切磋"
     ],
     "en": [
-      "Disagreement",
-      "Competition",
-      "Adjustment"
+      "Friction",
+      "Rivalry",
+      "Sparring"
     ]
   },
   "six-of-wands": {
     "zh": [
-      "认可",
-      "成果",
-      "声誉"
+      "凯旋",
+      "众望",
+      "高光"
+    ],
+    "zh-TW": [
+      "凱旋",
+      "眾望",
+      "高光"
     ],
     "en": [
-      "Recognition",
-      "Achievement",
-      "Reputation"
+      "Acclaim",
+      "Victory",
+      "Momentum"
     ]
   },
   "seven-of-wands": {
     "zh": [
-      "立场",
-      "边界",
-      "应对"
+      "据守",
+      "迎战",
+      "底线"
+    ],
+    "zh-TW": [
+      "據守",
+      "迎戰",
+      "底線"
     ],
     "en": [
-      "Position",
-      "Boundaries",
-      "Response"
+      "High ground",
+      "Conviction",
+      "Holding firm"
     ]
   },
   "eight-of-wands": {
     "zh": [
-      "速度",
-      "消息",
-      "衔接"
+      "疾驰",
+      "讯息",
+      "破空"
+    ],
+    "zh-TW": [
+      "疾馳",
+      "訊息",
+      "破空"
     ],
     "en": [
-      "Speed",
-      "Messages",
-      "Coordination"
+      "Velocity",
+      "Swift news",
+      "Momentum"
     ]
   },
   "nine-of-wands": {
     "zh": [
-      "坚持",
-      "警觉",
-      "恢复"
+      "戒备",
+      "韧性",
+      "余勇"
+    ],
+    "zh-TW": [
+      "戒備",
+      "韌性",
+      "餘勇"
     ],
     "en": [
-      "Persistence",
+      "Grit",
       "Vigilance",
-      "Recovery"
+      "Last stand"
     ]
   },
   "ten-of-wands": {
     "zh": [
-      "负荷",
-      "责任",
-      "分配"
+      "重负",
+      "硬撑",
+      "卸担"
+    ],
+    "zh-TW": [
+      "重負",
+      "硬撐",
+      "卸擔"
     ],
     "en": [
-      "Workload",
-      "Responsibility",
-      "Allocation"
+      "Heavy load",
+      "Overreach",
+      "Letting go"
     ]
   },
   "page-of-wands": {
     "zh": [
-      "探索",
-      "学习",
-      "表达"
+      "好奇",
+      "试探",
+      "新芽"
+    ],
+    "zh-TW": [
+      "好奇",
+      "試探",
+      "新芽"
     ],
     "en": [
-      "Exploration",
-      "Learning",
-      "Expression"
+      "Curiosity",
+      "Fresh spark",
+      "Playful trial"
     ]
   },
   "knight-of-wands": {
     "zh": [
-      "行动",
+      "奔袭",
       "冒险",
-      "节奏"
+      "炽热"
+    ],
+    "zh-TW": [
+      "奔襲",
+      "冒險",
+      "熾熱"
     ],
     "en": [
-      "Action",
-      "Adventure",
-      "Pace"
+      "Boldness",
+      "Pursuit",
+      "Untamed fire"
     ]
   },
   "queen-of-wands": {
     "zh": [
+      "明艳",
       "自信",
-      "温暖",
-      "自主"
+      "感染力"
+    ],
+    "zh-TW": [
+      "明豔",
+      "自信",
+      "感染力"
     ],
     "en": [
-      "Confidence",
+      "Magnetism",
       "Warmth",
-      "Autonomy"
+      "Self-assurance"
     ]
   },
   "king-of-wands": {
     "zh": [
-      "方向",
-      "担当",
-      "带领"
+      "远见",
+      "统帅",
+      "担当"
+    ],
+    "zh-TW": [
+      "遠見",
+      "統帥",
+      "擔當"
     ],
     "en": [
-      "Direction",
-      "Responsibility",
-      "Leadership"
+      "Vision",
+      "Command",
+      "Bold leadership"
     ]
   },
   "ace-of-cups": {
     "zh": [
-      "敞开",
-      "滋养",
-      "情感萌芽"
+      "盈溢",
+      "心动",
+      "敞开"
+    ],
+    "zh-TW": [
+      "盈溢",
+      "心動",
+      "敞開"
     ],
     "en": [
-      "Openness",
-      "Nourishment",
-      "Emerging feelings"
+      "Overflow",
+      "Tenderness",
+      "Open heart"
     ]
   },
   "two-of-cups": {
     "zh": [
-      "互惠",
-      "相遇",
-      "共识"
+      "倾心",
+      "对等",
+      "交融"
+    ],
+    "zh-TW": [
+      "傾心",
+      "對等",
+      "交融"
     ],
     "en": [
-      "Reciprocity",
-      "Meeting",
-      "Agreement"
+      "Mutual pull",
+      "Resonance",
+      "Partnership"
     ]
   },
   "three-of-cups": {
     "zh": [
-      "庆祝",
-      "友谊",
-      "群体支持"
+      "举杯",
+      "共鸣",
+      "欢聚"
+    ],
+    "zh-TW": [
+      "舉杯",
+      "共鳴",
+      "歡聚"
     ],
     "en": [
-      "Celebration",
-      "Friendship",
-      "Group support"
+      "Revelry",
+      "Kinship",
+      "Shared joy"
     ]
   },
   "four-of-cups": {
     "zh": [
-      "停顿",
       "倦怠",
-      "重新留意"
+      "走神",
+      "错失"
+    ],
+    "zh-TW": [
+      "倦怠",
+      "走神",
+      "錯失"
     ],
     "en": [
-      "Pause",
-      "Weariness",
-      "Renewed attention"
+      "Apathy",
+      "Reverie",
+      "Overlooked gift"
     ]
   },
   "five-of-cups": {
     "zh": [
-      "失落",
-      "遗憾",
-      "余留"
+      "怅惘",
+      "哀悼",
+      "余温"
+    ],
+    "zh-TW": [
+      "悵惘",
+      "哀悼",
+      "餘溫"
     ],
     "en": [
-      "Loss",
-      "Regret",
+      "Grief",
+      "Spilled wine",
       "What remains"
     ]
   },
   "six-of-cups": {
     "zh": [
-      "回忆",
-      "善意",
-      "熟悉感"
+      "旧梦",
+      "纯真",
+      "善意"
+    ],
+    "zh-TW": [
+      "舊夢",
+      "純真",
+      "善意"
     ],
     "en": [
-      "Memory",
-      "Kindness",
-      "Familiarity"
+      "Nostalgia",
+      "Innocence",
+      "Gentle gift"
     ]
   },
   "seven-of-cups": {
     "zh": [
-      "想象",
-      "诱惑",
-      "筛选"
+      "幻象",
+      "迷乱",
+      "甄别"
+    ],
+    "zh-TW": [
+      "幻象",
+      "迷亂",
+      "甄別"
     ],
     "en": [
-      "Imagination",
-      "Temptation",
-      "Selection"
+      "Mirage",
+      "Daydream",
+      "Discernment"
     ]
   },
   "eight-of-cups": {
     "zh": [
-      "离开",
-      "重新衡量",
-      "寻找"
+      "辞别",
+      "寻索",
+      "抽身"
+    ],
+    "zh-TW": [
+      "辭別",
+      "尋索",
+      "抽身"
     ],
     "en": [
-      "Leaving",
-      "Reassessment",
-      "Searching"
+      "Walking away",
+      "Deeper truth",
+      "Outgrowing"
     ]
   },
   "nine-of-cups": {
     "zh": [
-      "满足",
-      "享受",
-      "自我认可"
+      "惬意",
+      "自足",
+      "如愿"
+    ],
+    "zh-TW": [
+      "愜意",
+      "自足",
+      "如願"
     ],
     "en": [
-      "Satisfaction",
-      "Enjoyment",
-      "Self-recognition"
+      "Contentment",
+      "Wish fulfilled",
+      "Savoring"
     ]
   },
   "ten-of-cups": {
     "zh": [
+      "圆满",
       "归属",
-      "共享幸福",
-      "共同生活"
+      "天伦"
+    ],
+    "zh-TW": [
+      "圓滿",
+      "歸屬",
+      "天倫"
     ],
     "en": [
+      "Harmony",
       "Belonging",
-      "Shared happiness",
-      "Life together"
+      "Shared shelter"
     ]
   },
   "page-of-cups": {
     "zh": [
-      "好奇",
-      "灵感",
-      "初次表达"
+      "灵动",
+      "悸动",
+      "倾听"
+    ],
+    "zh-TW": [
+      "靈動",
+      "悸動",
+      "傾聽"
     ],
     "en": [
-      "Curiosity",
-      "Inspiration",
-      "First expression"
+      "Wonder",
+      "Tender message",
+      "Openness"
     ]
   },
   "knight-of-cups": {
     "zh": [
-      "邀请",
-      "理想",
-      "主动表达"
+      "浪漫",
+      "追寻",
+      "邀约"
+    ],
+    "zh-TW": [
+      "浪漫",
+      "追尋",
+      "邀約"
     ],
     "en": [
-      "Invitation",
-      "Ideals",
-      "Active expression"
+      "Chivalry",
+      "Heart's quest",
+      "Invitation"
     ]
   },
   "queen-of-cups": {
     "zh": [
-      "体察",
-      "关怀",
-      "内在回应"
+      "共情",
+      "涵容",
+      "幽深"
+    ],
+    "zh-TW": [
+      "共情",
+      "涵容",
+      "幽深"
     ],
     "en": [
-      "Attunement",
-      "Care",
-      "Inner response"
+      "Empathy",
+      "Deep waters",
+      "Emotional grace"
     ]
   },
   "king-of-cups": {
     "zh": [
-      "情绪稳重",
-      "公平",
-      "责任"
+      "沉稳",
+      "宽厚",
+      "定力"
+    ],
+    "zh-TW": [
+      "沉穩",
+      "寬厚",
+      "定力"
     ],
     "en": [
-      "Emotional steadiness",
-      "Fairness",
-      "Responsibility"
+      "Emotional anchor",
+      "Wisdom",
+      "Calm seas"
     ]
   },
   "ace-of-swords": {
     "zh": [
-      "清晰",
-      "决断",
-      "分辨"
+      "锋芒",
+      "破局",
+      "明晰"
+    ],
+    "zh-TW": [
+      "鋒芒",
+      "破局",
+      "明晰"
     ],
     "en": [
-      "Clarity",
-      "Decision",
-      "Discernment"
+      "Breakthrough",
+      "Sharp truth",
+      "Clarity"
     ]
   },
   "two-of-swords": {
     "zh": [
       "僵持",
-      "权衡",
-      "暂缓"
+      "蒙眼",
+      "搁置"
+    ],
+    "zh-TW": [
+      "僵持",
+      "蒙眼",
+      "擱置"
     ],
     "en": [
       "Stalemate",
-      "Weighing options",
-      "A pause"
+      "Guarded heart",
+      "Impasse"
     ]
   },
   "three-of-swords": {
     "zh": [
-      "失望",
-      "分离",
-      "承认"
+      "刺痛",
+      "清醒",
+      "直面"
+    ],
+    "zh-TW": [
+      "刺痛",
+      "清醒",
+      "直面"
     ],
     "en": [
-      "Disappointment",
-      "Separation",
-      "Acknowledgment"
+      "Heartbreak",
+      "Piercing truth",
+      "Release"
     ]
   },
   "four-of-swords": {
     "zh": [
-      "休整",
-      "退后",
-      "静观"
+      "休止",
+      "蛰伏",
+      "回神"
+    ],
+    "zh-TW": [
+      "休止",
+      "蟄伏",
+      "回神"
     ],
     "en": [
-      "Rest",
-      "Stepping back",
-      "Quiet observation"
+      "Sanctuary",
+      "Stillness",
+      "Recuperation"
     ]
   },
   "five-of-swords": {
     "zh": [
-      "争胜",
-      "代价",
-      "撤离"
+      "惨胜",
+      "意气",
+      "残局"
+    ],
+    "zh-TW": [
+      "慘勝",
+      "意氣",
+      "殘局"
     ],
     "en": [
-      "Winning",
-      "Cost",
-      "Withdrawal"
+      "Hollow win",
+      "Fallout",
+      "Walking away"
     ]
   },
   "six-of-swords": {
     "zh": [
-      "过渡",
-      "同行",
-      "缓行"
+      "渡河",
+      "远行",
+      "疗伤"
+    ],
+    "zh-TW": [
+      "渡河",
+      "遠行",
+      "療傷"
     ],
     "en": [
-      "Transition",
-      "Companionship",
-      "Steady movement"
+      "Passage",
+      "Calmer waters",
+      "Leaving behind"
     ]
   },
   "seven-of-swords": {
     "zh": [
-      "策略",
+      "迂回",
       "隐瞒",
-      "取舍"
+      "独行"
+    ],
+    "zh-TW": [
+      "迂迴",
+      "隱瞞",
+      "獨行"
     ],
     "en": [
-      "Strategy",
-      "Concealment",
-      "Trade-offs"
+      "Stealth",
+      "Lone gambit",
+      "Hidden motive"
     ]
   },
   "eight-of-swords": {
     "zh": [
-      "限制",
-      "受困",
-      "辨路"
+      "困缚",
+      "画地",
+      "破障"
+    ],
+    "zh-TW": [
+      "困縛",
+      "畫地",
+      "破障"
     ],
     "en": [
-      "Restriction",
-      "Feeling trapped",
-      "Finding a route"
+      "Self-censoring",
+      "Paralysis",
+      "Blindfold"
     ]
   },
   "nine-of-swords": {
     "zh": [
-      "忧虑",
+      "惊悸",
       "反刍",
-      "求助"
+      "夜深"
+    ],
+    "zh-TW": [
+      "驚悸",
+      "反芻",
+      "夜深"
     ],
     "en": [
-      "Worry",
-      "Rumination",
-      "Seeking support"
+      "Midnight dread",
+      "Overthinking",
+      "Waking up"
     ]
   },
   "ten-of-swords": {
     "zh": [
-      "终点",
-      "耗尽",
-      "收尾"
+      "触底",
+      "终局",
+      "破晓"
+    ],
+    "zh-TW": [
+      "觸底",
+      "終局",
+      "破曉"
     ],
     "en": [
-      "An ending",
-      "Exhaustion",
-      "Closure"
+      "Rock bottom",
+      "Finality",
+      "First light"
     ]
   },
   "page-of-swords": {
     "zh": [
-      "好奇",
-      "警觉",
-      "查证"
+      "机警",
+      "探风",
+      "锋利"
+    ],
+    "zh-TW": [
+      "機警",
+      "探風",
+      "鋒利"
     ],
     "en": [
-      "Curiosity",
-      "Alertness",
-      "Verification"
+      "Vigilance",
+      "Sharp eye",
+      "Questioning"
     ]
   },
   "knight-of-swords": {
     "zh": [
-      "迅速",
-      "直进",
-      "校正"
+      "疾风",
+      "决绝",
+      "直刺"
+    ],
+    "zh-TW": [
+      "疾風",
+      "決絕",
+      "直刺"
     ],
     "en": [
-      "Speed",
-      "Direct action",
-      "Course correction"
+      "Headlong charge",
+      "Candor",
+      "Urgency"
     ]
   },
   "queen-of-swords": {
     "zh": [
-      "明辨",
-      "边界",
-      "坦诚"
+      "清醒",
+      "界限",
+      "洞见"
+    ],
+    "zh-TW": [
+      "清醒",
+      "界限",
+      "洞見"
     ],
     "en": [
-      "Discernment",
-      "Boundaries",
-      "Candour"
+      "Clear eyes",
+      "Candor",
+      "Discerning boundary"
     ]
   },
   "king-of-swords": {
     "zh": [
-      "判断",
-      "标准",
-      "责任"
+      "裁断",
+      "理性",
+      "公允"
+    ],
+    "zh-TW": [
+      "裁斷",
+      "理性",
+      "公允"
     ],
     "en": [
-      "Judgment",
-      "Standards",
-      "Responsibility"
+      "Impartiality",
+      "Intellect",
+      "Clear verdict"
     ]
   },
   "ace-of-pentacles": {
     "zh": [
-      "机会",
-      "资源",
-      "落地"
+      "种子",
+      "契机",
+      "落袋"
+    ],
+    "zh-TW": [
+      "種子",
+      "契機",
+      "落袋"
     ],
     "en": [
-      "Opportunity",
-      "Resources",
-      "Putting into practice"
+      "Tangible seed",
+      "Grounding",
+      "New asset"
     ]
   },
   "two-of-pentacles": {
     "zh": [
-      "调度",
-      "弹性",
-      "负荷"
+      "周旋",
+      "平衡",
+      "顺势"
+    ],
+    "zh-TW": [
+      "周旋",
+      "平衡",
+      "順勢"
     ],
     "en": [
-      "Coordination",
-      "Flexibility",
-      "Workload"
+      "Juggling",
+      "Nimble rhythm",
+      "Ebb and flow"
     ]
   },
   "three-of-pentacles": {
     "zh": [
-      "技艺",
-      "协作",
-      "标准"
+      "匠心",
+      "磨合",
+      "共筑"
+    ],
+    "zh-TW": [
+      "匠心",
+      "磨合",
+      "共築"
     ],
     "en": [
-      "Craft",
-      "Collaboration",
-      "Standards"
+      "Craftsmanship",
+      "Synergy",
+      "Shared blueprint"
     ]
   },
   "four-of-pentacles": {
     "zh": [
+      "紧握",
       "守成",
-      "边界",
-      "紧握"
+      "防备"
+    ],
+    "zh-TW": [
+      "緊握",
+      "守成",
+      "防備"
     ],
     "en": [
-      "Preservation",
-      "Boundaries",
-      "Holding tight"
+      "Clinging",
+      "Security",
+      "Closed fist"
     ]
   },
   "five-of-pentacles": {
     "zh": [
-      "匮乏",
-      "排斥",
-      "支援"
+      "风雪",
+      "窘迫",
+      "微光"
+    ],
+    "zh-TW": [
+      "風雪",
+      "窘迫",
+      "微光"
     ],
     "en": [
-      "Lack",
-      "Exclusion",
-      "Support"
+      "Hardship",
+      "Pride",
+      "Sanctuary nearby"
     ]
   },
   "six-of-pentacles": {
     "zh": [
-      "给予",
-      "接受",
-      "分配"
+      "施受",
+      "权衡",
+      "周济"
+    ],
+    "zh-TW": [
+      "施受",
+      "權衡",
+      "周濟"
     ],
     "en": [
-      "Giving",
-      "Receiving",
-      "Distribution"
+      "Reciprocity",
+      "Generosity",
+      "Power balance"
     ]
   },
   "seven-of-pentacles": {
     "zh": [
-      "投入",
-      "评估",
-      "耐心"
+      "盘点",
+      "耕耘",
+      "候时"
+    ],
+    "zh-TW": [
+      "盤點",
+      "耕耘",
+      "候時"
     ],
     "en": [
-      "Investment of effort",
-      "Assessment",
-      "Patience"
+      "Taking stock",
+      "Patience",
+      "Long game"
     ]
   },
   "eight-of-pentacles": {
     "zh": [
-      "练习",
-      "工艺",
-      "专注"
+      "雕琢",
+      "专注",
+      "熟稔"
+    ],
+    "zh-TW": [
+      "雕琢",
+      "專注",
+      "熟稔"
     ],
     "en": [
-      "Practice",
-      "Craft",
-      "Focus"
+      "Mastery",
+      "Repetition",
+      "Quiet craft"
     ]
   },
   "nine-of-pentacles": {
     "zh": [
       "自持",
-      "成果",
-      "品味"
+      "丰裕",
+      "从容"
+    ],
+    "zh-TW": [
+      "自持",
+      "豐裕",
+      "從容"
     ],
     "en": [
-      "Self-possession",
-      "Achievement",
-      "Taste"
+      "Self-sufficiency",
+      "Refinement",
+      "Savoring"
     ]
   },
   "ten-of-pentacles": {
     "zh": [
-      "延续",
-      "共同体",
+      "基业",
+      "庇荫",
       "传承"
     ],
+    "zh-TW": [
+      "基業",
+      "庇蔭",
+      "傳承"
+    ],
     "en": [
-      "Continuity",
-      "Community",
-      "Legacy"
+      "Legacy",
+      "Deep roots",
+      "Lasting shelter"
     ]
   },
   "page-of-pentacles": {
     "zh": [
-      "求知",
-      "专注",
-      "起步"
+      "求索",
+      "踏实",
+      "初阶"
+    ],
+    "zh-TW": [
+      "求索",
+      "踏實",
+      "初階"
     ],
     "en": [
-      "Learning",
-      "Attention",
-      "Beginning"
+      "Apprenticeship",
+      "Focus",
+      "First step"
     ]
   },
   "knight-of-pentacles": {
     "zh": [
-      "可靠",
-      "责任",
-      "节律"
+      "笃行",
+      "恒心",
+      "耕犁"
+    ],
+    "zh-TW": [
+      "篤行",
+      "恆心",
+      "耕犁"
     ],
     "en": [
-      "Reliability",
-      "Responsibility",
-      "Rhythm"
+      "Steadfastness",
+      "Routine",
+      "Quiet reliability"
     ]
   },
   "queen-of-pentacles": {
     "zh": [
-      "照料",
-      "舒适",
-      "安顿"
+      "安顿",
+      "丰足",
+      "温厚"
+    ],
+    "zh-TW": [
+      "安頓",
+      "豐足",
+      "溫厚"
     ],
     "en": [
-      "Care",
-      "Comfort",
-      "A secure base"
+      "Grounded care",
+      "Warm hearth",
+      "Practicality"
     ]
   },
   "king-of-pentacles": {
     "zh": [
-      "经营",
-      "责任",
-      "稳健"
+      "坐镇",
+      "笃实",
+      "富足"
+    ],
+    "zh-TW": [
+      "坐鎮",
+      "篤實",
+      "富足"
     ],
     "en": [
       "Stewardship",
-      "Responsibility",
-      "Steadiness"
+      "Prosperity",
+      "Solid ground"
     ]
   }
 }
