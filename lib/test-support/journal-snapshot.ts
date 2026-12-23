@@ -1,3 +1,4 @@
+import { beforePillarNameReview } from "./pillar-name-review";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { journalArticles, journalArticleSchema, journalLocales } from "../journal";
@@ -88,5 +89,5 @@ export function checkJournalSnapshot(editions: Record<string, unknown>, count: n
         [locale, ["2026-11-06", previousBirthInputs[locale], editions[locale][2]]]))]);
   assert.equal(hash(previous), "0f8df622956d6b05c5e97b3a898633abb56ccf1eebf4dc48cf3610db0d931a1d",
     "A reviewed guide, its date or its citations changed after the pre-redesign receipt");
-  return unchanged;
+  return unchanged.map(beforePillarNameReview);
 }

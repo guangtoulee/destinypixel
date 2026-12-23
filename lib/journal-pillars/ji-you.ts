@@ -79,11 +79,11 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Ji You and Wu Shen: gathering and revealing",
         "paragraphs": [
           "Both pairs have Earth Day Masters and Metal as their branches' principal element, so both use Earth generating Metal. Ji You has Yin Earth and Rooster; Wu Shen has Yang Earth and Monkey. The shared relation alone cannot explain all their differences.",
-          "Our Lava Ape reveals and shapes available material. The Harvest Rooster recognises what has become ready and asks how much is enough. These differences come from the original card stories. They are useful creative contrasts without becoming claims that one birthday is ambitious and the other lazy."
+          "Our Mineral Ape reveals and shapes available material. The Harvest Rooster recognises what has become ready and asks how much is enough. These differences come from the original card stories. They are useful creative contrasts without becoming claims that one birthday is ambitious and the other lazy."
         ],
         "sources": [
           {
-            "label": "戊申 · The Lava Ape",
+            "label": "戊申 · The Mineral Ape",
             "href": "/journal/wu-shen-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "己酉日柱：丰饶神凰",
-    "description": "己酉由阴土与酉金相配，传统关系为土生金。丰饶神凰讨论成熟、知足，以及舒适怎样为生活打开空间。",
-    "topic": "丰饶神凰",
-    "introduction": "己酉，是阴土的己与本气属金的酉鸡相配，五行关系为土生金。丰饶神凰把它写成一种经过培育、终于可以享用的成熟。它的长处是认得什么已经足够；张力则是，让舒服的旧节奏替未来所有可能做了决定。",
-    "takeaway": "收获之所以有意义，是因为可以使用，也可以享用。丰饶神凰问，舒适的生活让什么成为可能，而不是必须吃多少苦才配拥有舒适。",
+    "title": "己酉日柱：丰收神凤",
+    "description": "己酉由阴土与酉金相配，传统关系为土生金。丰收神凤讨论成熟、知足，以及舒适怎样为生活打开空间。",
+    "topic": "丰收神凤",
+    "introduction": "己酉，是阴土的己与本气属金的酉鸡相配，五行关系为土生金。丰收神凤把它写成一种经过培育、终于可以享用的成熟。它的长处是认得什么已经足够；张力则是，让舒服的旧节奏替未来所有可能做了决定。",
+    "takeaway": "收获之所以有意义，是因为可以使用，也可以享用。丰收神凤问，舒适的生活让什么成为可能，而不是必须吃多少苦才配拥有舒适。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 土与金，不是幸运保证",
         "paragraphs": [
           "己酉是六十甲子的第46位。己为阴土，酉对应鸡，本气属金。土生金是结构的起点，不证明不劳而获，也不能把某个生日直接认作天生好运。",
-          "旧创作卡描绘鸟在田地下找到金子。当前丰饶神凰保留田野与收获的线索，把注意从奇迹般的收益转向成熟。收获是选用的比喻，不证明某个人出生时的真实季节。"
+          "旧创作卡描绘鸟在田地下找到金子。当前丰收神凤保留田野与收获的线索，把注意从奇迹般的收益转向成熟。收获是选用的比喻，不证明某个人出生时的真实季节。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 喜欢的夜晚，仍可以有新内容",
         "paragraphs": [
           "设想一对伴侣每周五都做同样的晚饭，一起看点东西。其中一人想去上舞蹈课，另一人听到的却是对安静生活的批评。那份邀请也可能只是想共同发现另一种快乐。",
-          "丰饶神凰可以保留熟悉的饭菜，不必让它成为关系的边界。试一个不同的晚上，不会否定多年来的满足。当两个人都能为舒服添加新的含义，熟悉才更有生气。"
+          "丰收神凤可以保留熟悉的饭菜，不必让它成为关系的边界。试一个不同的晚上，不会否定多年来的满足。当两个人都能为舒服添加新的含义，熟悉才更有生气。"
         ]
       },
       {
@@ -198,11 +198,11 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 己酉与戊申：收拢与显露",
         "paragraphs": [
           "两者都以土为日主，地支本气属金，主要关系都是土生金。己酉为阴土配酉鸡，戊申为阳土配申猴；共同的元素关系本身，不能解释全部差别。",
-          "熔岩神猿让已有材料显露并获得形状；丰饶神凰认出什么已经成熟，再问多少才够。这些区别来自原创卡片的故事，可以帮助比较，却不把一种生日写成上进，另一种写成懒惰。"
+          "富矿神猿让已有材料显露并获得形状；丰收神凤认出什么已经成熟，再问多少才够。这些区别来自原创卡片的故事，可以帮助比较，却不把一种生日写成上进，另一种写成懒惰。"
         ],
         "sources": [
           {
-            "label": "戊申 · 熔岩神猿",
+            "label": "戊申 · 富矿神猿",
             "href": "/journal/wu-shen-day-pillar?locale=zh"
           }
         ]
@@ -317,11 +317,11 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Цзи-ю и У-шэнь: собрать и раскрыть",
         "paragraphs": [
           "У обоих Земля — Господин дня, а Металл — основной элемент ветви: Земля порождает Металл. Но Цзи-ю соединяет Инь Землю с Петухом, а У-шэнь — Ян Землю с Обезьяной. Общая связь не объясняет всех различий.",
-          "Лавовая обезьяна раскрывает и оформляет материал. Петух урожая узнаёт созревшее и спрашивает, сколько достаточно. Различия принадлежат авторским историям, не делят людей по дате рождения на деятельных и ленивых."
+          "Рудная обезьяна раскрывает и оформляет материал. Петух урожая узнаёт созревшее и спрашивает, сколько достаточно. Различия принадлежат авторским историям, не делят людей по дате рождения на деятельных и ленивых."
         ],
         "sources": [
           {
-            "label": "戊申 · Лавовая обезьяна",
+            "label": "戊申 · Рудная обезьяна",
             "href": "/journal/wu-shen-day-pillar?locale=ru"
           }
         ]

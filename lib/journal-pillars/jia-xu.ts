@@ -87,11 +87,11 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. Jia Xu is not simply another Jia Chen",
         "paragraphs": [
           "Jia Xu and Jia Chen share the Yang Wood stem and branches whose principal element is Earth. Xu is Dog and Chen is Dragon, so the complete pairs are different even before the rest of a birth chart is considered. A two-element summary does not make them equivalent.",
-          "The Sacred Dog uses keeping watch as a question about obligations and consent. The Jungle Dragon article offers another image of building and sustaining something over time. Compare the questions rather than deciding that one pillar is more loyal or that matching main elements guarantee harmony."
+          "The Sacred Dog uses keeping watch as a question about obligations and consent. The Azure Dragon article offers another image of building and sustaining something over time. Compare the questions rather than deciding that one pillar is more loyal or that matching main elements guarantee harmony."
         ],
         "sources": [
           {
-            "label": "甲辰 · The Jungle Dragon",
+            "label": "甲辰 · The Azure Dragon",
             "href": "/journal/jia-chen-day-pillar"
           }
         ]
@@ -214,11 +214,11 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. 甲戌，不只是另一个甲辰",
         "paragraphs": [
           "甲戌和甲辰都以阳木甲为日主，两支本气也都属土，但戌为狗，辰为龙；即使还没看其他三柱，完整组合也不同。两项元素的概括不能把它们当成同一回事。",
-          "圣火神犬用守夜的画面讨论义务与同意，丛林翠龙则提供关于长期建设和维持的另一幅意象。比较问题本身，不给谁更忠诚排位，也不把主要元素一致当成感情和谐的保证。"
+          "圣火神犬用守夜的画面讨论义务与同意，苍龙出海则提供关于长期建设和维持的另一幅意象。比较问题本身，不给谁更忠诚排位，也不把主要元素一致当成感情和谐的保证。"
         ],
         "sources": [
           {
-            "label": "甲辰 · 丛林翠龙",
+            "label": "甲辰 · 苍龙出海",
             "href": "/journal/jia-chen-day-pillar?locale=zh"
           }
         ]
@@ -341,11 +341,11 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. Цзя-сюй — не просто другой Цзя-чэнь",
         "paragraphs": [
           "У Цзя-сюй и Цзя-чэнь общий ствол Дерева Ян и ветви с основной Землёй. Но Сюй — Собака, Чэнь — Дракон. Полные пары различаются ещё до рассмотрения остальных столпов. Краткое описание двух элементов не делает их равными.",
-          "Священный пёс использует образ караула для вопроса об обязанностях и согласии. Дракон джунглей предлагает другой образ долгого строительства и поддержки. Сравнивайте вопросы, не решая, кто вернее, и не считая одинаковые основные элементы гарантией согласия."
+          "Священный пёс использует образ караула для вопроса об обязанностях и согласии. Лазурный дракон предлагает другой образ долгого строительства и поддержки. Сравнивайте вопросы, не решая, кто вернее, и не считая одинаковые основные элементы гарантией согласия."
         ],
         "sources": [
           {
-            "label": "甲辰 · Дракон джунглей",
+            "label": "甲辰 · Лазурный дракон",
             "href": "/journal/jia-chen-day-pillar?locale=ru"
           }
         ]

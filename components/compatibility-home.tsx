@@ -6,10 +6,10 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import styles from "./compatibility.module.css";
 
 const portraitLabels = {
-  en: ["The Flower Rabbit, the Yi Mao Day Pillar card", "The Still Lake Ox, the Gui Chou Day Pillar card"],
-  zh: ["乙卯日柱意象卡「花田玉兔」", "癸丑日柱意象卡「星河灵牛」"],
-  "zh-TW": ["乙卯日柱意象卡「花田玉兔」", "癸丑日柱意象卡「星河靈牛」"],
-  ru: ["Карточка столпа дня И-Мао «Цветочный кролик»", "Карточка столпа дня Гуй-Чоу «Бык тихого озера»"],
+  en: ["The Ivy Rabbit, the Yi Mao Day Pillar card", "The Iceberg Ox, the Gui Chou Day Pillar card"],
+  zh: ["乙卯日柱意象卡「碧藤灵兔」", "癸丑日柱意象卡「冰川神牛」"],
+  "zh-TW": ["乙卯日柱意象卡「碧藤灵兔」", "癸丑日柱意象卡「冰川神牛」"],
+  ru: ["Карточка столпа дня И-Мао «Плющевый кролик»", "Карточка столпа дня Гуй-Чоу «Ледниковый бык»"],
 };
 
 export function ConnectionVisual({ labels, locale }: { labels: { together: string }; locale: ReportLocale }) {

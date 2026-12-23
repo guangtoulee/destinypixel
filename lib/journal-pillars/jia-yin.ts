@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Jia Yin Day Pillar (甲寅): The Pine Tiger",
-    "description": "Jia Yin brings Yang Wood together with the Tiger branch's principal Wood. The Pine Tiger explores a rooted direction, the pleasure of beginning and room for growth to change its shape.",
-    "topic": "The Pine Tiger",
-    "introduction": "Jia Yin pairs 甲, Yang Wood, with 寅, the Tiger branch whose principal element is Wood. Wood repeats at these two levels. The Pine Tiger imagines an upright presence within a living forest. Its strength is a clear impulse to grow; its tension is treating a change of direction as a loss of self.",
-    "takeaway": "A tree keeps its life by growing, not by preserving the exact shape of its first branches. The Pine Tiger asks which direction remains yours even when the route changes.",
+    "title": "Jia Yin Day Pillar (甲寅): The Forest Tiger",
+    "description": "Jia Yin brings Yang Wood together with the Tiger branch's principal Wood. The Forest Tiger explores a rooted direction, the pleasure of beginning and room for growth to change its shape.",
+    "topic": "The Forest Tiger",
+    "introduction": "Jia Yin pairs 甲, Yang Wood, with 寅, the Tiger branch whose principal element is Wood. Wood repeats at these two levels. The Forest Tiger imagines an upright presence within a living forest. Its strength is a clear impulse to grow; its tension is treating a change of direction as a loss of self.",
+    "takeaway": "A tree keeps its life by growing, not by preserving the exact shape of its first branches. The Forest Tiger asks which direction remains yours even when the route changes.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Wood with Wood",
         "paragraphs": [
           "Jia Yin is the 51st pair in the sixty-part cycle. Jia is Yang Wood; Yin is Tiger with principal Wood. At this level the element repeats, rather than generating or controlling a different element.",
-          "This is not enough to label the complete chart strong or to declare a person a natural leader. The earlier Forest Sovereign card and current Pine Tiger both offer a forest setting. The tree and tiger give the writing its image; they do not make authority a birthright."
+          "This is not enough to label the complete chart strong or to declare a person a natural leader. The earlier Forest Sovereign card and current Forest Tiger both offer a forest setting. The tree and tiger give the writing its image; they do not make authority a birthright."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Two walks can share a destination",
         "paragraphs": [
           "Imagine taking someone along a trail that matters to you. You have pictured the whole day. They suggest a slower path by the water, and you feel that the journey you wanted is being taken away.",
-          "The shared destination may still remain: a day outdoors together, a view, an unhurried conversation. In the Pine Tiger reading, closeness can preserve an intention while changing its path. The other person's way of arriving can become part of the experience rather than an interruption of yours."
+          "The shared destination may still remain: a day outdoors together, a view, an unhurried conversation. In the Forest Tiger reading, closeness can preserve an intention while changing its path. The other person's way of arriving can become part of the experience rather than an interruption of yours."
         ]
       },
       {
@@ -79,7 +79,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Jia Yin and Jia Shen: a forest and a cliff",
         "paragraphs": [
           "Both have Yang Wood Jia. Yin's principal element is Wood, matching the Day Master; Shen's principal element is Metal, which controls Wood. The relation changes from shared element to a controlling relation directed toward Wood.",
-          "Our Ironwood Ape asks how growth responds to pressure and difficult edges. The Pine Tiger asks what growth does when it has a direction of its own to inhabit. The comparison is not a ranking of easy and hard lives; the images offer different questions about persistence."
+          "Our Ironwood Ape asks how growth responds to pressure and difficult edges. The Forest Tiger asks what growth does when it has a direction of its own to inhabit. The comparison is not a ranking of easy and hard lives; the images offer different questions about persistence."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "甲寅日柱：松涛猛虎",
-    "description": "甲寅由阳木与寅木相配，天干与地支本气同属木。松涛猛虎讨论有根的方向、开始的力量，以及生长为何也需要改变形状。",
-    "topic": "松涛猛虎",
-    "introduction": "甲寅，是阳木的甲与本气属木的寅虎相配，木在这两个层面重复出现。松涛猛虎把它写成活的森林中挺立的身影：长处是清楚的生长意愿，张力则是把方向的调整误认为失去自己。",
-    "takeaway": "树依靠生长延续生命，不靠永远保存第一批枝条的形状。松涛猛虎问，路径改变之后，哪一个方向仍然属于你。",
+    "title": "甲寅日柱：丛林战虎",
+    "description": "甲寅由阳木与寅木相配，天干与地支本气同属木。丛林战虎讨论有根的方向、开始的力量，以及生长为何也需要改变形状。",
+    "topic": "丛林战虎",
+    "introduction": "甲寅，是阳木的甲与本气属木的寅虎相配，木在这两个层面重复出现。丛林战虎把它写成活的森林中挺立的身影：长处是清楚的生长意愿，张力则是把方向的调整误认为失去自己。",
+    "takeaway": "树依靠生长延续生命，不靠永远保存第一批枝条的形状。丛林战虎问，路径改变之后，哪一个方向仍然属于你。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 木与木，在这里怎样理解",
         "paragraphs": [
           "甲寅是六十甲子的第51位。甲为阳木，寅对应虎，本气属木。在这一层比较中，元素相同，不是生出或制约另一个不同元素。",
-          "仅凭这些还不能判定整盘强弱，也不能宣布谁天生就是领袖。早期丛林君主与当前松涛猛虎都提供森林背景。树与虎为文章提供画面，不让权威变成出生带来的资格。"
+          "仅凭这些还不能判定整盘强弱，也不能宣布谁天生就是领袖。早期丛林君主与当前丛林战虎都提供森林背景。树与虎为文章提供画面，不让权威变成出生带来的资格。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 两种走法，也可以抵达同一天",
         "paragraphs": [
           "设想带亲近的人走一条对自己有意义的路线，你已经想好整个白天。对方建议换成水边更慢的小路，你忽然觉得，原先期待的旅程被拿走了。",
-          "共同目的也许仍然存在：一起待在户外，看一处景色，或不赶时间地说话。在松涛猛虎的读法中，亲近可以保存心意，同时改变路径。对方的走法也能成为经验的一部分，不只是对你安排的打断。"
+          "共同目的也许仍然存在：一起待在户外，看一处景色，或不赶时间地说话。在丛林战虎的读法中，亲近可以保存心意，同时改变路径。对方的走法也能成为经验的一部分，不只是对你安排的打断。"
         ]
       },
       {
@@ -198,7 +198,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 甲寅与甲申：森林，与绝壁",
         "paragraphs": [
           "两者都以阳木甲为日主。寅支本气属木，与日主相同；申支本气属金，金克木。主要关系从同一元素，变成指向木的制约。",
-          "绝壁神猿问，生长怎样回应压力与难走的边缘；松涛猛虎问，当已有自己的方向，生长会怎样继续。比较不把人生分成容易和困难两类，而是提供关于坚持的不同问题。"
+          "绝壁神猿问，生长怎样回应压力与难走的边缘；丛林战虎问，当已有自己的方向，生长会怎样继续。比较不把人生分成容易和困难两类，而是提供关于坚持的不同问题。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Цзя-инь (甲寅): Сосновый тигр",
-    "description": "Ян Дерево встречает основное Дерево ветви Тигра. Сосновый тигр исследует собственное направление и рост, способный менять форму.",
-    "topic": "Сосновый тигр",
-    "introduction": "Цзя-инь соединяет 甲, Ян Дерево, с 寅 — ветвью Тигра, основной элемент которой тоже Дерево. Элемент повторяется. Сосновый тигр — образ прямого присутствия в живом лесу. Его сила — ясный импульс к росту; напряжение — принимать изменение пути за потерю себя.",
+    "title": "Столп дня Цзя-инь (甲寅): Лесной тигр",
+    "description": "Ян Дерево встречает основное Дерево ветви Тигра. Лесной тигр исследует собственное направление и рост, способный менять форму.",
+    "topic": "Лесной тигр",
+    "introduction": "Цзя-инь соединяет 甲, Ян Дерево, с 寅 — ветвью Тигра, основной элемент которой тоже Дерево. Элемент повторяется. Лесной тигр — образ прямого присутствия в живом лесу. Его сила — ясный импульс к росту; напряжение — принимать изменение пути за потерю себя.",
     "takeaway": "Дерево живёт ростом, а не сохранением точной формы первых ветвей. Какое направление остаётся вашим, даже если маршрут меняется?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Дерево с Деревом",
         "paragraphs": [
           "Цзя-инь — 51-я пара цикла. Цзя — Ян Дерево, Инь — Тигр с основным Деревом. На этом уровне элемент повторяется, а не порождает и не контролирует другой.",
-          "Этого недостаточно для оценки силы полной карты или объявления человека прирождённым лидером. Ранний властитель леса и нынешний Сосновый тигр дают лесной фон. Дерево и тигр создают образ, не право на власть по рождению."
+          "Этого недостаточно для оценки силы полной карты или объявления человека прирождённым лидером. Ранний властитель леса и нынешний Лесной тигр дают лесной фон. Дерево и тигр создают образ, не право на власть по рождению."
         ],
         "table": {
           "headings": [
@@ -317,7 +317,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Цзя-инь и Цзя-шэнь: лес и скала",
         "paragraphs": [
           "У обоих Ян Дерево Цзя. Основное Дерево Инь совпадает с Господином дня; основной Металл Шэнь контролирует Дерево. От совпадения элементов мы переходим к контролю, направленному на Дерево.",
-          "Обезьяна железного дерева спрашивает, как рост отвечает на давление и трудный край. Сосновый тигр — как он продолжается в собственном направлении. Это не рейтинг лёгких и тяжёлых жизней, а разные вопросы о настойчивости."
+          "Обезьяна железного дерева спрашивает, как рост отвечает на давление и трудный край. Лесной тигр — как он продолжается в собственном направлении. Это не рейтинг лёгких и тяжёлых жизней, а разные вопросы о настойчивости."
         ],
         "sources": [
           {

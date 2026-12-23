@@ -22,8 +22,8 @@ export type PillarProfile = {
 export const pillarsDB = {
   "甲寅": {
     "name": {
-      "en": "The Forest Sovereign",
-      "cn": "丛林君主"
+      "en": "The Forest Tiger",
+      "cn": "丛林战虎"
     },
     "essence": {
       "en": "A towering ancient tree or a monarch tiger in its prime. You represent pure, unbending life force and the absolute dignity of a natural leader.",
@@ -55,7 +55,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Executive Maturity. You grow by learning that true power includes the ability to bend without breaking.",
-      "cn": "统御的成熟。你通过学习“真正的力量包含了柔韧”这一道理，实现人生的进化。"
+      "cn": "巨木留风。宁折不弯的硬脊梁让你成了众人倚靠的顶梁柱，学会在家里和合作里收起一把手架子，路会越走越宽。"
     },
     "health": {
       "en": "Focus: Liver & Gallbladder. Watch for high-pressure tension that manifests as chronic headaches.",
@@ -66,7 +66,7 @@ export const pillarsDB = {
   "乙卯": {
     "name": {
       "en": "The Ivy Rabbit",
-      "cn": "常春藤灵兔"
+      "cn": "碧藤灵兔"
     },
     "essence": {
       "en": "A lush secret garden or a social vine. You are the master of soft power, adaptable, connecting, and capable of thriving in any environment.",
@@ -98,7 +98,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Individual Identity. You grow by learning to stand your own ground even when you are part of a lush garden.",
-      "cn": "个体觉醒。你通过学习“即使身处群体也能独立坚持主张”而获得真正的灵魂提升。"
+      "cn": "柔藤立骨。借风攀爬的身段让你在任何圈子都能活得滋润，给自己内里立一根不依附谁的主心骨，才不会在风向变了时迷失方向。"
     },
     "health": {
       "en": "Focus: Limbs & Nervous System. Watch for anxiety-induced insomnia or sensitive nerves.",
@@ -141,7 +141,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Vulnerability. You grow by learning that showing your soft underbelly is a sign of ultimate strength.",
-      "cn": "脆弱的力量。你通过学习“展现柔软的一面才是终极的强大”来实现自我突破。"
+      "cn": "巨龙破浪。守着深海宝库固然稳妥，别让沉重的包袱把你压成一座闷葫芦大山，借势腾跃出海才能见识真正辽阔的天地。"
     },
     "health": {
       "en": "Focus: Spleen & Skin. Watch for digestive issues or skin irritation caused by internal dampness.",
@@ -151,8 +151,8 @@ export const pillarsDB = {
   },
   "乙丑": {
     "name": {
-      "en": "The Lotus in Mud",
-      "cn": "淤泥清莲"
+      "en": "The Lotus Ox",
+      "cn": "泥沼清莲牛"
     },
     "essence": {
       "en": "A delicate lotus growing in cold, wet soil. You represent beauty and ambition born from pragmatism, patience, and silent struggle.",
@@ -184,7 +184,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Emotional Expression. You grow by learning to trust the flow of feelings without needing to calculate the outcome.",
-      "cn": "情感释放。你通过学习“信任感觉的流动而不需要预设计算结果”来完成自我进化。"
+      "cn": "破土亮剑。暗处攒够了底气就不必一味藏拙，把咽下去的委屈换成摊在桌面上的条件，没人敢轻看你的分量。"
     },
     "health": {
       "en": "Focus: Digestion & Cold Dampness. Keep your internal fire burning with warm food and sunlight.",
@@ -194,8 +194,8 @@ export const pillarsDB = {
   },
   "甲申": {
     "name": {
-      "en": "The Ironwood",
-      "cn": "绝壁苍松"
+      "en": "The Ironwood Ape",
+      "cn": "绝壁神猿"
     },
     "essence": {
       "en": "A pine tree growing on a sheer cliff, roots gripping rock. You are the survivor who thrives in extreme conditions.",
@@ -227,7 +227,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Self-Temperance. You grow by learning that strength is not just about endurance, but also about grace under pressure.",
-      "cn": "自我的锤炼。你通过学习“强大不仅是忍耐，更是极端压力下的优雅”而获得境界提升。"
+      "cn": "收锋养威。绝壁求生练出的钢筋铁骨已经没人敢惹，学会在顺境里卸下紧绷的战斗姿态，从容不迫才是真强者。"
     },
     "health": {
       "en": "Focus: Bones & Nervous Tension. Watch out for accidents and migraines caused by rigidity.",
@@ -237,8 +237,8 @@ export const pillarsDB = {
   },
   "乙巳": {
     "name": {
-      "en": "The Flowering Vine",
-      "cn": "沐光艳卉"
+      "en": "The Blooming Serpent",
+      "cn": "花间灵蛇"
     },
     "essence": {
       "en": "A vibrant vine blooming under the summer sun. You are magnetic, artistic, and designed to capture the world's eye.",
@@ -270,7 +270,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Depth beyond Surface. You grow by turning your visual flair into lasting spiritual or professional substance.",
-      "cn": "由表及里。你通过将视觉上的天赋转化为持久的精神或专业深度来实现真正的进化。"
+      "cn": "繁花结实。开得绚烂夺目让你赢尽了开场回头率，学会把外放的热情收回来沉淀成耐看的果实，才不怕季节更替。"
     },
     "health": {
       "en": "Focus: Heart & Vision. Watch for emotional exhaustion or eye strain from sensory overload.",
@@ -280,8 +280,8 @@ export const pillarsDB = {
   },
   "甲戌": {
     "name": {
-      "en": "The Guardian Spirit",
-      "cn": "守望圣火"
+      "en": "The Sacred Dog",
+      "cn": "圣火神犬"
     },
     "essence": {
       "en": "A sacred fire on an ancient altar, or a loyal guard at the gate. You represent faith, loyalty, and quiet sacrifice.",
@@ -313,7 +313,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Opening the Heart. You grow by learning that it's okay to lean on others, instead of always being the pillar.",
-      "cn": "敞开心扉。你通过学习“适时依靠他人，而非永远做那个沉默的支柱”而获得灵魂的宽慰。"
+      "cn": "卸担留灯。守夜人不必独自熬穿每一场寒风，学会向信任的人伸手借一把力，胸口那团火才能烧得长远又松快。"
     },
     "health": {
       "en": "Focus: Circulation & Qi. Regular movement is needed to prevent energy from stagnating in the chest.",
@@ -323,8 +323,8 @@ export const pillarsDB = {
   },
   "乙未": {
     "name": {
-      "en": "The Desert Willow",
-      "cn": "旱地柔柳"
+      "en": "The Willow Ram",
+      "cn": "沙柳灵羊"
     },
     "essence": {
       "en": "A resilient willow in dry soil. You possess a fragile exterior but an incredibly tough, flexible internal system.",
@@ -356,7 +356,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Inner Abundance. You grow by learning that your value is inherent, not just a byproduct of your labor.",
-      "cn": "内在丰盈。你通过学习“你的价值是生而为人自带的，而非仅仅是劳动的产物”来实现自我进阶。"
+      "cn": "松绑安心。沙柳历经风沙早已证明了你应对难关的本事，放下“不盯紧就会失去”的紧绷执念，日子反而越过越宽裕。"
     },
     "health": {
       "en": "Focus: Spleen & Hydration. You need to keep your body hydrated and avoid excessive internal heat.",
@@ -366,8 +366,8 @@ export const pillarsDB = {
   },
   "甲午": {
     "name": {
-      "en": "The Solar Flare",
-      "cn": "烈火神木"
+      "en": "The Lightning Horse",
+      "cn": "雷火天马"
     },
     "essence": {
       "en": "A tree struck by lightning. You are the spark of genius—fast, brilliant, but often self-consuming.",
@@ -399,7 +399,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Sustainable Burning. You grow by learning to pace your energy so you don't burn out too early.",
-      "cn": "可持续燃烧。你通过学习“控制能量节奏，以免在任务完成前燃尽”来实现人生的稳步进阶。"
+      "cn": "控火续航。满脑袋天马行空的火花若不加节制只会把CPU烧干，学会给冲劲踩一脚匀速巡航，爆发力才能变成真江山。"
     },
     "health": {
       "en": "Focus: Heart & Head. Watch out for Burnout symptoms and chronic sleep issues.",
@@ -409,8 +409,8 @@ export const pillarsDB = {
   },
   "乙酉": {
     "name": {
-      "en": "The Potted Rose",
-      "cn": "锦簇利剪"
+      "en": "The Potted Rooster",
+      "cn": "繁花神凰"
     },
     "essence": {
       "en": "A manicured flower or a sharp tool. You represent aesthetics meeting razor-sharp precision.",
@@ -442,7 +442,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Compassion. You grow by learning that imperfections are what make people and beauty real.",
-      "cn": "慈悲心。你通过学习“不完美才是美与人性的真实所在”而获得灵魂的真正升华。"
+      "cn": "留白见美。金剪刀是用来护花的而不是把活物剪成假盆景，允许生活和爱人保留一点不对称的瑕疵，精致才不冰冷。"
     },
     "health": {
       "en": "Focus: Lungs & Nervous System. You need deep breathing and environments with fresh air to relax.",
@@ -452,8 +452,8 @@ export const pillarsDB = {
   },
   "甲子": {
     "name": {
-      "en": "The Oceanic Sequoia",
-      "cn": "海中神木"
+      "en": "The Azure Rat",
+      "cn": "深蓝灵鼠"
     },
     "essence": {
       "en": "The first of 60 pillars. A floating sacred tree, pioneering energy mixed with ancient wisdom.",
@@ -485,7 +485,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Social Connection. You grow by bridging the gap between your lofty wisdom and common human needs.",
-      "cn": "社会融合。学习如何将你深奥的智慧转化为他人能理解并使用的语言，是你通往圆满的关键。"
+      "cn": "落地破局。别总拿未来的高标准吓唬眼下的自己，把脑海里的深水智慧变成别人摸得着的作品，路自然就通了。"
     },
     "health": {
       "en": "Focus: Liver & Feet. Keep your mind calm to prevent mental over-exhaustion from manifesting physically.",
@@ -495,8 +495,8 @@ export const pillarsDB = {
   },
   "乙亥": {
     "name": {
-      "en": "The Mystic Driftwood",
-      "cn": "深海浮木"
+      "en": "The Driftwood Boar",
+      "cn": "深海灵猪"
     },
     "essence": {
       "en": "Wood floating on a dark, starlit sea. You are intuitive, gentle, and possess a mysterious resilience.",
@@ -528,7 +528,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Grounding. You grow by learning to anchor your spiritual dreams into a stable, practical reality.",
-      "cn": "落地生根。你通过学习“如何将飘渺的梦想锚定在坚实的现实大地上”，从而实现真正的人生跨越。"
+      "cn": "浮木扎根。漫无边际的想象力一旦配上定时交付的现实锚点，深海里的梦境就能长成谁也搬不走的真本事。"
     },
     "health": {
       "en": "Focus: Kidneys & Circulation. Watch for internal dampness affecting your energy levels.",
@@ -538,8 +538,8 @@ export const pillarsDB = {
   },
   "丙寅": {
     "name": {
-      "en": "The Dawn Tiger",
-      "cn": "旭日初萌"
+      "en": "The Sunrise Tiger",
+      "cn": "旭日战虎"
     },
     "essence": {
       "en": "Sun rising over a forest. You represent pure warmth, optimism, and the boundless potential of new beginnings.",
@@ -571,7 +571,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Discernment. You grow by learning to focus your light on those who truly deserve it.",
-      "cn": "辨别力。你通过学习“将有限的光芒聚焦在真正值得、有反馈的人身上，而非盲目燃烧”而获得跨越。"
+      "cn": "聚光省力。太阳不必替每棵草操心怎么长，把满腔热忱留给真正接得住你光芒的人，才不会把自己烧得精疲力尽。"
     },
     "health": {
       "en": "Focus: Heart & Blood Pressure. Keep your enthusiasm and blood pressure in check.",
@@ -581,8 +581,8 @@ export const pillarsDB = {
   },
   "丁卯": {
     "name": {
-      "en": "The Lantern Rabbit",
-      "cn": "古寺孤灯"
+      "en": "The Incense Rabbit",
+      "cn": "古寺灵兔"
     },
     "essence": {
       "en": "A lantern in a quiet temple. You represent sensitive, candle-like wisdom that guides but never burns.",
@@ -614,7 +614,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Outer Strength. You grow by learning that your soft light is your greatest power, not a vulnerability.",
-      "cn": "内在韧性。你通过学习“你的柔光和敏感是极其伟大的力量，而非需要隐藏的弱点”来实现进化。"
+      "cn": "稳住心灯。留意到细微的变化，是你观察人的长处。拿不准对方的心思时，给彼此一个把话说清楚的机会。"
     },
     "health": {
       "en": "Focus: Eyes & Liver. You are sensitive to environmental toxins and require a pure, high-quality diet.",
@@ -624,8 +624,8 @@ export const pillarsDB = {
   },
   "丙午": {
     "name": {
-      "en": "The Solar Stallion",
-      "cn": "烈日天马"
+      "en": "The Magma Horse",
+      "cn": "熔岩天马"
     },
     "essence": {
       "en": "The peak sun of a summer noon. You are the embodiment of intense passion and the drive of a conqueror.",
@@ -657,7 +657,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Temperance. You grow by learning to harness your fire to heat a home, rather than burn down the forest.",
-      "cn": "节制与转化。你通过学习“利用内在的火种去温暖家园，而非失控烧毁整座森林”而获得真正的进化。"
+      "cn": "烈火归炉。冲劲上来的时候，挑一件最想做的事，把力气用在开头那几步。碰上分歧，先听听同行的人怎么想。"
     },
     "health": {
       "en": "Focus: Cardiovascular & Inflammation. Watch for high blood pressure and heat-related ailments.",
@@ -667,7 +667,7 @@ export const pillarsDB = {
   },
   "丁巳": {
     "name": {
-      "en": "The Electric Viper",
+      "en": "The Viper of Sparks",
       "cn": "电火灵蛇"
     },
     "essence": {
@@ -700,7 +700,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Emotional Maturity. You grow by learning to trust the silence and the space within a relationship.",
-      "cn": "情感的成熟。你通过学习“信任关系中的留白与沉默”，而非时刻紧盯着对方，来实现真正的进化。"
+      "cn": "控电成光。你很容易发现细微的变化。关系里有了疑问，先说你看到了什么，给对方留出解释的机会。"
     },
     "health": {
       "en": "Focus: Heart & Nervous System. You need to manage high-intensity stress to prevent 'fire' from burning out your nerves.",
@@ -710,8 +710,8 @@ export const pillarsDB = {
   },
   "丙申": {
     "name": {
-      "en": "The Golden Sunset",
-      "cn": "夕阳熔金"
+      "en": "The Sunset Monkey",
+      "cn": "金霞灵猴"
     },
     "essence": {
       "en": "Sun reflecting off golden waves. You represent the peak of beauty, worldly abundance, and sophisticated wisdom.",
@@ -743,7 +743,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Spiritual Depth. You grow by finding values that are internal and eternal, rather than purely visual and material.",
-      "cn": "精神深度。你通过寻找内在且永恒的灵魂价值，而非纯粹物质上的追求，来实现真正的自我进化。"
+      "cn": "乐中有锚。会享受生活是份好本事，热闹散场之后，也给喜欢的手艺留一段不被打扰的时间。"
     },
     "health": {
       "en": "Focus: Lungs & Respiratory System. Watch for sensitivity in dry or polluted environments.",
@@ -753,8 +753,8 @@ export const pillarsDB = {
   },
   "丁酉": {
     "name": {
-      "en": "The Starry Jewel",
-      "cn": "星辉珠宝"
+      "en": "The Starry Rooster",
+      "cn": "星芒神凤"
     },
     "essence": {
       "en": "A diamond under a spotlight or a golden phoenix. You are pure, precious, and possess an air of high-class perfection.",
@@ -786,7 +786,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Accepting Flaws. You grow by learning that perfection is a myth and that true beauty lies in the cracks.",
-      "cn": "拥抱缺陷。你通过学习“完美只是神话”以及“裂痕才是生命力所在”这一道理，实现境界的跃迁。"
+      "cn": "敛芒留温。一百分的标准用来打磨作品足以封神，用来丈量日常烟火却太累人，允许自己和爱人偶尔拿个八十分才真快活。"
     },
     "health": {
       "en": "Focus: Lungs & Skin. You require a very organized and clean living environment to stay in peak health.",
@@ -796,8 +796,8 @@ export const pillarsDB = {
   },
   "丙戌": {
     "name": {
-      "en": "The Sunset Guardian",
-      "cn": "古庙夕照"
+      "en": "The Sunset Hound",
+      "cn": "夕照神犬"
     },
     "essence": {
       "en": "Sunset over an ancient temple. You are spiritual, protective, and possess a quiet wisdom born from patience.",
@@ -829,7 +829,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Living in the Present. You grow by letting go of the past and learning to enjoy the bright sun of the now.",
-      "cn": "活在当下。你通过学习放下对过往的执念，转而享受此时此刻灿烂的阳光，来实现自我的救赎。"
+      "cn": "余晖生金。黄昏不是落幕而是把白天的烈火沉淀进土里，放下悲天悯人的宿命叹息，眼下热气腾腾的一餐一饭就是真意义。"
     },
     "health": {
       "en": "Focus: Heart & Blood Circulation. You need warmth and community to prevent your heart from feeling 'isolated'.",
@@ -839,8 +839,8 @@ export const pillarsDB = {
   },
   "丁未": {
     "name": {
-      "en": "The Twilight Desert",
-      "cn": "夏夜余温"
+      "en": "The Candle Ram",
+      "cn": "夏夜神羊"
     },
     "essence": {
       "en": "Warm sand at twilight or a candle in a vast field. You are enduring, detailed, and possess a quiet, unquenchable inner fire.",
@@ -872,7 +872,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Releasing Control. You grow by learning that life doesn't always have to be perfect to be incredibly meaningful.",
-      "cn": "释放控制。你通过学习“生活不必处处完美，也可以富有深层的意义和美感”而获得灵魂的真正放松。"
+      "cn": "慢火自暖。那盏风中不灭的油灯首先该照暖你自己的胃与心，停止用委屈付出换取认可，你的温柔才真正从容有力量。"
     },
     "health": {
       "en": "Focus: Digestion & Hydration. Watch for internal heat leading to skin sensitivity or stomach acid.",
@@ -882,8 +882,8 @@ export const pillarsDB = {
   },
   "丙子": {
     "name": {
-      "en": "The Sunlit Wave",
-      "cn": "粼粼波光"
+      "en": "The Sunlit Rat",
+      "cn": "极光金鼠"
     },
     "essence": {
       "en": "Sun reflecting off a clear lake. You are dazzling, beautiful, and possess a magnetic charm that draws people effortlessly.",
@@ -915,7 +915,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Internal Source. You grow by finding a source of self-worth that doesn't depend on the admiration of the world.",
-      "cn": "内在光源。你通过寻找一种不依赖于外界喝彩和赞美的自我价值源泉，来实现真正的灵魂独立。"
+      "cn": "水火调温。不必靠时刻闪耀来换取全场掌声，找到关掉聚光灯后依然笃定自足的内心热源，魅力才真正不费力。"
     },
     "health": {
       "en": "Focus: Vision & Heart. Protect your eyes from over-stimulation and your heart from emotional fatigue.",
@@ -925,8 +925,8 @@ export const pillarsDB = {
   },
   "丁丑": {
     "name": {
-      "en": "The Starry Swamp",
-      "cn": "湿地星光"
+      "en": "The Starry Ox",
+      "cn": "湿地星牛"
     },
     "essence": {
       "en": "Starlight reflected in dark marsh. You represent hidden genius and a brilliance that works best in the quiet shadows.",
@@ -958,7 +958,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Finding the Voice. You grow by learning to step into the light and claim credit for your immense brilliance.",
-      "cn": "发出声音。你通过学习“适时走到聚光灯下，并为你的卓越才华争取应得的认可和荣誉”来实现人生的跨越。"
+      "cn": "星火破暗。别把一身真金白银的才华全锁在泥土底下自己消化，大方站到台前为你熬出来的心血署名领赏。"
     },
     "health": {
       "en": "Focus: Heart & Spleen. Watch out for 'Internal Dampness' affecting your energy levels and motivation.",
@@ -968,8 +968,8 @@ export const pillarsDB = {
   },
   "丙辰": {
     "name": {
-      "en": "The Solar Ridge",
-      "cn": "火龙之山"
+      "en": "The Solar Dragon",
+      "cn": "旭日金龙"
     },
     "essence": {
       "en": "Sun shining on a great mountain. You represent passionate authority and a massive presence that inspires people.",
@@ -1001,7 +1001,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Delegation. You grow by learning to trust others with the details of your vision, allowing you to focus on the horizon.",
-      "cn": "学会授权。你通过学习“信任他人去处理细节，将手放开”，从而让自己能专注于更远大的地平线。"
+      "cn": "日照归家。普照大地的胸怀让你赢得了满堂喝彩，别忘了留一束最暖、最不赶时间的光给守在灯下等你回家的人。"
     },
     "health": {
       "en": "Focus: Spleen & Circulation. Regular activity is needed to keep your immense energy moving smoothly.",
@@ -1011,8 +1011,8 @@ export const pillarsDB = {
   },
   "戊辰": {
     "name": {
-      "en": "The Imperial Mountain",
-      "cn": "皇陵之巅"
+      "en": "The Imperial Dragon",
+      "cn": "皇陵金龙"
     },
     "essence": {
       "en": "A grand, ancient mountain containing hidden palaces and secrets. You possess a massive presence and an aura of natural, unshakeable authority that commands silence.",
@@ -1044,7 +1044,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Adaptability. Your life goal is to build something lasting, but you must learn to adapt to the changing climate to survive.",
-      "cn": "适应力。你的目标是建立永恒的功业，但你必须学会根据时代气候的变化去调整自己的形态，否则容易崩塌。"
+      "cn": "高山纳水。真正的掌舵人不靠死守老规矩硬顶，顺着时代风向给厚土留出变通的活水口，基业才立得长久。"
     },
     "health": {
       "en": "Focus: Stomach & Digestive Flow. Watch for 'Earth Stagnation' leading to tumors or bloating.",
@@ -1054,8 +1054,8 @@ export const pillarsDB = {
   },
   "戊戌": {
     "name": {
-      "en": "The Volcanic Range",
-      "cn": "万仞孤烟"
+      "en": "The Volcano Dog",
+      "cn": "火山神犬"
     },
     "essence": {
       "en": "A range of dormant volcanoes under a scorching sun. You are rugged, independent, and possess an unbreakable spirit tempered by strict discipline.",
@@ -1087,7 +1087,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Turning Fire into Heat. You grow by learning to use your inner fire to power systems rather than burn them down.",
-      "cn": "能量转化。你通过学习将内在的怒火转化为驱动体系的动力，而非烧毁森林，来实现进化。"
+      "cn": "顽石透暖。火山口的岩石底下本来就滚烫，别总板着一张冷硬的脸装苦行僧，把在乎直接说出口一点也不丢硬汉的份。"
     },
     "health": {
       "en": "Focus: Stomach & Skin Dryness. You need regular hydration and emotional release.",
@@ -1097,7 +1097,7 @@ export const pillarsDB = {
   },
   "戊寅": {
     "name": {
-      "en": "The Guardian Ridge",
+      "en": "The Mountain Tiger",
       "cn": "岩上伏虎"
     },
     "essence": {
@@ -1130,7 +1130,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Learning Vulnerability. You grow by understanding that a ridge is stronger when it allows the wind to pass through.",
-      "cn": "学习柔软。你通过理解“脊梁在允许风穿过时更坚固”这一道理，实现人生的跨越。"
+      "cn": "硬岩留缝。再结实的山脊若一点风都不让穿过去迟早崩裂，偶尔向枕边人服个软喊声累，非但不掉价反而更显真气魄。"
     },
     "health": {
       "en": "Focus: Liver & Spleen. Watch out for tension-related digestive issues.",
@@ -1140,8 +1140,8 @@ export const pillarsDB = {
   },
   "戊申": {
     "name": {
-      "en": "The Mineral Mountain",
-      "cn": "富矿金山"
+      "en": "The Mineral Ape",
+      "cn": "富矿神猿"
     },
     "essence": {
       "en": "A mountain filled with precious ores. You are talented, expressive, and possess a wealth of internal resources that you love to share.",
@@ -1173,7 +1173,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Refining Talent. You grow by learning to polish your raw mineral into a finished diamond through focus and discipline.",
-      "cn": "才华精炼。你通过学习将原始矿石通过专注和纪律打磨成成品钻石，来实现人生跃迁。"
+      "cn": "富矿深炼。老天赏了你满山天然原石的好底子，肯在贪玩享乐之外抽出三成心力把原石精磨成器，好手艺才能留得住。"
     },
     "health": {
       "en": "Focus: Digestion & Lungs. Watch for issues related to over-indulgence.",
@@ -1183,8 +1183,8 @@ export const pillarsDB = {
   },
   "戊子": {
     "name": {
-      "en": "The Island Peak",
-      "cn": "深海孤峰"
+      "en": "The Treasure Rat",
+      "cn": "深海金鼠"
     },
     "essence": {
       "en": "A massive mountain peak rising from the deep abyss. On the surface, it is silent; beneath the waterline, it sits on an immense foundation of wealth.",
@@ -1216,7 +1216,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Strategic Management. You grow by learning how to consolidate power and multiply your existing assets.",
-      "cn": "资源整合。你通过学习如何巩固权力并让你手中的现有资产成倍增长来获得进化。"
+      "cn": "活水生温。水底攒下的金山银山是为了让你活得从容，别反过来给账本守一辈子夜，舍得把资源换成烟火欢愉才算真富贵。"
     },
     "health": {
       "en": "Focus: Spleen & Kidneys. Watch for energy blockages due to a lack of emotional release.",
@@ -1226,8 +1226,8 @@ export const pillarsDB = {
   },
   "戊午": {
     "name": {
-      "en": "The Volcanic Peak",
-      "cn": "熔岩火峰"
+      "en": "The Volcanic Horse",
+      "cn": "熔岩神驹"
     },
     "essence": {
       "en": "A mountain containing an active core of fire. You are steady on the outside but possess an explosive, passionate energy within.",
@@ -1259,7 +1259,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Energy Channeling. You grow by learning to vent your internal heat slowly and productively.",
-      "cn": "能量导流。你通过学习将内在的热量缓慢且建设性地释放，而非突然爆发，来实现自我进化。"
+      "cn": "火山化田。积在心里的不满，趁还小的时候说出来。比起攒到最后翻旧账，一次谈一件事更容易找到办法。"
     },
     "health": {
       "en": "Focus: Heart & Stomach. Watch out for 'Heart Fire' affecting your digestion.",
@@ -1269,8 +1269,8 @@ export const pillarsDB = {
   },
   "己丑": {
     "name": {
-      "en": "The Fertile Valley",
-      "cn": "湿土藏金"
+      "en": "The Fertile Ox",
+      "cn": "冻土神牛"
     },
     "essence": {
       "en": "A valley in winter, silently holding life. You are patient, deep, and resilient, with a vast internal world that few see.",
@@ -1302,7 +1302,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Endurance. You grow by understanding the seasons of life and being the last person standing in any crisis.",
-      "cn": "耐力。你通过理解人生的四季规律，并成为危机中最后一个离开战场的人来实现自我进化。"
+      "cn": "冻土融春。靠隐忍与死磕攒足了安身立命的底牌后，学着把心门敞开三分晒晒太阳，也给自己留点享受生活的时间。"
     },
     "health": {
       "en": "Focus: Spleen & Warmth. You are prone to 'internal cold'. Warm foods are your medicine.",
@@ -1312,8 +1312,8 @@ export const pillarsDB = {
   },
   "己未": {
     "name": {
-      "en": "The Dusty Plains",
-      "cn": "烈日平原"
+      "en": "The Dusty Ram",
+      "cn": "旷野神羊"
     },
     "essence": {
       "en": "Dry, rugged plains under a vast sky. You are independent, resilient, and capable of thriving in conditions that would break others.",
@@ -1345,7 +1345,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Transforming Pressure. You grow by learning to turn life's heavy burdens into solid achievements.",
-      "cn": "高压转化。你通过学习如何将生活中的沉重负担转化为坚实的成就来实现进化。"
+      "cn": "旱原逢雨。打不垮的苦行韧劲已经替你攒够了生存底气，往后学着给自己添点无用的浪漫与松弛，日子不必天天像打仗。"
     },
     "health": {
       "en": "Focus: Liver Fire & Digestion. Stay hydrated and find ways to cool your internal system.",
@@ -1355,8 +1355,8 @@ export const pillarsDB = {
   },
   "己巳": {
     "name": {
-      "en": "The Molten Field",
-      "cn": "金蛇出穴"
+      "en": "The Golden Serpent",
+      "cn": "流金灵蛇"
     },
     "essence": {
       "en": "Earth meeting intense internal fire. You are strategic, colorful, and possess a magnetic social status that commands attention.",
@@ -1388,7 +1388,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Authenticity. You grow by finding the raw earth beneath your golden surface and standing for your true values.",
-      "cn": "返璞归真。你通过寻找黄金外表下的原始大地，并为自己真实的价值观发声，来实现跨越。"
+      "cn": "卸下面具。流光溢彩的社交手腕只是你的外衣，守住内里不迎合任何人的真实底色，才不会在热闹散场后觉得心空。"
     },
     "health": {
       "en": "Focus: Heart & Digestion. Watch for issues caused by high-pressure social lives.",
@@ -1398,8 +1398,8 @@ export const pillarsDB = {
   },
   "己亥": {
     "name": {
-      "en": "The Riverbank Field",
-      "cn": "河畔沃野"
+      "en": "The Riverside Boar",
+      "cn": "金穗灵猪"
     },
     "essence": {
       "en": "Fertile soil by a flowing river. You are flexible, lucky, and possess a yielding strength that allows you to thrive anywhere.",
@@ -1431,7 +1431,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Self-Assertion. You grow by learning to claim your own space and making firm decisions even when the water is choppy.",
-      "cn": "自我主张。你通过学习“即使在水流湍急时也能占据自己的空间并做出果断决策”来实现进化。"
+      "cn": "沃野立桩。老天赏的松弛好福气最怕在随波逐流里散了架，在关键原则与边界上钉下一根硬木桩，好日子才稳得住。"
     },
     "health": {
       "en": "Focus: Digestion & Dampness. You need regular exercise to keep your 'internal soil' from becoming waterlogged.",
@@ -1441,8 +1441,8 @@ export const pillarsDB = {
   },
   "己酉": {
     "name": {
-      "en": "The Gold Mine",
-      "cn": "富矿之地"
+      "en": "The Harvest Rooster",
+      "cn": "丰收神凤"
     },
     "essence": {
       "en": "Fertile land containing vast veins of gold. You are productive, comfortable, and lucky, possessing a natural gift for wealth.",
@@ -1474,7 +1474,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Strategic Discipline. You grow by learning to channel your abundance into meaningful legacy, not just consumption.",
-      "cn": "纪律进化。你通过学习将你的丰饶转化为有意义的传承，而非仅仅是消耗，来实现人生的升华。"
+      "cn": "惜福生金。你很懂得欣赏生活里的好东西。下次遇到喜欢的作品，记下最打动你的一个细节，再试着把它用在自己的创作里。"
     },
     "health": {
       "en": "Focus: Digestion & Weight. Watch out for issues caused by over-indulgence in rich foods.",
@@ -1484,7 +1484,7 @@ export const pillarsDB = {
   },
   "己卯": {
     "name": {
-      "en": "The Lush Meadow",
+      "en": "The Meadow Rabbit",
       "cn": "春原灵兔"
     },
     "essence": {
@@ -1517,7 +1517,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Boundary Building. You grow by learning to protect your own 'soil' from those who would take advantage of your kindness.",
-      "cn": "边界建设。你通过学习保护自己的“领地”，不让那些利用你善良的人过度索取，从而获得进化。"
+      "cn": "柔中有界。花园再美也不必对所有过路人敞开栅栏，少一点委曲求全的场面客套，直白亮出底线反而赢得真尊重。"
     },
     "health": {
       "en": "Focus: Liver & Nerves. Watch for anxiety-related digestive issues.",
@@ -1528,7 +1528,7 @@ export const pillarsDB = {
   "庚申": {
     "name": {
       "en": "The Iron Titan",
-      "cn": "钢铁战神"
+      "cn": "机械神猿"
     },
     "essence": {
       "en": "Pure, hard iron ore. Invincible, sharp, and possessing the raw power to shatter any obstacle. You represent raw execution.",
@@ -1560,7 +1560,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Discipline. Structure makes you stronger. You thrive when life has a clear, tough hierarchy.",
-      "cn": "纪律。规则和硬核挑战让你更强大。你在有明确层级和高压挑战的环境中成长最快。"
+      "cn": "重剑入鞘。做事喜欢直奔结果，陪朋友聊天时却可以慢一点。听完对方的感受，再问他要不要一起想办法。"
     },
     "health": {
       "en": "Focus: Bones & Gut. Prone to injuries or inflammation related to excessive physical tension.",
@@ -1571,7 +1571,7 @@ export const pillarsDB = {
   "辛酉": {
     "name": {
       "en": "The Diamond Rooster",
-      "cn": "钻石神凰"
+      "cn": "璀璨神凰"
     },
     "essence": {
       "en": "A precision-cut diamond. Flawless, sharp, and radiant. You represent the peak of refinement and high-class aesthetics.",
@@ -1603,7 +1603,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Specialization. You grow by becoming the absolute gold-standard in your field, leaving no room for error.",
-      "cn": "专精之道。你通过在所属领域达到“金标准”级别的专业高度，并不留任何容错空间来实现进化。"
+      "cn": "钻石生温。极致无瑕的光芒让你活成了众人仰望的标杆，肯在完美外壳下露出一丝烟火人情味，高岭之花才有人敢真心靠近。"
     },
     "health": {
       "en": "Focus: Lungs & Skin. You are sensitive to pollution and require an organized, clean living environment.",
@@ -1646,7 +1646,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Leadership Alchemy. You grow by learning to temper your iron will with the dragon's flexibility.",
-      "cn": "统御炼金术。你通过学习用巨龙的灵活性来调和钢铁般的意志，从而获得真正的进化。"
+      "cn": "重甲生温。习惯在外头拿主意，回家不妨试着先听。碰到全家都要参与的事，留一点让大家商量的余地。"
     },
     "health": {
       "en": "Focus: Skin & Back. Tension often manifests as back pain or skin irritation.",
@@ -1656,8 +1656,8 @@ export const pillarsDB = {
   },
   "庚戌": {
     "name": {
-      "en": "The Iron Guardian",
-      "cn": "钢铁卫士"
+      "en": "The Iron Hound",
+      "cn": "钢铁战犬"
     },
     "essence": {
       "en": "A suit of heavy iron armor guarding a mountain gate. You represent unshakeable loyalty, moral grit, and the protection of tradition.",
@@ -1689,7 +1689,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Flexibility. You grow by learning that a shield is only useful if it can move to cover the heart.",
-      "cn": "灵活性。你通过学习“盾牌只有在能够灵活移动以遮住心脏时才有用”来实现进化。"
+      "cn": "铁甲开窗。重装堡垒挡住了外敌也容易把春风挡在门外，卸下三分非黑即白的死板教条，你的忠诚与担当会温暖百倍。"
     },
     "health": {
       "en": "Focus: Lungs & Skin. Watch out for 'dryness' causing skin or respiratory stiffness.",
@@ -1699,8 +1699,8 @@ export const pillarsDB = {
   },
   "庚午": {
     "name": {
-      "en": "The Forged Blade",
-      "cn": "烈火纯青"
+      "en": "The Blade Horse",
+      "cn": "烈火战马"
     },
     "essence": {
       "en": "Metal forged in intense white fire. Disciplined, ethical, and incredibly sharp. You represent the gentleman warrior.",
@@ -1732,7 +1732,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Self-Improvement. You are on a lifelong quest to 'polish' your character and reach the peak of excellence.",
-      "cn": "自我精进。你的一生都在不断“打磨”性格，剔除灵魂中的杂质，追求极致的卓越。"
+      "cn": "好钢留韧。削铁如泥的刀刃绷得太死最易崩口，学会在铁律之外给生活留一点偷懒犯傻的余地，锋芒才能走得更远。"
     },
     "health": {
       "en": "Focus: Heart & Lungs. Watch for inflammation caused by repressed emotions.",
@@ -1742,7 +1742,7 @@ export const pillarsDB = {
   },
   "庚寅": {
     "name": {
-      "en": "The White Tiger",
+      "en": "The Battle Tiger",
       "cn": "林中战虎"
     },
     "essence": {
@@ -1775,7 +1775,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Restraint. You grow by learning that the greatest tiger is the one who knows exactly when NOT to strike.",
-      "cn": "克制。你通过学习“最强大的老虎是那些懂得何时不该出击的人”来实现自我的飞跃。"
+      "cn": "猛虎藏威。听到反对意见，先别急着反驳。把最想守住的那件事想清楚，再决定此刻该不该出声。"
     },
     "health": {
       "en": "Focus: Liver Fire & Bones. Watch out for injuries from impulsive actions.",
@@ -1785,8 +1785,8 @@ export const pillarsDB = {
   },
   "辛卯": {
     "name": {
-      "en": "The Jade Cutter",
-      "cn": "雕玉尖刀"
+      "en": "The Jade Rabbit",
+      "cn": "雕玉灵兔"
     },
     "essence": {
       "en": "A razor-sharp knife carving exquisite jade. Precise, pragmatic, and incredibly efficient at extracting value from raw materials.",
@@ -1818,7 +1818,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Applied Skills. Your growth is tied to the mastery of specific, sharp tools or knowledge that give you an edge.",
-      "cn": "应用技能。你的进化与掌握某种特定的、锋利的工具或知识紧密相关。"
+      "cn": "利刃留温。精明的算计与刻刀适合留在商场上攻城略地，回到亲密生活里收起改造欲，未经修剪的自然生长自有其生机。"
     },
     "health": {
       "en": "Focus: Limbs & Nerves. Watch out for repetitive strain or joint pain.",
@@ -1828,8 +1828,8 @@ export const pillarsDB = {
   },
   "辛未": {
     "name": {
-      "en": "The Oasis Gem",
-      "cn": "漠中金宝"
+      "en": "The Oasis Ram",
+      "cn": "荒漠金羊"
     },
     "essence": {
       "en": "A sparkling gemstone hidden in the dry desert sand. You are tough, resilient, and possess a unique beauty that thrives in harsh conditions.",
@@ -1861,7 +1861,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Practical Mastery. You grow by mastering real-world tools and proving your worth through survival.",
-      "cn": "实战进阶。你通过掌握实用工具并在现实压力中证明自己的卓越来实现自我进化。"
+      "cn": "温润藏锋。风沙已经证明了你摔不碎的成色，不必时刻竖起尖刺防备世界，柔和下来反而更能凸显你的贵气。"
     },
     "health": {
       "en": "Focus: Digestive Fire & Skin. You need regular hydration and calming activities.",
@@ -1871,8 +1871,8 @@ export const pillarsDB = {
   },
   "辛丑": {
     "name": {
-      "en": "The Muddy Pearl",
-      "cn": "湿土明珠"
+      "en": "The Pearl Ox",
+      "cn": "怀珠神牛"
     },
     "essence": {
       "en": "A pearl hidden in the moist soil. Low-key, talented, and deep. You are a gem that reveals its true value only when polished.",
@@ -1904,7 +1904,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Surface Brilliance. You grow by learning that it's okay to let your light be seen.",
-      "cn": "表面光华。你通过学习“即使感到脆弱，让你的光芒被看见也是可以的”来实现进化。"
+      "cn": "明珠拭尘。湿泥护住了珠玉没被乱石砸伤，也别因此一辈子躲在地底不见天日，挑对值得信任的人把光芒大方亮出来。"
     },
     "health": {
       "en": "Focus: Spleen & Lungs. Watch out for 'Cold-Damp' in the digestive tract.",
@@ -1914,8 +1914,8 @@ export const pillarsDB = {
   },
   "辛亥": {
     "name": {
-      "en": "The Pearl in Deep Water",
-      "cn": "深海明珠"
+      "en": "The Jewel Boar",
+      "cn": "宝珠神猪"
     },
     "essence": {
       "en": "A rare pearl at the bottom of a dark ocean. You possess hidden value, deep intuition, and a talent that is both cold and luminous.",
@@ -1947,7 +1947,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Visibility. You grow by learning that your pearl can only light the world if you allow it to be seen.",
-      "cn": "显化。你通过学习“明珠只有在水面之上被看见时才能照亮世界”而获得进化。"
+      "cn": "寒珠映日。深海明珠不必为了合群把自己磨成鹅卵石，只需找一处温暖的浅滩透透气，让懂行的人有机会走近你的光芒。"
     },
     "health": {
       "en": "Focus: Kidneys & Circulation. Watch for coldness affecting vitality.",
@@ -1957,8 +1957,8 @@ export const pillarsDB = {
   },
   "辛巳": {
     "name": {
-      "en": "The Molten Gold",
-      "cn": "流金蛇影"
+      "en": "The Molten Serpent",
+      "cn": "金火灵蛇"
     },
     "essence": {
       "en": "Gold melting in a brilliant white furnace. You represent the peak of elite transformation, elegance, and strategic mastery.",
@@ -1990,7 +1990,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Authenticity. You grow by finding the solid metal beneath the liquid gold and standing for true values.",
-      "cn": "真诚。你通过寻找流动金光下的原始固体金属，并为外观之外的真理发声，来实现进化。"
+      "cn": "真金定本。百变身段助你在名利场里一路通关，但唯有守住熔炉深处那块不看人眼色的真金本心，风光才不会踏空。"
     },
     "health": {
       "en": "Focus: Heart & Teeth. Watch out for stress-related dental or cardiovascular issues.",
@@ -2000,8 +2000,8 @@ export const pillarsDB = {
   },
   "庚子": {
     "name": {
-      "en": "The Ringing Bell",
-      "cn": "深潭金钟"
+      "en": "The Bell Rat",
+      "cn": "金钟灵鼠"
     },
     "essence": {
       "en": "A golden bell submerged in cold water. Your voice carries far, but it has a chill. You represent advanced logic and critical brilliance.",
@@ -2033,7 +2033,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Warm Expression. You grow by learning that logic is a tool, but emotional warmth creates a home.",
-      "cn": "温情表达。你通过学习“逻辑是工具，但情感的温度才是构建家园的基石”来实现进化。"
+      "cn": "冷钟回暖。一语中的的锋利头脑已经让你赢在起跑线，收起居高临下的傲慢、多听听道理之外的人心冷暖，才不至于高处不胜寒。"
     },
     "health": {
       "en": "Focus: Lungs & Kidneys. Watch out for 'Cold-Damp' affecting your joints.",
@@ -2044,7 +2044,7 @@ export const pillarsDB = {
   "壬子": {
     "name": {
       "en": "The Tsunami Rat",
-      "cn": "海啸灵鼠"
+      "cn": "海啸神鼠"
     },
     "essence": {
       "en": "A dynamic mouse surfing on a massive, glowing blue wave. You represent pure, massive flowing energy that can either nourish civilizations or reshape coastlines with a single thought.",
@@ -2076,7 +2076,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Street Smarts. You learn through constant adaptation and real-world struggle. Experience is your most profound teacher.",
-      "cn": "实战智慧。你在不断的流转和环境适应中汲取能量。生活中的每一次跌宕起伏都是你最深刻的教科书，经验是你进阶的终极武器。"
+      "cn": "筑坝驭浪。巨浪也得有河堤来收束。想做的事多，先给自己划条线，想清楚这周能接多少活、哪天该歇一歇。"
     }
   },
   "癸丑": {
@@ -2114,7 +2114,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Inner Warmth. You grow by finding the internal fire or external sunlight that prevents your soul from freezing over completely.",
-      "cn": "寻找暖阳。你通过寻找内在的火种或外部的温暖关怀，来防止灵魂彻底冻结。学会表达温度，是你进化的关键。"
+      "cn": "冰川映光。心事藏得深，也可以慢慢说。找一个你信得过的人，从最近的一件小事聊起，说到自己觉得自在的地方就好。"
     }
   },
   "壬寅": {
@@ -2152,7 +2152,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Self-Harnessing. You grow by learning to guide your massive energy toward a single, long-term legacy rather than scattering it.",
-      "cn": "自我驯服。你通过学习将你那宏大的能量导向一个长期的、有意义的目标，而非任其四散奔流，来实现真正的进化。"
+      "cn": "顺江定航。想换方向时，先翻翻当初写下的目标。看看是事情有了变化，还是这几天心情起了波澜。"
     }
   },
   "癸卯": {
@@ -2190,7 +2190,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Resilience. You grow by learning that you can survive the scorching sun and return again as fresh dew.",
-      "cn": "韧性。你通过学习“即使被太阳蒸发，也能在黑夜后重新凝结”的道理，练就外柔内刚的韧性。"
+      "cn": "柔草生韧。说话轻，也可以把界限讲明白。下次遇到不愿答应的事，试着只说一句“这次我帮不了忙”。"
     }
   },
   "壬辰": {
@@ -2228,13 +2228,13 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Strategic Vision. You grow by mastering the macro-view of the world and taking on the weight of immense responsibilities.",
-      "cn": "宏观战略。你通过掌控全局视野和承担足以改变他人命运的巨大社会责任，来完成从个体到统帅的进化。"
+      "cn": "深渊泽物。深不可测的城府与权柄若只用来让人敬畏未免高处不胜寒，把大格局化作托举众人的渡船，方成真正的大气象。"
     }
   },
   "癸巳": {
     "name": {
-      "en": "The Mist Snake",
-      "cn": "云雾灵蛇"
+      "en": "The Mist Serpent",
+      "cn": "雾霭灵蛇"
     },
     "essence": {
       "en": "A graceful snake made of swirling mist. Shifting, colorful, and mystic, moving between different worlds with effortless grace.",
@@ -2266,7 +2266,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Authenticity. You grow by finding the solid core beneath your shifting masks and standing for a true self.",
-      "cn": "真实自我。你通过在变幻莫测的面具下找到那个不变的核心，并勇敢地展现真实的自己，来实现灵魂的整合。"
+      "cn": "拨雾见心。迷雾般的百变魅力能帮你赢下所有开场，唯有在遇到真值得的人与事时敢于散去云雾亮出真心，才留得住长久福报。"
     }
   },
   "壬午": {
@@ -2304,7 +2304,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Focus. You grow by learning to channel your high-pressure energy into a single direction rather than letting it scatter into thin air.",
-      "cn": "聚气成能。你通过学习将那种高压能量聚焦于一个明确的长线方向，而非任其在瞬间散失，从而实现真正的进阶。"
+      "cn": "聚汽成力。别让水火交战的高能量在原地空转内耗，瞄准一条真正值得深耕的赛道持续喷发，急先锋也能跑成常胜军。"
     }
   },
   "癸未": {
@@ -2342,7 +2342,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Self-Protection. You grow by learning that your sensitivity is a sacred power, and building healthy boundaries to protect it.",
-      "cn": "自我保护。你通过意识到“敏感是一种神圣的力量而非弱点”，并学会建立健康的心理边界来保护它，从而获得成长。"
+      "cn": "温柔筑堤。细腻敏感是打动人心的天赋而非任人透支的软肋，给自己的心田修一道排水渠，烟雨才养人而不伤身。"
     }
   },
   "壬申": {
@@ -2380,13 +2380,13 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Academic Mastery. You are a natural student of life, excelling in systems that require high-level logical architecture.",
-      "cn": "学术精进。你是天生的终身学习者。在需要高层逻辑支撑、需要不断钻研的系统里，你最能找到成长的快乐。"
+      "cn": "智水带温。活得太清醒容易让人站在岸边看戏，敢在算清利弊之后依然保留三分笨拙的热乎气，才算真正通透。"
     }
   },
   "癸酉": {
     "name": {
       "en": "The Crystal Rooster",
-      "cn": "水晶神凤"
+      "cn": "水晶神凰"
     },
     "essence": {
       "en": "A rooster made of clear crystal. Sharp, refined, and melancholic. You possess a mind as sharp as a razor under the moonlight.",
@@ -2418,7 +2418,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Alchemy of Sorrow. You grow by learning to turn your deep pain and sensitivity into sharp, world-changing creative masterpieces.",
-      "cn": "悲伤炼金。你通过学习将内心的忧郁和痛苦转化为锐利、感人至深的创造力产出，从而完成人生的华丽转身。"
+      "cn": "冰晶映暖。把手术刀般的苛刻留给专业与出品，对身边活生生的人留三分容错的暖意，高冷才不会变成孤单。"
     }
   },
   "壬戌": {
@@ -2456,7 +2456,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Foresight. Your success comes from your ability to look decades ahead and plan for every possible tide.",
-      "cn": "远见卓识。你的成功源于你能够提前几十年布局人生、并为每一次可能的社会大潮做足准备的能力。"
+      "cn": "大坝开闸。蓄水千丈的深谋远虑给了你抵御一切风浪的底气，适时松开掌控的闸门放活水自由奔流，家业与人心才会双双丰盈。"
     }
   },
   "癸亥": {
@@ -2494,13 +2494,13 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Transcendental Wisdom. You grow by bringing light to the darkest corners of consciousness.",
-      "cn": "超脱觉悟。你通过为自己和他人意识中最黑暗的角落带去光亮，来实现生命维度的提升，达到大智若愚的境界。"
+      "cn": "星河落岸。看穿万物虚实的通透不是叫你飘在半空出世，带着宇宙级的清醒高高兴兴在人间吃喝玩乐，才是最高级的修行。"
     }
   },
   "丁亥": {
     "name": {
       "en": "The Sparkler Boar",
-      "cn": "星火灵猪"
+      "cn": "极光灵猪"
     },
     "essence": {
       "en": "A warm spark held inside deep night water. You are intuitive, loyal, and quietly radiant, with a gift for finding hope in emotionally complex places.",
@@ -2532,7 +2532,7 @@ export const pillarsDB = {
     },
     "growth": {
       "en": "Visible Warmth. You grow by naming your needs clearly and allowing your small, steady light to be seen.",
-      "cn": "让温度被看见。清楚表达需要，并允许自己稳定而细小的光被他人看见。"
+      "cn": "水火同明。夜里涌上来的灵感，可以先记下几句，白天再翻出来看看。直觉帮你发现线索，细想一遍才知道哪些值得往下追。"
     },
     "health": {
       "en": "Focus: Circulation & Rest. Protect sleep and warmth when emotional demands are high.",

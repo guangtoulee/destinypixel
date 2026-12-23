@@ -7,9 +7,9 @@ export const dayPillarIntroduction: JournalSourceArticle = {
   "translations": {
     "en": {
       "title": "Your birthday character: a guide to the 60 DestinyPixel archetypes",
-      "description": "Discover the stories behind DestinyPixel’s 60 birthday characters, from the Azure Rat to the Dew Rabbit, and learn how to find your free card.",
+      "description": "Discover the stories behind DestinyPixel’s 60 birthday characters, from the Azure Rat to the Dewy Rabbit, and learn how to find your free card.",
       "topic": "The 60 Day Pillars",
-      "introduction": "The Azure Rat. The Dew Rabbit. The Sun Horse. A birthday can open the door to a character you remember, with its own strengths, relationship patterns and possibilities for growth. Here is how to find your card, read its story and understand the traditional calendar behind the collection.",
+      "introduction": "The Azure Rat. The Dewy Rabbit. The Magma Horse. A birthday can open the door to a character you remember, with its own strengths, relationship patterns and possibilities for growth. Here is how to find your card, read its story and understand the traditional calendar behind the collection.",
       "takeaway": "Your Day Pillar is a pair of calendar symbols assigned to your birth day. DestinyPixel adds an imaginative card interpretation. Use the story to notice patterns and ask better questions about yourself.",
       "sections": [
         {

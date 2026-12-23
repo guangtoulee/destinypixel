@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Gui Chou Day Pillar (癸丑): The Still Lake Ox",
-    "description": "Gui Chou pairs Yin Water with the Ox branch's principal Earth. The Still Lake Ox explores contained feeling, long memory and the moment a quiet surface admits a ripple.",
-    "topic": "The Still Lake Ox",
-    "introduction": "Gui Chou joins 癸, Yin Water, with 丑, the Ox branch whose principal element is Earth. Earth controls Water in the five-phase framework. The Still Lake Ox imagines water held within a shore: depth can remain without constant display. Its strength is giving experience time to settle; its tension is allowing a settled surface to stand in for everything beneath it.",
-    "takeaway": "Stillness can hold something precious without holding it forever out of reach. The Still Lake Ox asks what small ripple would let the present meet a long-kept feeling.",
+    "title": "Gui Chou Day Pillar (癸丑): The Iceberg Ox",
+    "description": "Gui Chou pairs Yin Water with the Ox branch's principal Earth. The Iceberg Ox explores contained feeling, long memory and the moment a quiet surface admits a ripple.",
+    "topic": "The Iceberg Ox",
+    "introduction": "Gui Chou joins 癸, Yin Water, with 丑, the Ox branch whose principal element is Earth. Earth controls Water in the five-phase framework. The Iceberg Ox imagines water held within a shore: depth can remain without constant display. Its strength is giving experience time to settle; its tension is allowing a settled surface to stand in for everything beneath it.",
+    "takeaway": "Stillness can hold something precious without holding it forever out of reach. The Iceberg Ox asks what small ripple would let the present meet a long-kept feeling.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Water held by an Earth relation",
         "paragraphs": [
           "Gui Chou is the 50th pair in the cycle. Gui is Yin Water, and Chou is Ox with principal Earth. The controlling direction is Earth toward Water; the Day Master remains Water. This brief structure does not establish the entire chart's balance.",
-          "The earlier card depicted an ice ox with a blue glow inside. The current English name emphasises a still lake, while the Chinese name evokes a river of stars. We connect these images through a quiet surface holding depth. That connection is original art, not a classical claim about ice, weather or secrecy."
+          "The earlier card depicted an ice ox with a blue glow inside. The Iceberg Ox (冰川神牛) keeps the image of ice above deep water. We connect these images through a quiet surface holding depth. That connection is original art, not a classical claim about ice, weather or secrecy."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Tell the old story in the present tense",
         "paragraphs": [
           "Imagine finding a ticket from a journey you took together years ago. Your partner remembers the view; you remember a conversation left unfinished. Neither memory makes the other false, but the difference may never have been spoken.",
-          "You might say, 'I still think about what happened that evening, and I would like to hear how you remember it now.' The Still Lake Ox image gives the feeling time without making silence its permanent home. The aim is a present encounter, not an exact replay of the past."
+          "You might say, 'I still think about what happened that evening, and I would like to hear how you remember it now.' The Iceberg Ox image gives the feeling time without making silence its permanent home. The aim is a present encounter, not an exact replay of the past."
         ]
       },
       {
@@ -79,11 +79,11 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Gui Chou and Xin Chou: a held feeling and a sheltered value",
         "paragraphs": [
           "Both contain Chou, the Ox branch with principal Earth. Gui is Yin Water, so Earth controls Water. Xin is Yin Metal, so Earth generates Metal. Sharing the branch does not mean receiving the same elemental relation.",
-          "The Frozen Ox asks how a protected value becomes visible. The Still Lake Ox asks how a held experience can meet the present again. Both earlier cards suggest something hidden, but this comparison distinguishes shelter from containment without turning either into a diagnosis."
+          "The Pearl Ox asks how a protected value becomes visible. The Iceberg Ox asks how a held experience can meet the present again. Both earlier cards suggest something hidden, but this comparison distinguishes shelter from containment without turning either into a diagnosis."
         ],
         "sources": [
           {
-            "label": "辛丑 · The Frozen Ox",
+            "label": "辛丑 · The Pearl Ox",
             "href": "/journal/xin-chou-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "癸丑日柱：星河灵牛",
-    "description": "癸丑由阴水与丑土相配，传统关系为土克水。星河灵牛借安静水面与内藏光芒，讨论沉淀、记忆，以及感受如何重新遇见当下。",
-    "topic": "星河灵牛",
-    "introduction": "癸丑，是阴水的癸与本气属土的丑牛相配，五行关系为土克水。星河灵牛把它想象成岸中安静的水：深度可以存在，不必时时展示。它的长处是让经验有时间沉淀；张力则是，用平静表面替代了水面以下尚未说出的全部。",
-    "takeaway": "安静可以保存珍贵之物，也不必永远让它无法触及。星河灵牛问，哪一点涟漪，能让当下遇见保存已久的感受。",
+    "title": "癸丑日柱：冰川神牛",
+    "description": "癸丑由阴水与丑土相配，传统关系为土克水。冰川神牛借安静水面与内藏光芒，讨论沉淀、记忆，以及感受如何重新遇见当下。",
+    "topic": "冰川神牛",
+    "introduction": "癸丑，是阴水的癸与本气属土的丑牛相配，五行关系为土克水。冰川神牛把它想象成岸中安静的水：深度可以存在，不必时时展示。它的长处是让经验有时间沉淀；张力则是，用平静表面替代了水面以下尚未说出的全部。",
+    "takeaway": "安静可以保存珍贵之物，也不必永远让它无法触及。冰川神牛问，哪一点涟漪，能让当下遇见保存已久的感受。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 水日主，遇见土的制约",
         "paragraphs": [
           "癸丑是六十甲子的第50位。癸为阴水，丑为牛，本气属土。相克方向由土指向水，日主仍是水；这段简要结构不能确定整张命盘的平衡。",
-          "早期卡片描绘内部透出蓝光的冰牛。现行英文名着重静湖，中文名让人想到星河。本文用安静表面容纳深度，连接这些画面；这属于原创艺术，不是关于冰、天气或秘密的古典断言。"
+          "早期卡片描绘内部透出蓝光的冰牛。「冰川神牛 / The Iceberg Ox」沿用了冰与深水的意象。本文用安静表面容纳深度，连接这些画面；这属于原创艺术，不是关于冰、天气或秘密的古典断言。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 用现在的语气，说一件以前的事",
         "paragraphs": [
           "设想找到多年前共同旅行的一张票。伴侣记得风景，你记得一段没有说完的谈话。两种记忆不必互相否定，但差别也许从未被讲出来。",
-          "可以说：「我还会想起那天晚上的事，也想听听你现在怎样记得它。」星河灵牛的意象给感受时间，不让沉默成为永久住处。这里想发生的是当下的相遇，不是把过去逐字重演。"
+          "可以说：「我还会想起那天晚上的事，也想听听你现在怎样记得它。」冰川神牛的意象给感受时间，不让沉默成为永久住处。这里想发生的是当下的相遇，不是把过去逐字重演。"
         ]
       },
       {
@@ -198,11 +198,11 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 癸丑与辛丑：容纳感受，与保护价值",
         "paragraphs": [
           "两者都用丑支，生肖为牛，本气属土。癸为阴水，土克水；辛为阴金，土生金。地支相同，不意味着承接同一种元素关系。",
-          "雪原金牛问，被保护的价值怎样显露；星河灵牛问，被容纳的经验怎样重新遇见现在。旧卡片都带有内藏的线索，但比较区分庇护与容纳，不把任何一方变成人格诊断。"
+          "怀珠神牛问，被保护的价值怎样显露；冰川神牛问，被容纳的经验怎样重新遇见现在。旧卡片都带有内藏的线索，但比较区分庇护与容纳，不把任何一方变成人格诊断。"
         ],
         "sources": [
           {
-            "label": "辛丑 · 雪原金牛",
+            "label": "辛丑 · 怀珠神牛",
             "href": "/journal/xin-chou-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Гуй-чоу (癸丑): Бык тихого озера",
-    "description": "Инь Вода встречает основную Землю ветви Быка. Бык тихого озера исследует выдержанное чувство, долгую память и движение под спокойной поверхностью.",
-    "topic": "Бык тихого озера",
-    "introduction": "Гуй-чоу соединяет 癸, Инь Воду, с 丑 — ветвью Быка, основной элемент которой Земля. Земля контролирует Воду. Бык тихого озера изображает воду внутри берегов: глубина существует и без постоянного показа. Сила образа — дать опыту отстояться; напряжение — позволить спокойной поверхности говорить за всё, что под ней.",
+    "title": "Столп дня Гуй-чоу (癸丑): Ледниковый бык",
+    "description": "Инь Вода встречает основную Землю ветви Быка. Ледниковый бык исследует выдержанное чувство, долгую память и движение под спокойной поверхностью.",
+    "topic": "Ледниковый бык",
+    "introduction": "Гуй-чоу соединяет 癸, Инь Воду, с 丑 — ветвью Быка, основной элемент которой Земля. Земля контролирует Воду. Ледниковый бык изображает воду внутри берегов: глубина существует и без постоянного показа. Сила образа — дать опыту отстояться; напряжение — позволить спокойной поверхности говорить за всё, что под ней.",
     "takeaway": "Тишина может хранить ценное, не делая его навсегда недоступным. Какая небольшая рябь позволит настоящему встретиться с давним чувством?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Вода в отношении с Землёй",
         "paragraphs": [
           "Гуй-чоу — 50-я пара цикла. Гуй — Инь Вода, Чоу — Бык с основной Землёй. Направление контроля — от Земли к Воде; Господин дня остаётся Водой. Краткая структура не устанавливает баланс полной карты.",
-          "Ранняя карточка показывала ледяного быка с синим светом внутри. Нынешнее английское имя подчёркивает тихое озеро, китайское напоминает реку звёзд. Их соединяет выбранный нами образ спокойной поверхности и глубины, не классическое утверждение о льде, погоде или тайнах."
+          "Ранняя карточка показывала ледяного быка с синим светом внутри. В названии «Ледниковый бык» сохранился образ льда над глубокой водой. Их соединяет выбранный нами образ спокойной поверхности и глубины, не классическое утверждение о льде, погоде или тайнах."
         ],
         "table": {
           "headings": [
@@ -317,11 +317,11 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Гуй-чоу и Синь-чоу: чувство и защищённая ценность",
         "paragraphs": [
           "У обоих Чоу, Бык, с основной Землёй. Гуй — Инь Вода, которую Земля контролирует; Синь — Инь Металл, который Земля порождает. Общая ветвь не означает одинаковой связи.",
-          "Морозный бык спрашивает, как защищённая ценность становится видимой. Бык тихого озера — как сохранённый опыт снова встречает настоящее. Оба ранних образа что-то скрывают внутри, но укрытие и удерживание здесь различаются, не превращаясь в диагнозы."
+          "Жемчужный бык спрашивает, как защищённая ценность становится видимой. Ледниковый бык — как сохранённый опыт снова встречает настоящее. Оба ранних образа что-то скрывают внутри, но укрытие и удерживание здесь различаются, не превращаясь в диагнозы."
         ],
         "sources": [
           {
-            "label": "辛丑 · Морозный бык",
+            "label": "辛丑 · Жемчужный бык",
             "href": "/journal/xin-chou-day-pillar?locale=ru"
           }
         ]

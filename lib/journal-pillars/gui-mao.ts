@@ -2,10 +2,10 @@ import type { JournalTranslation } from "../journal";
 
 export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Gui Mao Day Pillar (癸卯): The Dew Rabbit",
-    "description": "Gui Mao is Yin Water over Rabbit Wood. Explore the Dew Rabbit's subtle perception, gentle expression and the difference between a quiet feeling and a feeling that can never find words.",
-    "topic": "The Dew Rabbit",
-    "introduction": "Gui Mao pairs a Yin Water Day Master with the Rabbit branch's principal Wood. Water generates Wood in the traditional scheme. The Dew Rabbit imagines this as a small amount of moisture meeting living leaves: an understated image of nourishment. Its possible strength is sensitivity to the nearly unnoticed; its tension is leaving so much unsaid that even kindness cannot find the way in.",
+    "title": "Gui Mao Day Pillar (癸卯): The Dewy Rabbit",
+    "description": "Gui Mao is Yin Water over Rabbit Wood. Explore the Dewy Rabbit's subtle perception, gentle expression and the difference between a quiet feeling and a feeling that can never find words.",
+    "topic": "The Dewy Rabbit",
+    "introduction": "Gui Mao pairs a Yin Water Day Master with the Rabbit branch's principal Wood. Water generates Wood in the traditional scheme. The Dewy Rabbit imagines this as a small amount of moisture meeting living leaves: an understated image of nourishment. Its possible strength is sensitivity to the nearly unnoticed; its tension is leaving so much unsaid that even kindness cannot find the way in.",
     "takeaway": "This original portrait gives quiet perception a place without making fragility a destiny. A feeling does not need to become loud to become clear, and gentleness can include taking up a little space.",
     "sections": [
       {
@@ -13,7 +13,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Water nourishes Wood in the main-element comparison",
         "paragraphs": [
           "Gui Mao is fortieth in the cycle. Gui is Yin Water; Mao is the Rabbit with principal Wood. Water remains the Day Master's element. The generating relation describes the traditional scheme, not a biological mechanism or a measurement of emotional sensitivity.",
-          "The bilingual notes picture a rabbit in dewy grass. The current name is The Dew Rabbit, or 晨露玉兔. Morning dew is an original visual metaphor for a small but tangible presence. It does not establish that someone has an avoidant personality or cannot cope with difficulty."
+          "The bilingual notes picture a rabbit in dewy grass. The current name is The Dewy Rabbit, or 雨露灵兔. Morning dew is an original visual metaphor for a small but tangible presence. It does not establish that someone has an avoidant personality or cannot cope with difficulty."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Give tenderness a sentence",
         "paragraphs": [
           "In an invented scene, a partner changes a plan you had quietly been looking forward to. You say 'It's fine' because disappointment feels too small to justify a conversation, then become distant. The other person has no clear chance to respond to the feeling.",
-          "A gentle sentence can hold both truths: 'I understand why it changed, and I was sad because I had been looking forward to that time.' You need not accuse or erase yourself. The Dew Rabbit's closeness grows through a small visible feeling, not through a test of whether love can read minds."
+          "A gentle sentence can hold both truths: 'I understand why it changed, and I was sad because I had been looking forward to that time.' You need not accuse or erase yourself. The Dewy Rabbit's closeness grows through a small visible feeling, not through a test of whether love can read minds."
         ]
       },
       {
@@ -79,7 +79,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Compare Gui Mao with Gui You",
         "paragraphs": [
           "Both have the Yin Water stem Gui. You's principal Metal generates Water; Gui's Water generates Mao's principal Wood. In this simplified comparison, one relation supplies the Day Master and the other extends outward from it.",
-          "The Crystal Rooster image asks how a noticed discrepancy can be separated from an assumed motive. The Dew Rabbit asks how a subtle perception can become an expression another person can meet. Checking the meaning of a detail and offering the detail are different stages of attention."
+          "The Crystal Rooster image asks how a noticed discrepancy can be separated from an assumed motive. The Dewy Rabbit asks how a subtle perception can become an expression another person can meet. Checking the meaning of a detail and offering the detail are different stages of attention."
         ],
         "sources": [
           {
@@ -121,10 +121,10 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "癸卯日柱详解：晨露玉兔的细腻、表达与轻轻在场",
-    "description": "癸卯为阴水坐卯木，传统关系是水生木。晨露玉兔从露水与叶片的原创画面，讨论细微感受如何成为可分享的表达。",
-    "topic": "晨露玉兔",
-    "introduction": "癸卯把阴水日主与本气属木的兔支放在一起，传统关系为水生木。晨露玉兔把它想象成一点水分遇见活着的叶片，是不张扬的滋养画面。可能的长处是注意几乎被忽略的东西，张力则是留白太多以后，即使善意也找不到进入的路。",
+    "title": "癸卯日柱详解：雨露灵兔的细腻、表达与轻轻在场",
+    "description": "癸卯为阴水坐卯木，传统关系是水生木。雨露灵兔从露水与叶片的原创画面，讨论细微感受如何成为可分享的表达。",
+    "topic": "雨露灵兔",
+    "introduction": "癸卯把阴水日主与本气属木的兔支放在一起，传统关系为水生木。雨露灵兔把它想象成一点水分遇见活着的叶片，是不张扬的滋养画面。可能的长处是注意几乎被忽略的东西，张力则是留白太多以后，即使善意也找不到进入的路。",
     "takeaway": "这幅原创画像为安静的感知留位置，不把脆弱定成命运。感受不必变得响亮才算清楚，温柔也可以占有一点空间。",
     "sections": [
       {
@@ -132,7 +132,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. 水滋养木，是主要元素的比较",
         "paragraphs": [
           "癸卯是六十甲子的第四十组。癸为阴水，卯为兔，本气属木，日主仍为水。相生说明传统框架，不是生物机制，也不测量情感敏感度。",
-          "双语笔记描绘露水草丛里的兔，现行卡名为「晨露玉兔 / The Dew Rabbit」。清晨露水是微小却真实在场的原创比喻，不认定谁有回避型人格，或无法面对困难。"
+          "双语笔记描绘露水草丛里的兔，现行卡名为「雨露灵兔 / The Dewy Rabbit」。清晨露水是微小却真实在场的原创比喻，不认定谁有回避型人格，或无法面对困难。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 给温柔一句话",
         "paragraphs": [
           "在一个虚构情境里，伴侣改变了一个你一直暗暗期待的安排。你说「没关系」，因为失落似乎太小，不值得谈，随后却渐渐疏远。对方没有清楚的机会回应那个感受。",
-          "一句轻的话可以同时容纳两件事：「我理解为什么要改，但我有点难过，因为一直期待那段时间。」不必指责，也不必抹去自己。晨露玉兔的亲近通过一点看得见的感受生长，不通过爱情能否读心的考试。"
+          "一句轻的话可以同时容纳两件事：「我理解为什么要改，但我有点难过，因为一直期待那段时间。」不必指责，也不必抹去自己。雨露灵兔的亲近通过一点看得见的感受生长，不通过爱情能否读心的考试。"
         ]
       },
       {
@@ -198,7 +198,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 与癸酉比较：被滋养与向外滋养",
         "paragraphs": [
           "癸卯与癸酉的天干同为阴水癸。酉支本气属金，关系是金生水；卯支本气属木，关系是水生木。仅看这层比较，一组指向日主获得生助，一组从日主向外。",
-          "水晶神凰问，怎样分开观察到的差异与猜出的动机。晨露玉兔问，细微感知怎样成为别人能够接触的表达。核对一个细节的含义，与把细节交出来，是注意力的不同阶段。"
+          "水晶神凰问，怎样分开观察到的差异与猜出的动机。雨露灵兔问，细微感知怎样成为别人能够接触的表达。核对一个细节的含义，与把细节交出来，是注意力的不同阶段。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Гуй-мао (癸卯): Кролик росы",
+    "title": "Столп дня Гуй-мао (癸卯): Росистый кролик",
     "description": "Иньская Вода и Дерево Кролика: Гуй-мао о тонком восприятии, мягком выражении и чувстве, способном найти слова.",
-    "topic": "Кролик росы",
-    "introduction": "Гуй-мао соединяет иньскую Воду с основным Деревом Кролика. Вода порождает Дерево. Кролик росы представляет небольшую влагу на живых листьях — негромкий образ питания. Возможная сила — внимание к почти незаметному; напряжение — столько невысказанного, что даже доброте трудно войти.",
+    "topic": "Росистый кролик",
+    "introduction": "Гуй-мао соединяет иньскую Воду с основным Деревом Кролика. Вода порождает Дерево. Росистый кролик представляет небольшую влагу на живых листьях — негромкий образ питания. Возможная сила — внимание к почти незаметному; напряжение — столько невысказанного, что даже доброте трудно войти.",
     "takeaway": "Авторский портрет оставляет место тихому восприятию, не делая хрупкость судьбой. Чувству не обязательно быть громким ради ясности, а мягкость может занимать немного пространства.",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Вода питает Дерево в сравнении главных элементов",
         "paragraphs": [
           "Гуй-мао — сороковая пара цикла. Гуй — иньская Вода, Мао — Кролик с основным Деревом. Господином дня остаётся Вода. Порождение описывает традиционную схему, не биологический механизм и не меру чувствительности.",
-          "Заметки изображают кролика в росистой траве. Нынешнее имя — Кролик росы. Утренняя капля означает маленькое ощутимое присутствие в авторском образе, не избегающую личность или неспособность справляться с трудностями."
+          "Заметки изображают кролика в росистой траве. Нынешнее имя — Росистый кролик. Утренняя капля означает маленькое ощутимое присутствие в авторском образе, не избегающую личность или неспособность справляться с трудностями."
         ],
         "table": {
           "headings": [
@@ -301,7 +301,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Дайте нежности предложение",
         "paragraphs": [
           "В вымышленной сцене партнёр меняет ожидаемый вами план. Вы говорите «Ничего», считая разочарование слишком маленьким для разговора, а затем отдаляетесь. У другого нет понятного шанса ответить чувству.",
-          "Мягкая фраза вмещает две правды: «Я понимаю причину, и мне грустно, потому что я ждал этого времени». Не нужно обвинять или стирать себя. Близость Кролика росы растёт через видимое чувство, не через испытание любви чтением мыслей."
+          "Мягкая фраза вмещает две правды: «Я понимаю причину, и мне грустно, потому что я ждал этого времени». Не нужно обвинять или стирать себя. Близость Росистого кролика растёт через видимое чувство, не через испытание любви чтением мыслей."
         ]
       },
       {
@@ -317,7 +317,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Сравнение с Гуй-ю",
         "paragraphs": [
           "В обеих парах иньский водный ствол Гуй. Металл Ю порождает Воду, Вода Гуй порождает Дерево Мао. В ограниченном сравнении одна связь питает Господина дня, другая выходит от него.",
-          "Хрустальный петух отделяет замеченное различие от приписанного мотива. Кролик росы спрашивает, как тонкое восприятие выразить для другого. Проверить смысл детали и предложить деталь — разные стадии внимания."
+          "Хрустальный петух отделяет замеченное различие от приписанного мотива. Росистый кролик спрашивает, как тонкое восприятие выразить для другого. Проверить смысл детали и предложить деталь — разные стадии внимания."
         ],
         "sources": [
           {

@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Ding Si Day Pillar (丁巳): The Candle Serpent",
-    "description": "Yin Fire meets the Snake branch's principal Fire. The Candle Serpent explores concentrated attention, attraction and the difference between intensity and a complete picture.",
-    "topic": "The Candle Serpent",
-    "introduction": "Ding Si pairs Yin Fire 丁 with 巳, Snake, whose principal element is Fire. Fire repeats at these two levels. The Candle Serpent imagines a narrow, lively flame making one part of the world vivid. Its strength is absorbed attention; its tension is allowing the brightest detail to become the entire story.",
-    "takeaway": "A candle reveals something precisely, while leaving other things outside its circle. The Candle Serpent asks what else becomes visible when the light moves.",
+    "title": "Ding Si Day Pillar (丁巳): The Viper of Sparks",
+    "description": "Yin Fire meets the Snake branch's principal Fire. The Viper of Sparks explores concentrated attention, attraction and the difference between intensity and a complete picture.",
+    "topic": "The Viper of Sparks",
+    "introduction": "Ding Si pairs Yin Fire 丁 with 巳, Snake, whose principal element is Fire. Fire repeats at these two levels. The Viper of Sparks imagines a narrow, lively flame making one part of the world vivid. Its strength is absorbed attention; its tension is allowing the brightest detail to become the entire story.",
+    "takeaway": "A candle reveals something precisely, while leaving other things outside its circle. The Viper of Sparks asks what else becomes visible when the light moves.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Two principal Fire elements",
         "paragraphs": [
           "Ding Si is the 54th pair in the cycle. Ding is Yin Fire and Si is Snake with principal Fire. This repetition does not establish excessive Fire or the overall strength of a complete chart.",
-          "Earlier notes used an electric serpent in a neon city; the current card uses candlelight. Both suggest animated brightness, but electricity and flame are artistic choices, not traditional evidence of danger, seduction or supernatural insight."
+          "The Viper of Sparks draws on the electric serpent in the early sketches of a neon city. The story also uses candlelight. Both suggest animated brightness, but electricity and flame are artistic choices, not traditional evidence of danger, seduction or supernatural insight."
         ],
         "table": {
           "headings": [
@@ -79,11 +79,11 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Ding Si and Bing Wu: candle and sunlight",
         "paragraphs": [
           "Both have Fire Day Masters and principal Fire in the branch. Ding Si combines Yin Fire with Snake; Bing Wu combines Yang Fire with Horse. Repetition alone cannot rank their intensity or explain complete charts.",
-          "The Sun Horse spreads brightness through a shared scene. The Candle Serpent concentrates it on a particular detail. These are original choices of scale, not a rule that one person is public and the other secretive."
+          "The Magma Horse spreads brightness through a shared scene. The Viper of Sparks concentrates it on a particular detail. These are original choices of scale, not a rule that one person is public and the other secretive."
         ],
         "sources": [
           {
-            "label": "丙午 · The Sun Horse",
+            "label": "丙午 · The Magma Horse",
             "href": "/journal/bing-wu-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丁巳日柱：烛火灵蛇",
-    "description": "丁巳为阴火配巳火。烛火灵蛇从集中的光出发，讨论专注的吸引力，以及最亮的细节为何不等于全部故事。",
-    "topic": "烛火灵蛇",
-    "introduction": "丁巳，是阴火的丁与本气属火的巳蛇相配，火在这两个层面重复出现。烛火灵蛇把它写成一束灵动的小火，让世界的一部分格外鲜明。长处是投入的注意，张力则是让最亮的细节变成全部故事。",
-    "takeaway": "烛光能准确照见一些东西，也会把另一些留在光圈之外。烛火灵蛇问，当光移动，什么还能被看见。",
+    "title": "丁巳日柱：电火灵蛇",
+    "description": "丁巳为阴火配巳火。电火灵蛇从集中的光出发，讨论专注的吸引力，以及最亮的细节为何不等于全部故事。",
+    "topic": "电火灵蛇",
+    "introduction": "丁巳，是阴火的丁与本气属火的巳蛇相配，火在这两个层面重复出现。电火灵蛇把它写成一束灵动的小火，让世界的一部分格外鲜明。长处是投入的注意，张力则是让最亮的细节变成全部故事。",
+    "takeaway": "烛光能准确照见一些东西，也会把另一些留在光圈之外。电火灵蛇问，当光移动，什么还能被看见。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 两个主要元素都属火",
         "paragraphs": [
           "丁巳是六十甲子的第54位。丁为阴火，巳对应蛇，本气属火。这样的重复不能确定整盘火过旺，也不能独自说明命盘强弱。",
-          "早期笔记采用霓虹城市中的电火灵蛇，现行卡片采用烛光。两者都提供灵动的明亮，电流与火焰却属于艺术选择，不证明危险、诱惑力或超常洞察。"
+          "电火灵蛇沿用早期笔记里的霓虹与电光，本文也借用了烛光。两者都提供灵动的明亮，电流与火焰却属于艺术选择，不证明危险、诱惑力或超常洞察。"
         ],
         "table": {
           "headings": [
@@ -198,11 +198,11 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 丁巳与丙午：烛光，与日光",
         "paragraphs": [
           "两者都以火为日主，地支本气也属火。丁巳是阴火配巳蛇，丙午是阳火配午马。同属火不能为强度排名，也不能代替完整命盘。",
-          "烈日天马把明亮铺进共同场景；烛火灵蛇把光集中到某个细节。这是原创的尺度选择，不规定一种人必须外向，另一种必须神秘。"
+          "熔岩天马把明亮铺进共同场景；电火灵蛇把光集中到某个细节。这是原创的尺度选择，不规定一种人必须外向，另一种必须神秘。"
         ],
         "sources": [
           {
-            "label": "丙午 · 烈日天马",
+            "label": "丙午 · 熔岩天马",
             "href": "/journal/bing-wu-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Дин-сы (丁巳): Змея свечи",
+    "title": "Столп дня Дин-сы (丁巳): Змея искр",
     "description": "Инь Огонь и основной Огонь Змеи: сосредоточенное внимание и яркая деталь, которая ещё не составляет всей картины.",
-    "topic": "Змея свечи",
-    "introduction": "Дин-сы соединяет Инь Огонь 丁 с 巳, Змеёй, чей основной элемент Огонь. Огонь повторяется. Змея свечи изображает узкое живое пламя, выделяющее часть мира. Сила образа — погружённое внимание; напряжение — принять ярчайшую деталь за весь рассказ.",
+    "topic": "Змея искр",
+    "introduction": "Дин-сы соединяет Инь Огонь 丁 с 巳, Змеёй, чей основной элемент Огонь. Огонь повторяется. Змея искр изображает узкое живое пламя, выделяющее часть мира. Сила образа — погружённое внимание; напряжение — принять ярчайшую деталь за весь рассказ.",
     "takeaway": "Свеча точно освещает одно, оставляя другое за кругом света. Что станет видно, если свет переместится?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Два главных элемента Огня",
         "paragraphs": [
           "Дин-сы — 54-я пара цикла. Дин — Инь Огонь, Сы — Змея с основным Огнём. Повторение не устанавливает избыток Огня или силу полной карты.",
-          "Ранние заметки рисовали электрическую змею среди неона, нынешняя карточка — свечу. Живая яркость объединяет их как искусство, не как доказательство опасности, соблазна или сверхъестественного знания."
+          "Змея искр восходит к раннему образу электрической змеи среди неона. В рассказе появляется и свеча. Живая яркость объединяет их как искусство, не как доказательство опасности, соблазна или сверхъестественного знания."
         ],
         "table": {
           "headings": [
@@ -317,11 +317,11 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Дин-сы и Бин-у: свеча и солнце",
         "paragraphs": [
           "У обоих Огонь в стволе и основном элементе ветви. Дин-сы — Инь Огонь со Змеёй, Бин-у — Ян Огонь с Лошадью. Повторение не ранжирует интенсивность.",
-          "Солнечный конь распространяет яркость в общей сцене. Змея свечи собирает её на детали. Это авторский выбор масштаба, не правило публичности или скрытности людей."
+          "Магмовый конь распространяет яркость в общей сцене. Змея искр собирает её на детали. Это авторский выбор масштаба, не правило публичности или скрытности людей."
         ],
         "sources": [
           {
-            "label": "丙午 · Солнечный конь",
+            "label": "丙午 · Магмовый конь",
             "href": "/journal/bing-wu-day-pillar?locale=ru"
           }
         ]

@@ -1,5 +1,7 @@
+import animalNames from "@/lib/compatibility/animal-names.json";
 import { getPillarImagePath, stemSlugs, branchSlugs } from "@/lib/archetype-assets";
 import type { BaziData } from "@/lib/engines/bazi";
+import { toTraditional } from "@/lib/journal-locales";
 import { contentLocale, elementLabels } from "@/lib/report-i18n";
 import type { ContentLocale, ReportLocale } from "@/lib/report-i18n";
 
@@ -234,8 +236,14 @@ export function getPillarDisplay(pillar: string, locale: ReportLocale) {
   const stemInfo = stemDetails[stem];
   const branchInfo = branchTotems[branch];
   const pillarPinyin = `${stemInfo.pinyin} ${branchInfo.pinyin}`;
-  const totemName =
-    copyLocale === "zh"
+  const canonicalTitle = (
+    animalNames as Record<string, { zh: string; en: string; ru: string }>
+  )[pillar];
+  const totemName = canonicalTitle
+    ? locale === "zh-TW"
+      ? toTraditional(canonicalTitle.zh)
+      : canonicalTitle[copyLocale]
+    : copyLocale === "zh"
       ? `${stemInfo.polarityElement.zh}${branchInfo.animal.zh}`
       : `${elementLabels[copyLocale][stemInfo.element] ?? stemInfo.element} ${
           branchInfo.animal[copyLocale]

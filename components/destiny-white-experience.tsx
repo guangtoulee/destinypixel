@@ -147,7 +147,7 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
     "archetypes": {
       "eyebrow": "SIXTY CHARACTERS. WHICH ONE IS YOURS?",
       "title": "Meet a few of the collection.",
-      "description": "The Dewy Rabbit. The Oceanic Sequoia. The Solar Stallion. Every character brings a different story of strength, connection and growth."
+      "description": "The Dewy Rabbit. The Azure Rat. The Magma Horse. Every character brings a different story of strength, connection and growth."
     },
     "fusion": {
       "eyebrow": "Field reading",
@@ -304,7 +304,7 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
     "archetypes": {
       "eyebrow": "六十种意象，哪一张属于你？",
       "title": "先认识几位老朋友。",
-      "description": "雨露灵兔、海中神木、烈日天马……每一种意象，都有自己的天赋、心事与成长故事。"
+      "description": "雨露灵兔、深蓝灵鼠、熔岩天马……每一种意象，都有自己的天赋、心事与成长故事。"
     },
     "fusion": {
       "eyebrow": "场域解读",
@@ -461,7 +461,7 @@ const whiteCopy: Record<ContentLocale, WhiteCopy> = {
     "archetypes": {
       "eyebrow": "ШЕСТЬДЕСЯТ ОБРАЗОВ. КАКОЙ ВАШ?",
       "title": "Знакомство с коллекцией.",
-      "description": "Кролик росы, Секвойя в океане, Солнечный скакун — у каждого образа своя история силы, близости и роста."
+      "description": "Росистый кролик, Лазурная крыса, Магмовый конь — у каждого образа своя история силы, близости и роста."
     },
     "fusion": {
       "eyebrow": "Чтение поля",

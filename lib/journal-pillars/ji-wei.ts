@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Ji Wei Day Pillar (己未): The Sun-Baked Ram",
-    "description": "Yin Earth meets the Goat/Sheep branch's principal Earth. The Sun-Baked Ram explores modest continuity, useful shelter and the room for beauty within a practical life.",
-    "topic": "The Sun-Baked Ram",
-    "introduction": "Ji Wei pairs 己, Yin Earth, with 未, Goat/Sheep, whose principal element is Earth. Earth repeats at these two levels. The Sun-Baked Ram imagines a plain where small forms of life continue to grow. Its strength is making a life from what is available; its tension is treating everything beyond necessity as something that must wait.",
-    "takeaway": "A practical life can contain beauty before every difficulty has been solved. The Sun-Baked Ram asks what makes a place worth inhabiting, not only possible to endure.",
+    "title": "Ji Wei Day Pillar (己未): The Dusty Ram",
+    "description": "Yin Earth meets the Goat/Sheep branch's principal Earth. The Dusty Ram explores modest continuity, useful shelter and the room for beauty within a practical life.",
+    "topic": "The Dusty Ram",
+    "introduction": "Ji Wei pairs 己, Yin Earth, with 未, Goat/Sheep, whose principal element is Earth. Earth repeats at these two levels. The Dusty Ram imagines a plain where small forms of life continue to grow. Its strength is making a life from what is available; its tension is treating everything beyond necessity as something that must wait.",
+    "takeaway": "A practical life can contain beauty before every difficulty has been solved. The Dusty Ram asks what makes a place worth inhabiting, not only possible to endure.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Earth with Earth",
         "paragraphs": [
           "Ji Wei is the 56th pair of the cycle. Ji is Yin Earth and Wei is Goat/Sheep with principal Earth. This shared element does not establish a complete chart's balance or guarantee exceptional endurance.",
-          "The earlier dry plain and current Sun-Baked Ram supply a sparse landscape. Small growth in that landscape is an original metaphor, not evidence of a harsh destiny, a birth season or the conditions someone should tolerate."
+          "The earlier dry plain and current Dusty Ram supply a sparse landscape. Small growth in that landscape is an original metaphor, not evidence of a harsh destiny, a birth season or the conditions someone should tolerate."
         ],
         "table": {
           "headings": [
@@ -79,11 +79,11 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Ji Wei and Ding Wei: ground and warmth",
         "paragraphs": [
           "Both share Wei, Goat/Sheep, with principal Earth. Ji is Yin Earth, matching that principal element. Ding is Yin Fire, which generates Earth. One repeats Earth; the other describes generation toward Earth.",
-          "The Sun-Baked Ram asks how available ground becomes a livable place. The Hearth Sheep asks how warmth becomes something remembered there. These original emphases distinguish practical form from a gathering warmth without ranking the people associated with either pair."
+          "The Dusty Ram asks how available ground becomes a livable place. The Candle Ram asks how warmth becomes something remembered there. These original emphases distinguish practical form from a gathering warmth without ranking the people associated with either pair."
         ],
         "sources": [
           {
-            "label": "丁未 · The Hearth Sheep",
+            "label": "丁未 · The Candle Ram",
             "href": "/journal/ding-wei-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "己未日柱：烈日平原灵羊",
-    "description": "己未为阴土配未土。烈日平原灵羊讨论实际生活的延续，以及好用之外的一点美，怎样让地方值得居住。",
-    "topic": "烈日平原灵羊",
-    "introduction": "己未，是阴土的己与本气属土的未羊相配，土在这两个层面重复出现。烈日平原灵羊把它画成仍有细小生命生长的原野。长处是用已有条件安顿生活，张力则是让必要以外的一切永远等到以后。",
-    "takeaway": "不必等所有难题解决，实际生活才可以容纳美。烈日平原灵羊问，一个地方怎样值得居住，而不仅是可以忍耐。",
+    "title": "己未日柱：旷野神羊",
+    "description": "己未为阴土配未土。旷野神羊讨论实际生活的延续，以及好用之外的一点美，怎样让地方值得居住。",
+    "topic": "旷野神羊",
+    "introduction": "己未，是阴土的己与本气属土的未羊相配，土在这两个层面重复出现。旷野神羊把它画成仍有细小生命生长的原野。长处是用已有条件安顿生活，张力则是让必要以外的一切永远等到以后。",
+    "takeaway": "不必等所有难题解决，实际生活才可以容纳美。旷野神羊问，一个地方怎样值得居住，而不仅是可以忍耐。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 土与土，是怎样的重复",
         "paragraphs": [
           "己未是六十甲子的第56位。己为阴土，未对应羊，本气属土。共同元素不能确定整盘平衡，也不保证超常的耐受力。",
-          "早期干燥平原与现行烈日平原灵羊提供简朴地景。其中的小生命是原创比喻，不证明辛苦命运、出生季节，也不规定谁应该忍受什么处境。"
+          "早期干燥平原与现行旷野神羊提供简朴地景。其中的小生命是原创比喻，不证明辛苦命运、出生季节，也不规定谁应该忍受什么处境。"
         ],
         "table": {
           "headings": [
@@ -198,11 +198,11 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 己未与丁未：地面，与温度",
         "paragraphs": [
           "两者都有未支，生肖为羊，本气属土。己为阴土，与地支本气相同；丁为阴火，火生土。一组重复土，一组向土提供生助。",
-          "烈日平原灵羊问，已有地面怎样成为可以生活的地方；篝火神羊问，温度怎样成为那里值得记住的东西。这是实际形状与聚拢温暖的原创重点，不为两类人排高低。"
+          "旷野神羊问，已有地面怎样成为可以生活的地方；夏夜神羊问，温度怎样成为那里值得记住的东西。这是实际形状与聚拢温暖的原创重点，不为两类人排高低。"
         ],
         "sources": [
           {
-            "label": "丁未 · 篝火神羊",
+            "label": "丁未 · 夏夜神羊",
             "href": "/journal/ding-wei-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Цзи-вэй (己未): Баран солнечной равнины",
+    "title": "Столп дня Цзи-вэй (己未): Степной баран",
     "description": "Инь Земля встречает основную Землю Козы/Овцы. Образ равнины исследует пригодную для жизни форму и красоту внутри практичности.",
-    "topic": "Баран солнечной равнины",
-    "introduction": "Цзи-вэй соединяет 己, Инь Землю, с 未, Козой/Овцой, чей основной элемент Земля. Земля повторяется. Баран солнечной равнины изображает небольшую жизнь на открытой земле. Сила образа — устраивать жизнь из доступного; напряжение — навсегда откладывать всё сверх необходимого.",
+    "topic": "Степной баран",
+    "introduction": "Цзи-вэй соединяет 己, Инь Землю, с 未, Козой/Овцой, чей основной элемент Земля. Земля повторяется. Степной баран изображает небольшую жизнь на открытой земле. Сила образа — устраивать жизнь из доступного; напряжение — навсегда откладывать всё сверх необходимого.",
     "takeaway": "Практичная жизнь может содержать красоту ещё до решения всех трудностей. Что делает место желанным для жизни, а не только пригодным для терпения?",
     "sections": [
       {
@@ -317,11 +317,11 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Цзи-вэй и Дин-вэй: земля и тепло",
         "paragraphs": [
           "У обоих Вэй с основной Землёй. Цзи — Инь Земля, совпадающая с ней; Дин — Инь Огонь, порождающий Землю. Повторение отличается от порождения.",
-          "Баран солнечной равнины ищет пригодное для жизни место. Овца домашнего очага — тепло, остающееся в его памяти. Это авторские акценты формы и тепла, не рейтинг людей."
+          "Степной баран ищет пригодное для жизни место. Баран свечи — тепло, остающееся в его памяти. Это авторские акценты формы и тепла, не рейтинг людей."
         ],
         "sources": [
           {
-            "label": "丁未 · Овца домашнего очага",
+            "label": "丁未 · Баран свечи",
             "href": "/journal/ding-wei-day-pillar?locale=ru"
           }
         ]

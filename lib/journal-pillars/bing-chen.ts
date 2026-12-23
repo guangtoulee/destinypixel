@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Bing Chen Day Pillar (丙辰): The Summit Dragon",
-    "description": "Yang Fire meets the Dragon branch's principal Earth. The Summit Dragon explores a broad light becoming a place, and the nearby details a distant view can miss.",
-    "topic": "The Summit Dragon",
-    "introduction": "Bing Chen pairs Yang Fire 丙 with 辰, Dragon, whose principal element is Earth. Fire generates Earth. The Summit Dragon imagines light spreading across a mountain and giving the landscape a visible shape. Its gift is a generous view; its tension is seeing the whole so vividly that nearby details disappear.",
-    "takeaway": "A far-reaching light can also fall on the step directly in front of you. The Summit Dragon asks how a large vision becomes a place someone can actually inhabit.",
+    "title": "Bing Chen Day Pillar (丙辰): The Solar Dragon",
+    "description": "Yang Fire meets the Dragon branch's principal Earth. The Solar Dragon explores a broad light becoming a place, and the nearby details a distant view can miss.",
+    "topic": "The Solar Dragon",
+    "introduction": "Bing Chen pairs Yang Fire 丙 with 辰, Dragon, whose principal element is Earth. Fire generates Earth. The Solar Dragon imagines light spreading across a mountain and giving the landscape a visible shape. Its gift is a generous view; its tension is seeing the whole so vividly that nearby details disappear.",
+    "takeaway": "A far-reaching light can also fall on the step directly in front of you. The Solar Dragon asks how a large vision becomes a place someone can actually inhabit.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Fire generating Earth",
         "paragraphs": [
           "Bing Chen is the 53rd pair in the cycle. Bing is Yang Fire and Chen is Dragon with principal Earth. The Day Master generates the branch's principal element in this comparison.",
-          "The earlier Solar Ridge and current Summit Dragon share a rising landscape. The mountain and sunlight are original imagery, not evidence of public influence, moral virtue or the strength of a complete chart."
+          "The earlier Solar Ridge and current Solar Dragon share a rising landscape. The mountain and sunlight are original imagery, not evidence of public influence, moral virtue or the strength of a complete chart."
         ],
         "table": {
           "headings": [
@@ -79,11 +79,11 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Bing Chen and Ding Wei: a landscape and a hearth",
         "paragraphs": [
           "Both combine a Fire Day Master with principal Earth in the branch: Fire generates Earth. Bing Chen has Yang Fire and Dragon; Ding Wei has Yin Fire and Goat/Sheep. The shared relation does not erase these differences.",
-          "Our Summit Dragon spreads light across a landscape; the Hearth Sheep gathers warmth around a remembered place. Scale and gathering are artistic emphases, not a formula assigning public lives to one birthday and domestic lives to another."
+          "Our Solar Dragon spreads light across a landscape; the Candle Ram gathers warmth around a remembered place. Scale and gathering are artistic emphases, not a formula assigning public lives to one birthday and domestic lives to another."
         ],
         "sources": [
           {
-            "label": "丁未 · The Hearth Sheep",
+            "label": "丁未 · The Candle Ram",
             "href": "/journal/ding-wei-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丙辰日柱：火山翠龙",
-    "description": "丙辰为阳火配辰土，传统关系为火生土。火山翠龙从照亮山野的画面，讨论宽广愿景怎样成为可以亲近的地方。",
-    "topic": "火山翠龙",
-    "introduction": "丙辰，是阳火的丙与本气属土的辰龙相配，五行关系为火生土。火山翠龙把它想象成照过山野的光，让地景显出形状。长处是宽广而慷慨的视野，张力则是整体太鲜明时，近处的细节反而消失。",
-    "takeaway": "照得远的光，也可以落在眼前这一步。火山翠龙问，一个大的愿景怎样成为具体的人能够生活其中的地方。",
+    "title": "丙辰日柱：旭日金龙",
+    "description": "丙辰为阳火配辰土，传统关系为火生土。旭日金龙从照亮山野的画面，讨论宽广愿景怎样成为可以亲近的地方。",
+    "topic": "旭日金龙",
+    "introduction": "丙辰，是阳火的丙与本气属土的辰龙相配，五行关系为火生土。旭日金龙把它想象成照过山野的光，让地景显出形状。长处是宽广而慷慨的视野，张力则是整体太鲜明时，近处的细节反而消失。",
+    "takeaway": "照得远的光，也可以落在眼前这一步。旭日金龙问，一个大的愿景怎样成为具体的人能够生活其中的地方。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 火生土，先看这一层结构",
         "paragraphs": [
           "丙辰是六十甲子的第53位。丙为阳火，辰为龙，本气属土。这里比较的是日主生出地支本气对应的元素。",
-          "早期火龙之山与当前火山翠龙，都提供向上展开的地景。山与阳光是原创画面，不证明公众影响力、道德品质或整盘强弱。"
+          "早期火龙之山与当前旭日金龙，都提供向上展开的地景。山与阳光是原创画面，不证明公众影响力、道德品质或整盘强弱。"
         ],
         "table": {
           "headings": [
@@ -198,11 +198,11 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 丙辰与丁未：山野，与火边",
         "paragraphs": [
           "两者都以火为日主，地支本气属土，关系为火生土。丙辰为阳火配辰龙，丁未为阴火配未羊，共同关系不抹去组合的区别。",
-          "火山翠龙让光照向地景；篝火神羊把温暖聚在有记忆的地方。铺开与聚拢是艺术重点，不是把一种生日分给公众生活、另一种分给家庭生活的公式。"
+          "旭日金龙让光照向地景；夏夜神羊把温暖聚在有记忆的地方。铺开与聚拢是艺术重点，不是把一种生日分给公众生活、另一种分给家庭生活的公式。"
         ],
         "sources": [
           {
-            "label": "丁未 · 篝火神羊",
+            "label": "丁未 · 夏夜神羊",
             "href": "/journal/ding-wei-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Бин-чэнь (丙辰): Дракон вершины",
+    "title": "Столп дня Бин-чэнь (丙辰): Солнечный дракон",
     "description": "Ян Огонь и основная Земля Дракона: широкий свет становится местом, в котором видны и близкие детали.",
-    "topic": "Дракон вершины",
-    "introduction": "Бин-чэнь соединяет Ян Огонь 丙 с 辰, Драконом, чей основной элемент Земля. Огонь порождает Землю. Дракон вершины изображает свет, придающий горному пейзажу форму. Сила образа — щедрый широкий взгляд; напряжение — потерять близкие детали за ясностью целого.",
+    "topic": "Солнечный дракон",
+    "introduction": "Бин-чэнь соединяет Ян Огонь 丙 с 辰, Драконом, чей основной элемент Земля. Огонь порождает Землю. Солнечный дракон изображает свет, придающий горному пейзажу форму. Сила образа — щедрый широкий взгляд; напряжение — потерять близкие детали за ясностью целого.",
     "takeaway": "Дальний свет может падать и на ближайшую ступень. Как большой замысел становится местом, где реально может жить другой?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Огонь порождает Землю",
         "paragraphs": [
           "Бин-чэнь — 53-я пара цикла. Бин — Ян Огонь, Чэнь — Дракон с основной Землёй. Здесь Господин дня порождает главный элемент ветви.",
-          "Ранний солнечный хребет и нынешний Дракон вершины дают восходящий пейзаж. Гора и свет — авторские образы, не доказательство влияния, добродетели или силы полной карты."
+          "Ранний солнечный хребет и нынешний Солнечный дракон дают восходящий пейзаж. Гора и свет — авторские образы, не доказательство влияния, добродетели или силы полной карты."
         ],
         "table": {
           "headings": [
@@ -317,11 +317,11 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Бин-чэнь и Дин-вэй: пейзаж и очаг",
         "paragraphs": [
           "У обоих Огонь порождает основную Землю ветви. Но у Бин-чэнь Ян Огонь и Дракон, у Дин-вэй Инь Огонь и Коза/Овца. Общая связь не стирает различий.",
-          "Дракон вершины освещает пейзаж; Овца домашнего очага собирает тепло в памятном месте. Масштаб и собирание — художественные акценты, не распределение людей между публичной и домашней жизнью."
+          "Солнечный дракон освещает пейзаж; Баран свечи собирает тепло в памятном месте. Масштаб и собирание — художественные акценты, не распределение людей между публичной и домашней жизнью."
         ],
         "sources": [
           {
-            "label": "丁未 · Овца домашнего очага",
+            "label": "丁未 · Баран свечи",
             "href": "/journal/ding-wei-day-pillar?locale=ru"
           }
         ]

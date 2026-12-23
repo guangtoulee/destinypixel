@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Xin Hai Day Pillar (辛亥): The Jeweled Boar",
-    "description": "Xin Hai joins Yin Metal with the Pig/Boar branch's principal Water. The Jeweled Boar explores a precise inner impression finding a flowing form that another person can enter.",
-    "topic": "The Jeweled Boar",
-    "introduction": "Xin Hai pairs 辛, Yin Metal, with 亥, the Pig/Boar branch whose principal element is Water. Metal generates Water. The Jeweled Boar imagines a small clear gleam meeting a wide, moving world. Its strength is giving a private impression an evocative form; its tension is waiting for perfect understanding before allowing any encounter.",
-    "takeaway": "A pearl need not become ordinary to be shared. The Jeweled Boar asks what small expression could let someone approach the world you see.",
+    "title": "Xin Hai Day Pillar (辛亥): The Jewel Boar",
+    "description": "Xin Hai joins Yin Metal with the Pig/Boar branch's principal Water. The Jewel Boar explores a precise inner impression finding a flowing form that another person can enter.",
+    "topic": "The Jewel Boar",
+    "introduction": "Xin Hai pairs 辛, Yin Metal, with 亥, the Pig/Boar branch whose principal element is Water. Metal generates Water. The Jewel Boar imagines a small clear gleam meeting a wide, moving world. Its strength is giving a private impression an evocative form; its tension is waiting for perfect understanding before allowing any encounter.",
+    "takeaway": "A pearl need not become ordinary to be shared. The Jewel Boar asks what small expression could let someone approach the world you see.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Metal giving rise to Water",
         "paragraphs": [
           "Xin Hai is the 48th pair in the sixty-part cycle. Xin is Yin Metal, while Hai is Pig/Boar with principal Water. The direction is Metal generating Water, not Water generating Metal.",
-          "The earlier creative notes placed a pearl in a dark sea. The current Jeweled Boar preserves this contrast of a distinct object and surrounding depth. The pearl is an artistic thread, not proof that the day grants rare talent or a superior sensibility."
+          "The earlier creative notes placed a pearl in a dark sea. The current Jewel Boar preserves this contrast of a distinct object and surrounding depth. The pearl is an artistic thread, not proof that the day grants rare talent or a superior sensibility."
         ],
         "table": {
           "headings": [
@@ -79,11 +79,11 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Xin Hai and Xin Chou: a gleam offered or protected",
         "paragraphs": [
           "Both have Yin Metal Xin. Hai's principal element is Water, so Metal generates Water. Chou's principal element is Earth, which generates Metal. The elemental direction changes even though the Day Master stays the same.",
-          "The Frozen Ox portrait asks how a protected value can become visible. The Jeweled Boar asks how a distinct impression can move outward into expression. The pearl appears in both earlier creative notes, but its role differs: one highlights shelter, the other a passage into a wider medium."
+          "The Pearl Ox portrait asks how a protected value can become visible. The Jewel Boar asks how a distinct impression can move outward into expression. The pearl appears in both earlier creative notes, but its role differs: one highlights shelter, the other a passage into a wider medium."
         ],
         "sources": [
           {
-            "label": "辛丑 · The Frozen Ox",
+            "label": "辛丑 · The Pearl Ox",
             "href": "/journal/xin-chou-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "辛亥日柱：珠宝灵猪",
-    "description": "辛亥为阴金与亥水相配，传统关系是金生水。珠宝灵猪讨论独特感受怎样获得流动的表达，让别人有机会走近。",
-    "topic": "珠宝灵猪",
-    "introduction": "辛亥，是阴金的辛与本气属水的亥猪相配，五行关系为金生水。珠宝灵猪把它想象成一点清楚的光，遇见宽广流动的世界。它的长处是让私人的感受得到有回味的形状；张力则是，等到完全被理解才肯相遇，最后没有相遇发生。",
-    "takeaway": "珍珠不必变得普通，才能被分享。珠宝灵猪问，哪一种小小的表达，能让别人靠近你所看见的世界。",
+    "title": "辛亥日柱：宝珠神猪",
+    "description": "辛亥为阴金与亥水相配，传统关系是金生水。宝珠神猪讨论独特感受怎样获得流动的表达，让别人有机会走近。",
+    "topic": "宝珠神猪",
+    "introduction": "辛亥，是阴金的辛与本气属水的亥猪相配，五行关系为金生水。宝珠神猪把它想象成一点清楚的光，遇见宽广流动的世界。它的长处是让私人的感受得到有回味的形状；张力则是，等到完全被理解才肯相遇，最后没有相遇发生。",
+    "takeaway": "珍珠不必变得普通，才能被分享。宝珠神猪问，哪一种小小的表达，能让别人靠近你所看见的世界。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 金生水，方向不能颠倒",
         "paragraphs": [
           "辛亥是六十甲子的第48位。辛为阴金，亥对应猪，本气属水。这里的关系是金生水，而不是水生金。",
-          "早期创作笔记把珍珠放进深海。当前珠宝灵猪保留清楚物件与周围深度的反差。珍珠是艺术线索，不证明这个日子赋予罕见天赋或高人一等的感受力。"
+          "早期创作笔记把珍珠放进深海。当前宝珠神猪保留清楚物件与周围深度的反差。珍珠是艺术线索，不证明这个日子赋予罕见天赋或高人一等的感受力。"
         ],
         "table": {
           "headings": [
@@ -198,11 +198,11 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 辛亥与辛丑：递出的光，与被保护的光",
         "paragraphs": [
           "两者都以阴金辛为日主。亥支本气属水，金生水；丑支本气属土，土生金。日主相同，主要元素的生助方向却改变了。",
-          "雪原金牛问，被保护的价值怎样慢慢显露；珠宝灵猪问，一份独特感受怎样向外流动，成为表达。旧创作笔记都出现珍珠，作用却不同：一幅强调庇护，一幅强调进入更宽广的媒介。"
+          "怀珠神牛问，被保护的价值怎样慢慢显露；宝珠神猪问，一份独特感受怎样向外流动，成为表达。旧创作笔记都出现珍珠，作用却不同：一幅强调庇护，一幅强调进入更宽广的媒介。"
         ],
         "sources": [
           {
-            "label": "辛丑 · 雪原金牛",
+            "label": "辛丑 · 怀珠神牛",
             "href": "/journal/xin-chou-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Синь-хай (辛亥): Драгоценный кабан",
-    "description": "Инь Металл порождает основную Воду ветви Свиньи/Кабана. Драгоценный кабан ищет форму, в которой личное впечатление становится доступным другому.",
-    "topic": "Драгоценный кабан",
-    "introduction": "Синь-хай соединяет 辛, Инь Металл, с 亥 — ветвью Свиньи/Кабана, основной элемент которой Вода. Металл порождает Воду. Драгоценный кабан изображает ясный отблеск, встречающий широкий подвижный мир. Сила образа — выразительно оформлять личное впечатление; напряжение — ждать полного понимания прежде любой встречи.",
+    "title": "Столп дня Синь-хай (辛亥): Самоцветный кабан",
+    "description": "Инь Металл порождает основную Воду ветви Свиньи/Кабана. Самоцветный кабан ищет форму, в которой личное впечатление становится доступным другому.",
+    "topic": "Самоцветный кабан",
+    "introduction": "Синь-хай соединяет 辛, Инь Металл, с 亥 — ветвью Свиньи/Кабана, основной элемент которой Вода. Металл порождает Воду. Самоцветный кабан изображает ясный отблеск, встречающий широкий подвижный мир. Сила образа — выразительно оформлять личное впечатление; напряжение — ждать полного понимания прежде любой встречи.",
     "takeaway": "Жемчужине не обязательно становиться обыденной, чтобы ею поделиться. Какое небольшое выражение позволит другому приблизиться к вашему миру?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Металл порождает Воду",
         "paragraphs": [
           "Синь-хай — 48-я пара цикла. Синь — Инь Металл; Хай — Свинья/Кабан с основной Водой. Направление связи — от Металла к Воде, не наоборот.",
-          "Ранние творческие заметки помещали жемчужину в тёмное море. Драгоценный кабан сохраняет контраст отчётливого предмета и глубины вокруг. Это художественная нить, не доказательство редкого дара или превосходства восприятия."
+          "Ранние творческие заметки помещали жемчужину в тёмное море. Самоцветный кабан сохраняет контраст отчётливого предмета и глубины вокруг. Это художественная нить, не доказательство редкого дара или превосходства восприятия."
         ],
         "table": {
           "headings": [
@@ -317,11 +317,11 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Синь-хай и Синь-чоу: предложенный и защищённый свет",
         "paragraphs": [
           "У обоих Инь Металл Синь. Основная Вода Хай порождается Металлом; основная Земля Чоу порождает Металл. Господин дня тот же, направление порождения меняется.",
-          "Морозный бык спрашивает, как защищённая ценность становится видимой. Драгоценный кабан — как впечатление выходит наружу в выражении. В ранних заметках обоих есть жемчуг, но одна история подчёркивает укрытие, другая — переход в более широкую среду."
+          "Жемчужный бык спрашивает, как защищённая ценность становится видимой. Самоцветный кабан — как впечатление выходит наружу в выражении. В ранних заметках обоих есть жемчуг, но одна история подчёркивает укрытие, другая — переход в более широкую среду."
         ],
         "sources": [
           {
-            "label": "辛丑 · Морозный бык",
+            "label": "辛丑 · Жемчужный бык",
             "href": "/journal/xin-chou-day-pillar?locale=ru"
           }
         ]

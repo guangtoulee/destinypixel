@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Ding Wei (丁未) Day Pillar: The Hearth Sheep",
-    "description": "Ding Wei pairs Yin Fire with the Goat/Sheep branch and its principal Earth element. The Hearth Sheep explores warmth that becomes a place, a ritual and a lasting memory.",
-    "topic": "The Hearth Sheep",
-    "introduction": "Ding Wei combines 丁, Yin Fire, with 未, the Goat/Sheep branch whose principal element is Earth. Fire generates Earth in the five-phase framework. DestinyPixel's Hearth Sheep turns that relationship into the image of warmth that leaves something behind: a welcoming room, a remembered meal or a ritual worth returning to. Its strength is making the small feel significant; its tension is quietly hoping that what it gives will be noticed.",
-    "takeaway": "The Hearth Sheep is not only the one who keeps the fire going. It can also be someone who sits down beside it and lets warmth arrive from another direction.",
+    "title": "Ding Wei (丁未) Day Pillar: The Candle Ram",
+    "description": "Ding Wei pairs Yin Fire with the Goat/Sheep branch and its principal Earth element. The Candle Ram explores warmth that becomes a place, a ritual and a lasting memory.",
+    "topic": "The Candle Ram",
+    "introduction": "Ding Wei combines 丁, Yin Fire, with 未, the Goat/Sheep branch whose principal element is Earth. Fire generates Earth in the five-phase framework. DestinyPixel's Candle Ram turns that relationship into the image of warmth that leaves something behind: a welcoming room, a remembered meal or a ritual worth returning to. Its strength is making the small feel significant; its tension is quietly hoping that what it gives will be noticed.",
+    "takeaway": "The Candle Ram is not only the one who keeps the fire going. It can also be someone who sits down beside it and lets warmth arrive from another direction.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. From Fire to Earth",
         "paragraphs": [
           "Ding Wei is the 44th pair in the sixty-part cycle. 丁 is Yin Fire, while 未 corresponds to Goat/Sheep and has Earth as its principal element. The relation used here is Fire generating Earth. That is a traditional five-phase relation, not a claim that a particular person must supply care or labour to others.",
-          "The earlier creative card showed a candle still burning at dusk. The current Hearth Sheep carries that small, persistent warmth into a shared setting. The hearth is our artistic interpretation; it is not a literal translation of Ding Wei or a classical verdict about everyone born on that day."
+          "The earlier creative card showed a candle still burning at dusk. The current Candle Ram carries that small, persistent warmth into a shared setting. The hearth is our artistic interpretation; it is not a literal translation of Ding Wei or a classical verdict about everyone born on that day."
         ],
         "table": {
           "headings": [
@@ -54,7 +54,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "personality",
         "title": "2. When a small thing becomes a place to return to",
         "paragraphs": [
-          "Some memories gather around modest details: the cup that was always set out, the tune someone hummed while cooking, a lamp left on until you arrived. The Hearth Sheep portrait begins here. Its kind of significance comes from repetition and attention, rather than from making every occasion extraordinary.",
+          "Some memories gather around modest details: the cup that was always set out, the tune someone hummed while cooking, a lamp left on until you arrived. The Candle Ram portrait begins here. Its kind of significance comes from repetition and attention, rather than from making every occasion extraordinary.",
           "The tension is that a meaningful gesture may feel ordinary to the person receiving it. If you recognise yourself in this image, that need not make the gesture worthless. It can be a reason to distinguish what you enjoy keeping alive from what you are doing mainly in the hope that someone will finally notice."
         ]
       },
@@ -70,7 +70,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "career",
         "title": "4. Craft that people can live with",
         "paragraphs": [
-          "A potter makes a cup that looks lovely on a shelf. The next question is how it feels in a hand, whether the rim is pleasant to drink from, and whether someone will reach for it on an ordinary morning. The Hearth Sheep offers a lens for this passage from a moment of making to an object that joins daily life.",
+          "A potter makes a cup that looks lovely on a shelf. The next question is how it feels in a hand, whether the rim is pleasant to drink from, and whether someone will reach for it on an ordinary morning. The Candle Ram offers a lens for this passage from a moment of making to an object that joins daily life.",
           "The same interest can appear in writing, music, design or teaching: what remains with someone after the first encounter? These are possible creative questions, not a list of suitable occupations. The image values the afterlife of a contribution without requiring the maker to become invisible."
         ]
       },
@@ -79,7 +79,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Ding Wei and Yi Wei: a hearth and a willow",
         "paragraphs": [
           "Yi Wei and Ding Wei share 未, the Goat/Sheep branch with principal Earth. Yi is Yin Wood and Ding is Yin Fire. In the five-phase framework, Wood controls Earth, while Fire generates Earth. These are different relationships even though both portraits can suggest gentleness.",
-          "Our Willow Ram explores flexible growth finding a foothold. The Hearth Sheep explores warmth becoming a place where something can remain. A person might recognise both images at different times. Their value is in posing different questions—how to keep growing here, and what makes this place worth returning to—not in assigning fixed temperaments."
+          "Our Willow Ram explores flexible growth finding a foothold. The Candle Ram explores warmth becoming a place where something can remain. A person might recognise both images at different times. Their value is in posing different questions—how to keep growing here, and what makes this place worth returning to—not in assigning fixed temperaments."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丁未日柱：篝火神羊",
-    "description": "丁未由阴火与未羊相配，未的本气为土。从火生土的结构出发，读懂篝火神羊如何把细小温度留成记忆、日常与可以回来的地方。",
-    "topic": "篝火神羊",
-    "introduction": "丁未，是阴火的丁与本气属土的未羊相配，五行关系为火生土。DestinyPixel 的「篝火神羊」把这一结构写成一种能留下痕迹的温度：一间愿意让人停留的屋子、一顿记得的饭，或一个还想重复的日常仪式。它的长处，是让细小的事有分量；它的张力，是给予之后，也悄悄希望那份心意被看见。",
-    "takeaway": "篝火神羊不必永远是添柴的人。它也可以坐到火边，让温暖从另一个方向来到自己身上。",
+    "title": "丁未日柱：夏夜神羊",
+    "description": "丁未由阴火与未羊相配，未的本气为土。从火生土的结构出发，读懂夏夜神羊如何把细小温度留成记忆、日常与可以回来的地方。",
+    "topic": "夏夜神羊",
+    "introduction": "丁未，是阴火的丁与本气属土的未羊相配，五行关系为火生土。DestinyPixel 的「夏夜神羊」把这一结构写成一种能留下痕迹的温度：一间愿意让人停留的屋子、一顿记得的饭，或一个还想重复的日常仪式。它的长处，是让细小的事有分量；它的张力，是给予之后，也悄悄希望那份心意被看见。",
+    "takeaway": "夏夜神羊不必永远是添柴的人。它也可以坐到火边，让温暖从另一个方向来到自己身上。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 从火到土，读的是哪一层关系",
         "paragraphs": [
           "丁未是六十甲子的第44位。丁为阴火，未对应羊，地支本气为土。这里采用的是五行中火生土的关系，并不意味着某个人天生就应该向别人提供照顾或劳动。",
-          "早期创作卡画的是暮色里仍然亮着的一点烛光。当前的篝火神羊把这份细小而持续的温度，放进一个可以共同停留的场景。火边聚拢的画面是本站的艺术解释，不是「丁未」的字面翻译，也不是古籍对所有丁未日出生者下的定论。"
+          "早期创作卡画的是暮色里仍然亮着的一点烛光。当前的夏夜神羊把这份细小而持续的温度，放进一个可以共同停留的场景。火边聚拢的画面是本站的艺术解释，不是「丁未」的字面翻译，也不是古籍对所有丁未日出生者下的定论。"
         ],
         "table": {
           "headings": [
@@ -173,7 +173,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "personality",
         "title": "2. 小事为什么会成为想回去的地方",
         "paragraphs": [
-          "有些记忆围着很小的细节聚起来：总会摆好的杯子，做饭时轻轻哼的曲子，或等你到家才关的灯。篝火神羊的肖像从这里开始。它让事情变得有意义的方式，是反复出现的用心，不必每次都制造非凡的场面。",
+          "有些记忆围着很小的细节聚起来：总会摆好的杯子，做饭时轻轻哼的曲子，或等你到家才关的灯。夏夜神羊的肖像从这里开始。它让事情变得有意义的方式，是反复出现的用心，不必每次都制造非凡的场面。",
           "其中的张力，是对自己很有分量的举动，在接受的人眼中可能只是日常。如果这个形象与你相近，不必因此认定心意没有价值。更有帮助的区分是：哪些事是你自己也愿意继续的，哪些事已经主要靠「总有一天会被注意到」的期待支撑。"
         ]
       },
@@ -189,7 +189,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "career",
         "title": "4. 做出的东西，怎样进入别人的日常",
         "paragraphs": [
-          "制陶者做出一个摆着很好看的杯子。接下来的问题是，拿在手里是否舒服，杯口是否适合饮用，别人会不会在普通的早晨自然地拿起它。篝火神羊提供的，是从制作的一刻看向日常使用的目光。",
+          "制陶者做出一个摆着很好看的杯子。接下来的问题是，拿在手里是否舒服，杯口是否适合饮用，别人会不会在普通的早晨自然地拿起它。夏夜神羊提供的，是从制作的一刻看向日常使用的目光。",
           "同一种兴趣也可能出现在写作、音乐、设计或教学里：第一次相遇之后，什么还会留下？这些是创作问题的例子，不是日柱划定的职业清单。这个意象看重作品如何继续陪伴别人，也不要求创作者因此变得没有自己的位置。"
         ]
       },
@@ -198,7 +198,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 丁未与乙未：火边和柳下",
         "paragraphs": [
           "乙未与丁未共用未支，生肖为羊，本气属土。乙为阴木，丁为阴火。五行框架中，木克土，火生土；虽然两幅肖像都可以显得温和，背后的元素关系并不相同。",
-          "沙柳灵羊侧重柔韧的生长怎样找到立足处；篝火神羊侧重温度怎样成为可以停留的地方。一个人在不同时刻可能都能认出自己的影子。比较的用处，是提出不同的问题——怎样在这里继续生长，以及什么让这里值得回来——而不是把两种性情固定下来。"
+          "沙柳灵羊侧重柔韧的生长怎样找到立足处；夏夜神羊侧重温度怎样成为可以停留的地方。一个人在不同时刻可能都能认出自己的影子。比较的用处，是提出不同的问题——怎样在这里继续生长，以及什么让这里值得回来——而不是把两种性情固定下来。"
         ],
         "sources": [
           {
@@ -240,18 +240,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Дин-вэй (丁未): Овца домашнего очага",
+    "title": "Столп дня Дин-вэй (丁未): Баран свечи",
     "description": "Дин-вэй соединяет Инь Огонь с ветвью Козы/Овцы и её основной Землёй. Образ домашнего очага рассказывает о тепле, которое остаётся в вещах, памяти и повседневных ритуалах.",
-    "topic": "Овца домашнего очага",
-    "introduction": "Дин-вэй соединяет 丁, Инь Огонь, с 未 — ветвью Козы/Овцы, основной элемент которой Земля. В системе пяти фаз Огонь порождает Землю. Овца домашнего очага в DestinyPixel превращает эту связь в образ тепла, оставляющего след: гостеприимной комнаты, памятного ужина или ритуала, к которому хочется вернуться. Сила образа — придавать значение малому; его напряжение — тихая надежда, что вложенную заботу заметят.",
-    "takeaway": "Овце домашнего очага не обязательно всё время поддерживать огонь. Она тоже может сесть рядом и позволить теплу прийти с другой стороны.",
+    "topic": "Баран свечи",
+    "introduction": "Дин-вэй соединяет 丁, Инь Огонь, с 未 — ветвью Козы/Овцы, основной элемент которой Земля. В системе пяти фаз Огонь порождает Землю. Баран свечи в DestinyPixel превращает эту связь в образ тепла, оставляющего след: гостеприимной комнаты, памятного ужина или ритуала, к которому хочется вернуться. Сила образа — придавать значение малому; его напряжение — тихая надежда, что вложенную заботу заметят.",
+    "takeaway": "Барану свечи не обязательно всё время поддерживать огонь. Она тоже может сесть рядом и позволить теплу прийти с другой стороны.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. От Огня к Земле",
         "paragraphs": [
           "Дин-вэй — 44-я пара шестидесятеричного цикла. 丁 обозначает Инь Огонь; 未 соответствует Козе/Овце и имеет основным элементом Землю. Здесь используется отношение порождения Земли Огнём. Это традиционная связь пяти фаз, а не утверждение, что определённый человек обязан отдавать другим заботу или труд.",
-          "Ранняя творческая карточка изображала свечу, продолжающую гореть в сумерках. Нынешняя Овца домашнего очага переносит это небольшое устойчивое тепло туда, где можно собраться вместе. Очаг — наша художественная трактовка, не буквальный перевод Дин-вэй и не классический приговор всем родившимся в этот день."
+          "Ранняя творческая карточка изображала свечу, продолжающую гореть в сумерках. Нынешняя Баран свечи переносит это небольшое устойчивое тепло туда, где можно собраться вместе. Очаг — наша художественная трактовка, не буквальный перевод Дин-вэй и не классический приговор всем родившимся в этот день."
         ],
         "table": {
           "headings": [
@@ -292,7 +292,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "personality",
         "title": "2. Малое, к которому хочется вернуться",
         "paragraphs": [
-          "Некоторые воспоминания держатся на скромных деталях: приготовленной чашке, песенке во время готовки, лампе, которую не гасили до вашего прихода. Отсюда начинается образ Овцы домашнего очага. Значение возникает благодаря повторению и вниманию; не каждому вечеру нужно становиться исключительным.",
+          "Некоторые воспоминания держатся на скромных деталях: приготовленной чашке, песенке во время готовки, лампе, которую не гасили до вашего прихода. Отсюда начинается образ Барана свечи. Значение возникает благодаря повторению и вниманию; не каждому вечеру нужно становиться исключительным.",
           "Напряжение появляется, когда важный для одного жест другому кажется обычным. Если вы узнаёте себя, это ещё не обесценивает вашу заботу. Полезно различить то, что вам самим хочется сохранять, и то, что продолжается главным образом в надежде: когда-нибудь это наконец заметят."
         ]
       },
@@ -317,7 +317,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Дин-вэй и И-вэй: очаг и ива",
         "paragraphs": [
           "У И-вэй и Дин-вэй общая ветвь 未 — Коза/Овца с основным элементом Земля. И — Инь Дерево, Дин — Инь Огонь. В системе пяти фаз Дерево контролирует Землю, а Огонь её порождает. Даже если оба образа кажутся мягкими, их элементные связи различаются.",
-          "Ивовый баран рассказывает о гибком росте, находящем опору. Овца домашнего очага — о тепле, благодаря которому появляется место для пребывания. В разное время человек может узнавать оба образа. Сравнение задаёт разные вопросы: как продолжать здесь расти и что делает это место таким, куда хочется вернуться. Оно не закрепляет характер раз и навсегда."
+          "Ивовый баран рассказывает о гибком росте, находящем опору. Баран свечи — о тепле, благодаря которому появляется место для пребывания. В разное время человек может узнавать оба образа. Сравнение задаёт разные вопросы: как продолжать здесь расти и что делает это место таким, куда хочется вернуться. Оно не закрепляет характер раз и навсегда."
         ],
         "sources": [
           {

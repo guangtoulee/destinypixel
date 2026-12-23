@@ -2,10 +2,10 @@ import type { JournalTranslation } from "../journal";
 
 export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Ji Hai Day Pillar (己亥): The Island Boar",
-    "description": "Ji Hai pairs Yin Earth with Pig Water. Explore the Island Boar's hospitable steadiness, responsiveness to change and the need for a shore of its own.",
-    "topic": "The Island Boar",
-    "introduction": "Ji Hai combines a Yin Earth Day Master with the Pig or Boar branch's principal Water. Earth controls Water in the traditional scheme. The Island Boar turns that meeting into land beside moving water: a place to arrive, rest and grow. Its possible strength is welcoming steadiness; its tension is making room for every current until your own ground becomes hard to find.",
+    "title": "Ji Hai Day Pillar (己亥): The Riverside Boar",
+    "description": "Ji Hai pairs Yin Earth with Pig Water. Explore the Riverside Boar's hospitable steadiness, responsiveness to change and the need for a shore of its own.",
+    "topic": "The Riverside Boar",
+    "introduction": "Ji Hai combines a Yin Earth Day Master with the Pig or Boar branch's principal Water. Earth controls Water in the traditional scheme. The Riverside Boar turns that meeting into land beside moving water: a place to arrive, rest and grow. Its possible strength is welcoming steadiness; its tension is making room for every current until your own ground becomes hard to find.",
     "takeaway": "The original image asks how openness can have a home of its own. Warmth does not need to mean agreeing with everyone, and an easy manner does not tell us that someone's life has been easy.",
     "sections": [
       {
@@ -13,7 +13,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Yin Earth meets principal Water",
         "paragraphs": [
           "Ji Hai is thirty-sixth in the sexagenary cycle. Ji is Yin Earth; Hai is the Pig or Boar with principal Water. The Day Master remains Earth. Earth-controls-Water is the main-element relationship, not a guarantee that a person can direct events or that either element dominates a full chart.",
-          "The bilingual notes use a fertile riverbank and call the image The Riverbank Boar. The current card name is The Island Boar, with Chinese 神木天猪. We keep the shared idea of a living place beside water, without treating riverbank and island as identical scenes or importing the notes' promises of effortless luck."
+          "The bilingual notes use a fertile riverbank and call the image The Riverbank Boar. The current card name is The Riverside Boar, with Chinese 金穗灵猪. We keep the shared idea of a living place beside water, without treating riverbank and island as identical scenes or importing the notes' promises of effortless luck."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Let togetherness include your own wish",
         "paragraphs": [
           "In an invented scene, a couple is choosing a place to live. You answer every suggestion with 'Anywhere is fine,' hoping to keep the conversation easy. Much later, it emerges that being near water and within walking distance of friends mattered deeply to you.",
-          "Naming those wishes earlier does not force the other person to grant them. It gives the relationship something real to consider. The Island Boar's gentleness becomes more intimate when the other person can know the place you hope to inhabit, rather than always asking you to adapt to theirs."
+          "Naming those wishes earlier does not force the other person to grant them. It gives the relationship something real to consider. The Riverside Boar's gentleness becomes more intimate when the other person can know the place you hope to inhabit, rather than always asking you to adapt to theirs."
         ]
       },
       {
@@ -79,7 +79,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Compare Ji Hai with Wu Zi",
         "paragraphs": [
           "Both combine an Earth stem with a branch whose principal element is Water. Wu Zi is Yang Earth with the Rat; Ji Hai is Yin Earth with the Boar. The shared controlling relationship does not erase the different polarities and branches.",
-          "The Treasure Rat image asks how stored resources can become understandable shared support. The Island Boar asks how a place can remain open without losing its own character. A reserve and a welcome both support life, but one foregrounds provision and the other the experience of belonging."
+          "The Treasure Rat image asks how stored resources can become understandable shared support. The Riverside Boar asks how a place can remain open without losing its own character. A reserve and a welcome both support life, but one foregrounds provision and the other the experience of belonging."
         ],
         "sources": [
           {
@@ -121,10 +121,10 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "己亥日柱详解：神木天猪的安顿、温和与自己的岸",
-    "description": "己亥为阴土坐亥水。神木天猪从土地与流动水的原创风景，讨论能够容人的温和，以及开放怎样保留自己的位置。",
-    "topic": "神木天猪",
-    "introduction": "己亥把阴土日主与本气属水的猪支放在一起，传统关系为土克水。神木天猪把这组相遇展开成水边的土地：让人抵达、休息，也让东西生长。可能的长处是温和而可安顿，张力则是接纳每一道水流以后，反而找不到自己的地面。",
+    "title": "己亥日柱详解：金穗灵猪的安顿、温和与自己的岸",
+    "description": "己亥为阴土坐亥水。金穗灵猪从土地与流动水的原创风景，讨论能够容人的温和，以及开放怎样保留自己的位置。",
+    "topic": "金穗灵猪",
+    "introduction": "己亥把阴土日主与本气属水的猪支放在一起，传统关系为土克水。金穗灵猪把这组相遇展开成水边的土地：让人抵达、休息，也让东西生长。可能的长处是温和而可安顿，张力则是接纳每一道水流以后，反而找不到自己的地面。",
     "takeaway": "这幅原创意象问的是，开放能不能也有自己的家。温暖不需要同意所有人，随和的样子也不说明谁的人生一直容易。",
     "sections": [
       {
@@ -132,7 +132,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. 阴土遇见亥支本气的水",
         "paragraphs": [
           "己亥是六十甲子的第三十六组。己为阴土，亥为猪，本气属水，日主仍是土。土克水是主要元素关系，不保证一个人能够左右事情，也不说明哪种元素必然主导整盘。",
-          "双语笔记采用肥沃河岸，称为「河畔灵猪 / The Riverbank Boar」。现行卡名为「神木天猪 / The Island Boar」。本文保留水边有生命之地的共同线索，不把河岸和岛屿当作同一个场景，也不沿用原稿不费力就有好运的承诺。"
+          "双语笔记采用肥沃河岸，称为「河畔灵猪 / The Riverbank Boar」。现行卡名为「金穗灵猪 / The Riverside Boar」。本文保留水边有生命之地的共同线索，不把河岸和岛屿当作同一个场景，也不沿用原稿不费力就有好运的承诺。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 一起生活，也要让自己的愿望在场",
         "paragraphs": [
           "在一个虚构情境里，伴侣商量住在哪里，你对每个建议都回答「哪里都行」，希望讨论轻松。很久以后才发现，靠近水、能够步行去见朋友，对你其实特别重要。",
-          "早一点说出愿望，不等于强迫对方全部满足，而是给关系一个真实的讨论对象。神木天猪的温和，若让对方认识你希望栖身的地方，就会更亲密，不必永远由你适应别人的地形。"
+          "早一点说出愿望，不等于强迫对方全部满足，而是给关系一个真实的讨论对象。金穗灵猪的温和，若让对方认识你希望栖身的地方，就会更亲密，不必永远由你适应别人的地形。"
         ]
       },
       {
@@ -198,7 +198,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 与戊子比较：储备与归属",
         "paragraphs": [
           "己亥与戊子都由土天干搭配本气属水的地支。戊子是阳土与鼠，己亥是阴土与猪。相同的制约关系，不抹去阴阳和地支的区别。",
-          "深海金鼠问，储存的资源怎样成为别人能够理解的共同支持。神木天猪问，一个地方怎样保持开放，又不丢失自己的特点。储备与欢迎都能支持生活，前者突出供给，后者突出归属的经验。"
+          "深海金鼠问，储存的资源怎样成为别人能够理解的共同支持。金穗灵猪问，一个地方怎样保持开放，又不丢失自己的特点。储备与欢迎都能支持生活，前者突出供给，后者突出归属的经验。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Цзи-хай (己亥): Островной кабан",
+    "title": "Столп дня Цзи-хай (己亥): Речной кабан",
     "description": "Иньская Земля и Вода Кабана: Цзи-хай о гостеприимном постоянстве, открытости переменам и собственном береге.",
-    "topic": "Островной кабан",
-    "introduction": "Цзи-хай соединяет иньскую Землю с основной Водой Кабана. Земля сдерживает Воду. Островной кабан превращает встречу в землю рядом с движущейся водой — место прибытия, отдыха и роста. Возможная сила — гостеприимная устойчивость, напряжение — открытость всем течениям до потери собственной почвы.",
+    "topic": "Речной кабан",
+    "introduction": "Цзи-хай соединяет иньскую Землю с основной Водой Кабана. Земля сдерживает Воду. Речной кабан превращает встречу в землю рядом с движущейся водой — место прибытия, отдыха и роста. Возможная сила — гостеприимная устойчивость, напряжение — открытость всем течениям до потери собственной почвы.",
     "takeaway": "Авторский образ спрашивает, может ли открытость иметь свой дом. Тепло не требует согласия со всеми, а лёгкая манера не означает лёгкой жизни.",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Иньская Земля встречает основную Воду",
         "paragraphs": [
           "Цзи-хай — тридцать шестая пара цикла. Цзи — иньская Земля, Хай — Свинья или Кабан с основной Водой. Господином дня остаётся Земля. Связь не гарантирует управление событиями и не определяет, какой элемент господствует во всей карте.",
-          "Двуязычные заметки используют плодородный речной берег и имя The Riverbank Boar. Нынешняя карточка — Островной кабан, по-китайски 神木天猪. Сохраняется идея живого места у воды, но берег и остров не объявляются одной сценой, а обещание лёгкой удачи из исходника не переносится."
+          "Двуязычные заметки используют плодородный речной берег и имя The Riverbank Boar. Нынешняя карточка — Речной кабан, по-китайски 金穗灵猪. Сохраняется идея живого места у воды, но берег и остров не объявляются одной сценой, а обещание лёгкой удачи из исходника не переносится."
         ],
         "table": {
           "headings": [
@@ -301,7 +301,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Пусть в совместной жизни будет ваше желание",
         "paragraphs": [
           "В вымышленной истории пара выбирает место жительства. На каждое предложение вы отвечаете «Мне везде хорошо», облегчая разговор. Гораздо позже выясняется, что вода поблизости и друзья в пешей доступности были очень важны.",
-          "Раннее называние желаний не заставляет другого исполнить их. Оно даёт отношениям реальный предмет обсуждения. Мягкость Островного кабана становится ближе, когда партнёр знает место, в котором вы хотите жить, вместо постоянного ожидания вашей адаптации."
+          "Раннее называние желаний не заставляет другого исполнить их. Оно даёт отношениям реальный предмет обсуждения. Мягкость Речного кабана становится ближе, когда партнёр знает место, в котором вы хотите жить, вместо постоянного ожидания вашей адаптации."
         ]
       },
       {
@@ -317,7 +317,7 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Сравнение с У-цзы",
         "paragraphs": [
           "В обеих парах земной ствол и ветвь с основной Водой. У-цзы — янская Земля и Крыса, Цзи-хай — иньская Земля и Кабан. Общая сдерживающая связь не стирает полярности и ветви.",
-          "Крыса сокровищ спрашивает, как запас становится понятной общей поддержкой. Островной кабан — как открытое место сохраняет характер. Запас и приём поддерживают жизнь, но первый выделяет обеспечение, второй — чувство принадлежности."
+          "Крыса сокровищ спрашивает, как запас становится понятной общей поддержкой. Речной кабан — как открытое место сохраняет характер. Запас и приём поддерживают жизнь, но первый выделяет обеспечение, второй — чувство принадлежности."
         ],
         "sources": [
           {

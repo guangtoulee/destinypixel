@@ -79,9 +79,9 @@ test("all 60 animal portraits have localized love readings and actual animal nam
     const animal = animalPortrait(pillar, locale);
     assert.ok(animal.name.length > 2 && animal.personality.length > 10 && animal.love.length > 10);
   }
-  assert.equal(animalPortrait("癸卯", "zh").name, "晨露玉兔");
+  assert.equal(animalPortrait("癸卯", "zh").name, "雨露灵兔");
   assert.equal(animalPortrait("甲申", "en").name, "The Ironwood Ape");
-  assert.equal(animalPortrait("乙卯", "en").name, "The Flower Rabbit");
+  assert.equal(animalPortrait("乙卯", "en").name, "The Ivy Rabbit");
 });
 test("all 25 element pairs preserve the correct nourishing/controlling direction", async () => {
   const { elementConnection, fiveElements } = await import("./elements");

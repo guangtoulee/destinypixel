@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Yi Mao Day Pillar (乙卯): The Flower Rabbit",
-    "description": "Yi Mao pairs Yin Wood with the Rabbit branch's principal Wood. The Flower Rabbit explores living connection, flexible growth and a personal shape within a shared garden.",
-    "topic": "The Flower Rabbit",
-    "introduction": "Yi Mao joins 乙, Yin Wood, with 卯, the Rabbit branch whose principal element is Wood. Wood repeats at these two levels. The Flower Rabbit imagines life spreading through a garden in many small directions. Its strength is finding connection without requiring a grand entrance; its tension is growing around every surrounding shape until its own becomes hard to recognise.",
-    "takeaway": "A garden can be shared without every flower becoming the same. The Flower Rabbit asks what remains distinctly yours when connection comes easily.",
+    "title": "Yi Mao Day Pillar (乙卯): The Ivy Rabbit",
+    "description": "Yi Mao pairs Yin Wood with the Rabbit branch's principal Wood. The Ivy Rabbit explores living connection, flexible growth and a personal shape within a shared garden.",
+    "topic": "The Ivy Rabbit",
+    "introduction": "Yi Mao joins 乙, Yin Wood, with 卯, the Rabbit branch whose principal element is Wood. Wood repeats at these two levels. The Ivy Rabbit imagines life spreading through a garden in many small directions. Its strength is finding connection without requiring a grand entrance; its tension is growing around every surrounding shape until its own becomes hard to recognise.",
+    "takeaway": "A garden can be shared without every flower becoming the same. The Ivy Rabbit asks what remains distinctly yours when connection comes easily.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Yin Wood with the Rabbit's principal Wood",
         "paragraphs": [
           "Yi Mao is the 52nd pair of the sixty-part cycle. Yi is Yin Wood, and Mao is Rabbit with principal Wood. The repetition is a simple structural fact, not sufficient evidence of strong Wood in a complete chart.",
-          "Earlier notes used an ivy-filled garden; the current Flower Rabbit opens the scene into a field of flowers. We retain the thread of flexible, interwoven growth. Botanical imagery here is a creative choice, not a classical equation between a birthday and a plant species."
+          "The Ivy Rabbit takes its name from the garden in the earlier notes. In the story, the garden opens onto a field of flowers. We retain the thread of flexible, interwoven growth. Botanical imagery here is a creative choice, not a classical equation between a birthday and a plant species."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Choose a colour that you actually like",
         "paragraphs": [
           "Imagine choosing flowers for a shared table. You quickly agree with every suggestion, then realise the arrangement contains nothing you would have chosen. Your partner may have thought the agreement was delight, not the absence of a preference.",
-          "Naming one colour you love can add to the shared picture rather than disturb it. In the Flower Rabbit reading, closeness becomes more textured when affection includes visible particularity. Being easy to be with need not mean leaving no trace of your own taste."
+          "Naming one colour you love can add to the shared picture rather than disturb it. In the Ivy Rabbit reading, closeness becomes more textured when affection includes visible particularity. Being easy to be with need not mean leaving no trace of your own taste."
         ]
       },
       {
@@ -79,11 +79,11 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Yi Mao and Gui Mao: shared growth and a drop of nourishment",
         "paragraphs": [
           "Both have Mao, the Rabbit branch with principal Wood. Yi is Yin Wood, matching the branch's main element. Gui is Yin Water, which generates Wood. The shared Rabbit therefore participates in different elemental relationships.",
-          "The Dew Rabbit asks how a small perception becomes an expression others can encounter. The Flower Rabbit asks how a recognisable personal shape remains within many connections. Quiet noticing and flexible participation are different narrative emphases, not fixed categories of people."
+          "The Dewy Rabbit asks how a small perception becomes an expression others can encounter. The Ivy Rabbit asks how a recognisable personal shape remains within many connections. Quiet noticing and flexible participation are different narrative emphases, not fixed categories of people."
         ],
         "sources": [
           {
-            "label": "癸卯 · The Dew Rabbit",
+            "label": "癸卯 · The Dewy Rabbit",
             "href": "/journal/gui-mao-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "乙卯日柱：花田玉兔",
-    "description": "乙卯由阴木与卯木相配，天干和地支本气同属木。花田玉兔讨论柔韧的连接、共同生长，以及相处中仍能辨认的个人形状。",
-    "topic": "花田玉兔",
-    "introduction": "乙卯，是阴木的乙与本气属木的卯兔相配，木在这两个层面重复出现。花田玉兔把它想象成花园里向许多小方向延伸的生命：长处是不必盛大登场，也能找到连接；张力则是顺着周围每一种形状生长，渐渐认不出自己的样子。",
-    "takeaway": "花园可以共有，不必让每朵花都长得一样。花田玉兔问，当连接很容易发生，什么仍然清楚地属于你。",
+    "title": "乙卯日柱：碧藤灵兔",
+    "description": "乙卯由阴木与卯木相配，天干和地支本气同属木。碧藤灵兔讨论柔韧的连接、共同生长，以及相处中仍能辨认的个人形状。",
+    "topic": "碧藤灵兔",
+    "introduction": "乙卯，是阴木的乙与本气属木的卯兔相配，木在这两个层面重复出现。碧藤灵兔把它想象成花园里向许多小方向延伸的生命：长处是不必盛大登场，也能找到连接；张力则是顺着周围每一种形状生长，渐渐认不出自己的样子。",
+    "takeaway": "花园可以共有，不必让每朵花都长得一样。碧藤灵兔问，当连接很容易发生，什么仍然清楚地属于你。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 阴木，与卯支本气的木",
         "paragraphs": [
           "乙卯是六十甲子的第52位。乙为阴木，卯对应兔，本气属木。重复是简要的结构事实，还不足以证明完整命盘木旺。",
-          "早期笔记采用常春藤缠绕的花园，当前花田玉兔把景色展开为花田。本文保留柔韧、交织的生长线索；植物画面是创作选择，不是把生日与某种植物画等号的古典规则。"
+          "碧藤灵兔取自早期笔记里常春藤缠绕的花园，文中把景色展开为花田。本文保留柔韧、交织的生长线索；植物画面是创作选择，不是把生日与某种植物画等号的古典规则。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 选一种自己真正喜欢的颜色",
         "paragraphs": [
           "设想为共同的餐桌挑花。你很快赞同每项建议，最后才发现，花束里没有一样是自己原本会选的。伴侣也许一直把同意理解成喜欢，而不是没有表达偏好。",
-          "说出一种真正喜爱的颜色，可以给共同画面添东西，不必破坏它。在花田玉兔的读法中，亲近有了看得见的个人特点，反而更有层次。好相处，不必意味着一点自己的趣味都不留下。"
+          "说出一种真正喜爱的颜色，可以给共同画面添东西，不必破坏它。在碧藤灵兔的读法中，亲近有了看得见的个人特点，反而更有层次。好相处，不必意味着一点自己的趣味都不留下。"
         ]
       },
       {
@@ -198,11 +198,11 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 乙卯与癸卯：共同的生长，与一滴滋养",
         "paragraphs": [
           "两者都有卯支，生肖为兔，本气属木。乙为阴木，与地支本气相同；癸为阴水，水生木。同一个兔支，参与的元素关系不同。",
-          "晨露玉兔问，微小感知怎样成为别人可以接触的表达；花田玉兔问，连接很多时，怎样仍保有可辨认的个人形状。安静注视与柔韧参与，是叙事重点的区别，不把人固定成两种类别。"
+          "雨露灵兔问，微小感知怎样成为别人可以接触的表达；碧藤灵兔问，连接很多时，怎样仍保有可辨认的个人形状。安静注视与柔韧参与，是叙事重点的区别，不把人固定成两种类别。"
         ],
         "sources": [
           {
-            "label": "癸卯 · 晨露玉兔",
+            "label": "癸卯 · 雨露灵兔",
             "href": "/journal/gui-mao-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня И-мао (乙卯): Цветочный кролик",
-    "description": "Инь Дерево встречает основное Дерево ветви Кролика. Цветочный кролик исследует гибкие связи и собственный рисунок в общем саду.",
-    "topic": "Цветочный кролик",
-    "introduction": "И-мао соединяет 乙, Инь Дерево, с 卯 — ветвью Кролика, основной элемент которой тоже Дерево. Элемент повторяется. Цветочный кролик изображает жизнь, растущую в саду во многих небольших направлениях. Сила образа — находить связь без громкого появления; напряжение — обвивать каждую окружающую форму, теряя различимость собственной.",
+    "title": "Столп дня И-мао (乙卯): Плющевый кролик",
+    "description": "Инь Дерево встречает основное Дерево ветви Кролика. Плющевый кролик исследует гибкие связи и собственный рисунок в общем саду.",
+    "topic": "Плющевый кролик",
+    "introduction": "И-мао соединяет 乙, Инь Дерево, с 卯 — ветвью Кролика, основной элемент которой тоже Дерево. Элемент повторяется. Плющевый кролик изображает жизнь, растущую в саду во многих небольших направлениях. Сила образа — находить связь без громкого появления; напряжение — обвивать каждую окружающую форму, теряя различимость собственной.",
     "takeaway": "Сад бывает общим, но цветам не обязательно становиться одинаковыми. Что остаётся отчётливо вашим, когда связи возникают легко?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Инь Дерево и Дерево ветви Кролика",
         "paragraphs": [
           "И-мао — 52-я пара цикла. И — Инь Дерево; Мао — Кролик с основным Деревом. Повторение — простая структура, недостаточная для утверждения о сильном Дереве в полной карте.",
-          "Ранние заметки использовали сад с плющом, нынешний Цветочный кролик открывает цветочное поле. Сохраняется мотив гибкого переплетённого роста. Ботанический образ — творческий выбор, не классическое равенство между датой и видом растения."
+          "Имя «Плющевый кролик» восходит к саду с плющом из ранних заметок. В рассказе за садом открывается цветочное поле. Сохраняется мотив гибкого переплетённого роста. Ботанический образ — творческий выбор, не классическое равенство между датой и видом растения."
         ],
         "table": {
           "headings": [
@@ -317,11 +317,11 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. И-мао и Гуй-мао: общий рост и капля питания",
         "paragraphs": [
           "У обоих Мао, Кролик, с основным Деревом. И — Инь Дерево, совпадающее с элементом ветви; Гуй — Инь Вода, порождающая Дерево. Одна ветвь участвует в разных связях.",
-          "Кролик росы спрашивает, как тонкое восприятие становится доступным выражением. Цветочный кролик — как личная форма остаётся узнаваемой среди множества связей. Тихое внимание и гибкое участие — разные сюжетные акценты, не неизменные категории людей."
+          "Росистый кролик спрашивает, как тонкое восприятие становится доступным выражением. Плющевый кролик — как личная форма остаётся узнаваемой среди множества связей. Тихое внимание и гибкое участие — разные сюжетные акценты, не неизменные категории людей."
         ],
         "sources": [
           {
-            "label": "癸卯 · Кролик росы",
+            "label": "癸卯 · Росистый кролик",
             "href": "/journal/gui-mao-day-pillar?locale=ru"
           }
         ]

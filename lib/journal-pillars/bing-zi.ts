@@ -91,7 +91,7 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         ],
         "sources": [
           {
-            "label": "丙午 · The Sun Horse",
+            "label": "丙午 · The Magma Horse",
             "href": "/journal/bing-wu-day-pillar"
           }
         ]
@@ -218,7 +218,7 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         ],
         "sources": [
           {
-            "label": "丙午 · 烈日天马",
+            "label": "丙午 · 熔岩天马",
             "href": "/journal/bing-wu-day-pillar?locale=zh"
           }
         ]
@@ -345,7 +345,7 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         ],
         "sources": [
           {
-            "label": "丙午 · Солнечный конь",
+            "label": "丙午 · Магмовый конь",
             "href": "/journal/bing-wu-day-pillar?locale=ru"
           }
         ]

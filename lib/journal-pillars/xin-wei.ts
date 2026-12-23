@@ -86,12 +86,12 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "comparison",
         "title": "6. Compare Xin Wei with Ji Wei",
         "paragraphs": [
-          "The two share the Wei branch, but Xin is Yin Metal and Ji is Yin Earth. One begins with Earth supporting Metal; the other repeats the principal Earth theme. The Oasis Ram and the Sun-Baked Ram are separate original portraits, even though both use a sheep or ram image.",
+          "The two share the Wei branch, but Xin is Yin Metal and Ji is Yin Earth. One begins with Earth supporting Metal; the other repeats the principal Earth theme. The Oasis Ram and the Dusty Ram are separate original portraits, even though both use a sheep or ram image.",
           "Compare their approaches to effort and independence without ranking whose life is harder. Sharing a branch does not create the same whole chart. A useful contrast helps you describe a habit or a situation more accurately; it cannot establish someone's worth or suitability as a partner."
         ],
         "sources": [
           {
-            "label": "己未 · The Sun-Baked Ram",
+            "label": "己未 · The Dusty Ram",
             "href": "/journal/ji-wei-day-pillar"
           }
         ]
@@ -213,12 +213,12 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "comparison",
         "title": "6. 辛未与己未，不能只看同一头羊",
         "paragraphs": [
-          "二者同为未支，辛是阴金，己却是阴土。一种从土生金起步，另一种重复主要的土元素主题。荒漠金羊与烈日平原灵羊是不同原创画像，即便都借用了羊的形象。",
+          "二者同为未支，辛是阴金，己却是阴土。一种从土生金起步，另一种重复主要的土元素主题。荒漠金羊与旷野神羊是不同原创画像，即便都借用了羊的形象。",
           "可以对照它们讨论努力与独立的方式，不必排名谁的人生更艰难。同支不等于完整八字相同；有用的比较是帮你把习惯和处境说准确，不能给一个人的价值或伴侣资格打分。"
         ],
         "sources": [
           {
-            "label": "己未 · 烈日平原灵羊",
+            "label": "己未 · 旷野神羊",
             "href": "/journal/ji-wei-day-pillar?locale=zh"
           }
         ]
@@ -341,11 +341,11 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. Сравните Синь-вэй с Цзи-вэй",
         "paragraphs": [
           "У 辛未 Синь-вэй и 己未 Цзи-вэй одна ветвь Вэй, но разные Господа дня. В первом случае основная Земля ветви поддерживает Металл Синь в традиционном цикле порождения; во втором ствол Цзи и основная стихия ветви относятся к Земле. Одна и та же ветвь не создаёт одинаковый портрет.",
-          "Сравнение с образом «Баран солнечной равнины» помогает увидеть разницу между двумя творческими акцентами, но не ранжирует людей по силе, упрямству или пригодности для отношений. Читайте оба текста как разные вопросы к собственному опыту, а не как соревнование характеров."
+          "Сравнение с образом «Степной баран» помогает увидеть разницу между двумя творческими акцентами, но не ранжирует людей по силе, упрямству или пригодности для отношений. Читайте оба текста как разные вопросы к собственному опыту, а не как соревнование характеров."
         ],
         "sources": [
           {
-            "label": "己未 · Баран солнечной равнины",
+            "label": "己未 · Степной баран",
             "href": "/journal/ji-wei-day-pillar?locale=ru"
           }
         ]

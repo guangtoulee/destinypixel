@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Xin You Day Pillar (辛酉): The Blade Rooster",
-    "description": "Yin Metal meets the Rooster branch's principal Metal. The Blade Rooster explores a fine edge, aesthetic distinction and recognising the moment refinement has revealed enough.",
-    "topic": "The Blade Rooster",
-    "introduction": "Xin You pairs 辛, Yin Metal, with 酉, Rooster, whose principal element is Metal. Metal repeats at these two levels. The Blade Rooster imagines an edge that makes small differences visible. Its strength is discerning form; its tension is continuing to refine after the living character of a thing has already appeared.",
-    "takeaway": "A fine edge can reveal a shape without reducing it to flawlessness. The Blade Rooster asks what deserves to remain, including the detail that resists perfect symmetry.",
+    "title": "Xin You Day Pillar (辛酉): The Diamond Rooster",
+    "description": "Yin Metal meets the Rooster branch's principal Metal. The Diamond Rooster explores a fine edge, aesthetic distinction and recognising the moment refinement has revealed enough.",
+    "topic": "The Diamond Rooster",
+    "introduction": "Xin You pairs 辛, Yin Metal, with 酉, Rooster, whose principal element is Metal. Metal repeats at these two levels. The Diamond Rooster imagines an edge that makes small differences visible. Its strength is discerning form; its tension is continuing to refine after the living character of a thing has already appeared.",
+    "takeaway": "A fine edge can reveal a shape without reducing it to flawlessness. The Diamond Rooster asks what deserves to remain, including the detail that resists perfect symmetry.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Yin Metal with principal Metal",
         "paragraphs": [
           "Xin You is the 58th pair in the cycle. Xin is Yin Metal and You is Rooster with principal Metal. This repeated element does not establish a complete chart's strength or make one person more refined than another.",
-          "Earlier notes used a diamond bird; the current Blade Rooster shifts the image toward an edge. Facet and blade are original ways to explore distinction, not evidence of elite status, physical beauty or flawless judgement."
+          "The Diamond Rooster retains the diamond bird from the early notes. The story also draws on the edge of a blade. Facet and blade are original ways to explore distinction, not evidence of elite status, physical beauty or flawless judgement."
         ],
         "table": {
           "headings": [
@@ -79,7 +79,7 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Xin You and Yi You: edge and growing form",
         "paragraphs": [
           "Both share You, Rooster, with principal Metal. Xin is Yin Metal, repeating that element. Yi is Yin Wood, which Metal controls in the five-phase framework.",
-          "The Blade Rooster asks how discernment recognises a finished shape. The Potted Rooster asks how shaping meets something still growing. These are original emphases, not a ranking of taste or a licence for one person to reshape another."
+          "The Diamond Rooster asks how discernment recognises a finished shape. The Potted Rooster asks how shaping meets something still growing. These are original emphases, not a ranking of taste or a licence for one person to reshape another."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "辛酉日柱：铸剑神凰",
-    "description": "辛酉为阴金配酉金。铸剑神凰讨论细微区别、审美判断，以及打磨何时已经显出作品原有的生命。",
-    "topic": "铸剑神凰",
-    "introduction": "辛酉，是阴金的辛与本气属金的酉鸡相配，金在这两个层面重复出现。铸剑神凰把它写成让细微差别显现的锋刃。长处是辨认形状，张力则是东西已经有了生命，却仍觉得必须继续打磨。",
-    "takeaway": "细刃可以显出形状，不必把它削成毫无瑕疵。铸剑神凰问，什么值得留下，包括那个不完全对称的细节。",
+    "title": "辛酉日柱：璀璨神凰",
+    "description": "辛酉为阴金配酉金。璀璨神凰讨论细微区别、审美判断，以及打磨何时已经显出作品原有的生命。",
+    "topic": "璀璨神凰",
+    "introduction": "辛酉，是阴金的辛与本气属金的酉鸡相配，金在这两个层面重复出现。璀璨神凰把它写成让细微差别显现的锋刃。长处是辨认形状，张力则是东西已经有了生命，却仍觉得必须继续打磨。",
+    "takeaway": "细刃可以显出形状，不必把它削成毫无瑕疵。璀璨神凰问，什么值得留下，包括那个不完全对称的细节。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 阴金，与地支本气的金",
         "paragraphs": [
           "辛酉是六十甲子的第58位。辛为阴金，酉对应鸡，本气属金。元素重复不能确定整盘强弱，也不让一个人天然比别人精致。",
-          "早期笔记使用钻石鸟，现行铸剑神凰把画面转向锋刃。切面与剑刃是探索区别的原创方式，不证明精英身份、外貌或判断无误。"
+          "璀璨神凰沿用早期笔记的钻石鸟意象，文中也借用锋刃作比喻。切面与剑刃是探索区别的原创方式，不证明精英身份、外貌或判断无误。"
         ],
         "table": {
           "headings": [
@@ -198,7 +198,7 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 辛酉与乙酉：锋刃，与仍在生长的形状",
         "paragraphs": [
           "两者都有酉支，生肖为鸡，本气属金。辛为阴金，与地支本气相同；乙为阴木，传统关系为金克木。",
-          "铸剑神凰问，辨别怎样认出已经成形的作品；繁花神凰问，塑形怎样遇见仍在生长的东西。这是原创重点，不给品味排名，也不赋予改造别人的权利。"
+          "璀璨神凰问，辨别怎样认出已经成形的作品；繁花神凰问，塑形怎样遇见仍在生长的东西。这是原创重点，不给品味排名，也不赋予改造别人的权利。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Синь-ю (辛酉): Петух клинка",
+    "title": "Столп дня Синь-ю (辛酉): Алмазный петух",
     "description": "Инь Металл встречает основной Металл Петуха. Тонкое различение ищет форму и момент, когда дальнейшая полировка уже не нужна.",
-    "topic": "Петух клинка",
-    "introduction": "Синь-ю соединяет 辛, Инь Металл, с 酉, Петухом, чей основной элемент Металл. Металл повторяется. Петух клинка — край, делающий малые различия видимыми. Сила образа — различение формы; напряжение — продолжать отделку после появления живого характера вещи.",
+    "topic": "Алмазный петух",
+    "introduction": "Синь-ю соединяет 辛, Инь Металл, с 酉, Петухом, чей основной элемент Металл. Металл повторяется. Алмазный петух — край, делающий малые различия видимыми. Сила образа — различение формы; напряжение — продолжать отделку после появления живого характера вещи.",
     "takeaway": "Тонкий край раскрывает форму, не обязательно превращая её в безупречность. Что стоит сохранить, включая несимметричную деталь?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Инь Металл и основной Металл",
         "paragraphs": [
           "Синь-ю — 58-я пара. Синь — Инь Металл, Ю — Петух с основным Металлом. Повторение не устанавливает силу карты или превосходство чьего-либо вкуса.",
-          "Ранняя карточка использовала алмазную птицу, нынешняя — клинок. Грань и лезвие исследуют различение художественно, не доказывая элитность, красоту или безошибочность."
+          "Алмазный петух сохраняет образ алмазной птицы из ранних заметок. В тексте появляется и клинок. Грань и лезвие исследуют различение художественно, не доказывая элитность, красоту или безошибочность."
         ],
         "table": {
           "headings": [
@@ -317,7 +317,7 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Синь-ю и И-ю: край и рост",
         "paragraphs": [
           "У обоих Ю с основным Металлом. Синь — Инь Металл, повторяющий его; И — Инь Дерево, контролируемое Металлом.",
-          "Петух клинка узнаёт готовую форму. Петух цветущего сада встречает ещё растущую. Это сюжетные акценты, не рейтинг вкуса и не разрешение переделывать другого."
+          "Алмазный петух узнаёт готовую форму. Петух цветущего сада встречает ещё растущую. Это сюжетные акценты, не рейтинг вкуса и не разрешение переделывать другого."
         ],
         "sources": [
           {

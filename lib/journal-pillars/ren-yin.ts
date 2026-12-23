@@ -2,10 +2,10 @@ import type { JournalTranslation } from "../journal";
 
 export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Ren Yin Day Pillar (壬寅): The Blackwater Tiger",
-    "description": "Ren Yin is Yang Water over Tiger Wood. Explore the Blackwater Tiger's movement, appetite for discovery and the difference between following a living direction and needing constant escape.",
-    "topic": "The Blackwater Tiger",
-    "introduction": "Ren Yin brings a Yang Water Day Master together with the Tiger branch's principal Wood. Water generates Wood in the traditional scheme. The Blackwater Tiger imagines movement that feeds growth: a river meeting the living edge of a forest. Its possible strength is discovery with momentum; its tension is mistaking any pause for the end of freedom.",
+    "title": "Ren Yin Day Pillar (壬寅): The River Tiger",
+    "description": "Ren Yin is Yang Water over Tiger Wood. Explore the River Tiger's movement, appetite for discovery and the difference between following a living direction and needing constant escape.",
+    "topic": "The River Tiger",
+    "introduction": "Ren Yin brings a Yang Water Day Master together with the Tiger branch's principal Wood. Water generates Wood in the traditional scheme. The River Tiger imagines movement that feeds growth: a river meeting the living edge of a forest. Its possible strength is discovery with momentum; its tension is mistaking any pause for the end of freedom.",
     "takeaway": "The original portrait asks what your movement is nourishing. Travel, changing interests and a lively inner world can be meaningful without becoming proof that you cannot stay, belong or finish anything.",
     "sections": [
       {
@@ -13,7 +13,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Water generates Wood; Water remains the Day Master",
         "paragraphs": [
           "Ren Yin is thirty-ninth in the cycle. Ren is Yang Water; Yin is the Tiger branch with principal Wood. The main-element relation runs from Water to Wood. It is not a measure of physical energy, emotional stability or how often a person should move.",
-          "The early notes picture a tiger swimming upstream and call it The River Tiger. The current names are The Blackwater Tiger and 丛林金虎. The word 'golden' within the Chinese artistic name does not turn the Day Master into Metal; the factual structure is still Water and principal Wood."
+          "The River Tiger (江流猛虎) carries forward the early sketch of a tiger swimming upstream. Ren is Water and the Tiger branch’s principal element is Wood."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Adventure can include a recognizable return",
         "paragraphs": [
           "In an invented scene, you return from a spontaneous day out full of stories. Your partner is glad you enjoyed it but hurt that the afternoon you loosely planned together vanished without a word. You hear an objection to freedom; they missed a chance to know where they stood.",
-          "A brief message and a real plan to reconnect can preserve both movement and closeness. The Blackwater Tiger does not have to become motionless to belong. The image becomes richer when the river includes a bank where someone can recognize your return."
+          "A brief message and a real plan to reconnect can preserve both movement and closeness. The River Tiger does not have to become motionless to belong. The image becomes richer when the river includes a bank where someone can recognize your return."
         ]
       },
       {
@@ -79,7 +79,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Compare Ren Yin with Geng Yin",
         "paragraphs": [
           "Both contain Yin and its principal Wood. Ren is Yang Water, generating Wood; Geng is Yang Metal, controlling Wood. The same Tiger branch meets different main-element directions.",
-          "The Battle Tiger image asks which obstacle deserves a challenge and where the contest ends. The Blackwater Tiger asks which direction is feeding a living interest. One foregrounds force at a boundary; the other foregrounds movement into growth. Neither means every Tiger day must be combative or restless."
+          "The Battle Tiger image asks which obstacle deserves a challenge and where the contest ends. The River Tiger asks which direction is feeding a living interest. One foregrounds force at a boundary; the other foregrounds movement into growth. Neither means every Tiger day must be combative or restless."
         ],
         "sources": [
           {
@@ -121,10 +121,10 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "壬寅日柱详解：丛林金虎的流动、探索与归来",
-    "description": "壬寅为阳水坐寅木，传统关系是水生木。丛林金虎从江流与森林的原创画面，讨论探索怎样滋养生活，而不只是不断离开。",
-    "topic": "丛林金虎",
-    "introduction": "壬寅把阳水日主与本气属木的虎支放在一起，传统关系为水生木。丛林金虎把它想象成滋养生长的流动：河水遇见活着的森林边缘。可能的长处是带着势头去发现，张力则是把任何停顿都误当成自由的结束。",
+    "title": "壬寅日柱详解：江流猛虎的流动、探索与归来",
+    "description": "壬寅为阳水坐寅木，传统关系是水生木。江流猛虎从江流与森林的原创画面，讨论探索怎样滋养生活，而不只是不断离开。",
+    "topic": "江流猛虎",
+    "introduction": "壬寅把阳水日主与本气属木的虎支放在一起，传统关系为水生木。江流猛虎把它想象成滋养生长的流动：河水遇见活着的森林边缘。可能的长处是带着势头去发现，张力则是把任何停顿都误当成自由的结束。",
     "takeaway": "这幅原创画像问，你的流动正在滋养什么。旅行、变化的兴趣与活跃的内心可以有意义，不必变成无法停留、归属或完成事情的证明。",
     "sections": [
       {
@@ -132,7 +132,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. 水生木，日主仍然是水",
         "paragraphs": [
           "壬寅是六十甲子的第三十九组。壬为阳水，寅为虎，本气属木，主要关系由水指向木。这不测量体力、情绪稳定程度，也不规定一个人应该多久改变一次生活。",
-          "早期笔记描写逆流游动的虎，称为「江流猛虎 / The River Tiger」。现行名称是「丛林金虎 / The Blackwater Tiger」。中文艺术名称里的金，不会把日主变成金；事实结构仍为水与本气属木的寅支。"
+          "「江流猛虎 / The River Tiger」沿用早期笔记里猛虎逆流游动的画面。壬为水，寅支本气为木。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 冒险，也能包含可辨认的归来",
         "paragraphs": [
           "在一个虚构情境里，你临时出去玩了一天，带着许多故事回来。伴侣替你开心，却也因原本含糊说好共度的下午无声消失而失落。你听见的是对自由的反对，对方缺少的却是知道自己处在什么位置的机会。",
-          "一个简短消息和确实会重聚的安排，可以同时保留流动与亲近。丛林金虎不必完全不动才有归属。河流如果有一处能让人认出你归来的岸，意象会更丰富。"
+          "一个简短消息和确实会重聚的安排，可以同时保留流动与亲近。江流猛虎不必完全不动才有归属。河流如果有一处能让人认出你归来的岸，意象会更丰富。"
         ]
       },
       {
@@ -198,7 +198,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 与庚寅比较：越过阻碍与滋养方向",
         "paragraphs": [
           "壬寅和庚寅都有寅支，本气属木。壬为阳水，关系为水生木；庚为阳金，关系为金克木。同一个虎支，遇见的主要元素方向不同。",
-          "林中战虎问，什么阻碍值得挑战，比赛在哪里结束。丛林金虎问，什么方向正在滋养仍有生命的兴趣。前者突出边界上的力量，后者突出通往生长的流动；都不意味着每个虎日必须好斗或坐不住。"
+          "林中战虎问，什么阻碍值得挑战，比赛在哪里结束。江流猛虎问，什么方向正在滋养仍有生命的兴趣。前者突出边界上的力量，后者突出通往生长的流动；都不意味着每个虎日必须好斗或坐不住。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Жэнь-инь (壬寅): Тигр чёрных вод",
+    "title": "Столп дня Жэнь-инь (壬寅): Речной тигр",
     "description": "Янская Вода и Дерево Тигра: Жэнь-инь о движении, открытии мира и возвращении, которое не отменяет свободу.",
-    "topic": "Тигр чёрных вод",
-    "introduction": "Жэнь-инь соединяет янскую Воду с основным Деревом Тигра. Вода порождает Дерево. Тигр чёрных вод изображает движение, питающее рост: реку у живого края леса. Возможная сила — открытие с размахом, напряжение — принятие любой паузы за конец свободы.",
+    "topic": "Речной тигр",
+    "introduction": "Жэнь-инь соединяет янскую Воду с основным Деревом Тигра. Вода порождает Дерево. Речной тигр изображает движение, питающее рост: реку у живого края леса. Возможная сила — открытие с размахом, напряжение — принятие любой паузы за конец свободы.",
     "takeaway": "Авторский портрет спрашивает, что питает ваше движение. Поездки, новые интересы и живая внутренняя жизнь не доказывают неспособность оставаться, принадлежать или завершать.",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Вода порождает Дерево, оставаясь Господином дня",
         "paragraphs": [
           "Жэнь-инь — тридцать девятая пара цикла. Жэнь — янская Вода, Инь — Тигр с основным Деревом. Главное направление идёт от Воды к Дереву. Оно не измеряет энергию, устойчивость чувств или необходимую частоту перемен.",
-          "Ранние заметки рисуют тигра против течения и называют The River Tiger. Нынешние имена — Тигр чёрных вод и 丛林金虎. Золото в китайском художественном имени не превращает Господина дня в Металл: структура остаётся Водой и основным Деревом."
+          "Речной тигр (江流猛虎, The River Tiger) плывёт против течения, как и в ранних заметках. Жэнь относится к Воде, а основной элемент ветви Тигра — Дерево."
         ],
         "table": {
           "headings": [
@@ -301,7 +301,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Приключение включает узнаваемое возвращение",
         "paragraphs": [
           "В вымышленной сцене вы возвращаетесь с внезапной прогулки на целый день. Партнёр рад вашим историям, но огорчён исчезнувшим без слов общим послеобеденным планом. Вы слышите возражение свободе; ему недоставало понимания своего места.",
-          "Короткое сообщение и настоящая договорённость встретиться сохраняют движение и близость. Тигру чёрных вод не нужно замереть ради принадлежности. Река богаче, когда у неё есть берег, где узнают ваше возвращение."
+          "Короткое сообщение и настоящая договорённость встретиться сохраняют движение и близость. Речному тигру не нужно замереть ради принадлежности. Река богаче, когда у неё есть берег, где узнают ваше возвращение."
         ]
       },
       {
@@ -317,7 +317,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Сравнение с Гэн-инь",
         "paragraphs": [
           "В обеих парах Инь с основным Деревом. Жэнь — янская Вода, порождающая Дерево; Гэн — янский Металл, сдерживающий его. Общий Тигр встречает разные направления элементов.",
-          "Боевой тигр спрашивает, какое препятствие стоит вызова и где конец состязания. Тигр чёрных вод — какое направление питает живой интерес. Первый выделяет силу у границы, второй — движение к росту. Ни один не делает все дни Тигра воинственными или беспокойными."
+          "Боевой тигр спрашивает, какое препятствие стоит вызова и где конец состязания. Речной тигр — какое направление питает живой интерес. Первый выделяет силу у границы, второй — движение к росту. Ни один не делает все дни Тигра воинственными или беспокойными."
         ],
         "sources": [
           {

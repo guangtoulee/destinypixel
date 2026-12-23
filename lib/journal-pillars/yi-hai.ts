@@ -124,11 +124,11 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. Yi Hai and Yi Si: receiving and expressing",
         "paragraphs": [
           "Yi Hai and Yi Si share the Yin Wood stem, but Hai has principal Water and Si principal Fire. Water generating Wood is a different main relationship from Wood generating Fire. This comparison does not settle the strength, needs or compatibility of complete charts.",
-          "The Driftwood Boar asks how an inward impression becomes a reply or a finished draft. The Wisteria Serpent offers another creative angle on expression and visibility. Compare actual situations rather than assuming that either image reveals a person's motives."
+          "The Driftwood Boar asks how an inward impression becomes a reply or a finished draft. The Blooming Serpent offers another creative angle on expression and visibility. Compare actual situations rather than assuming that either image reveals a person's motives."
         ],
         "sources": [
           {
-            "label": "乙巳 · The Wisteria Serpent",
+            "label": "乙巳 · The Blooming Serpent",
             "href": "/journal/yi-si-day-pillar"
           }
         ]
@@ -287,11 +287,11 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. 乙亥与乙巳：得到支持，与向外表达",
         "paragraphs": [
           "乙亥和乙巳都以阴木乙为日主，但亥的本气为水，巳的本气为火。水生木与木生火，是不同的主要元素关系；这种比较并没有完成整盘强弱、需求或适配判断。",
-          "深海灵猪问的是，内心的感受怎样成为一句回应或一份完成的草稿；腾蔓灵蛇则提供关于表达和被看见的另一个创作角度。比较具体情境，不把任何一种意象当成看透动机的证据。"
+          "深海灵猪问的是，内心的感受怎样成为一句回应或一份完成的草稿；花间灵蛇则提供关于表达和被看见的另一个创作角度。比较具体情境，不把任何一种意象当成看透动机的证据。"
         ],
         "sources": [
           {
-            "label": "乙巳 · 腾蔓灵蛇",
+            "label": "乙巳 · 花间灵蛇",
             "href": "/journal/yi-si-day-pillar?locale=zh"
           }
         ]
@@ -450,11 +450,11 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. И-хай и И-сы: поддержка и выражение",
         "paragraphs": [
           "У И-хай и И-сы общий ствол Дерева Инь, но основная стихия Хай — Вода, Сы — Огонь. Вода, порождающая Дерево, отличается от Дерева, порождающего Огонь. Сравнение не определяет силу, потребности или совместимость полных карт.",
-          "Кабан морских странствий спрашивает, как внутреннее впечатление превращается в ответ или законченный черновик. Змея глицинии предлагает другой авторский взгляд на выражение и заметность. Сопоставляйте реальные ситуации, не предполагая, что образ раскрывает чьи-либо мотивы."
+          "Кабан морских странствий спрашивает, как внутреннее впечатление превращается в ответ или законченный черновик. Цветущая змея предлагает другой авторский взгляд на выражение и заметность. Сопоставляйте реальные ситуации, не предполагая, что образ раскрывает чьи-либо мотивы."
         ],
         "sources": [
           {
-            "label": "乙巳 · Змея глицинии",
+            "label": "乙巳 · Цветущая змея",
             "href": "/journal/yi-si-day-pillar?locale=ru"
           }
         ]

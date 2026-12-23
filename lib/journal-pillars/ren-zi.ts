@@ -79,11 +79,11 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Ren Zi and Geng Zi: breadth and a clear voice",
         "paragraphs": [
           "Both contain Zi, the Rat branch with principal Water. Ren is Yang Water, repeating the branch's main element. Geng is Yang Metal, which generates Water. Shared Rat does not make the two relationships identical.",
-          "The Ice Rat asks how a precise distinction becomes a voice someone can hear. The Tsunami Rat asks how a broad field of possibilities becomes a lived direction. The comparison separates clarity from breadth without claiming that either birthday guarantees those abilities."
+          "The Bell Rat asks how a precise distinction becomes a voice someone can hear. The Tsunami Rat asks how a broad field of possibilities becomes a lived direction. The comparison separates clarity from breadth without claiming that either birthday guarantees those abilities."
         ],
         "sources": [
           {
-            "label": "庚子 · The Ice Rat",
+            "label": "庚子 · The Bell Rat",
             "href": "/journal/geng-zi-day-pillar"
           }
         ]
@@ -121,11 +121,11 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "壬子日柱：惊涛灵鼠",
-    "description": "壬子由阳水与子水相配，天干和地支本气同属水。惊涛灵鼠讨论宽广的可能、流动的兴致，以及选择一处抵达的意义。",
-    "topic": "惊涛灵鼠",
-    "introduction": "壬子，是阳水的壬与本气属水的子鼠相配，水在这两个层面重复出现。惊涛灵鼠把它画成宽广的动势与可能：长处是能想象更远的地平线，张力则是把每一种没有选择的可能，都当成失去。",
-    "takeaway": "地平线宽广，不等于必须同时走向每一个方向。惊涛灵鼠问，当流动有了一处具体的抵达，会多出什么。",
+    "title": "壬子日柱：海啸神鼠",
+    "description": "壬子由阳水与子水相配，天干和地支本气同属水。海啸神鼠讨论宽广的可能、流动的兴致，以及选择一处抵达的意义。",
+    "topic": "海啸神鼠",
+    "introduction": "壬子，是阳水的壬与本气属水的子鼠相配，水在这两个层面重复出现。海啸神鼠把它画成宽广的动势与可能：长处是能想象更远的地平线，张力则是把每一种没有选择的可能，都当成失去。",
+    "takeaway": "地平线宽广，不等于必须同时走向每一个方向。海啸神鼠问，当流动有了一处具体的抵达，会多出什么。",
     "sections": [
       {
         "id": "stem-branch",
@@ -198,11 +198,11 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 壬子与庚子：宽度，与清楚的声音",
         "paragraphs": [
           "两者都有子支，生肖为鼠，本气属水。壬为阳水，与地支本气相同；庚为阳金，金生水。同是鼠支，主要元素的关系并不一样。",
-          "冰渊金鼠问，准确区分怎样成为别人听得见的声音；惊涛灵鼠问，宽广的可能怎样成为真正经历过的方向。比较分开清晰与宽度，不认定哪种生日必然拥有这些能力。"
+          "金钟灵鼠问，准确区分怎样成为别人听得见的声音；海啸神鼠问，宽广的可能怎样成为真正经历过的方向。比较分开清晰与宽度，不认定哪种生日必然拥有这些能力。"
         ],
         "sources": [
           {
-            "label": "庚子 · 冰渊金鼠",
+            "label": "庚子 · 金钟灵鼠",
             "href": "/journal/geng-zi-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Жэнь-цзы (壬子): Крыса приливной волны",
+    "title": "Столп дня Жэнь-цзы (壬子): Крыса цунами",
     "description": "Ян Вода встречает основную Воду ветви Крысы. Образ приливной волны исследует размах возможностей и смысл выбранного берега.",
-    "topic": "Крыса приливной волны",
-    "introduction": "Жэнь-цзы соединяет 壬, Ян Воду, с 子 — ветвью Крысы, основной элемент которой тоже Вода. На двух уровнях элемент повторяется. Крыса приливной волны изображает движение и простор возможностей. Сила образа — широкий горизонт; напряжение — воспринимать каждую невыбранную возможность как потерю.",
+    "topic": "Крыса цунами",
+    "introduction": "Жэнь-цзы соединяет 壬, Ян Воду, с 子 — ветвью Крысы, основной элемент которой тоже Вода. На двух уровнях элемент повторяется. Крыса цунами изображает движение и простор возможностей. Сила образа — широкий горизонт; напряжение — воспринимать каждую невыбранную возможность как потерю.",
     "takeaway": "Широкий горизонт не требует двигаться ко всем его точкам сразу. Что становится возможным, если у движения появляется конкретное место прибытия?",
     "sections": [
       {
@@ -317,11 +317,11 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Жэнь-цзы и Гэн-цзы: размах и ясный голос",
         "paragraphs": [
           "У обоих Цзы, Крыса, с основной Водой. Жэнь — Ян Вода, повторяющая элемент ветви; Гэн — Ян Металл, порождающий Воду. Общее животное не делает отношения элементов одинаковыми.",
-          "Ледяная крыса спрашивает, как точное различение становится слышимым голосом. Крыса приливной волны — как множество возможностей становится прожитым направлением. Это различение ясности и размаха, не гарантия способностей по дате."
+          "Колокольная крыса спрашивает, как точное различение становится слышимым голосом. Крыса цунами — как множество возможностей становится прожитым направлением. Это различение ясности и размаха, не гарантия способностей по дате."
         ],
         "sources": [
           {
-            "label": "庚子 · Ледяная крыса",
+            "label": "庚子 · Колокольная крыса",
             "href": "/journal/geng-zi-day-pillar?locale=ru"
           }
         ]

@@ -85,12 +85,12 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "comparison",
         "title": "6. Compare Geng Wu with Geng Shen",
         "paragraphs": [
-          "Both share the Geng Yang Metal Day Master. Wu's principal element is Fire, whereas Shen's is Metal. The Blade Horse and the Steel Warlord Ape therefore offer different starting images; they do not define two grades of toughness or loyalty.",
+          "Both share the Geng Yang Metal Day Master. Wu's principal element is Fire, whereas Shen's is Metal. The Blade Horse and the Iron Titan therefore offer different starting images; they do not define two grades of toughness or loyalty.",
           "Compare the work scenes and ask which actual habit you recognize. Having the same Day Master does not make two people interchangeable, and having different branches does not prove that they will clash. A useful comparison reveals another question to ask, not a verdict about a partner."
         ],
         "sources": [
           {
-            "label": "庚申 · The Steel Warlord Ape",
+            "label": "庚申 · The Iron Titan",
             "href": "/journal/geng-shen-day-pillar"
           }
         ]
@@ -212,12 +212,12 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "comparison",
         "title": "6. 庚午和庚申，都属庚金却不必一样",
         "paragraphs": [
-          "两者日主同为庚阳金，但午的本气为火，申的本气为金。烈火战马与钢铁战神猿由此提供不同起点，不是给坚强或忠诚划分等级。",
+          "两者日主同为庚阳金，但午的本气为火，申的本气为金。烈火战马与机械神猿由此提供不同起点，不是给坚强或忠诚划分等级。",
           "对照工作情境，看看哪些真实习惯与你有关。同一个日主不让两个人可以互相替代，不同地支也不证明一定相冲。好的比较应该带来另一个可讨论的问题，而不是替伴侣下判词。"
         ],
         "sources": [
           {
-            "label": "庚申 · 钢铁战神猿",
+            "label": "庚申 · 机械神猿",
             "href": "/journal/geng-shen-day-pillar?locale=zh"
           }
         ]
@@ -339,12 +339,12 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "comparison",
         "title": "6. Сравните Гэн-у с Гэн-шэнь",
         "paragraphs": [
-          "Господин дня у обоих — Гэн, Ян Металл. Но основной элемент У — Огонь, а Шэнь — Металл. Поэтому Конь клинка и Стальная обезьяна-воин предлагают разные исходные образы, а не два уровня твёрдости или верности.",
+          "Господин дня у обоих — Гэн, Ян Металл. Но основной элемент У — Огонь, а Шэнь — Металл. Поэтому Конь клинка и Железный титан предлагают разные исходные образы, а не два уровня твёрдости или верности.",
           "Сопоставьте рабочие ситуации и найдите знакомые реальные привычки. Общий ствол не делает людей взаимозаменяемыми, разные ветви не доказывают неизбежного конфликта. Полезное сравнение создаёт ещё один вопрос для разговора, а не приговор партнёру."
         ],
         "sources": [
           {
-            "label": "庚申 · Стальная обезьяна-воин",
+            "label": "庚申 · Железный титан",
             "href": "/journal/geng-shen-day-pillar?locale=ru"
           }
         ]

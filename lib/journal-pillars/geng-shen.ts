@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Geng Shen Day Pillar (庚申): The Steel Warlord Ape",
-    "description": "Yang Metal meets the Monkey branch's principal Metal. The Steel Warlord Ape explores decisive form, skilled action and knowing when a finished edge has done enough.",
-    "topic": "The Steel Warlord Ape",
-    "introduction": "Geng Shen pairs 庚, Yang Metal, with 申, Monkey, whose principal element is Metal. Metal repeats at these two levels. The Steel Warlord Ape imagines weight becoming a definite action. Its strength is making an intention concrete; its tension is treating every situation as something that must be cut through.",
-    "takeaway": "A well-made tool is valuable because its use fits the material. The Steel Warlord Ape asks what kind of action this particular moment actually needs.",
+    "title": "Geng Shen Day Pillar (庚申): The Iron Titan",
+    "description": "Yang Metal meets the Monkey branch's principal Metal. The Iron Titan explores decisive form, skilled action and knowing when a finished edge has done enough.",
+    "topic": "The Iron Titan",
+    "introduction": "Geng Shen pairs 庚, Yang Metal, with 申, Monkey, whose principal element is Metal. Metal repeats at these two levels. The Iron Titan imagines weight becoming a definite action. Its strength is making an intention concrete; its tension is treating every situation as something that must be cut through.",
+    "takeaway": "A well-made tool is valuable because its use fits the material. The Iron Titan asks what kind of action this particular moment actually needs.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Metal repeated, not unlimited force",
         "paragraphs": [
           "Geng Shen is the 57th pair in the cycle. Geng is Yang Metal and Shen is Monkey with principal Metal. Repetition does not establish the entire chart's strength, nor does it measure courage or effectiveness.",
-          "The earlier iron titan and current armoured ape are dramatic original images. Their metal suggests definite shape and weight; it does not prescribe conflict, a military career or a life without feeling."
+          "The Iron Titan and the armoured ape in the illustration are dramatic original images. Their metal suggests definite shape and weight; it does not prescribe conflict, a military career or a life without feeling."
         ],
         "table": {
           "headings": [
@@ -79,7 +79,7 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Geng Shen and Geng Yin: an edge and its encounter",
         "paragraphs": [
           "Both have Yang Metal Geng. Shen's principal Metal repeats the Day Master's element. Yin's principal Wood is controlled by Metal in the five-phase framework.",
-          "Our Steel Warlord Ape examines the shape and use of a definite action. The Battle Tiger examines challenge at a boundary. These images do not rank toughness or justify confrontation; they offer different contexts for thinking about force and skill."
+          "Our Iron Titan examines the shape and use of a definite action. The Battle Tiger examines challenge at a boundary. These images do not rank toughness or justify confrontation; they offer different contexts for thinking about force and skill."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "庚申日柱：钢铁战神猿",
-    "description": "庚申为阳金配申金。钢铁战神猿讨论明确行动、手艺的分寸，以及完成之后为什么也需要停手。",
-    "topic": "钢铁战神猿",
-    "introduction": "庚申，是阳金的庚与本气属金的申猴相配，金在这两个层面重复出现。钢铁战神猿把重量写成明确的行动。长处是让意图真正落地，张力则是把每个情境都当成必须一刀切开的东西。",
-    "takeaway": "好工具的价值，在于用法适合材料。钢铁战神猿问，眼前这一刻究竟需要哪一种行动。",
+    "title": "庚申日柱：机械神猿",
+    "description": "庚申为阳金配申金。机械神猿讨论明确行动、手艺的分寸，以及完成之后为什么也需要停手。",
+    "topic": "机械神猿",
+    "introduction": "庚申，是阳金的庚与本气属金的申猴相配，金在这两个层面重复出现。机械神猿把重量写成明确的行动。长处是让意图真正落地，张力则是把每个情境都当成必须一刀切开的东西。",
+    "takeaway": "好工具的价值，在于用法适合材料。机械神猿问，眼前这一刻究竟需要哪一种行动。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 金的重复，不等于力量无穷",
         "paragraphs": [
           "庚申是六十甲子的第57位。庚为阳金，申对应猴，本气属金。重复不能确定整盘强弱，也不测量勇气或办事能力。",
-          "早期钢铁战神与现行战神猿都是戏剧性的原创形象。金属提供明确形状与重量，不指定冲突、军旅职业或没有情感的人生。"
+          "早期钢铁战神与现行机械神猿都是戏剧性的原创形象。金属提供明确形状与重量，不指定冲突、军旅职业或没有情感的人生。"
         ],
         "table": {
           "headings": [
@@ -198,7 +198,7 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 庚申与庚寅：锋刃，与它的相遇",
         "paragraphs": [
           "两者都以阳金庚为日主。申支本气属金，与日主相同；寅支本气属木，传统关系为金克木。",
-          "钢铁战神猿观察明确行动的形状与用法；林中战虎观察边界处的挑战。意象不为强硬排名，也不使对抗合理化，而是提供思考力量与技巧的不同背景。"
+          "机械神猿观察明确行动的形状与用法；林中战虎观察边界处的挑战。意象不为强硬排名，也不使对抗合理化，而是提供思考力量与技巧的不同背景。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Гэн-шэнь (庚申): Стальная обезьяна-воин",
+    "title": "Столп дня Гэн-шэнь (庚申): Железный титан",
     "description": "Ян Металл встречает основной Металл Обезьяны. Образ исследует определённое действие и точность, умеющую остановиться.",
-    "topic": "Стальная обезьяна-воин",
-    "introduction": "Гэн-шэнь соединяет 庚, Ян Металл, с 申, Обезьяной, чей основной элемент Металл. Металл повторяется. Стальная обезьяна-воин превращает вес в определённое действие. Сила образа — воплощать намерение; напряжение — видеть в каждой ситуации то, что нужно прорубить.",
+    "topic": "Железный титан",
+    "introduction": "Гэн-шэнь соединяет 庚, Ян Металл, с 申, Обезьяной, чей основной элемент Металл. Металл повторяется. Железный титан превращает вес в определённое действие. Сила образа — воплощать намерение; напряжение — видеть в каждой ситуации то, что нужно прорубить.",
     "takeaway": "Хороший инструмент ценен соответствием материалу. Какого действия требует именно этот момент?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Повторение, не безграничная сила",
         "paragraphs": [
           "Гэн-шэнь — 57-я пара. Гэн — Ян Металл, Шэнь — Обезьяна с основным Металлом. Это не определяет силу полной карты, смелость или эффективность.",
-          "Ранний железный титан и нынешняя обезьяна в броне — авторские образы веса и формы, не предписание конфликта, военной профессии или бесчувствия."
+          "Железный титан и обезьяна в броне на рисунке — авторские образы веса и формы, не предписание конфликта, военной профессии или бесчувствия."
         ],
         "table": {
           "headings": [
@@ -317,7 +317,7 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Гэн-шэнь и Гэн-инь: край и встреча",
         "paragraphs": [
           "У обоих Ян Металл Гэн. Основной Металл Шэнь повторяет его; основное Дерево Инь контролируется Металлом.",
-          "Стальная обезьяна-воин рассматривает форму действия. Боевой тигр — вызов у границы. Образы не ранжируют жёсткость и не оправдывают столкновения."
+          "Железный титан рассматривает форму действия. Боевой тигр — вызов у границы. Образы не ранжируют жёсткость и не оправдывают столкновения."
         ],
         "sources": [
           {

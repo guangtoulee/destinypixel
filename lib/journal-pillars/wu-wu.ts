@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Wu Wu Day Pillar (戊午): The Climbing Horse",
-    "description": "Yang Earth meets the Horse branch's principal Fire. The Climbing Horse explores the warmth behind a steady ascent and the difference between persistence and a single dramatic push.",
-    "topic": "The Climbing Horse",
-    "introduction": "Wu Wu pairs 戊, Yang Earth, with 午, Horse, whose principal element is Fire. Fire generates Earth. The Climbing Horse imagines a solid body animated by warmth, moving upward one stretch at a time. Its strength is sustained commitment; its tension is hiding the need for renewal behind an appearance of steadiness.",
-    "takeaway": "A climb is not only the summit or the steepest push. The Climbing Horse asks what keeps movement alive between the memorable moments.",
+    "title": "Wu Wu Day Pillar (戊午): The Volcanic Horse",
+    "description": "Yang Earth meets the Horse branch's principal Fire. The Volcanic Horse explores the warmth behind a steady ascent and the difference between persistence and a single dramatic push.",
+    "topic": "The Volcanic Horse",
+    "introduction": "Wu Wu pairs 戊, Yang Earth, with 午, Horse, whose principal element is Fire. Fire generates Earth. The Volcanic Horse imagines a solid body animated by warmth, moving upward one stretch at a time. Its strength is sustained commitment; its tension is hiding the need for renewal behind an appearance of steadiness.",
+    "takeaway": "A climb is not only the summit or the steepest push. The Volcanic Horse asks what keeps movement alive between the memorable moments.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. The two Wu sounds name different characters",
         "paragraphs": [
           "Wu Wu is the 55th pair in the cycle. The first character, 戊, is Yang Earth; the second, 午, is the Horse branch with principal Fire. Similar pronunciation does not make them the same calendar component.",
-          "The relation is Fire generating Earth. Earlier notes used a volcanic peak; the current English name emphasises ascent. We retain warmth inside a solid landscape as an artistic connection, not a claim about temperament or the complete chart."
+          "The relation is Fire generating Earth. The Volcanic Horse takes its name from the peak in the earlier notes. The story follows the climb. We retain warmth inside a solid landscape as an artistic connection, not a claim about temperament or the complete chart."
         ],
         "table": {
           "headings": [
@@ -79,11 +79,11 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Wu Wu and Wu Shen: receiving and giving form",
         "paragraphs": [
           "Both have Yang Earth 戊. Wu's Horse branch has principal Fire, which generates Earth. Shen's Monkey branch has principal Metal, which Earth generates. The direction around the Earth Day Master reverses.",
-          "The Climbing Horse asks what renews the steady body of an undertaking. The Lava Ape asks what material that body can offer outward. These are narrative readings of different relationships, not predictions of energy levels or income."
+          "The Volcanic Horse asks what renews the steady body of an undertaking. The Mineral Ape asks what material that body can offer outward. These are narrative readings of different relationships, not predictions of energy levels or income."
         ],
         "sources": [
           {
-            "label": "戊申 · The Lava Ape",
+            "label": "戊申 · The Mineral Ape",
             "href": "/journal/wu-shen-day-pillar"
           }
         ]
@@ -121,18 +121,18 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "戊午日柱：烈日战马",
-    "description": "戊午为阳土配午火，传统关系是火生土。烈日战马讨论稳步上行的内在温度，以及坚持怎样保有活的兴趣。",
-    "topic": "烈日战马",
-    "introduction": "戊午，是阳土的戊与本气属火的午马相配，五行关系为火生土。烈日战马把它写成有温度支撑的坚实形体，一段一段向上走。长处是持续投入，张力则是外表一直稳妥，内在需要重新获得动力却没有被看见。",
-    "takeaway": "攀登不只有山顶和最用力的一步。烈日战马问，值得记住的时刻之间，是什么让前行仍有生命。",
+    "title": "戊午日柱：熔岩神驹",
+    "description": "戊午为阳土配午火，传统关系是火生土。熔岩神驹讨论稳步上行的内在温度，以及坚持怎样保有活的兴趣。",
+    "topic": "熔岩神驹",
+    "introduction": "戊午，是阳土的戊与本气属火的午马相配，五行关系为火生土。熔岩神驹把它写成有温度支撑的坚实形体，一段一段向上走。长处是持续投入，张力则是外表一直稳妥，内在需要重新获得动力却没有被看见。",
+    "takeaway": "攀登不只有山顶和最用力的一步。熔岩神驹问，值得记住的时刻之间，是什么让前行仍有生命。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 戊与午，不是同一个字",
         "paragraphs": [
           "戊午是六十甲子的第55位。前一个戊为阳土，后一个午为马支，本气属火。拼音相近，不让它们成为同一种历法组成。",
-          "关系为火生土。早期笔记采用火山画面，现行英文名强调攀登；本文以坚实地景内部的温度连接两者，属于艺术解释，不认定脾气或整盘强弱。"
+          "关系为火生土。熔岩神驹沿用早期笔记中的火山画面，文中也写到攀登；本文以坚实地景内部的温度连接两者，属于艺术解释，不认定脾气或整盘强弱。"
         ],
         "table": {
           "headings": [
@@ -198,11 +198,11 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 戊午与戊申：获得生助，与向外成形",
         "paragraphs": [
           "两者都以阳土戊为日主。午马本气属火，火生土；申猴本气属金，土生金。围绕土日主的生助方向改变了。",
-          "烈日战马问，什么重新滋养一件持续的事；熔岩神猿问，这份坚实可以向外提供什么材料。它们是不同关系的叙事读法，不预测体力或收入。"
+          "熔岩神驹问，什么重新滋养一件持续的事；富矿神猿问，这份坚实可以向外提供什么材料。它们是不同关系的叙事读法，不预测体力或收入。"
         ],
         "sources": [
           {
-            "label": "戊申 · 熔岩神猿",
+            "label": "戊申 · 富矿神猿",
             "href": "/journal/wu-shen-day-pillar?locale=zh"
           }
         ]
@@ -240,10 +240,10 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня У-у (戊午): Конь восхождения",
+    "title": "Столп дня У-у (戊午): Вулканический конь",
     "description": "Ян Земля получает порождение от Огня Лошади. Образ восхождения ищет живое тепло внутри устойчивого движения.",
-    "topic": "Конь восхождения",
-    "introduction": "У-у соединяет 戊, Ян Землю, с 午, Лошадью, чей основной элемент Огонь. Огонь порождает Землю. Конь восхождения — прочное тело, оживлённое теплом и поднимающееся шаг за шагом. Сила образа — продолжительное участие; напряжение — скрытая за устойчивостью потребность в обновлении.",
+    "topic": "Вулканический конь",
+    "introduction": "У-у соединяет 戊, Ян Землю, с 午, Лошадью, чей основной элемент Огонь. Огонь порождает Землю. Вулканический конь — прочное тело, оживлённое теплом и поднимающееся шаг за шагом. Сила образа — продолжительное участие; напряжение — скрытая за устойчивостью потребность в обновлении.",
     "takeaway": "Подъём состоит не только из вершины и самого трудного шага. Что оживляет движение между памятными моментами?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Два У обозначают разные знаки",
         "paragraphs": [
           "У-у — 55-я пара. Первый знак 戊 — Ян Земля, второй 午 — Лошадь с основным Огнём. Сходное произношение не делает их одним компонентом.",
-          "Огонь порождает Землю. Ранняя карточка использовала вулкан, нынешнее английское имя — подъём. Тепло внутри прочного пейзажа связывает их художественно, не определяя нрав или полную карту."
+          "Огонь порождает Землю. Вулканический конь напоминает о вулкане из ранних заметок, а в рассказе описан подъём. Тепло внутри прочного пейзажа связывает их художественно, не определяя нрав или полную карту."
         ],
         "table": {
           "headings": [
@@ -317,11 +317,11 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. У-у и У-шэнь: получать и отдавать форму",
         "paragraphs": [
           "У обоих Ян Земля 戊. Огонь Лошади порождает Землю; Металл Обезьяны порождается Землёй. Направление около Господина дня меняется.",
-          "Конь восхождения ищет обновление устойчивого дела. Лавовая обезьяна — материал, который оно может предложить. Это сюжетные прочтения, не прогноз сил или заработка."
+          "Вулканический конь ищет обновление устойчивого дела. Рудная обезьяна — материал, который оно может предложить. Это сюжетные прочтения, не прогноз сил или заработка."
         ],
         "sources": [
           {
-            "label": "戊申 · Лавовая обезьяна",
+            "label": "戊申 · Рудная обезьяна",
             "href": "/journal/wu-shen-day-pillar?locale=ru"
           }
         ]

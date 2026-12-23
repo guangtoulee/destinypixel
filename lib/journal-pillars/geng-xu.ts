@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Geng Xu Day Pillar (庚戌): The Fortress Dog",
-    "description": "Geng Xu places Yang Metal with the Dog branch's principal Earth. The Fortress Dog explores reliable form, belonging and the difference between keeping a place safe and keeping it unchanged.",
-    "topic": "The Fortress Dog",
-    "introduction": "Geng Xu pairs 庚, Yang Metal, with 戌, the Dog branch whose principal element is Earth. Earth generates Metal. The Fortress Dog turns that supporting relation into a figure standing at a threshold. Its strength is continuity people can recognise; its tension is forgetting what the threshold was meant to welcome.",
-    "takeaway": "A fortress has an entrance as well as walls. The Fortress Dog asks which part of a tradition protects what matters, and which part has become only a familiar shape.",
+    "title": "Geng Xu Day Pillar (庚戌): The Iron Hound",
+    "description": "Geng Xu places Yang Metal with the Dog branch's principal Earth. The Iron Hound explores reliable form, belonging and the difference between keeping a place safe and keeping it unchanged.",
+    "topic": "The Iron Hound",
+    "introduction": "Geng Xu pairs 庚, Yang Metal, with 戌, the Dog branch whose principal element is Earth. Earth generates Metal. The Iron Hound turns that supporting relation into a figure standing at a threshold. Its strength is continuity people can recognise; its tension is forgetting what the threshold was meant to welcome.",
+    "takeaway": "A fortress has an entrance as well as walls. The Iron Hound asks which part of a tradition protects what matters, and which part has become only a familiar shape.",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. Metal supported by Earth",
         "paragraphs": [
           "Geng Xu is the 47th pair in the sixty-part cycle. Geng is Yang Metal and Xu is Dog with principal Earth. Earth generates Metal; this direction matters because the Day Master is receiving generation, not generating the branch's main element.",
-          "The earlier card imagined iron armour at a mountain pass. The current Fortress Dog keeps the image of an enduring boundary. Neither armour nor fortress establishes military ability, moral superiority or a duty to police other people's lives."
+          "The earlier card imagined iron armour at a mountain pass. The current Iron Hound keeps the image of an enduring boundary. Neither armour nor fortress establishes military ability, moral superiority or a duty to police other people's lives."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. The tradition is allowed to receive someone new",
         "paragraphs": [
           "Imagine inviting a partner to a yearly family dinner. The same food, seats and sequence have meaning for you. Your partner suggests bringing a dish from their own childhood, and your first reaction is that the evening will no longer be itself.",
-          "That extra dish may be a way for them to belong, rather than a wish to erase your history. In the Fortress Dog reading, a shared home is not complete because every custom is defended. It grows when something new can enter without the older story disappearing."
+          "That extra dish may be a way for them to belong, rather than a wish to erase your history. In the Iron Hound reading, a shared home is not complete because every custom is defended. It grows when something new can enter without the older story disappearing."
         ]
       },
       {
@@ -79,7 +79,7 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Geng Xu and Geng Chen: two different guardians",
         "paragraphs": [
           "Both have Yang Metal Geng and branches whose principal element is Earth. Both therefore share Earth generating Metal at this level. Xu and Chen remain different branches; this brief comparison does not establish their complete roles in a chart.",
-          "Our Armored Dragon asks what protection makes it possible to attempt. The Fortress Dog asks what protection makes it possible to keep and welcome. Their difference is developed through original stories, not presented as a personality formula derived from the same two elements."
+          "Our Armored Dragon asks what protection makes it possible to attempt. The Iron Hound asks what protection makes it possible to keep and welcome. Their difference is developed through original stories, not presented as a personality formula derived from the same two elements."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "庚戌日柱：银甲战犬",
-    "description": "庚戌由阳金与戌土相配，传统关系是土生金。银甲战犬从关口与守护出发，讨论可靠、传承，以及值得留下的究竟是什么。",
-    "topic": "银甲战犬",
-    "introduction": "庚戌，是阳金的庚与本气属土的戌犬相配，五行关系为土生金。银甲战犬把这份生助写成站在门槛处的身影：长处是让延续变得可信，张力则是守得久了，忘记这道门原本要迎接什么。",
-    "takeaway": "有墙的地方，也有入口。银甲战犬问，一项传统里的什么仍在保护重要之物，什么只是已经习惯的形状。",
+    "title": "庚戌日柱：钢铁战犬",
+    "description": "庚戌由阳金与戌土相配，传统关系是土生金。钢铁战犬从关口与守护出发，讨论可靠、传承，以及值得留下的究竟是什么。",
+    "topic": "钢铁战犬",
+    "introduction": "庚戌，是阳金的庚与本气属土的戌犬相配，五行关系为土生金。钢铁战犬把这份生助写成站在门槛处的身影：长处是让延续变得可信，张力则是守得久了，忘记这道门原本要迎接什么。",
+    "takeaway": "有墙的地方，也有入口。钢铁战犬问，一项传统里的什么仍在保护重要之物，什么只是已经习惯的形状。",
     "sections": [
       {
         "id": "stem-branch",
         "title": "1. 金得到土的生助",
         "paragraphs": [
           "庚戌是六十甲子的第47位。庚为阳金，戌对应狗，本气属土。土生金，方向是地支本气生助日主，而不是日主生出地支本气。",
-          "早期卡片描绘山口久立的铁甲。现行银甲战犬延续耐久边界的画面。铁甲与守关，都不证明军事能力、道德高低，也不赋予谁评判别人生活的职责。"
+          "早期卡片描绘山口久立的铁甲。现行钢铁战犬延续耐久边界的画面。铁甲与守关，都不证明军事能力、道德高低，也不赋予谁评判别人生活的职责。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 传统也可以迎接一个新的人",
         "paragraphs": [
           "设想邀请伴侣参加每年的家庭晚餐。食物、座位、先后次序，都对你有意义。对方想带一道自己童年的菜，你的第一反应却是，这个晚上会变得不像从前。",
-          "那道新菜也许是想成为其中一员，而不是抹去你的历史。在银甲战犬的读法中，共同的家不因每项旧习都守住了就自动完整；新的东西能够进来，旧故事也不消失，才有继续生长的余地。"
+          "那道新菜也许是想成为其中一员，而不是抹去你的历史。在钢铁战犬的读法中，共同的家不因每项旧习都守住了就自动完整；新的东西能够进来，旧故事也不消失，才有继续生长的余地。"
         ]
       },
       {
@@ -198,7 +198,7 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 庚戌与庚辰：两种守护的方向",
         "paragraphs": [
           "两者都以阳金庚为日主，地支本气属土，这一层关系同为土生金。戌与辰仍是不同地支；简要比较不能确定它们在整张命盘中的完整作用。",
-          "披甲战龙问，有了保护以后，什么才可以去尝试；银甲战犬问，有了保护以后，什么才可以留下并继续迎接别人。区别通过原创故事展开，不伪装成由同样两个元素直接算出的人格公式。"
+          "披甲战龙问，有了保护以后，什么才可以去尝试；钢铁战犬问，有了保护以后，什么才可以留下并继续迎接别人。区别通过原创故事展开，不伪装成由同样两个元素直接算出的人格公式。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Гэн-сюй (庚戌): Пёс крепости",
-    "description": "Ян Металл получает порождение от основной Земли ветви Собаки. Пёс крепости исследует надёжность, память и различие между сохранением смысла и неизменностью формы.",
-    "topic": "Пёс крепости",
-    "introduction": "Гэн-сюй соединяет 庚, Ян Металл, с 戌 — ветвью Собаки, основной элемент которой Земля. Земля порождает Металл. Пёс крепости превращает поддержку в фигуру на пороге. Сила образа — узнаваемая преемственность; напряжение — забыть, кого этот порог должен встречать.",
+    "title": "Столп дня Гэн-сюй (庚戌): Железный пёс",
+    "description": "Ян Металл получает порождение от основной Земли ветви Собаки. Железный пёс исследует надёжность, память и различие между сохранением смысла и неизменностью формы.",
+    "topic": "Железный пёс",
+    "introduction": "Гэн-сюй соединяет 庚, Ян Металл, с 戌 — ветвью Собаки, основной элемент которой Земля. Земля порождает Металл. Железный пёс превращает поддержку в фигуру на пороге. Сила образа — узнаваемая преемственность; напряжение — забыть, кого этот порог должен встречать.",
     "takeaway": "У крепости есть не только стены, но и вход. Какая часть традиции хранит важное, а какая стала лишь привычной формой?",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Металл получает поддержку Земли",
         "paragraphs": [
           "Гэн-сюй — 47-я пара цикла. Гэн — Ян Металл, Сюй — Собака с основной Землёй. Земля порождает Металл: здесь Господин дня получает порождение, а не порождает основной элемент ветви.",
-          "Ранняя карточка показывала железные доспехи у горного прохода. Нынешний Пёс крепости сохраняет мотив устойчивой границы. Он не устанавливает военных способностей, морального превосходства или обязанности судить чужую жизнь."
+          "Ранняя карточка показывала железные доспехи у горного прохода. Нынешний Железный пёс сохраняет мотив устойчивой границы. Он не устанавливает военных способностей, морального превосходства или обязанности судить чужую жизнь."
         ],
         "table": {
           "headings": [
@@ -317,7 +317,7 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Гэн-сюй и Гэн-чэнь: два стража",
         "paragraphs": [
           "У обоих Ян Металл Гэн и ветви с основной Землёй, то есть Земля порождает Металл. Сюй и Чэнь остаются разными ветвями; краткое сравнение не устанавливает их полную роль в карте.",
-          "Бронированный дракон спрашивает, что защита позволяет попробовать. Пёс крепости — что она позволяет сохранить и впустить. Различие развивается в авторских сюжетах, не выдаётся за формулу характера из двух одинаковых элементов."
+          "Бронированный дракон спрашивает, что защита позволяет попробовать. Железный пёс — что она позволяет сохранить и впустить. Различие развивается в авторских сюжетах, не выдаётся за формулу характера из двух одинаковых элементов."
         ],
         "sources": [
           {

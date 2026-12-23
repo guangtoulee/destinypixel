@@ -2,10 +2,10 @@ import type { JournalTranslation } from "../journal";
 
 export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Yi Si Day Pillar (乙巳): The Wisteria Serpent",
-    "description": "Yi Si is Yin Wood over Snake Fire. Explore the Wisteria Serpent's expressive bloom, responsiveness to an audience and the private roots that let a bright presence remain its own.",
-    "topic": "The Wisteria Serpent",
-    "introduction": "Yi Si pairs a Yin Wood Day Master with the Snake branch's principal Fire. Wood generates Fire in the traditional framework. The Wisteria Serpent turns that outward relation into a vine coming into flower: a living form finding color and visibility. Its possible strength is engaging expression; its tension is letting the response of an audience decide whether the bloom has value.",
+    "title": "Yi Si Day Pillar (乙巳): The Blooming Serpent",
+    "description": "Yi Si is Yin Wood over Snake Fire. Explore the Blooming Serpent's expressive bloom, responsiveness to an audience and the private roots that let a bright presence remain its own.",
+    "topic": "The Blooming Serpent",
+    "introduction": "Yi Si pairs a Yin Wood Day Master with the Snake branch's principal Fire. Wood generates Fire in the traditional framework. The Blooming Serpent turns that outward relation into a vine coming into flower: a living form finding color and visibility. Its possible strength is engaging expression; its tension is letting the response of an audience decide whether the bloom has value.",
     "takeaway": "This original portrait enjoys being seen without making attention the whole source of life. A performance, a romantic gesture or a lively conversation can belong to you before anyone applauds it.",
     "sections": [
       {
@@ -13,7 +13,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Wood generates Fire; the flowering is a metaphor",
         "paragraphs": [
           "Yi Si is forty-second in the sexagenary cycle. Yi is Yin Wood; Si is the Snake with principal Fire. The Day Master remains Wood. The generating relation does not measure beauty, stage presence or the length of someone's enthusiasm, and it does not replace a full chart.",
-          "The early notes use The Flowering Vine, a plant blooming under bright sunlight. The current name is The Wisteria Serpent, or 腾蔓灵蛇. The vine connects the two images. It is an artistic use of flowering, not a botanical claim that all wisteria has the same conditions as the imagined scene."
+          "The early notes use The Flowering Vine, a plant blooming under bright sunlight. The current name is The Blooming Serpent, or 花间灵蛇. The vine connects the two images. It is an artistic use of flowering, not a botanical claim that all wisteria has the same conditions as the imagined scene."
         ],
         "table": {
           "headings": [
@@ -63,7 +63,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Let a gesture meet the particular person",
         "paragraphs": [
           "In an invented scene, you arrange a dramatic birthday surprise for a partner who dislikes being the center of a crowd. You wanted to show delight in them; they feel watched. The gesture is expressive, but the expression has not quite met its recipient.",
-          "A private version of the same idea may carry more affection: a song at home, a note hidden in a familiar book, a celebration with two trusted friends. The Wisteria Serpent's charm becomes intimate when it can change its form without treating the change as a rejection of its brightness."
+          "A private version of the same idea may carry more affection: a song at home, a note hidden in a familiar book, a celebration with two trusted friends. The Blooming Serpent's charm becomes intimate when it can change its form without treating the change as a rejection of its brightness."
         ]
       },
       {
@@ -79,7 +79,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Compare Yi Si with Yi Hai",
         "paragraphs": [
           "Both have the Yin Wood stem Yi. Hai's principal Water generates Wood; Yi's Wood generates Si's principal Fire. One simplified relation brings nourishment toward the Day Master, while the other carries generation outward from it.",
-          "The Driftwood Boar image asks how a private idea or pause finds a return and a first form. The Wisteria Serpent asks what happens when that form becomes visible and receives a response. The movement from inward possibility to outward bloom needs both roots and exposure, without making either a fixed human type."
+          "The Driftwood Boar image asks how a private idea or pause finds a return and a first form. The Blooming Serpent asks what happens when that form becomes visible and receives a response. The movement from inward possibility to outward bloom needs both roots and exposure, without making either a fixed human type."
         ],
         "sources": [
           {
@@ -121,10 +121,10 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "乙巳日柱详解：腾蔓灵蛇的绽放、表达与自己的根",
-    "description": "乙巳为阴木坐巳火，传统关系是木生火。腾蔓灵蛇讨论鲜明表达怎样成为相遇，也让花开不完全依赖别人的掌声。",
-    "topic": "腾蔓灵蛇",
-    "introduction": "乙巳把阴木日主与本气属火的蛇支放在一起，传统关系为木生火。腾蔓灵蛇把向外生成画成开花的藤：活的形态找到颜色，也进入视野。可能的长处是富于吸引力的表达，张力则是让观众的反应决定这次花开有没有价值。",
+    "title": "乙巳日柱详解：花间灵蛇的绽放、表达与自己的根",
+    "description": "乙巳为阴木坐巳火，传统关系是木生火。花间灵蛇讨论鲜明表达怎样成为相遇，也让花开不完全依赖别人的掌声。",
+    "topic": "花间灵蛇",
+    "introduction": "乙巳把阴木日主与本气属火的蛇支放在一起，传统关系为木生火。花间灵蛇把向外生成画成开花的藤：活的形态找到颜色，也进入视野。可能的长处是富于吸引力的表达，张力则是让观众的反应决定这次花开有没有价值。",
     "takeaway": "这幅原创画像享受被看见，也不把注意力当成全部生命来源。一场表演、一次浪漫心意或一段活泼谈话，在掌声出现以前，也可以先属于你。",
     "sections": [
       {
@@ -132,7 +132,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. 木生火，开花是比喻",
         "paragraphs": [
           "乙巳是六十甲子的第四十二组。乙为阴木，巳为蛇，本气属火，日主仍为木。相生关系不测量容貌、舞台感或热情长短，也不能代替完整命盘。",
-          "早期笔记采用「沐光艳卉 / The Flowering Vine」，让植物在明亮阳光下开花。现行名称为「腾蔓灵蛇 / The Wisteria Serpent」。藤蔓连接两种画面，这是开花的艺术用法，不是关于所有紫藤生长条件的植物学结论。"
+          "早期笔记采用「沐光艳卉 / The Flowering Vine」，让植物在明亮阳光下开花。现行名称为「花间灵蛇 / The Blooming Serpent」。藤蔓连接两种画面，这是开花的艺术用法，不是关于所有紫藤生长条件的植物学结论。"
         ],
         "table": {
           "headings": [
@@ -182,7 +182,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. 让心意遇见具体的人",
         "paragraphs": [
           "在一个虚构情境里，你为伴侣准备隆重的生日惊喜，对方却不喜欢成为人群中心。你想表达喜欢，对方感到被观看。动作很有表现力，表达却没有完全遇见接收者。",
-          "同一个想法换成私人版本，也许更能抵达：在家唱一首歌，在常读的书里留字条，或和两位信任的朋友庆祝。腾蔓灵蛇的吸引力，如果能改变形式，又不把改变听成否定明亮，就会更亲密。"
+          "同一个想法换成私人版本，也许更能抵达：在家唱一首歌，在常读的书里留字条，或和两位信任的朋友庆祝。花间灵蛇的吸引力，如果能改变形式，又不把改变听成否定明亮，就会更亲密。"
         ]
       },
       {
@@ -198,7 +198,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. 与乙亥比较：滋养到来与向外绽放",
         "paragraphs": [
           "乙巳与乙亥的天干同为阴木乙。亥支本气属水，关系为水生木；巳支本气属火，关系为木生火。简要比较中，一组让滋养来到日主，一组由日主向外生成。",
-          "深海灵猪问，私人的想法或暂停怎样返回，并得到第一种形状。腾蔓灵蛇问，形状被看见、得到回应以后，会发生什么。从内在可能走向外在花开，需要根，也需要显现，不必因此把人固定成两种类型。"
+          "深海灵猪问，私人的想法或暂停怎样返回，并得到第一种形状。花间灵蛇问，形状被看见、得到回应以后，会发生什么。从内在可能走向外在花开，需要根，也需要显现，不必因此把人固定成两种类型。"
         ],
         "sources": [
           {
@@ -240,10 +240,10 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня И-сы (乙巳): Змея глицинии",
+    "title": "Столп дня И-сы (乙巳): Цветущая змея",
     "description": "Иньское Дерево над Огнём Змеи: И-сы о выразительном цветении, отклике зрителей и корнях, позволяющих яркости оставаться своей.",
-    "topic": "Змея глицинии",
-    "introduction": "И-сы соединяет иньское Дерево с основным Огнём Змеи. Дерево порождает Огонь. Змея глицинии превращает движение наружу в цветущую лозу: живое находит цвет и видимость. Возможная сила — привлекательное выражение, напряжение — зависимость ценности цветения от ответа аудитории.",
+    "topic": "Цветущая змея",
+    "introduction": "И-сы соединяет иньское Дерево с основным Огнём Змеи. Дерево порождает Огонь. Цветущая змея превращает движение наружу в цветущую лозу: живое находит цвет и видимость. Возможная сила — привлекательное выражение, напряжение — зависимость ценности цветения от ответа аудитории.",
     "takeaway": "Авторский портрет радуется видимости, не делая внимание единственным источником жизни. Представление, романтический жест или живой разговор могут принадлежать вам до аплодисментов.",
     "sections": [
       {
@@ -251,7 +251,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Дерево порождает Огонь; цветение — метафора",
         "paragraphs": [
           "И-сы — сорок вторая пара цикла. И — иньское Дерево, Сы — Змея с основным Огнём. Господином дня остаётся Дерево. Связь не измеряет красоту, сценичность или длительность увлечения и не заменяет карту.",
-          "Ранние заметки используют The Flowering Vine, растение под ярким солнцем. Нынешнее имя — Змея глицинии. Лоза соединяет образы художественно, не утверждая одинаковые условия роста всех глициний."
+          "Ранние заметки используют The Flowering Vine, растение под ярким солнцем. Нынешнее имя — Цветущая змея. Лоза соединяет образы художественно, не утверждая одинаковые условия роста всех глициний."
         ],
         "table": {
           "headings": [
@@ -301,7 +301,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "3. Пусть жест встретит конкретного человека",
         "paragraphs": [
           "В вымышленной сцене вы готовите яркий сюрприз партнёру, не любящему внимание толпы. Вам хочется выразить восторг, ему кажется, что на него смотрят. Жест выразителен, но не вполне встретил получателя.",
-          "Личная версия может донести больше: песня дома, записка в книге, праздник с двумя близкими друзьями. Обаяние Змеи глицинии становится интимным, когда меняет форму, не принимая изменение за отказ от яркости."
+          "Личная версия может донести больше: песня дома, записка в книге, праздник с двумя близкими друзьями. Обаяние Цветущей змеи становится интимным, когда меняет форму, не принимая изменение за отказ от яркости."
         ]
       },
       {
@@ -317,7 +317,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "5. Сравнение с И-хай",
         "paragraphs": [
           "Обе пары имеют иньское Дерево И. Вода Хай порождает Дерево, Дерево И порождает Огонь Сы. Одна краткая связь приносит питание Господину дня, другая направляет порождение наружу.",
-          "Кабан морских странствий спрашивает о возвращении личной идеи или паузы к первой форме. Змея глицинии — о форме, ставшей видимой и получившей отклик. От внутренней возможности к цветению нужны корни и проявление, не фиксированные человеческие типы."
+          "Кабан морских странствий спрашивает о возвращении личной идеи или паузы к первой форме. Цветущая змея — о форме, ставшей видимой и получившей отклик. От внутренней возможности к цветению нужны корни и проявление, не фиксированные человеческие типы."
         ],
         "sources": [
           {

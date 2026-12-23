@@ -2,10 +2,10 @@ import type { JournalTranslation } from "../journal";
 
 export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Jia Chen Day Pillar (甲辰): The Jungle Dragon",
-    "description": "Jia Chen is Yang Wood over Dragon Earth. Explore the Jungle Dragon's rooted ambition, sheltering presence and the room a shared life needs beneath a broad canopy.",
-    "topic": "The Jungle Dragon",
-    "introduction": "Jia Chen joins a Yang Wood Day Master with the Dragon branch's principal Earth: Wood controls Earth in the traditional framework. The Jungle Dragon imagines roots gradually shaping a place that can be inhabited. Its possible strength is building something that lasts; its tension is becoming so identified with the shelter you provide that another person's wish for change feels like an earthquake.",
+    "title": "Jia Chen Day Pillar (甲辰): The Azure Dragon",
+    "description": "Jia Chen is Yang Wood over Dragon Earth. Explore the Azure Dragon's rooted ambition, sheltering presence and the room a shared life needs beneath a broad canopy.",
+    "topic": "The Azure Dragon",
+    "introduction": "Jia Chen joins a Yang Wood Day Master with the Dragon branch's principal Earth: Wood controls Earth in the traditional framework. The Azure Dragon imagines roots gradually shaping a place that can be inhabited. Its possible strength is building something that lasts; its tension is becoming so identified with the shelter you provide that another person's wish for change feels like an earthquake.",
     "takeaway": "A rooted presence can be reassuring without having every answer. This original portrait asks whether the people under the canopy can help shape it, and whether the person who seems steady is also allowed to be uncertain.",
     "sections": [
       {
@@ -13,7 +13,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Yang Wood on principal Earth",
         "paragraphs": [
           "Jia Chen is forty-first in the sexagenary cycle. Jia is Yang Wood; Chen is the Dragon branch with principal Earth. The Day Master stays Wood. Wood-controls-Earth describes the main-element relation, not a guarantee of wealth, strength or authority. Season, the other pillars and the branch's full composition require a fuller reading.",
-          "The bilingual notes call the image The Azure Dragon, guarding a treasure. The current name is The Jungle Dragon, or 丛林翠龙. This article develops the forest-and-roots reading already explored in an earlier unpublished draft. Roots shaping ground are a creative bridge, not proof that a calendar pair gives someone the right to shape other people's lives."
+          "The Azure Dragon (苍龙出海) takes its name from the dragon guarding a treasure in the bilingual notes. This article develops the forest-and-roots reading already explored in an earlier unpublished draft. Roots shaping ground are a creative bridge, not proof that a calendar pair gives someone the right to shape other people's lives."
         ],
         "table": {
           "headings": [
@@ -62,7 +62,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "love",
         "title": "3. Build a roof that both people can live under",
         "paragraphs": [
-          "The Jungle Dragon image can express affection through durable things: a repaired heater, an extra key, a remembered plan for an ordinary future week. Such gestures can make care tangible. They become more intimate when the other person can also say what kind of home they want.",
+          "The Azure Dragon image can express affection through durable things: a repaired heater, an extra key, a remembered plan for an ordinary future week. Such gestures can make care tangible. They become more intimate when the other person can also say what kind of home they want.",
           "In a fictional couple, one person has quietly arranged every part of a future move. The plan is thoughtful, but the partner discovers that the important choices are already finished. Invite one meaningful change and let it remain. A shared roof is different from a perfect place prepared for a grateful guest."
         ]
       },
@@ -87,7 +87,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. Compare Jia Chen with Jia Xu",
         "paragraphs": [
           "Both have the Yang Wood stem Jia and branches with principal Earth. The same Wood-controls-Earth summary does not make Chen and Xu the same branch or settle their roles in a full chart.",
-          "The Sacred Dog story asks which commitments you truly agreed to carry. The Jungle Dragon story asks how a structure you have grown over time can remain shared. Loyalty to a promise and identification with a long-built place can overlap, but they create different moments of difficulty. This distinction belongs to the original narratives, not to a personality formula derived from two elements."
+          "The Sacred Dog story asks which commitments you truly agreed to carry. The Azure Dragon story asks how a structure you have grown over time can remain shared. Loyalty to a promise and identification with a long-built place can overlap, but they create different moments of difficulty. This distinction belongs to the original narratives, not to a personality formula derived from two elements."
         ],
         "sources": [
           {
@@ -129,10 +129,10 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "甲辰日柱详解：丛林翠龙的扎根、分量与共同生长",
-    "description": "甲辰为阳木坐辰土。丛林翠龙怎样让长期积累成为可以栖身的地方，又让树冠下的人拥有共同塑形的空间？",
-    "topic": "丛林翠龙",
-    "introduction": "甲辰把阳木日主与本气属土的龙支放在一起，传统关系为木克土。丛林翠龙把它想象成根系逐渐塑造一片可以栖身的土地。可能的长处，是建立能持续的东西；张力则是把自己与提供的庇护连得太紧，以至于别人提出变化时，仿佛整片地都在震动。",
+    "title": "甲辰日柱详解：苍龙出海的扎根、分量与共同生长",
+    "description": "甲辰为阳木坐辰土。苍龙出海怎样让长期积累成为可以栖身的地方，又让树冠下的人拥有共同塑形的空间？",
+    "topic": "苍龙出海",
+    "introduction": "甲辰把阳木日主与本气属土的龙支放在一起，传统关系为木克土。苍龙出海把它想象成根系逐渐塑造一片可以栖身的土地。可能的长处，是建立能持续的东西；张力则是把自己与提供的庇护连得太紧，以至于别人提出变化时，仿佛整片地都在震动。",
     "takeaway": "有根的存在能让人安心，不需要事事都有答案。这幅原创画像问，树冠下的人能否一起改变树冠，那个看起来很稳的人又能否拥有不确定。",
     "sections": [
       {
@@ -140,7 +140,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. 阳木在上，辰支本气属土",
         "paragraphs": [
           "甲辰是六十甲子的第四十一组。甲为阳木，辰为龙，本气属土，日主仍为木。木克土说明主要元素关系，不保证财富、强势或权力。季节、其他三柱和地支内部完整构成，需要更全面地看。",
-          "双语笔记称画面为「苍龙出海 / The Azure Dragon」，让龙守护宝藏。现行名称为「丛林翠龙 / The Jungle Dragon」。本文继续发展早期未发布稿中的森林与根系读法。根系塑造土地是创意连接，不证明日历组合赋予谁塑造别人生活的权利。"
+          "「苍龙出海 / The Azure Dragon」沿用双语笔记里守护宝藏的龙。本文继续发展早期未发布稿中的森林与根系读法。根系塑造土地是创意连接，不证明日历组合赋予谁塑造别人生活的权利。"
         ],
         "table": {
           "headings": [
@@ -189,7 +189,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "id": "love",
         "title": "3. 搭一片两个人都能生活的屋顶",
         "paragraphs": [
-          "丛林翠龙的画面可以通过耐久的东西表达喜欢：修好的热水器、多配的一把钥匙，对未来普通一周的记挂。这样的动作让关心有实感；如果对方也能说想要怎样的家，就会更亲密。",
+          "苍龙出海的画面可以通过耐久的东西表达喜欢：修好的热水器、多配的一把钥匙，对未来普通一周的记挂。这样的动作让关心有实感；如果对方也能说想要怎样的家，就会更亲密。",
           "在一个虚构伴侣情境里，一方默默安排好未来搬迁的全部细节。计划很用心，另一方却发现重要选择已经结束。邀请一个有分量的改变，并让它留下来。共同屋顶与为感激的客人准备完美住处，是不同的事。"
         ]
       },
@@ -214,7 +214,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. 与甲戌比较：承诺与长成的地方",
         "paragraphs": [
           "甲辰与甲戌都以阳木甲为天干，地支本气也同属土。相同的木克土概括，不使辰与戌变成同一个地支，也不能确定它们在整盘中的作用。",
-          "圣火神犬的故事问，哪些承诺是你真正答应承担的。丛林翠龙的故事问，长期长成的结构怎样继续属于共同生活。忠于承诺与认同一片多年建立的地方可能重叠，困难发生的时刻却不同。这一区别来自原创叙事，不是由两个元素推导的人格公式。"
+          "圣火神犬的故事问，哪些承诺是你真正答应承担的。苍龙出海的故事问，长期长成的结构怎样继续属于共同生活。忠于承诺与认同一片多年建立的地方可能重叠，困难发生的时刻却不同。这一区别来自原创叙事，不是由两个元素推导的人格公式。"
         ],
         "sources": [
           {
@@ -256,10 +256,10 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "ru": {
-    "title": "Столп дня Цзя-чэнь (甲辰): Дракон джунглей",
+    "title": "Столп дня Цзя-чэнь (甲辰): Лазурный дракон",
     "description": "Янское Дерево над Землёй Дракона: Цзя-чэнь о корнях, весомом присутствии и месте, которое близкие могут создавать вместе.",
-    "topic": "Дракон джунглей",
-    "introduction": "Цзя-чэнь соединяет янское Дерево с основной Землёй Дракона: Дерево сдерживает Землю. Дракон джунглей представляет корни, постепенно формирующие обитаемое место. Возможная сила — долговечное создание; напряжение — такая связь себя с предоставляемым убежищем, что чужое желание перемен ощущается землетрясением.",
+    "topic": "Лазурный дракон",
+    "introduction": "Цзя-чэнь соединяет янское Дерево с основной Землёй Дракона: Дерево сдерживает Землю. Лазурный дракон представляет корни, постепенно формирующие обитаемое место. Возможная сила — долговечное создание; напряжение — такая связь себя с предоставляемым убежищем, что чужое желание перемен ощущается землетрясением.",
     "takeaway": "Укоренённое присутствие успокаивает без знания всех ответов. Авторский портрет спрашивает, могут ли люди под кроной участвовать в её форме и может ли кажущийся надёжным человек сомневаться.",
     "sections": [
       {
@@ -267,7 +267,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "1. Янское Дерево над основной Землёй",
         "paragraphs": [
           "Цзя-чэнь — сорок первая пара цикла. Цзя — янское Дерево, Чэнь — Дракон с основной Землёй. Господином дня остаётся Дерево. Сдерживание не гарантирует богатство, силу или власть; сезон, остальные столпы и состав ветви требуют более полного чтения.",
-          "Заметки называют охраняющего сокровище дракона The Azure Dragon. Нынешнее имя — Дракон джунглей. Статья развивает лес и корни из раннего неопубликованного текста. Корни, формирующие почву, — творческая связь, не право формировать чужую жизнь."
+          "Заметки называют охраняющего сокровище дракона The Azure Dragon. Нынешнее имя — Лазурный дракон. Статья развивает лес и корни из раннего неопубликованного текста. Корни, формирующие почву, — творческая связь, не право формировать чужую жизнь."
         ],
         "table": {
           "headings": [
@@ -341,7 +341,7 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
         "title": "6. Сравнение с Цзя-сюй",
         "paragraphs": [
           "Обе пары имеют янское Дерево Цзя и ветви с основной Землёй. Общая связь не превращает Чэнь и Сюй в одну ветвь и не устанавливает их роль в карте.",
-          "Священный пёс спрашивает о действительно принятых обещаниях. Дракон джунглей — о том, как выросшая за годы структура остаётся общей. Верность обещанию и связь с созданным местом пересекаются, но затрудняются в разные моменты. Различие принадлежит историям, не формуле личности из двух элементов."
+          "Священный пёс спрашивает о действительно принятых обещаниях. Лазурный дракон — о том, как выросшая за годы структура остаётся общей. Верность обещанию и связь с созданным местом пересекаются, но затрудняются в разные моменты. Различие принадлежит историям, не формуле личности из двух элементов."
         ],
         "sources": [
           {
