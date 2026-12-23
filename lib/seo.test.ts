@@ -11,6 +11,7 @@ import test from "node:test";
 import sitemap from "@/app/sitemap";
 import { discoveryHref } from "@/lib/discovery";
 import { celestialHref } from "@/lib/celestial/copy";
+import { studioEntry, studioPath } from "@/lib/tarot-studio/entry";
 import { normalizeReportLocale } from "@/lib/report-i18n";
 import promptSitemap from "@/app/prompt/sitemap";
 import { getIndexablePromptItems, promptItemHref } from "@/lib/prompt-library";
@@ -89,19 +90,30 @@ test("every advertised language variant has a reciprocal canonical sitemap entry
         : url.pathname === "/product-facts" ? productFactsHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
         : url.pathname === "/compatibility" ? compatibilityHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
         : url.pathname === "/discover" ? discoveryHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
+        : url.pathname === studioPath ? studioEntry(normalizeReportLocale(url.searchParams.get("locale") ?? "en")).href
         : url.pathname === "/astrology" || url.pathname === "/tarot" ? celestialHref(url.pathname, normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
         : url.pathname === "/iching" ? ichingHref(normalizeReportLocale(url.searchParams.get("locale") ?? "en"))
         : canonicalPagePath(url.pathname, url.searchParams.get("locale") ?? "en");
       assert.equal(absoluteUrl(String(canonical)), variant);
     }
   }
+  const studioAlternates = {
+    en: absoluteUrl("/tarot-studio"),
+    "zh-Hans": absoluteUrl("/tarot-studio?locale=zh"),
+    "zh-Hant": absoluteUrl("/tarot-studio?locale=zh-TW"),
+    "x-default": absoluteUrl("/tarot-studio"),
+  };
+  for (const url of new Set(Object.values(studioAlternates))) {
+    assert.deepEqual(byUrl.get(url)?.alternates?.languages, studioAlternates);
+  }
+  assert.ok(!byUrl.has(absoluteUrl("/tarot-studio?locale=ru")));
   for (const path of ["/tools", "/tools?locale=zh", "/tools?locale=zh-TW", "/tools?locale=ru"]) {
     assert.ok(byUrl.has(absoluteUrl(path)), path);
   }
   assert.ok(byUrl.has(absoluteUrl("/atelier")));
   const traditionalEntries = entries.filter((entry) => entry.url.includes("locale=zh-TW"));
   assert.ok(traditionalEntries.length > 0);
-  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/iching", "/product-facts", "/2027", "/day-pillar", "/about", "/contact", "/privacy", "/terms", "/sticks/guanyin"].includes(new URL(entry.url).pathname))));
+  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/tarot-studio", "/iching", "/product-facts", "/2027", "/day-pillar", "/about", "/contact", "/privacy", "/terms", "/sticks/guanyin"].includes(new URL(entry.url).pathname))));
 });
 
 test("day pillar sitemap lists all four reciprocal language pages, never personal or shared-card variants", () => {

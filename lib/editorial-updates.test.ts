@@ -118,6 +118,8 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
   "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-12-15" },
 };
 const laterPublicEntries = new Map([
+  ...["/tarot-studio", "/tarot-studio?locale=zh", "/tarot-studio?locale=zh-TW"]
+    .map(path => [absoluteUrl(path), "2026-12-23"] as const),
   [absoluteUrl("/tools?locale=zh-TW"), null], [absoluteUrl("/tools?locale=ru"), null],
   ...indexableGuanyin.map(n => [absoluteUrl("/sticks/guanyin/" + n), "2026-12-21"] as const),
   ...["/2027", "/sticks/guanyin", "/about", "/privacy", "/terms", "/contact"].flatMap(path => journalLocales.map(locale =>
