@@ -3,13 +3,13 @@ import { normalizeReportLocale } from "@/lib/report-i18n";
 import { journalOgLocales, sectionHref } from "@/lib/locale-links";
 import { getStudioGuide } from "@/lib/tarot-studio/guide";
 import { studioCopy } from "@/lib/tarot-studio/copy";
+import { studioLanguages, studioPath as path } from "@/lib/tarot-studio/entry";
 import { StudioInstall } from "@/components/tarot-studio/install";
 import { Studio } from "@/components/tarot-studio/Studio";
 import "./studio.css";
 import "./sheets.css";
 
 type Props = { searchParams: Promise<{ locale?: string | string[] }> };
-const path = "/tarot-studio";
 async function language({ searchParams }: Props) {
   const { locale } = await searchParams;
   const normalized = normalizeReportLocale(typeof locale === "string" ? locale : "en");
@@ -35,12 +35,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     keywords: [copy.seo, copy.album, copy.entry],
     alternates: {
       canonical,
-      languages: {
-        en: path,
-        "zh-Hans": sectionHref(path, "zh"),
-        "zh-Hant": sectionHref(path, "zh-TW"),
-        "x-default": path,
-      },
+      languages: studioLanguages,
     },
     openGraph: {
       type: "website",

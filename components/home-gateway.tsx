@@ -14,6 +14,7 @@ import { homeOfferCopy, type HomeReportOffer } from "@/lib/home-offer";
 import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { sectionHref } from "@/lib/section-journeys";
+import { studioEntry } from "@/lib/tarot-studio/entry";
 import styles from "./home-gateway.module.css";
 
 function shortenSnippet(text: string, maxChars: number): string {
@@ -54,6 +55,7 @@ export default function HomeGateway({
   });
 
   const yearHref = sectionHref("/2027", locale);
+  const studio = studioEntry(locale);
 
   return (
     <main className={styles.home} lang={journalLanguageTags[locale]} data-server-localized>
@@ -67,6 +69,11 @@ export default function HomeGateway({
           <h2 id="observatory-heading">{c.heading}</h2>
           <a href={sectionHref("/tools", locale)}>{c.all}<ArrowUpRight size={16} aria-hidden /></a>
         </div>
+        <a className={styles.studio} href={studio.href} hrefLang={journalLanguageTags[studio.lang]} data-home-path="tarot-studio">
+          <span className={styles.fan} aria-hidden><i /><i /><i /></span>
+          <div><h3>{studio.title}</h3><p>{c.studio}</p></div>
+          <ArrowUpRight size={22} strokeWidth={1.6} aria-hidden />
+        </a>
         <div className={styles.cards}>
           {(["tarot", "sticks", "astrology", "compatibility"] as const).map(key => (
             <a key={key} href={sectionHref(`/${key}`, locale)} data-home-path={key}>
@@ -112,6 +119,7 @@ export default function HomeGateway({
 const zh = {
   heading: "此刻，想了解什么？", all: "全部工具", more: "更多探索",
   tarot: ["山湖塔罗", "自己洗牌、选牌，逐张看牌意。"],
+  studio: "自由摆牌，查阅 78 张牌义，写下你的日记。",
   sticks: ["求签问事", "选签筒抽一支签，或按签号解签。"],
   astrology: ["本命星盘", "看太阳、月亮和上升落在哪里。"],
   compatibility: ["八字合盘", "对照两人五行，时辰可选未知。"],
@@ -126,6 +134,7 @@ const labels: Record<ReportLocale, typeof zh> = {
   en: {
     heading: "Choose a reading", all: "All tools", more: "More to explore",
     tarot: ["Tarot reading", "Shuffle, choose a spread and turn over each card."],
+    studio: "Lay out cards, explore all 78 meanings and keep a private journal.",
     sticks: ["Fortune sticks", "Draw a temple stick or look up a number you have."],
     astrology: ["Birth chart", "Find your Sun, Moon and rising signs."],
     compatibility: ["BaZi compatibility", "Compare your Five Elements. Birth times optional."],
@@ -136,6 +145,7 @@ const labels: Record<ReportLocale, typeof zh> = {
   ru: {
     heading: "Что вам интересно?", all: "Все инструменты", more: "Другие разделы",
     tarot: ["Расклад Таро", "Перемешайте колоду и открывайте карты по одной."],
+    studio: "Свободные расклады, значения 78 карт и личный дневник.",
     sticks: ["Храмовые жребии", "Вытяните палочку или найдите знак по номеру."],
     astrology: ["Натальная карта", "Узнайте знаки Солнца, Луны и асцендента."],
     compatibility: ["Совместимость", "Сравните пять стихий Бацзы. Время можно не знать."],

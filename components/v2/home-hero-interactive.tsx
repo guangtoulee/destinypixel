@@ -16,6 +16,7 @@ import { birthDateHandoffEvent, offerBirthDate } from "@/lib/birth-date-handoff"
 import { offerCompatibilityHandoff } from "@/lib/compatibility/handoff";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { sectionHref } from "@/lib/locale-links";
+import { studioEntry } from "@/lib/tarot-studio/entry";
 import type { homeCopy } from "./home-copy";
 import styles from "./home-hero.module.css";
 
@@ -47,6 +48,7 @@ function portraitUrl(locale: ReportLocale, slug: string) {
 
 export function HomeHero({ locale, pillars, copy: c }: Props) {
   const router = useRouter();
+  const studio = studioEntry(locale);
   const [mode, setMode] = useState<Mode>("birth");
   const [date, setDate] = useState("");
   const [partner, setPartner] = useState("");
@@ -148,6 +150,9 @@ export function HomeHero({ locale, pillars, copy: c }: Props) {
           <p className={styles.eyebrow}>
             <Sparkle fill="currentColor" size={14} aria-hidden />
             {mode === "birth" ? c.label : c.labels[mode === "pair" ? 0 : 1]}
+            <a data-studio-entry className={styles.studioLink} href={studio.href}>
+              {studio.title}<ArrowUpRight size={15} aria-hidden />
+            </a>
           </p>
           <h1 id="welcome">{heading[0]}{locale === "en" ? " " : <br />}<em>{heading[1]}</em></h1>
           <p className={styles.intro}>{c[`${mode}Intro`]}</p>

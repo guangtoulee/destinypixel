@@ -8,6 +8,7 @@ import type { SearchItem } from "./directory-search";
 // Alternative names are for filtering the visible index locally. No user terms,
 // personal readings, images, or account pages belong in the index.
 const aliases: Record<string, string> = {
+  "tarot-studio": "tarot studio interactive table journal 塔罗工作室 塔羅工作室 牌桌 日记 日記 图鉴 圖鑑 Студия Таро",
   tarot: "tarot 塔罗 塔羅 塔罗牌 塔羅牌 抽牌 牌阵 牌陣 塔罗占卜 Таро расклад",
   astrology: "astrology natal chart birth chart ascendant rising sign horoscope sun moon 星盘 星盤 上升星座 星座 命盘 命盤 星象 натальная карта асцендент",
   "birth-map": "bazi birth chart report four pillars 八字排盘 八字排盤 出生图谱 出生圖譜 ба цзы бацзы",

@@ -1,5 +1,6 @@
 import type { ReportLocale } from "./report-i18n";
 import { toTraditional } from "./journal-locales";
+import { studioEntry, studioPath } from "./tarot-studio/entry";
 
 export type DirectoryLocale = ReportLocale;
 export type ToolGroup = "question" | "birth" | "relationships" | "observe" | "gallery";
@@ -23,6 +24,12 @@ export const directoryTools: DirectoryTool[] = [
     en: ["Tarot reading", "No details needed", "Shuffle 78 cards, choose a spread or arrange your own, then turn each card over."],
     zh: ["山湖塔罗", "问题选填", "亲手洗牌、选牌。可选五种排阵，也能自由摆牌，翻开看正逆位。"],
     ru: ["Карты Таро", "Вопрос по желанию", "Перетасуйте 78 карт. Выберите расклад или разложите карты свободно и откройте значения."],
+  },
+  {
+    key: "tarot-studio", path: studioPath, group: "question",
+    en: ["Tarot Studio", "No account needed", "Arrange cards by touch, compare upright and reversed meanings and save spreads on this device."],
+    zh: ["塔罗工作室", "无需注册，日记保存在本机", "拖动摆牌，查阅 78 张牌的正逆位解读，把每次牌阵和笔记存进日记。"],
+    ru: ["Студия Таро", "Без регистрации", "Раскладывайте карты, сравнивайте прямые и перевёрнутые значения и сохраняйте заметки на устройстве."],
   },
   {
     key: "sticks", path: "/sticks", group: "question",
@@ -123,6 +130,7 @@ const galleries: DirectoryTool[] = [
 ];
 
 export function toolLocale(tool: DirectoryTool, locale: DirectoryLocale) {
+  if (tool.key === "tarot-studio") return studioEntry(locale).lang;
   if (!tool.bilingual) return locale;
   return locale.startsWith("zh") ? "zh" : "en";
 }

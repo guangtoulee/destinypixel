@@ -4,6 +4,7 @@ import { hexagramSitemap } from "@/lib/hexagram-learning/metadata";
 import { trigramSitemap } from "@/lib/trigram-learning/metadata";
 import { ichingSitemap } from "@/lib/iching/metadata";
 import { tarotLearningSitemap } from "@/lib/tarot-learning/metadata";
+import { studioEntry, studioLanguages, studioLocales } from "@/lib/tarot-studio/entry";
 import { productFactsLocales, productFactsHref, productFactsAlternates, productFactsUpdatedAt } from "@/lib/product-facts";
 import { celestialLocales, celestialHref, celestialAlternates } from "@/lib/celestial/copy";
 import { getPillarImagePath } from "@/lib/archetype-assets";
@@ -92,7 +93,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const factsRoutes: MetadataRoute.Sitemap = productFactsLocales.map(locale => ({ url: absoluteUrl(productFactsHref(locale)), lastModified: productFactsUpdatedAt, priority: 0.5, changeFrequency: "monthly", alternates: { languages: productFactsAlternates() } }));
     const peaceLanguages = { en: absoluteUrl("/taisui"), "zh-Hans": absoluteUrl("/taisui?locale=zh"), "x-default": absoluteUrl("/taisui") };
     const peaceRoutes: MetadataRoute.Sitemap = [peaceLanguages.en, peaceLanguages["zh-Hans"]].map(url => ({ url, lastModified: "2026-10-21", changeFrequency: "monthly", priority: 0.7, alternates: { languages: peaceLanguages } }));
-    return [...indexableGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: "2026-12-21" })), ...factsRoutes, ...celestialRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
+    const studioRoutes = studioLocales.map(locale => ({
+      url: absoluteUrl(studioEntry(locale).href),
+      lastModified: "2026-12-23",
+      alternates: { languages: Object.fromEntries(Object.entries(studioLanguages).map(([lang, href]) => [lang, absoluteUrl(href)])) },
+    }));
+    return [...indexableGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: "2026-12-21" })), ...factsRoutes, ...celestialRoutes, ...studioRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
   } catch {
     // Never 500 the sitemap — fall back to homepage only
     return [

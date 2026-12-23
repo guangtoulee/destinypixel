@@ -123,8 +123,13 @@ try {
       }
       assert.deepEqual(errors, [], `${locale}/${width}: runtime errors`);
       await page.goto(new URL(href("/", locale), base).href);
-      await expect(page.locator("[data-home-path]")).toHaveCount(9);
-      await expect(page.locator("[data-section-navigation] [data-directory] a")).toHaveCount(14);
+      await expect(page.locator("[data-home-path]")).toHaveCount(10);
+      const studio = href("/tarot-studio", locale === "ru" ? "en" : locale);
+      await expect(page.locator("[data-studio-entry]")).toHaveAttribute("href", studio);
+      await expect(page.locator("[data-studio-entry]")).toBeInViewport();
+      await expect(page.locator("[data-home-path=tarot-studio]")).toHaveAttribute("href", studio);
+      await expect(page.locator("[data-section-navigation] [data-directory] a")).toHaveCount(15);
+      await expect(page.locator(\`[data-directory] a[href="${studio}"]\`)).toHaveCount(1);
       await page.close();
     }
   }

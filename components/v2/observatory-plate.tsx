@@ -4,6 +4,7 @@ import { getPillarImagePath } from "@/lib/archetype-assets";
 import styles from "./observatory-plate.module.css";
 
 const aliases: Record<string, string> = {
+  "tarot-studio": "tarot",
   "day-pillar": "discover",
   year_2027: "year2027",
 };

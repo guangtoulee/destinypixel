@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Bookmark, BookOpen, ChevronDown, Compass, Globe2, LayoutGrid, Menu, Orbit, UserRound } from "lucide-react";
 import { journalLanguageTags, languageNames, sectionHref } from "@/lib/locale-links";
 import type { ReportLocale } from "@/lib/report-i18n";
+import { studioEntry } from "@/lib/tarot-studio/entry";
 import DirectoryFinder from "../directory-finder";
 import styles from "./site-chrome.module.css";
 
@@ -343,6 +344,7 @@ export function SiteHeaderV2({
   const n = navigation[locale];
   const go = (path: string) => sectionHref(path, locale);
   const year = sectionHref("/2027", locale);
+  const studio = studioEntry(locale);
   const primary = [
     ["tarot", n.tarot], ["sticks", n.sticks], ["astrology", n.chart],
     ["compatibility", n.pair], ["journal", n.journal],
@@ -353,7 +355,7 @@ export function SiteHeaderV2({
       [go("/compatibility"), copy.items.compatibility], [go("/tuteng"), copy.items.tuteng],
     ] },
     { title: n.ask, icon: Compass, entries: [
-      [go("/tarot"), copy.items.tarot], [go("/sticks"), copy.items.sticks],
+      [go("/tarot"), copy.items.tarot], [studio.href, studio.title], [go("/sticks"), copy.items.sticks],
       [go("/iching"), copy.items.iching],
     ] },
     { title: n.read, icon: BookOpen, entries: [

@@ -56,7 +56,38 @@
   gap: 10px;
   margin: 0 0 20px;
 }
-.eyebrow::after { content: ""; width: 56px; height: 1px; background: linear-gradient(90deg, currentColor, transparent); opacity: .58; }
+.eyebrow::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, currentColor, transparent); opacity: .52; }
+.eyebrow > svg { flex: none; }
+.eyebrow .studioLink {
+  order: 1;
+  flex: none;
+  gap: 5px;
+  padding: 6px 10px 6px 12px;
+  margin-block: -8px;
+  border: 1px solid #31445e30;
+  border-radius: 20px;
+  color: #183951;
+  background: #fffdf5a8;
+  letter-spacing: normal;
+  text-transform: none;
+  font-size: 13px;
+  line-height: 20px;
+  position: relative;
+}
+.studioLink::before {
+  content: "";
+  width: 12px;
+  height: 20px;
+  background: url("/tarot-studio/back.svg") center / contain no-repeat;
+  transform: rotate(-12deg);
+  margin-right: 3px;
+}
+.studioLink::after { content: ""; position: absolute; inset: -5px 0; }
+.studioLink:is(:hover, :focus-visible) { background: #fffdf5; border-color: #31445e7a; }
+@media (max-width: 375px) {
+  .eyebrow::after { display: none; }
+  .eyebrow .studioLink { margin-left: auto; font-size: 12px; padding-inline: 8px; }
+}
 .copy h1 {
   font-family: var(--font-display);
   font-weight: 500;
