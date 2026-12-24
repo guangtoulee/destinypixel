@@ -4,4 +4,4 @@ export const destinySupportHref = "/contact";
 
 // Public support channel requested by the site owner. A phone-number Telegram
 // link works only when the account's privacy settings allow phone discovery.
-export const destinyTelegramHref = "https://t.me/+19402374906";
+export const destinyTelegramHref = "https://t.me/+19413335526";
