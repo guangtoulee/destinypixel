@@ -3,6 +3,7 @@
 import "./symbolic-insight.css";
 
 import { kingWenFromCast,hexagramSymbol } from "@/lib/hexagram-learning/identity";
+import { figureNumber } from "@/lib/hexagram-learning/names";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
 import { hexagramCopy } from "@/lib/hexagram-learning/copy";
 
@@ -120,12 +121,15 @@ function OracleVisualBoard({
   panel,
   locale,
   seed,
+  figureNames,
 }: {
+  figureNames?: string[];
   panel: InsightPanelCopy;
   locale: ReportLocale;
   seed: OracleSeed;
 }) {
   const hexagramNumber = kingWenFromCast(seed.lines);
+  const figureName = hexagramNumber && figureNames?.[hexagramNumber - 1];
   const learning = hexagramCopy(locale);
   const { copy, traditional } = panel;
   const text = (label: string) => traditional[label] ?? label;
@@ -143,12 +147,16 @@ function OracleVisualBoard({
             <Clock3 size={15} aria-hidden="true" />
             {copy.oracle.seedTitle}
           </p>
+          {figureName && hexagramNumber ? (
+            <strong>{figureNumber(hexagramNumber,locale)} {figureName}</strong>
+          ) : <>
           <span>
             {copy.oracle.upper}: {text(seed.upperTrigram)}
           </span>
           <span>
             {copy.oracle.lower}: {text(seed.lowerTrigram)}
           </span>
+          </>}
         </header>
 
         <div className="oracle-hexagram-visual" aria-label={copy.oracle.seedTitle}>
@@ -303,10 +311,12 @@ const modeIcons = { palm: Hand, face: ScanFace, oracle: MessageCircle };
 
 export default function SymbolicInsightExperience({
   panel,
+  figureNames,
   initialMode: mode = "palm",
   initialLocale: locale = "en",
 }: {
   panel: InsightPanelCopy;
+  figureNames?: string[];
   initialMode?: InsightMode;
   initialLocale?: ReportLocale;
 }) {
@@ -503,7 +513,7 @@ export default function SymbolicInsightExperience({
             {mode !== "oracle"
               ? <ObservationGuide mode={mode} labels={copy.fields} title={copy.guide} active={highlight} highlight={setHighlight}/>
               : oracleSeed && (previewSeed === oracleSeed || status === "loading" || status === "ready")
-                ? <OracleVisualBoard panel={panel} locale={locale} seed={oracleSeed} />
+                ? <OracleVisualBoard figureNames={figureNames} panel={panel} locale={locale} seed={oracleSeed} />
                 : <div className="insight-intro-cast">
                     <h2>{copy.oracle.seedTitle}</h2>
                     <p>{copy.emptyCast}</p>

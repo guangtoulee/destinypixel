@@ -1,4 +1,5 @@
 import { InsightPageSchema } from "@/components/insight-page-schema";
+import { hexagramCatalog } from "@/lib/hexagram-learning/metadata";
 import { insightPanelCopy } from "@/lib/insight-panel-copy";
 import type { Metadata } from "next";
 import SymbolicInsightExperience from "@/components/symbolic-insight-experience";
@@ -29,6 +30,7 @@ export default async function OraclePage({
     <InsightPageSchema page="oracle" locale={locale} />
     <SymbolicInsightExperience
       panel={insightPanelCopy(locale, mode)}
+      figureNames={locale === "zh" || locale === "zh-TW" ? hexagramCatalog(locale).map(entry => entry.displayName) : undefined}
       initialMode={mode}
       initialLocale={locale}
     />

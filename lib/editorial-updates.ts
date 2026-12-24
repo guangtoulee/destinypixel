@@ -61,9 +61,9 @@ const readingRevision = {
       "zh-TW": "重新寫了這篇日柱解讀，從日常相處的小事談性格與習慣。",
     }),
     ...readingNotes(hexagramIds, {
-      en: "Rewrote the opening and added an everyday example and a closing reflection.",
-      zh: "重写了导读、生活里的例子和结尾，保留了卦辞和爻辞原文。",
-      "zh-TW": "重寫了導讀、生活中的例子和結尾，保留了卦辭和爻辭原文。",
+      en: "Added the numbered figure and a folk reading from Jin Qian Ke.",
+      zh: "补入《象传》和朱熹的注解，另列《金钱课》的民间讲法。",
+      "zh-TW": "補入《象傳》和朱熹的註解，另列《金錢課》的民間講法。",
     }),
     ...readingNotes(trigramIds.map(trigramSlug), {
       en: "Added a new story and compared hexagrams that share this trigram.",

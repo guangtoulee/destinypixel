@@ -57,7 +57,12 @@ async function choose(page,method){await page.locator(`[data-iching-method="${me
 async function result(page,locale,baseNumber,changedNumber,values,moving){
  await expect(page.locator('[data-iching-result]')).toHaveCount(1);await expect(page.locator('#iching-result')).toBeFocused();
  for(const [key,number] of [['base',baseNumber],['changed',changedNumber]]){
-  const card=page.locator(`[data-iching-hexagram="${key}"]`);await expect(card).toHaveAttribute('data-number',String(number));await expect(card.locator('h3')).toHaveText(hexagramNames[locale][number-1].displayName);await expect(card.locator('a')).toHaveAttribute('href',`/journal/hexagram-${String(number).padStart(2,'0')}${suffix(locale)}`);
+  const card=page.locator(`[data-iching-hexagram="${key}"]`);await expect(card).toHaveAttribute('data-number',String(number));const figure=hexagramIdentities[number-1];
+  const {upperTrigram:upper,lowerTrigram:lower}=figure;
+  const shortName=hexagramNames[locale][number-1].displayName;
+  const name=upper.id===lower.id?shortName+"为"+upper.image:upper.image+lower.image+shortName;
+  const traditional=name.replaceAll("风","風").replaceAll("泽","澤").replace("为","為");
+  await expect(card.locator('h3')).toHaveText(locale==='zh'?name:locale==='zh-TW'?traditional:shortName);await expect(card.locator('a')).toHaveAttribute('href',`/journal/hexagram-${String(number).padStart(2,'0')}${suffix(locale)}`);
   assert.deepEqual(await card.locator('[data-yang]').evaluateAll(es=>es.map(e=>Number(e.dataset.yang==='true'))),[...hexagramIdentities[number-1].linesBottomUp].reverse(),`${locale}/${key}/${number}: King Wen diagram`);
   assert.deepEqual(await card.locator('[data-moving="true"]').evaluateAll(es=>es.map(e=>6-[...e.parentElement.children].indexOf(e))),key==='base'?[...moving].reverse():[],`${locale}/${key}: moving-line markers`);
  }
@@ -197,7 +202,8 @@ async function fit(page,label){
  const dimensions=await page.evaluate(()=>({viewport:innerWidth,document:document.documentElement.scrollWidth,body:document.body.scrollWidth}));
  assert.ok(dimensions.document<=dimensions.viewport+1,`${label}: horizontal overflow ${JSON.stringify(dimensions)}`);
  if(new URL(page.url()).pathname==='/iching'){
-  const clipped=await page.locator('main button, main input, main select, main textarea, [data-iching-result] h3').evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>({tag:e.tagName,text:e.textContent.slice(0,70),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scroll:e.scrollWidth,width:e.clientWidth})).filter(e=>e.left< -1||e.right>innerWidth+1||(e.tag==='H3'&&e.scroll>e.width+1)));
+  // A closed site menu can report a zero-size rect beyond the viewport in Chrome.
+  const clipped=await page.locator('main button, main input, main select, main textarea, [data-iching-result] h3').evaluateAll(es=>es.filter(e=>e.getClientRects().length && !e.closest("details:not([open])")).map(e=>({tag:e.tagName,text:e.textContent.slice(0,70),left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,scroll:e.scrollWidth,width:e.clientWidth})).filter(e=>e.left< -1||e.right>innerWidth+1||(e.tag==='H3'&&e.scroll>e.width+1)));
   assert.deepEqual(clipped,[],`${label}: clipped or offscreen controls/result names`);
  }
  return dimensions;
@@ -212,6 +218,22 @@ async function run(label,task){
 try{
  // Interaction and learning checks are populated against the completed UI below.
  const c=await context();const page=await c.newPage();
+ for(const locale of locales) {
+  await run(locale+": shared six-line cast and invalid input",async()=>{
+   const shared=new URL(url("/iching",locale));
+   shared.searchParams.set("cast","9,8,7,8,7,8");
+   await page.goto(shared.href);
+   await expect(page.locator('[data-iching-hexagram="base"]')).toHaveAttribute("data-number","63");
+   await expect(page.locator('[data-iching-hexagram="changed"]')).toHaveAttribute("data-number","39");
+   await expect(page.locator('[data-iching-method="manual"]')).toHaveAttribute('aria-pressed','true');
+   if(locale==="zh"||locale==="zh-TW")await expect(page.locator('[data-iching-hexagram="base"] h3')).toHaveText(locale==="zh"?"水火既济":"水火既濟");
+   assert.equal(new URL(page.url()).searchParams.get("cast"),"9,8,7,8,7,8");
+   shared.searchParams.set("cast","9,8,7,8,7,5");
+   await page.goto(shared.href);
+   await expect(page.locator("[data-iching-result]")).toHaveCount(0);
+   await expect(page.locator('[data-iching-method="coins"]')).toHaveAttribute('aria-pressed','true');
+  });
+ }
  for(const locale of locales)for(const [width,height] of [[320,568],[390,844],[430,932],[1440,900]]){
   await run(`${locale}/${width}: I Ching route, localization and responsive fit`,async()=>{
    await page.setViewportSize({width,height});const response=await page.goto(url('/iching',locale));assert.equal(response.status(),200);

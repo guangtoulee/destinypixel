@@ -34,6 +34,7 @@ import {
 type CoinFace = CoinToss[number];
 import type { IChingCopy } from "@/lib/iching/copy";
 import type { ReportLocale } from "@/lib/report-i18n";
+import { figureNumber } from "@/lib/hexagram-learning/names";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
 import styles from "./iching-workbench.module.css";
 
@@ -41,6 +42,7 @@ type Method = "coins" | "manual" | "time" | "numbers";
 type Entry = "values" | "coins";
 type CatalogEntry = { kingWenNumber: number; displayName: string; plainSummary: string };
 type Props = {
+  initialLines?: readonly number[];
   locale: ReportLocale;
   copy: IChingCopy;
   catalog: CatalogEntry[];
@@ -279,21 +281,23 @@ function BronzeCoinSvg({ face, index }: { face?: CoinFace; index: number }) {
   );
 }
 
-export function IChingWorkbench({ locale, copy: c, catalog, branches, trigrams }: Props) {
-  const [method, setMethod] = useState<Method>("coins");
+export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branches, trigrams }: Props) {
+  const [method, setMethod] = useState<Method>(initialLines ? "manual" : "coins");
   const [question, setQuestion] = useState("");
   const [questionExpanded, setQuestionExpanded] = useState(false);
   const [tosses, setTosses] = useState<CoinToss[]>([]);
   const [busy, setBusy] = useState(false);
   const [lastCoins, setLastCoins] = useState<CoinToss | undefined>();
   const [entry, setEntry] = useState<Entry>("values");
-  const [values, setValues] = useState<string[]>(Array(6).fill(""));
+  const [values, setValues] = useState<string[]>(() => initialLines?.map(String) ?? Array(6).fill(""));
   const [coinInputs, setCoinInputs] = useState<string[][]>(emptyCoinInputs);
   const [dateTime, setDateTime] = useState("");
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [hour, setHour] = useState(1);
-  const [saved, setSaved] = useState<SavedCast>();
+  const [saved, setSaved] = useState<SavedCast | undefined>(() =>
+    initialLines ? { cast: castManualLines(initialLines), method: "manual" } : undefined,
+  );
   const [error, setError] = useState("");
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -302,7 +306,6 @@ export function IChingWorkbench({ locale, copy: c, catalog, branches, trigrams }
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const heading = useRef<HTMLHeadingElement>(null);
   const methodsHeading = useRef<HTMLHeadingElement>(null);
-  const hydratedCastRef = useRef(false);
 
   const extra = uiExtra[locale];
 
@@ -314,30 +317,8 @@ export function IChingWorkbench({ locale, copy: c, catalog, branches, trigrams }
     [],
   );
 
-  // Hydrate initial ?cast=7,8,9,7,6,8 shareable URL parameter on mount (privacy-safe: never includes question)
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const rawCast = params.get("cast");
-      if (rawCast && /^[6-9](,[6-9]){5}$/.test(rawCast.trim())) {
-        const parsed = rawCast
-          .trim()
-          .split(",")
-          .map((item) => Number(item));
-        const cast = castManualLines(parsed);
-        setValues(parsed.map(String));
-        setSaved({ cast, method: "manual" });
-      }
-    } catch {
-      // Ignore malformed query string
-    } finally {
-      hydratedCastRef.current = true;
-    }
-  }, []);
-
   // Sync cast line values to ?cast=7,8,9,7,6,8 via replaceState without exposing private question
   useEffect(() => {
-    if (!hydratedCastRef.current) return;
     try {
       const url = new URL(window.location.href);
       if (saved) {
@@ -993,7 +974,7 @@ export function IChingWorkbench({ locale, copy: c, catalog, branches, trigrams }
                 >
                   <div className={styles.hexagramTop}>
                     <span>{key === "base" ? c.base : c.changed}</span>
-                    <b>{String(hexagram.number).padStart(2, "0")}</b>
+                    <b>{figureNumber(hexagram.number, locale)}</b>
                   </div>
                   <div
                     className={styles.resultDiagram}
@@ -1011,11 +992,11 @@ export function IChingWorkbench({ locale, copy: c, catalog, branches, trigrams }
                     ))}
                   </div>
                   <h3>{article.displayName}</h3>
-                  <p className={styles.trigramPair}>
+                  {(locale === "en" || locale === "ru") && <p className={styles.trigramPair}>
                     {c.upper}: {trigrams[hexagram.upperTrigram.key]}
                     <br />
                     {c.lower}: {trigrams[hexagram.lowerTrigram.key]}
-                  </p>
+                  </p>}
                   <p className={styles.summary}>{article.plainSummary}</p>
                   <a
                     href={hexagramHref(hexagram.number, locale)}

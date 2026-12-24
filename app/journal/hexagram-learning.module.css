@@ -8,3 +8,15 @@
 
 .lead {font-size: 1.05rem; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere}
 .lead p {margin: 0 0 1em}
+.grid .tile .diagram { width: min(106px, 100%); }
+.grid .diagram .stroke { width: 100%; height: 9px; color: var(--ink); }
+.grid .stroke i { background: currentColor; }
+.grid .stroke[data-yang=true] i:last-child { display: none; }
+.grid .tile .number { font-size: 14px; color: #8c412c; }
+
+@media (max-width: 860px) {
+  header.directory:has(+ .grid) {
+    background-size: min(22%, 95px) auto;
+    background-position: top 10px right;
+  }
+}

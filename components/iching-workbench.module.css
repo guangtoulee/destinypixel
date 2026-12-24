@@ -838,13 +838,21 @@
 .resultDiagram {
   display: grid;
   gap: 8px;
-  width: 122px;
+  width: min(144px, 90%);
   margin: 26px 0 24px;
 }
 
 .resultDiagram .lineMark {
-  height: 6px;
+  height: 9px;
   margin: 0;
+}
+
+.resultDiagram .lineMark[data-yang="false"] {
+  gap: 20%;
+}
+
+.resultDiagram .lineMark[data-yang="true"] i:last-of-type {
+  display: none;
 }
 
 .hexagramCard h3 {

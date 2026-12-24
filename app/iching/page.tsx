@@ -34,7 +34,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 }
 
 export default async function IChingPage({ searchParams }: Props) {
-  const locale = normalizeReportLocale((await searchParams)?.locale ?? "en");
+  const params = await searchParams;
+  const locale = normalizeReportLocale(params?.locale ?? "en");
+  // Only the six valid line values may pass into a shared reading.
+  const cast = typeof params?.cast === "string" ? params.cast.trim() : "";
+  const initialLines = /^[6-9](,[6-9]){5}$/.test(cast) ? cast.split(",").map(Number) : undefined;
   const c = ichingCopy(locale);
   const faqs = ichingFaqs(locale);
   const schema = toolPageSchema({
@@ -86,6 +90,7 @@ export default async function IChingPage({ searchParams }: Props) {
       </header>
 
       <IChingWorkbench
+        initialLines={initialLines}
         locale={locale}
         copy={c}
         catalog={hexagramCatalog(locale).map(({ kingWenNumber, displayName, plainSummary }) => ({
