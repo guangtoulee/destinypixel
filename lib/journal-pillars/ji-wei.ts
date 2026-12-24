@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ji Wei Day Pillar (己未): The Dusty Ram",
-    "description": "Yin Earth meets the Goat/Sheep branch's principal Earth. The Dusty Ram explores modest continuity, useful shelter and the room for beauty within a practical life.",
+    "description": "Ji Wei (己未) pairs Yin Earth with the Goat branch. The Dusty Ram works hard to make a home comfortable. Who could take over for an afternoon while you do something just for fun?",
     "topic": "The Dusty Ram",
-    "introduction": "Ji Wei pairs 己, Yin Earth, with 未, Goat/Sheep, whose principal element is Earth. Earth repeats at these two levels. The Dusty Ram imagines a plain where small forms of life continue to grow. Its strength is making a life from what is available; its tension is treating everything beyond necessity as something that must wait.",
-    "takeaway": "A practical life can contain beauty before every difficulty has been solved. The Dusty Ram asks what makes a place worth inhabiting, not only possible to endure.",
+    "introduction": "The yard was bare when you moved in. Six months later there are spring onions under the window and a mended chair by the door. The seeds are about the only thing you bought.",
+    "takeaway": "The Dusty Ram works hard to make a home comfortable. Who could take over for an afternoon while you do something just for fun?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth with Earth",
+        "title": "1. Ji Wei and the five elements",
         "paragraphs": [
-          "Ji Wei is the 56th pair of the cycle. Ji is Yin Earth and Wei is Goat/Sheep with principal Earth. This shared element does not establish a complete chart's balance or guarantee exceptional endurance.",
-          "The earlier dry plain and current Dusty Ram supply a sparse landscape. Small growth in that landscape is an original metaphor, not evidence of a harsh destiny, a birth season or the conditions someone should tolerate."
+          "Ji Wei is number 56 in the sixty-day cycle. 己 is Yin Earth, the Day Master. 未 is the Goat branch. Its main element is Earth. Earth appears in both parts of the pair.",
+          "The Dusty Ram is DestinyPixel’s illustrated card for Ji Wei. Even a little shade on an open plain makes a fine resting place."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Making a place usable",
+        "title": "2. Building a home by degrees",
         "paragraphs": [
-          "This portrait values ordinary acts that allow a day to continue: repairing a chair, finding a workable corner or learning to use a familiar object well. Its strength is tangible rather than theatrical.",
-          "The tension is allowing usefulness to become the only measure. A room can work perfectly and still hold nothing that delights its inhabitant. If the image fits, notice what you keep postponing because it is beautiful rather than necessary."
+          "An afternoon spent fixing a wobble can give you more pleasure than buying a chair. Especially that first steady sit.",
+          "If every repair has to wait for you, though, when did you last sit out here and enjoy the yard?"
         ]
       },
       {
         "id": "love",
-        "title": "3. The room can be more than serviceable",
+        "title": "3. Love · Just because you like it",
         "paragraphs": [
-          "Imagine furnishing a shared room on a modest budget. You have found all the essentials. Your partner wants one small picture, and you initially see only another unnecessary object.",
-          "The picture may help the room feel like a shared home rather than a completed checklist. In this reading, care includes what makes daily life pleasant, not only what prevents it from failing. A little beauty can belong to practicality rather than compete with it."
+          "Your partner brings home a string of lights. You point out there’s a porch light already. At dusk he hangs them in the tree and carries two chairs outside.",
+          "“I just wanted to sit out here with you a little longer.” Some purchases earn their keep in unexpected ways."
         ]
       },
       {
         "id": "career",
-        "title": "4. A useful object can carry pleasure",
+        "title": "4. Work · Show someone the trick",
         "paragraphs": [
-          "A maker repairs a worn stool so it is sturdy again, then chooses a finish that makes the grain pleasant to see. The final touch is small but changes the experience of using it.",
-          "This can illuminate craft, maintenance or design without prescribing labour as a destiny. The question is how usefulness and enjoyment can reinforce each other. Doing something reliably does not require removing every trace of imagination."
+          "The shop shutter sticks and only you know which way to push it. On your days off there’s a phone call from the doorway.",
+          "Close up together one night and let your colleague try the trick. You might both get home earlier."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ji Wei and Ding Wei: ground and warmth",
+        "title": "5. Ji Wei and Ding Wei",
         "paragraphs": [
-          "Both share Wei, Goat/Sheep, with principal Earth. Ji is Yin Earth, matching that principal element. Ding is Yin Fire, which generates Earth. One repeats Earth; the other describes generation toward Earth.",
-          "The Dusty Ram asks how available ground becomes a livable place. The Candle Ram asks how warmth becomes something remembered there. These original emphases distinguish practical form from a gathering warmth without ranking the people associated with either pair."
+          "Both are Goat days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Earth in Ji Wei to Yin Fire in Ding Wei.",
+          "The Candle Ram leaves a light on for a late arrival. The Dusty Ram smooths the path to the door."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Add one small pleasure to what already works",
+        "title": "6. Try out the chair",
         "paragraphs": [
-          "Choose a useful place or object you encounter daily. Add a modest pleasure: a colour, a flower, a comfortable arrangement or a familiar song while you use it.",
-          "Observe whether enjoyment changes how you inhabit the ordinary. The practice does not require extravagance. It allows life on the plain to include more than proof that it can survive."
+          "Pick one small job the household assumes is yours and ask who’d like to take a turn. What would you like to do with that free afternoon?",
+          "If nothing comes to mind, try out the chair."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A plain is not a prediction of hardship",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Goat/Sheep year does not establish Ji Wei. Use the complete date and retain an unknown birth time. Other pillars and seasonal context are needed for a fuller interpretation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ji Wei day, use the year, month and day of your birth in the Gregorian calendar. The Goat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Dusty Ram scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "己未日柱：旷野神羊",
-    "description": "己未为阴土配未土。旷野神羊讨论实际生活的延续，以及好用之外的一点美，怎样让地方值得居住。",
+    "title": "己未日柱详解：旷野神羊",
+    "description": "己未日柱，阴土配未（羊）。旷野神羊肯花力气把小日子过稳。什么事可以交给别人，给自己腾一个空闲的下午？",
     "topic": "旷野神羊",
-    "introduction": "己未，是阴土的己与本气属土的未羊相配，土在这两个层面重复出现。旷野神羊把它画成仍有细小生命生长的原野。长处是用已有条件安顿生活，张力则是让必要以外的一切永远等到以后。",
-    "takeaway": "不必等所有难题解决，实际生活才可以容纳美。旷野神羊问，一个地方怎样值得居住，而不仅是可以忍耐。",
+    "introduction": "租来的院子光秃秃的。半年后，窗下有了一畦葱，门边搁着把修好的竹椅。你算了算，除了种子，几乎没添过新东西。",
+    "takeaway": "旷野神羊肯花力气把小日子过稳。什么事可以交给别人，给自己腾一个空闲的下午？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土与土，是怎样的重复",
+        "title": "1. 己未的五行怎么看",
         "paragraphs": [
-          "己未是六十甲子的第56位。己为阴土，未对应羊，本气属土。共同元素不能确定整盘平衡，也不保证超常的耐受力。",
-          "早期干燥平原与现行旷野神羊提供简朴地景。其中的小生命是原创比喻，不证明辛苦命运、出生季节，也不规定谁应该忍受什么处境。"
+          "己未排在六十甲子的第56位。己属阴土，叫作日主。未对应羊，本气属土。日主和日支的本气都属土。",
+          "「旷野神羊」是 DestinyPixel 给这张卡起的名字。旷野里一小片能遮阴的地方，也够人好好歇一歇。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 让一个地方可以生活",
+        "title": "2. 日子一点点搭起来",
         "paragraphs": [
-          "这幅肖像珍惜让一天得以继续的小事：修好椅子，找到可用的一角，或学会把熟悉的物件用好。力量有实际形状，不依赖戏剧性场面。",
-          "张力是让有用成为唯一尺度。房间可以处处好用，却没有一样让住在其中的人愉快。如果意象与你相近，可以看看，哪些东西仅仅因为美而非必要，就一直被推迟。"
+          "你肯花一下午把晃动的椅子修好。坐下去那一刻，心里比买了把新的还高兴。",
+          "可要是家里每把椅子都得等你修，这个院子你又有多久没坐下来看过了？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 房间可以不只达到能用",
+        "title": "3. 感情 · 喜欢也算个理由",
         "paragraphs": [
-          "设想用不多的预算布置共同房间，必需品已经齐全。伴侣想添一幅小画，你最初看到的只是又一件非必要物品。",
-          "那幅画也许会让房间更像共同的家，而不是完成了的清单。在这套读法中，照顾也包括让日常愉快，不只是防止生活出问题。一点美可以属于实际，而不是与实际争夺位置。"
+          "伴侣带回一串小灯泡，你说门口已经有灯了。天一黑他把灯串挂到树上，搬了两把椅子出来。",
+          "“我就是想跟你在外面多坐会儿。”有些东西用处不大，偏让一个晚上变得很可爱。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 好用的物件，也能带着愉快",
+        "title": "4. 工作 · 让第二个人也会做",
         "paragraphs": [
-          "制作者把磨损的凳子修牢，再选一种能显出木纹的表面处理。最后一步很小，却改变了使用时的感受。",
-          "它可以照见手艺、维护或设计，不把劳动指定为命运。问题是，有用与喜欢怎样相互支持。可靠地做一件事，不要求移除全部想象。"
+          "店里卷帘门偶尔卡住，只有你知道该往哪边推。每逢你休息，同事站在门口给你打电话。",
+          "找一天跟他一起关店，让他自己试一遍。往后你们俩都能早点回家。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 己未与丁未：地面，与温度",
+        "title": "5. 己未和丁未放在一起看",
         "paragraphs": [
-          "两者都有未支，生肖为羊，本气属土。己为阴土，与地支本气相同；丁为阴火，火生土。一组重复土，一组向土提供生助。",
-          "旷野神羊问，已有地面怎样成为可以生活的地方；夏夜神羊问，温度怎样成为那里值得记住的东西。这是实际形状与聚拢温暖的原创重点，不为两类人排高低。"
+          "这两天的日支都是未，生肖同为羊，本气属土。再看前一个字，己属阴土，丁属阴火。",
+          "夏夜神羊替晚归的人留一盏灯，旷野神羊把通往家门的那段土路铺平。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给已经好用的东西添一点喜欢",
+        "title": "6. 椅子修好了，去坐坐",
         "paragraphs": [
-          "选每天都会遇到的实用地方或物件，加一点小小愉快：颜色、花朵、舒服的摆放，或使用时听一首熟悉的歌。",
-          "看看喜欢是否改变了你与日常相处的方式。练习不要求奢侈，只是让平原上的生活不只用于证明自己能活下来。"
+          "挑件平日谁都默认归你管的小事，问问家里有没有人愿意换着做。省下来的那个下午，你想拿来做什么？",
+          "要是还没想好，先去院子里坐会儿。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 平原不是苦难预告",
+        "title": "7. 怎样查自己是不是己未日柱",
         "paragraphs": [
-          "羊年不能确定己未日。查询使用完整日期，未知出生时刻保留未知。完整解释还需要其他三柱与季节背景。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为己未日。这里的羊对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「旷野神羊」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

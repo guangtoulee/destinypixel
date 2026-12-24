@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Jia Chen Day Pillar (甲辰): The Azure Dragon",
-    "description": "Jia Chen is Yang Wood over Dragon Earth. Explore the Azure Dragon's rooted ambition, sheltering presence and the room a shared life needs beneath a broad canopy.",
+    "description": "Jia Chen (甲辰) pairs Yang Wood with the Dragon branch. The Azure Dragon likes to plan ahead. How do you leave room for two people to change their minds about a future you’ve pictured for years?",
     "topic": "The Azure Dragon",
-    "introduction": "Jia Chen joins a Yang Wood Day Master with the Dragon branch's principal Earth: Wood controls Earth in the traditional framework. The Azure Dragon imagines roots gradually shaping a place that can be inhabited. Its possible strength is building something that lasts; its tension is becoming so identified with the shelter you provide that another person's wish for change feels like an earthquake.",
-    "takeaway": "A rooted presence can be reassuring without having every answer. This original portrait asks whether the people under the canopy can help shape it, and whether the person who seems steady is also allowed to be uncertain.",
+    "introduction": "Friends admire the big windows. You’re looking at the front steps and wondering how your parents will manage them in ten years. You see a house and the years you might spend there all at once.",
+    "takeaway": "The Azure Dragon likes to plan ahead. How do you leave room for two people to change their minds about a future you’ve pictured for years?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yang Wood on principal Earth",
+        "title": "1. Jia Chen and the five elements",
         "paragraphs": [
-          "Jia Chen is forty-first in the sexagenary cycle. Jia is Yang Wood; Chen is the Dragon branch with principal Earth. The Day Master stays Wood. Wood-controls-Earth describes the main-element relation, not a guarantee of wealth, strength or authority. Season, the other pillars and the branch's full composition require a fuller reading.",
-          "The Azure Dragon (苍龙出海) takes its name from the dragon guarding a treasure in the bilingual notes. This article develops the forest-and-roots reading already explored in an earlier unpublished draft. Roots shaping ground are a creative bridge, not proof that a calendar pair gives someone the right to shape other people's lives."
+          "Jia Chen is number 41 in the sixty-day cycle. 甲 is Yang Wood, the Day Master. 辰 is the Dragon branch. Its main element is Earth. Wood controls Earth. Picture roots gripping the soil on a riverbank.",
+          "The Azure Dragon is DestinyPixel’s illustrated card for Jia Chen. The sea gives the dragon a long way to travel. In the calendar the two elements here are Wood and Earth."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Weight without raising the voice",
+        "title": "2. Why people listen",
         "paragraphs": [
-          "In an invented family conversation about an old home, messages gradually stop because everyone is waiting for you. You have been considering the question for years but rarely said so. This scene captures the portrait's attraction: a person can carry a long memory and make continuity feel possible.",
-          "The shadow is not simply being overlooked. It is being relied upon so heavily that admitting uncertainty feels like letting the roof fall. A broad tree can offer shelter and still leave light for smaller growth. Saying what you do not know may invite participation rather than weaken the whole structure."
+          "You’ve been quiet through most of the discussion about moving. Then you draw two commutes on a map and half the listings drop off the shortlist.",
+          "People trust your judgment enough to take even the things you’re unsure about as settled."
         ]
       },
       {
         "id": "love",
-        "title": "3. Build a roof that both people can live under",
+        "title": "3. Love · Before the planning starts",
         "paragraphs": [
-          "The Azure Dragon image can express affection through durable things: a repaired heater, an extra key, a remembered plan for an ordinary future week. Such gestures can make care tangible. They become more intimate when the other person can also say what kind of home they want.",
-          "In a fictional couple, one person has quietly arranged every part of a future move. The plan is thoughtful, but the partner discovers that the important choices are already finished. Invite one meaningful change and let it remain. A shared roof is different from a perfect place prepared for a grateful guest."
+          "She mentions opening a shop. You ask about rent and the first few months without customers. You’re already thinking for two. She falls quiet.",
+          "“If you could have the place just as you wanted, what would it look like?” There’s time for the numbers after she tells you about the green door."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. When a question shakes the ground",
+        "title": "4. A change of plans feels personal",
         "paragraphs": [
-          "Imagine that you have spent three years imagining life in a particular neighborhood. One evening your partner asks whether you still want to stay in the city at all. You fall silent, not because you have no feelings, but because the plan and your sense of being dependable have become tightly joined.",
-          "A possible reply is: 'I thought protecting this plan was part of caring for us. I need a little time, but I want to explain both my reasons and what I am unsure about.' The scene is an original example, not a diagnosis of Jia Chen people. Its turning point is allowing the plan to be discussed without treating your whole self as under attack."
+          "You’ve both spent three years saving up to move back to the old neighborhood. One evening your partner asks, “Do we still want to stay in this city?” Your first thought is of all those Saturday shifts you took to pay for the move.",
+          "“I’m finding this hard to talk about. I’ve been picturing that little corner shop on our walk home for three years. What’s made you think about leaving?” A question can still be a question, even when it touches something precious."
         ]
       },
       {
         "id": "career",
-        "title": "5. Find meaning beyond the opening day",
+        "title": "5. Work · Three months after opening",
         "paragraphs": [
-          "The forest image can suit work whose character develops over years: a collection, a long narrative, a garden or a place people return to. The attraction is watching something become usable and familiar, not merely seeing its launch. These are interpretive possibilities rather than a list of destined careers.",
-          "Imagine tending a neighborhood garden after its first celebrated season. Paths have formed where people actually walk, and one planted corner receives less light than expected. Caring for the original intention may now mean changing part of the original design. Roots give continuity; they need not make every early decision permanent."
+          "Setting up a shop, you check the storeroom after rain and find a supplier for the light fittings. Few guests on opening day will notice.",
+          "Go back a season later. The person who opens up each morning can tell you exactly what worked and what needs changing."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Jia Chen with Jia Xu",
+        "title": "6. Jia Chen and Jia Xu",
         "paragraphs": [
-          "Both have the Yang Wood stem Jia and branches with principal Earth. The same Wood-controls-Earth summary does not make Chen and Xu the same branch or settle their roles in a full chart.",
-          "The Sacred Dog story asks which commitments you truly agreed to carry. The Azure Dragon story asks how a structure you have grown over time can remain shared. Loyalty to a promise and identification with a long-built place can overlap, but they create different moments of difficulty. This distinction belongs to the original narratives, not to a personality formula derived from two elements."
+          "Both days have a Yang Wood Day Master and an Earth branch. The animals give them away. Look for the Dragon in Jia Chen and the Dog in Jia Xu.",
+          "The Sacred Dog tends tonight’s fire. The Azure Dragon is already thinking about the next harbor."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Open one part of the canopy",
+        "title": "7. An old map",
         "paragraphs": [
-          "Choose a shared plan you have mostly carried inside your own head. Tell an affected person what you hope it will preserve and one thing you are genuinely unsure about. Ask for a change you are willing to consider, not merely an endorsement of the finished design.",
-          "You do not have to abandon everything you have built. The exercise makes room for another person's hand and for your own uncertainty, so the people under the canopy can become participants rather than passengers in a future you prepared alone."
+          "Take a plan the two of you made a long time ago. Which of your original reasons still hold? Does either of you still make the commute drawn on that map?",
+          "If one route has changed, erase it. The rest of the map can wait."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A Wood Dragon year is not a Jia Chen day",
+        "title": "8. How to check your Day Pillar",
         "paragraphs": [
-          "A year called Wood Dragon and a Jia Chen day occupy different positions in the four-pillar framework. Use the complete Gregorian birthday to check the day, preserving unknown time. A date-only result cannot supply the hour pillar, settle seasonal strength or determine a particular year when a life plan will succeed.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Jia Chen day, use the year, month and day of your birth in the Gregorian calendar. The Dragon here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Azure Dragon scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -129,18 +129,18 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "甲辰日柱详解：苍龙出海的扎根、分量与共同生长",
-    "description": "甲辰为阳木坐辰土。苍龙出海怎样让长期积累成为可以栖身的地方，又让树冠下的人拥有共同塑形的空间？",
+    "title": "甲辰日柱详解：苍龙出海",
+    "description": "甲辰日柱，阳木配辰（龙）。苍龙出海习惯把以后的事也想好。一份准备了很久的计划，怎样给两个人都留点改主意的余地？",
     "topic": "苍龙出海",
-    "introduction": "甲辰把阳木日主与本气属土的龙支放在一起，传统关系为木克土。苍龙出海把它想象成根系逐渐塑造一片可以栖身的土地。可能的长处，是建立能持续的东西；张力则是把自己与提供的庇护连得太紧，以至于别人提出变化时，仿佛整片地都在震动。",
-    "takeaway": "有根的存在能让人安心，不需要事事都有答案。这幅原创画像问，树冠下的人能否一起改变树冠，那个看起来很稳的人又能否拥有不确定。",
+    "introduction": "朋友们还在夸新房的窗户大，你已经想到，等父母年纪再大些，门口这几级台阶可能不太方便。你看一处地方，会连往后许多年的生活一起看。",
+    "takeaway": "苍龙出海习惯把以后的事也想好。一份准备了很久的计划，怎样给两个人都留点改主意的余地？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 阳木在上，辰支本气属土",
+        "title": "1. 甲辰的五行怎么看",
         "paragraphs": [
-          "甲辰是六十甲子的第四十一组。甲为阳木，辰为龙，本气属土，日主仍为木。木克土说明主要元素关系，不保证财富、强势或权力。季节、其他三柱和地支内部完整构成，需要更全面地看。",
-          "「苍龙出海 / The Azure Dragon」沿用双语笔记里守护宝藏的龙。本文继续发展早期未发布稿中的森林与根系读法。根系塑造土地是创意连接，不证明日历组合赋予谁塑造别人生活的权利。"
+          "甲辰排在六十甲子的第41位。甲属阳木，叫作日主。辰对应龙，本气属土。木克土，可以想想树根怎样在岸边抓紧泥土。",
+          "「苍龙出海」是 DestinyPixel 给这张卡起的名字。画里的海给龙留出很远的去路。海是景色，表里看的是木和土。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 不提高音量，也能有分量",
+        "title": "2. 分量从哪里来",
         "paragraphs": [
-          "在一个虚构家族谈话里，大家讨论旧家的去留，消息渐渐停了，因为都在等你开口。你考虑这件事已有好几年，却很少提过。这个场景捕捉画像的吸引力：一个人能够带着长久记忆，让延续显得可能。",
-          "阴影不只是被忽略，而是被依赖得太重，连承认拿不准都像会让屋顶掉下来。大树可以遮蔽，也可以给小的生长留光。说出不知道什么，有时会邀请参与，而不是削弱整个结构。"
+          "家里商量搬家，你前半天没说什么。最后摊开张地图，把两个人上班的路线一画，最想看的房子少了一半。",
+          "大伙儿信你的判断，有时连你自己还犹豫的地方，也当成已经定下来的事。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 搭一片两个人都能生活的屋顶",
+        "title": "3. 感情 · 有人想先聊聊愿望",
         "paragraphs": [
-          "苍龙出海的画面可以通过耐久的东西表达喜欢：修好的热水器、多配的一把钥匙，对未来普通一周的记挂。这样的动作让关心有实感；如果对方也能说想要怎样的家，就会更亲密。",
-          "在一个虚构伴侣情境里，一方默默安排好未来搬迁的全部细节。计划很用心，另一方却发现重要选择已经结束。邀请一个有分量的改变，并让它留下来。共同屋顶与为感激的客人准备完美住处，是不同的事。"
+          "对方刚说想开间小店，你就问租金多少，头几个月没生意怎么办。你已经在替两个人打算，她却把话咽了回去。",
+          "“要真能开，你想把店布置成什么样？”等她把那扇绿色的门讲完，再看账本也来得及。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 一句疑问，让脚下的地动起来",
+        "title": "4. 计划一变，心里跟着打鼓",
         "paragraphs": [
-          "设想你用三年想象在某个街区生活。一个晚上，伴侣问：我们还想一直待在这座城市吗？你沉默了，不是没有感受，而是计划与自己「必须可靠」的形象已经连得很紧。",
-          "可以尝试说：「我一直以为守住这个计划，就是照顾我们的方式。我需要一点时间，但想把理由和自己也没把握的部分都讲给你听。」这是原创示例，不诊断甲辰人。转折在于允许计划被讨论，而不把整个人都放到受攻击的位置。"
+          "两个人为搬回老街区攒了三年钱。有天吃着饭，对方问了一句：“咱俩还想一直留在这座城吗？”你脑子里一下闪过那些周六加过的班，筷子也停了。",
+          "“我有点舍不得。我都想了三年了，下班咱俩顺路去街角那家店买菜。怎么突然想换个地方？”说出这份舍不得，或许才听得进去对方为什么问这句话。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 在开幕以后，继续找到意义",
+        "title": "5. 工作 · 开张三个月以后",
         "paragraphs": [
-          "森林意象可以对应经过多年才形成性格的工作：一份收藏、长篇叙事、花园，或让人反复回来的场所。吸引力是看它变得可用、熟悉，不仅看到启动那一天。这些是解释的可能，不是命定职业清单。",
-          "设想照料一座社区花园，最初热闹的季节已经过去。人们真正走的地方长出了小路，原先种植的角落却没有预计那么多光。照顾最初的心意，现在可能需要改变部分最初设计。根系提供延续，不必让每个早期决定都永久不动。"
+          "筹备新店，你会留意库房雨天渗不渗水，灯坏了去哪儿买同型号的。开业那天，客人多半看不见这些。",
+          "过一季再回去，问问天天开门的店员。他比谁都知道，哪一处当初想得周到，哪一处该改。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与甲戌比较：承诺与长成的地方",
+        "title": "6. 甲辰和甲戌放在一起看",
         "paragraphs": [
-          "甲辰与甲戌都以阳木甲为天干，地支本气也同属土。相同的木克土概括，不使辰与戌变成同一个地支，也不能确定它们在整盘中的作用。",
-          "圣火神犬的故事问，哪些承诺是你真正答应承担的。苍龙出海的故事问，长期长成的结构怎样继续属于共同生活。忠于承诺与认同一片多年建立的地方可能重叠，困难发生的时刻却不同。这一区别来自原创叙事，不是由两个元素推导的人格公式。"
+          "甲辰和甲戌都是阳木日主，日支的本气也都属土。看生肖就好分了，辰对应龙，戌对应狗。",
+          "圣火神犬护住的是今夜的火，苍龙出海在意的还有下一座可以停船的港口。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiaChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 打开树冠的一小部分",
+        "title": "7. 重看一张旧地图",
         "paragraphs": [
-          "选一个大多由你独自在心里承担的共同计划。告诉受到影响的人，它想保留什么，以及一个你真正拿不准的地方。邀请一条愿意考虑的修改，而不是仅仅请求赞同成品。",
-          "不必放弃已经建立的一切。练习为另一只手和自己的不确定留位置，让树冠下的人成为参与者，而不只是你独自准备的未来里的乘客。"
+          "找一份你们很久以前商量好的计划，看看其中哪一个理由到今天还算数。比如那条画在地图上的上班路线，现在还走吗？",
+          "有一条路改了，就把它擦掉。其他的地方可以慢慢谈。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 木龙年，不等于甲辰日",
+        "title": "8. 怎样查自己是不是甲辰日柱",
         "paragraphs": [
-          "称为木龙的年份，与甲辰日，处于四柱框架的不同位置。查询日柱应使用完整公历生日，保留未知时辰。日期结果不能补出时柱、确定季节强弱，也不能报出某个人生计划必将成功的年份。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为甲辰日。这里的龙对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「苍龙出海」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

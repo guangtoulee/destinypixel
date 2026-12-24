@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ji Chou Day Pillar (己丑): The Fertile Ox",
-    "description": "Ji Chou pairs Yin Earth 己 with 丑, Ox, whose principal element is also Earth. The Fertile Ox imagines a still field in which change may be happening out of sight.",
+    "description": "Ji Chou Day Pillar · The Fertile Ox. Even a patient gardener checks every morning for the first crack in the soil.",
     "topic": "The Fertile Ox",
-    "introduction": "Ji Chou pairs Yin Earth 己 with 丑, Ox, whose principal element is also Earth. The Fertile Ox imagines a still field in which change may be happening out of sight. Its strength is patient continuation; its tension is mistaking stillness itself for growth.",
-    "takeaway": "A field does not need to perform its progress every day. The Fertile Ox asks what signs show that quiet time is actually nourishing something.",
+    "introduction": "A friend gives you an old packet of seeds and wonders if any will grow. Two weeks later you send a picture. Six paper cups stand on the windowsill, each dated in the Fertile Ox’s careful hand.",
+    "takeaway": "Even a patient gardener checks every morning for the first crack in the soil.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth above principal Earth is still only part of a chart",
+        "title": "1. Beneath the frost",
         "paragraphs": [
-          "Ji Chou is twenty-sixth in the sexagenary cycle. Ji is the Yin Earth Day Master; Chou is the Ox branch, with principal Earth. The repeated element does not remove the importance of season, other pillars or the branch's internal composition.",
-          "The early notes call the picture The Fertile Valley, a winter field with value concealed below. The current card is The Fertile Ox, or 冻土神牛. We use the field to ask how patient effort can be communicated, rather than claiming that quiet people possess hidden fortunes."
+          "Ji Chou (己丑) is number 26 in the sixty-day cycle. The Day Master is Yin Earth (己). The Ox branch (丑) has Earth as its main element. Earth appears twice in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A hoof turns over a patch of frost, exposing dark soil. The Chinese name remembers the frozen field. The English name remembers what it can grow."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const jiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Patience needs a reason to continue",
+        "title": "2. A bar at a time",
         "paragraphs": [
-          "This portrait values staying with a task after the excitement of starting has passed. Some work produces a modest, useful result through repeated attention: cataloguing an archive, learning a technique or maintaining a shared garden.",
-          "Yet continuing is not automatically wiser than changing course. If the reason for the task has disappeared, effort already spent cannot restore it. At an agreed interval, ask what you have learned and whether the next stage still serves the original purpose. A review is not an insult to persistence."
+          "On the first day at the piano your hands keep colliding. You slow the piece down. Tomorrow you make it one bar farther.",
+          "Everyone else hears a month of the same tune. You know it’s been three days since you missed the fingering in the middle of the third line."
         ]
       },
       {
         "id": "love",
-        "title": "3. A pause should include a return",
+        "title": "3. Thinking it over",
         "paragraphs": [
-          "In an invented scene, a partner raises a disagreement just as you feel unable to answer carefully. Saying 'nothing is wrong' leaves them guessing, while immediately forcing the conversation may produce words you do not mean.",
-          "Try a specific pause: 'I want to think about what you said. Can we return to this tomorrow after dinner?' At the return, bring one thing you understood and one question still open. If the timing no longer works, renegotiate it. Asking for time is different from making the other person indefinitely wait for access to you."
+          "Your partner asks about moving in together. You ask for time and spend three days checking bus routes and rents. They think you’re reluctant.",
+          "“I’ve been looking at the commute. Shall we try it together on Sunday?” Now they can see how seriously you’ve taken the question."
         ]
       },
       {
         "id": "career",
-        "title": "4. Follow a slowly emerging pattern",
+        "title": "4. Showing slow work",
         "paragraphs": [
-          "A researcher reads a small group of old letters more than once. A repeated phrase gradually reveals a friendship that the dates alone did not explain.",
-          "The field image can illuminate research and craft. Patient attention has an object and a developing understanding; waiting becomes meaningful through what it allows to emerge."
+          "Restoring a table, you have to work into one corner to discover how many coats of paint lie underneath. The first few days show little progress.",
+          "Leave a patch untouched for the owner’s visit so they can see the grain emerging alongside it."
         ]
       },
       {
         "id": "review",
-        "title": "5. Separate a slow process from a blocked one",
+        "title": "5. Another week",
         "paragraphs": [
-          "A seed cannot be made to grow by requesting hourly photographs. But a locked shed will not open through patience. In the same way, a long task may need time, or it may be waiting for a missing permission, a decision or a resource.",
-          "Name the difference. 'This needs two more sessions' and 'I cannot continue until the owner approves the selection' invite different responses. Admitting a blockage makes help possible; concealing it to look dependable can turn a small delay into a broken agreement."
+          "Five of the six cups have sprouted. You move the last one to a spot as warm as the others.",
+          "Mark the day you moved it. Next week you’ll have something to compare."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Ji Chou with Ding Chou",
+        "title": "6. A patient pair",
         "paragraphs": [
-          "Both contain Chou and its principal Earth. Ji is Yin Earth, matching that main element; Ding is Yin Fire, which generates Earth in the traditional scheme. These two simple descriptions are not interchangeable accounts of the entire pillars.",
-          "The Starry Ox article makes unnoticed contributions easier to name. The Fertile Ox focuses on unfinished work: how can another person see its progress and its limits before the final result exists? Credit for what has been done and clarity about what remains are different needs."
+          "Ji Chou and Ding Chou share the Ox branch. The Starry Ox takes the rattle out of a drawer.",
+          "The Fertile Ox uses it for ten years and still has a square of felt in reserve."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Return to one thing after an interval",
+        "title": "7. A record of today",
         "paragraphs": [
-          "Choose a small ongoing work, plant or text. Observe one specific feature now, then return after a reasonable interval and notice what has changed or become easier to understand.",
-          "Do not invent progress if there is none. The exercise gives patience something to observe without turning every quiet day into a performance."
+          "Take a picture or record ten seconds of something you’ve worked at for a long time. Put today’s date on it. Pick a detail to watch closely, such as your little finger when you change hand positions.",
+          "Look again in a month. Which small change would memory alone have missed?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Do not infer a whole life from an Ox day",
+        "title": "8. How to check a Ji Chou birthday",
         "paragraphs": [
-          "An Ox birth year is not enough to identify Ji Chou. Use the complete Gregorian birthday, preserve unknown time and examine time, place and conventions when a date falls near a day boundary.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "An Ox year alone can’t tell you whether you were born on a Ji Chou day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Fertile Ox and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const jiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "己丑日柱：冻土神牛",
-    "description": "己丑，是阴土的己与本气属土的丑牛相配，两个主要元素同属土。冻土神牛把它写成表面安静、内部可能仍有变化的田地。",
+    "description": "己丑日柱 · 冻土神牛。肯等的人也会天天去看，土面有没有多出一道细缝。",
     "topic": "冻土神牛",
-    "introduction": "己丑，是阴土的己与本气属土的丑牛相配，两个主要元素同属土。冻土神牛把它写成表面安静、内部可能仍有变化的田地。长处是耐心继续，张力则是把安静本身误认为生长。",
-    "takeaway": "田地不必每天表演进度。冻土神牛问，什么迹象说明安静的时间正在滋养东西。",
+    "introduction": "朋友送来一小袋种子，随口说不知道还能不能发芽。过了半个月，你发回一张照片。六只纸杯排在窗边，冻土神牛给每只杯子都写上了日期。",
+    "takeaway": "肯等的人也会天天去看，土面有没有多出一道细缝。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土坐土，仍只是命盘的一部分",
+        "title": "1. 霜下面的黑土",
         "paragraphs": [
-          "己丑是六十甲子的第二十六组。日主己属阴土，地支为丑牛，本气也属土。重复的元素不意味着可以跳过季节、其他三柱或地支内部构成，直接判断整张命盘。",
-          "早期笔记称意象为「湿土藏金 / The Fertile Valley」，描写冬日田野下隐藏的价值。现行卡名是「冻土神牛 / The Fertile Ox」。本文借田野讨论如何表达持续投入，不声称话少的人必有隐形财富。"
+          "己丑在六十甲子中排第26。己属阴土，是这一日的日主。丑对应牛，本气属土。单看这两项，土与土相逢。传统八字还会结合季节和其余三柱来读。",
+          "冬天一眼望过去，田里白茫茫的。牛蹄翻起一小块霜，下面是厚厚的黑土。中英文卡名各记住了这片田的一面。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const jiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 耐心也需要继续的理由",
+        "title": "2. 看得见一点就有意思",
         "paragraphs": [
-          "这幅画像珍惜开始时的兴奋过去以后，仍愿意照料任务的人。整理资料、学习手艺、维护共同花园，都可能依靠重复关注，逐渐得到不夸张却有用的成果。",
-          "但继续并不自动比转向更明智。如果任务的理由已经消失，过去投入再多也不能把它变回来。约好一个检查节点，问自己学到了什么、下一阶段是否仍服务于原本目的。复核不是对坚持的侮辱。"
+          "学琴第一天，两只手老撞在一起。你把速度调得很慢，第二天再来，终于能多弹过一小节。",
+          "别人只听出这首曲子你练了一个月。你知道第三行中间换指的地方，已经有三天没错过了。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 暂停里应当有返回",
+        "title": "3. 一句「再想想」",
         "paragraphs": [
-          "在一个虚构情境里，伴侣提出分歧，而你此刻难以认真回答。说「没事」会让对方猜；强迫自己马上谈，也可能说出并不认同的话。需要时间本身不是问题，没有约定的等待才容易累积误会。",
-          "可以明确地说：「我想想你刚才讲的内容，明天晚饭后再谈可以吗？」回来时，带上一点已经理解的东西和一个仍待回答的问题。如果时间不合适，就重新商量。请求时间，与让别人无限期等你开放沟通，是不同的事。"
+          "对方问你要不要一起搬家。你说想想，接下来几天默默查了公交和房租。他却以为你不太愿意。",
+          "告诉他「我在看上班要多久，星期天咱俩一起走一趟好不好？」他就知道你已经在认真想了。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 跟随慢慢显出的纹路",
+        "title": "4. 慢工怎么给人看",
         "paragraphs": [
-          "研究者反复读一小组旧信，某个重复短语渐渐显出一段友谊，是日期本身解释不了的。",
-          "田地意象可以照见研究与手艺。耐心注意有对象，也有逐渐形成的理解；等待通过允许什么显露而有意义。"
+          "修一张掉漆的木桌，底下有几层旧漆，要磨开一角才知道。头几天看上去进展很慢。",
+          "留一块还没动过的地方，给来取桌子的人看看木纹是怎么一点点显出来的。"
         ]
       },
       {
         "id": "review",
-        "title": "5. 慢，与卡住，是两件事",
+        "title": "5. 再等一周看看",
         "paragraphs": [
-          "种子不会因为每小时拍照就长得更快，但上锁的工具棚也不会因为耐心就自己打开。长期任务有时确实需要时间，有时却是在等许可、决定或资源。",
-          "把区别说清楚。「还需要两次工作时段」与「负责人批准选材后才能继续」，会让别人采取不同回应。说明卡点才能获得合适帮助；为了显得可靠而隐藏它，可能把小延误变成失约。"
+          "窗边六只纸杯，五只发了芽。剩下那只，你换了地方，挪到跟另外几只一样暖的窗台。",
+          "等待也有不同的等法。记下哪天挪的，下周就知道换地方有没有用。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与丁丑比较：已付出的贡献与尚未完成的工作",
+        "title": "6. 同样的耐心",
         "paragraphs": [
-          "己丑和丁丑日支同为丑牛，本气属土。己为阴土，与本气同属土；丁为阴火，传统关系为火生土。这两种简要说明不能当作两组日柱完全相同的解释。",
-          "湿地星牛一文让不易看见的贡献可以被说出来。冻土神牛更关注尚未完成的工作：最终成果出现以前，别人怎样看见进度和限制？承认已经付出的贡献，与讲清接下来还需什么，是不同的需要。"
+          "己丑和丁丑都配牛。湿地星牛能把旧抽屉的响声一点点消掉。",
+          "冻土神牛把修好的抽屉用了十年，连当初那一小片毛毡也还有备用的。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 隔一段时间，再遇见同一样东西",
+        "title": "7. 给今天留个记号",
         "paragraphs": [
-          "选一个进行中的小作品、植物或文本，现在观察一个具体特点，隔合适时间再回来，看看什么改变，或变得更容易理解。",
-          "没有进展就不虚构。练习给耐心一个观察对象，不把每个安静日子都变成表演。"
+          "做了很久的那件事，今天拍张照片或录十秒钟。把今天的日期写在旁边，挑一处你特别想看清的细节，比如换指时的小拇指。",
+          "过一个月再翻出来。哪一点变化，光凭记忆你差点就漏掉了？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 一个牛日不能概括整个人生",
+        "title": "8. 怎样查自己是不是己丑日",
         "paragraphs": [
-          "出生年份属牛，不足以确定己丑日。查询使用完整公历生日，保留未知时辰；接近日界时，进一步考虑时间、地点及计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "牛年出生的人，日柱未必是己丑。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「冻土神牛」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

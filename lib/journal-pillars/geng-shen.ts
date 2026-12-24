@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Shen Day Pillar (庚申): The Iron Titan",
-    "description": "Yang Metal meets the Monkey branch's principal Metal. The Iron Titan explores decisive form, skilled action and knowing when a finished edge has done enough.",
+    "description": "Geng Shen (庚申) pairs Yang Metal with the Monkey branch. The Iron Titan likes to get to work on a problem. When does a friend need an idea, and when do they just need your company?",
     "topic": "The Iron Titan",
-    "introduction": "Geng Shen pairs 庚, Yang Metal, with 申, Monkey, whose principal element is Metal. Metal repeats at these two levels. The Iron Titan imagines weight becoming a definite action. Its strength is making an intention concrete; its tension is treating every situation as something that must be cut through.",
-    "takeaway": "A well-made tool is valuable because its use fits the material. The Iron Titan asks what kind of action this particular moment actually needs.",
+    "introduction": "A friend mentions a rattle on his bike. Two turns of the pedals and you’ve found the rub. Then he says work’s been rough too. Your hands go still. Where do you start with that?",
+    "takeaway": "The Iron Titan likes to get to work on a problem. When does a friend need an idea, and when do they just need your company?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Metal repeated, not unlimited force",
+        "title": "1. Geng Shen and the five elements",
         "paragraphs": [
-          "Geng Shen is the 57th pair in the cycle. Geng is Yang Metal and Shen is Monkey with principal Metal. Repetition does not establish the entire chart's strength, nor does it measure courage or effectiveness.",
-          "The Iron Titan and the armoured ape in the illustration are dramatic original images. Their metal suggests definite shape and weight; it does not prescribe conflict, a military career or a life without feeling."
+          "Geng Shen is number 57 in the sixty-day cycle. 庚 is Yang Metal, the Day Master. 申 is the Monkey branch. Its main element is Metal. Metal appears twice, suggesting a pair of interlocking gears.",
+          "The Iron Titan is DestinyPixel’s illustrated card for Geng Shen. A few well-fitted metal parts turn at a touch."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. The satisfaction of a clear action",
+        "title": "2. A test you can run",
         "paragraphs": [
-          "This portrait values a moment when intention becomes visible: a loose handle repaired, a difficult sentence made clear or a long-delayed first cut in a piece of material. Action can relieve the uncertainty of an idea that never meets the world.",
-          "The tension is assuming that uncertainty always needs to be removed immediately. Some materials require listening, waiting or another look. Decisiveness becomes more skilled when it can distinguish a ready moment from one still taking shape."
+          "When somebody says it’s beyond repair, you want a look inside. A loose screw or a worn gear gives you something to try.",
+          "Trouble without an obvious cause can make you restless. Three questions in, your friend thinks you’re trying to establish who’s to blame."
         ]
       },
       {
         "id": "love",
-        "title": "3. Something precious may need company before repair",
+        "title": "3. Love · How was today?",
         "paragraphs": [
-          "Imagine a partner showing you a damaged old cup. You immediately explain how to replace it. They wanted to tell you whose cup it was and why they had kept it.",
-          "The useful response may begin with the story and only later turn to repair. In this reading, practical care gains depth when it recognises what the object holds. Being capable does not require every encounter to end in a solution."
+          "She got cut off three times in a meeting. You’re halfway through explaining how to get the floor back when she sighs. “You didn’t let me finish either.”",
+          "“You were telling me about the third time. What happened next?” Give her the floor."
         ]
       },
       {
         "id": "career",
-        "title": "4. A clean cut also has a stopping point",
+        "title": "4. Work · One minute after the repair",
         "paragraphs": [
-          "A woodworker plans one precise cut. After it is made, more cutting will not necessarily improve the piece. Craft includes recognising that the action has completed its purpose.",
-          "This can illuminate making, editing or other work with clear decisions. It does not assign Geng Shen to a profession. The interesting question is proportion: how much intervention makes the work more itself, and when does intervention begin to erase it?"
+          "You’ve cleared the paper jam and you’re halfway out the door when a new colleague asks which little panel you opened.",
+          "Let them open it once. Tomorrow they’ll be able to finish printing even if you’re away."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Geng Shen and Geng Yin: an edge and its encounter",
+        "title": "5. Geng Shen and Geng Yin",
         "paragraphs": [
-          "Both have Yang Metal Geng. Shen's principal Metal repeats the Day Master's element. Yin's principal Wood is controlled by Metal in the five-phase framework.",
-          "Our Iron Titan examines the shape and use of a definite action. The Battle Tiger examines challenge at a boundary. These images do not rank toughness or justify confrontation; they offer different contexts for thinking about force and skill."
+          "The Day Master stays the same, Yang Metal. Look at the animal to spot the change. The Monkey branch carries Metal and the Tiger carries Wood.",
+          "The Battle Tiger sizes up the tree across the road. The Iron Titan tries a lever under one end."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Choose the fitting action, including a pause",
+        "title": "6. Wait for the full stop",
         "paragraphs": [
-          "Take a small practical task. Before acting, name the change you actually want. Make only the intervention needed for that change, then look again.",
-          "Notice whether stopping feels harder than beginning. The exercise gives decisiveness a finish, so strength can remain available instead of needing to demonstrate itself continuously."
+          "Next time a friend has a rough day, listen to the very last sentence. Is it “What would you do?” or “I’m glad I got to tell someone”?",
+          "If you’re unsure, ask whether they’d like ideas or a walk."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A metal image does not measure emotional life",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Monkey year does not determine Geng Shen. Use the full date and keep unknown birth time unknown. Other pillars, season and calendar conventions matter to a fuller interpretation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Geng Shen day, use the year, month and day of your birth in the Gregorian calendar. The Monkey here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Iron Titan scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "庚申日柱：机械神猿",
-    "description": "庚申为阳金配申金。机械神猿讨论明确行动、手艺的分寸，以及完成之后为什么也需要停手。",
+    "title": "庚申日柱详解：机械神猿",
+    "description": "庚申日柱，阳金配申（猴）。机械神猿遇到难题就想动手。碰上亲近的人有烦心事，什么时候才适合出主意？",
     "topic": "机械神猿",
-    "introduction": "庚申，是阳金的庚与本气属金的申猴相配，金在这两个层面重复出现。机械神猿把重量写成明确的行动。长处是让意图真正落地，张力则是把每个情境都当成必须一刀切开的东西。",
-    "takeaway": "好工具的价值，在于用法适合材料。机械神猿问，眼前这一刻究竟需要哪一种行动。",
+    "introduction": "听朋友说自行车有点响，你蹲下来转了两圈踏板，找到了蹭链条的地方。他说今天上班也不顺，你的手停了一下。这回该从哪儿下手？",
+    "takeaway": "机械神猿遇到难题就想动手。碰上亲近的人有烦心事，什么时候才适合出主意？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 金的重复，不等于力量无穷",
+        "title": "1. 庚申的五行怎么看",
         "paragraphs": [
-          "庚申是六十甲子的第57位。庚为阳金，申对应猴，本气属金。重复不能确定整盘强弱，也不测量勇气或办事能力。",
-          "早期钢铁战神与现行机械神猿都是戏剧性的原创形象。金属提供明确形状与重量，不指定冲突、军旅职业或没有情感的人生。"
+          "庚申排在六十甲子的第57位。庚属阳金，叫作日主。申对应猴，本气属金。两处金，让人想到彼此咬合的齿轮。",
+          "「机械神猿」是 DestinyPixel 给这张卡起的名字。金属零件咬合到一起，轻轻一拨就能转起来。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 明确行动的满足",
+        "title": "2. 喜欢当场试一试",
         "paragraphs": [
-          "这幅肖像珍惜意图变得可见的一刻：松动把手修好，难懂句子变清楚，或终于在材料上落下第一刀。行动让一直停留在想象里的事遇见世界。",
-          "张力是以为不确定都应立刻去除。有些材料需要听一听、等一等，或再看一次。能够分辨已经成熟与仍在成形的时刻，果断才更有手艺。"
+          "听人说这东西没法修，你想先拆开看看。哪颗螺丝松了，哪个齿轮磨平了，看得见就知道怎么试。",
+          "碰到说不清缘由的烦恼，你反倒有点坐不住。连问几句“为什么”，朋友以为你在追究谁的错。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 珍贵的东西，也许先需要陪伴",
+        "title": "3. 感情 · 先听听今天有多难",
         "paragraphs": [
-          "设想伴侣拿来一个损坏的旧杯子，你立刻解释怎样换新的。对方原本想讲的是，这是谁的杯子，为什么一直留下。",
-          "有帮助的回应可以先听故事，再谈修复。在这套读法中，实际照顾认得物件承载的东西，就更有深度。有能力，不要求每次相遇都以解决问题结束。"
+          "她说今天在会上被打断了三次。你正想教她下回怎么把话抢回来，她叹了口气：“你也没让我说完。”",
+          "“刚才说到第三回，后来呢？”把话还给她。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 准确的一刀，也有结束处",
+        "title": "4. 工作 · 修好以后多留一分钟",
         "paragraphs": [
-          "木工计划好一次切割，完成以后，再切未必让作品更好。手艺也包括认得行动已经达到目的。",
-          "这个问题可以照见制作、编辑或其他需要明确决定的工作，不给庚申指定职业。有意思的是分寸：多少介入让作品更像它自己，何时继续介入反而开始抹去它？"
+          "打印机又卡纸，你熟练地抽出纸来就要走。旁边新来的同事问，刚才开的是哪一扇小门？",
+          "让他再开一遍。明天你不在，他也能把那叠材料打完。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 庚申与庚寅：锋刃，与它的相遇",
+        "title": "5. 庚申和庚寅放在一起看",
         "paragraphs": [
-          "两者都以阳金庚为日主。申支本气属金，与日主相同；寅支本气属木，传统关系为金克木。",
-          "机械神猿观察明确行动的形状与用法；林中战虎观察边界处的挑战。意象不为强硬排名，也不使对抗合理化，而是提供思考力量与技巧的不同背景。"
+          "两边的日主都是阳金。差别在后一个字，申对应猴，本气属金，寅对应虎，本气属木。",
+          "林中战虎想知道挡路的树能不能搬走，机械神猿已经找来一根木杠，试哪儿最省力。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const gengShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 选择合适的动作，也包括停顿",
+        "title": "6. 听到句号再说",
         "paragraphs": [
-          "选一件小的实际任务，动手前说清真正想改变什么，只做达成这个变化所需的动作，再看一次。",
-          "观察停手是否比开始更难。练习为果断找到结束处，让力量仍然可用，不需要持续证明自己存在。"
+          "下次朋友来诉苦，听听他最后一句停在哪儿。是问你“换成你会怎么办”，还是说“总算有人听我说完了”？",
+          "没把握就问问他，想一起想办法，还是先出去走走。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 金属意象不测量情感生活",
+        "title": "7. 怎样查自己是不是庚申日柱",
         "paragraphs": [
-          "猴年不能确定庚申日。查询使用完整日期，未知时刻保留未知。完整解释还涉及其他三柱、季节与历法约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为庚申日。这里的猴对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「机械神猿」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

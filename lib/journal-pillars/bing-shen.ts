@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Bing Shen Day Pillar (丙申): The Sunset Monkey",
-    "description": "Bing Shen pairs Yang Fire with Monkey Metal. Explore the Sunset Monkey's bright taste, appetite for experience and the difference between enjoying a moment and needing it to impress.",
+    "description": "Bing Shen (丙申) pairs Yang Fire with the Monkey branch. The Sunset Monkey has an eye for a treat. What happens when two people have very different ideas of a good evening?",
     "topic": "The Sunset Monkey",
-    "introduction": "Bing Shen joins a Yang Fire Day Master to the Monkey branch's principal Metal. Fire controls Metal in the traditional scheme. The Sunset Monkey turns the contrast into a scene of warm light catching something polished: lively enjoyment meets a selective eye. Its tension is whether pleasure remains an experience or becomes an image you must keep producing.",
-    "takeaway": "The original portrait celebrates knowing how to make an ordinary moment feel vivid. Its sharper question is whether you can still enjoy something when it is simple, familiar or unseen by anyone else.",
+    "introduction": "You know which little restaurant has a west-facing window and when to get there ahead of the line. Years later your friends have forgotten what they ordered. They remember the moment you told them to look up.",
+    "takeaway": "The Sunset Monkey has an eye for a treat. What happens when two people have very different ideas of a good evening?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Fire and Metal beneath the sunset image",
+        "title": "1. Bing Shen and the five elements",
         "paragraphs": [
-          "Bing Shen is thirty-third in the cycle. Bing is Yang Fire; Shen is the Monkey branch with principal Metal. The Day Master is Fire. Fire-controls-Metal describes the main elements only; it neither proves that a person is extravagant nor predicts what they can afford.",
-          "The creative notes place a stylish monkey on a beach in evening light. The current name is The Sunset Monkey, or 金霞灵猴. Light on a polished surface is an artistic bridge between the elements and the card, not a classical rule that Fire–Metal combinations create good taste."
+          "Bing Shen is number 33 in the sixty-day cycle. 丙 is Yang Fire, the Day Master. 申 is the Monkey branch. Its main element is Metal. Fire controls Metal. A smith uses heat to shape a piece of metal.",
+          "The Sunset Monkey is DestinyPixel’s illustrated card for Bing Shen. Turn an object in the last light of the evening and even its edge looks gilded."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Taste can deepen an experience",
+        "title": "2. The little things you pick out",
         "paragraphs": [
-          "As one reading of the portrait, the strength is attention to the pleasures that give an occasion character: a song at the right moment, an unexpected flavor, a color that changes the mood of a room. Enjoyment can be an active way of noticing the world, not merely accumulating expensive things.",
-          "The tension appears when an experience has to look exceptional before it feels worthwhile. You may miss a good conversation while seeking the perfect setting for it. The monkey's bright eye can also turn toward a familiar place and discover a detail that has nothing to prove."
+          "Turn an old tablecloth over, put out a few white saucers and yesterday’s pastries look fresh from the shop. You have a knack for making an ordinary afternoon feel special.",
+          "The trouble comes when a missing cup keeps you hunting through cupboards while the first good story is going around the table."
         ]
       },
       {
         "id": "love",
-        "title": "3. Romance does not always need a new stage",
+        "title": "3. Love · A night off for two",
         "paragraphs": [
-          "In an invented scene, you plan a different impressive date each week. Your partner appreciates the care but begins to wish for an evening with no itinerary. You hear that as a request for less romance; they are asking for more room to be themselves.",
-          "Cooking something easy together or returning to a favorite walk can be a choice, not a failure of imagination. The Sunset Monkey's warmth becomes personal when it notices the particular person present. A scene that photographs beautifully is not necessarily the scene in which both people feel close."
+          "You booked a table for your anniversary. All he wants after work is noodles in his pajamas. Both of you were looking forward to a treat.",
+          "“How about you make the noodles and I’ll go get that cake we like? We could have the window table on Sunday afternoon.”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Explain what your eye notices",
+        "title": "4. Work · What makes it worth choosing?",
         "paragraphs": [
-          "The image can speak to work where selection matters: choosing photographs, arranging a small display, writing about a place or making a meal. These are ways to explore the portrait's taste, not career predictions for Bing Shen births.",
-          "Imagine selecting three objects for a shop window. Instead of calling them premium, explain how their colors, textures or uses speak to one another. That explanation turns a private preference into a shareable point of view. It can also reveal when the choice is mostly a familiar sign of status rather than an interesting relationship."
+          "When you’re choosing lamps for a shop, “this one feels right” gives the buyer very little to go on. Move it next to the fitting room mirror and ask someone in a white shirt to step over.",
+          "Now everyone can see how the shirt changes color under each lamp. They can see what caught your eye."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Bing Shen with Ren Shen",
+        "title": "5. Bing Shen and Ren Shen",
         "paragraphs": [
-          "Both pairs have Shen and its principal Metal. Bing is Yang Fire, controlling Metal; Ren is Yang Water, generated by Metal. The shared Monkey does not cancel that different direction.",
-          "The Spring Monkey portrait follows the pleasure of understanding: a question becomes an explanation. The Sunset Monkey follows the pleasure of experience: a choice changes how a moment feels. Knowing why something works and enjoying how it feels can complement each other without becoming the same kind of attention."
+          "Both are Monkey days. The branch keeps its Metal association. It’s the Day Master that changes from Yang Fire in Bing Shen to Yang Water in Ren Shen.",
+          "Faced with an unfamiliar dessert, the Spring Monkey wonders how it’s made. The Sunset Monkey takes a bite and offers you a spoon."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Enjoy one thing without making a display of it",
+        "title": "6. What would you go back for?",
         "paragraphs": [
-          "Choose a small pleasure you already have access to: a piece of music, a familiar meal, a view on the way home. Stay with one specific detail and put into words what you like about it. You do not need to purchase an upgrade or make the moment visible to an audience.",
-          "Notice whether naming the detail makes the experience richer. The exercise returns taste to perception rather than prestige. It is not a demand to reject beautiful objects, only an invitation to enjoy something before deciding what it says about you."
+          "Think of a recent outing you loved. If you spent a little less next time, what would you miss too much to give up? What could you happily skip?",
+          "Ask the person who went with you. They may be looking forward to the walk along the river after dinner."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. The card cannot read your resources or relationships",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Monkey year does not determine Bing Shen. Use a complete Gregorian birthday and keep unknown time unknown. A day-only portrait cannot supply an hour pillar, determine full-chart balance or tell what lifestyle suits someone's circumstances.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Bing Shen day, use the year, month and day of your birth in the Gregorian calendar. The Monkey here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Sunset Monkey scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丙申日柱详解：金霞灵猴的品味、明亮与真实享受",
-    "description": "丙申为阳火坐申金。金霞灵猴从火光与金属的对照，讨论让生活鲜明的品味，以及享受何时变成必须维持的形象。",
+    "title": "丙申日柱详解：金霞灵猴",
+    "description": "丙申日柱，阳火配申（猴）。金霞灵猴会挑好东西，也懂得和人分享。两个人对“过得舒服”的想法差得很远时，怎么办？",
     "topic": "金霞灵猴",
-    "introduction": "丙申把阳火日主与本气属金的猴支放在一起，传统关系为火克金。金霞灵猴把对照画成暖光落在精致表面上的一瞬：活泼的享受，遇见有选择的眼光。它的张力是，快乐仍是正在经历的东西，还是变成必须不断制造的形象？",
-    "takeaway": "这幅原创画像珍惜把普通时刻变得鲜明的能力。更尖锐的问题是，当东西简单、熟悉，或者没有旁观者时，你还能不能真正享受它？",
+    "introduction": "你知道哪家小馆的窗边座位能看见晚霞，几点去还不用排队。这些年朋友们忘了那顿饭点了什么，倒一直记得你让大家抬头的那一刻。",
+    "takeaway": "金霞灵猴会挑好东西，也懂得和人分享。两个人对“过得舒服”的想法差得很远时，怎么办？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 夕照画面下面，是火与金的关系",
+        "title": "1. 丙申的五行怎么看",
         "paragraphs": [
-          "丙申是六十甲子的第三十三组。丙为阳火，申为猴，本气属金，日主仍为火。火克金只说明主要元素关系，不能证明谁奢侈，也不能预测谁负担得起怎样的生活。",
-          "创意笔记描绘海滩夕光里一只时髦的猴，现行卡名为「金霞灵猴 / The Sunset Monkey」。光落在精致表面上，是连接元素与卡片的艺术处理，不是火金组合一定有品味的古典规则。"
+          "丙申排在六十甲子的第33位。丙属阳火，叫作日主。申对应猴，本气属金。火克金，可以借炉火里逐渐成形的一件器物来理解。",
+          "「金霞灵猴」是 DestinyPixel 给这张卡起的名字。猴子手里捧着的东西，换个角度看，夕阳就给它镶了道金边。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 品味，可以让经验变得更深",
+        "title": "2. 好眼光藏在小地方",
         "paragraphs": [
-          "作为画像的一种读法，长处是注意到赋予场合特点的快乐：恰好响起的歌、意外的味道，或改变房间气氛的一种颜色。享受可以是主动感知世界，不只是积累昂贵东西。",
-          "张力出现在经验必须显得特别，才值得开心。为了寻找完美的谈话场景，可能反而错过谈话本身。猴的明亮眼光也可以转向熟悉的地方，发现一个不必证明任何事情的细节。"
+          "一条旧桌布翻过来用，搁几只白瓷碟，连昨晚剩的点心都像刚买的。你很会挑出平常日子里值得多看一眼的东西。",
+          "可要是杯子少一只都让你扫兴，客人来了，你还在厨房里翻柜子，就错过头一轮笑话了。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 浪漫不必每次都换一个舞台",
+        "title": "3. 感情 · 两个人的好日子",
         "paragraphs": [
-          "在一个虚构情境里，你每周安排不同的精彩约会。伴侣感谢这份心意，却开始想要一个没有行程的晚上。你听成对方想要更少浪漫，对方却是在请求更多做自己的空间。",
-          "一起做顿简单饭，或再走一次喜欢的路，可以是选择，不是想象力失败。金霞灵猴的温度若能看见眼前具体的人，就会更私人。一幅拍起来好看的场景，不一定是两个人最容易亲近的场景。"
+          "你精心订了座，他下班只想穿着旧睡衣吃面。谁都盼着好好过个纪念日，偏偏想的全是两样。",
+          "“那今晚你煮面，我去买块咱俩都爱吃的蛋糕。窗边那张桌子，咱们周日下午去坐？”"
         ]
       },
       {
         "id": "career",
-        "title": "4. 说出你的眼光看见了什么",
+        "title": "4. 工作 · 说清好在哪儿",
         "paragraphs": [
-          "意象可以对应需要选择的工作：选照片、布置小展示、写一个地方，或做一顿饭。这些是探索品味的入口，不是给丙申生日开的职业清单。",
-          "设想为橱窗挑三件物品。与其称它们高端，不如说明颜色、质地或用途怎样互相呼应。这让私人偏好成为可以分享的观点，也可能揭示某次选择主要是在重复身份符号，并没有真正有趣的联系。"
+          "帮店里挑灯，光说“这一盏有味道”，采购的人没法跟你一起选。把灯移到试衣镜边，再请人穿件白衬衫过来。",
+          "两盏灯下白衬衫的颜色差多少，谁都能看懂。你的眼光有了让人信服的理由。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与壬申比较：理解的乐趣与经验的乐趣",
+        "title": "5. 丙申和壬申放在一起看",
         "paragraphs": [
-          "丙申与壬申都有申支，本气属金。丙为阳火，关系为火克金；壬为阳水，关系为金生水。相同的猴支，不会消除方向差别。",
-          "源泉灵猴追随理解的乐趣：一个问题怎样变成解释。金霞灵猴追随经验的乐趣：一次选择怎样改变某个时刻的感觉。知道为什么有效，与享受它怎样被感受到，可以互补，不必成为同一种注意力。"
+          "这两天的日支都是申，生肖同为猴，本气属金。再看前一个字，丙属阳火，壬属阳水。",
+          "源泉灵猴遇上新口味，想知道是怎么做的。金霞灵猴先尝一口，转头问你要不要也来一份。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 享受一件不需要展示的东西",
+        "title": "6. 哪一笔花得值",
         "paragraphs": [
-          "选一种已经触手可及的小快乐：一段音乐、熟悉的饭菜，或回家路上的景色。停在一个具体细节上，说出喜欢它的原因。不需要升级消费，也不需要让观众看见这一刻。",
-          "留意把细节说出来以后，经验是否更丰富。练习把品味带回感受，而不是地位。不是要求拒绝漂亮物件，而是邀请你先享受，再决定它说明自己是怎样的人。"
+          "想想最近一次玩得尽兴的出门经历。要是下回花销少一些，哪一件事你最舍不得省掉，哪一件可以免了？",
+          "也问问同行的人。他惦记的也许只是饭后那一段沿河的路。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 卡片读不出你的资源和关系",
+        "title": "7. 怎样查自己是不是丙申日柱",
         "paragraphs": [
-          "猴年不能确定丙申日。查询使用完整公历生日，未知时辰保留未知。日柱画像不能补出时柱、判断整盘平衡，也不能规定哪种生活方式适合某人的现实条件。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为丙申日。这里的猴对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「金霞灵猴」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

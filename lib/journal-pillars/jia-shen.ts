@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Jia Shen Day Pillar (甲申): The Ironwood Ape",
-    "description": "Jia Shen pairs Yang Wood 甲 with 申, Monkey, whose principal element is Metal. Metal controls Wood.",
+    "description": "Jia Shen Day Pillar · The Ironwood Ape. You can stay very still in a crisis. Sometimes the nerves arrive after everyone else has gone home.",
     "topic": "The Ironwood Ape",
-    "introduction": "Jia Shen pairs Yang Wood 甲 with 申, Monkey, whose principal element is Metal. Metal controls Wood. The Ironwood Ape imagines living growth holding to a difficult edge. Its strength is finding a way through resistance; its tension is continuing to grip after firmer ground has arrived.",
-    "takeaway": "Growth can bend around an edge without making the edge its whole identity. The Ironwood Ape asks where effort can become a foothold.",
+    "introduction": "Ten minutes to curtain and the drape jams halfway up. Backstage, people run in every direction. The Ironwood Ape sits down for a good look at the pulley. Only after the show do you notice your palms are wet.",
+    "takeaway": "You can stay very still in a crisis. Sometimes the nerves arrive after everyone else has gone home.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A Wood Day Master beside principal Metal",
+        "title": "1. Roots on a cliff",
         "paragraphs": [
-          "Jia Shen is twenty-first in the sexagenary cycle. Jia is Yang Wood; Shen is the Monkey branch, whose principal element is Metal. The Day Master remains Wood. The Metal-controls-Wood relationship describes these main elements, not the strength or needs of an entire birth chart.",
-          "The early bilingual notes call the image The Ironwood, a pine rooted in rock. The current card, The Ironwood Ape, keeps the pine and adds an armored ape. This article follows that artwork while treating resilience as a question to explore, not a personality measurement."
+          "Jia Shen (甲申) is number 21 in the sixty-day cycle. The Day Master is Yang Wood (甲). The Monkey branch (申) has Metal as its main element. Metal cuts Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "The ape tests a root growing out of a crack before shifting its weight. The most precarious move on the cliff is also the slowest."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A useful emergency habit can outstay its purpose",
+        "title": "2. A quiet Sunday",
         "paragraphs": [
-          "Under pressure, narrowing the task can help: contain this failure, find one available route, get someone safely through the next step. In this portrait, resolve is valuable because it makes action possible when a grand plan no longer helps.",
-          "But if you keep searching for an opponent after the difficulty has passed, ordinary uncertainty starts to look like sabotage. Ask whether a problem needs immediate containment, a careful investigation or simply a conversation. Those are different jobs, even when you are good at the first."
+          "In a pinch you know who to call and what can wait. On a Sunday with no plans you check your phone to see if anyone needs you.",
+          "It feels good to be wanted. What would you enjoy doing with the afternoon if nobody called?"
         ]
       },
       {
         "id": "love",
-        "title": "3. Honesty should make the problem clearer",
+        "title": "3. When worry sounds like blame",
         "paragraphs": [
-          "In an invented scene, a partner forgets to tell you that dinner plans changed. 'You are impossible to rely on' feels direct, but it replaces a fixable event with a verdict on the person. The other person now has to defend their character before discussing the evening.",
-          "Try naming what happened and what would help: 'I was waiting without an update. Next time, please message me when the plan changes.' If an agreement repeatedly fails, discuss the pattern and your boundary. Precision does not require disguising anger, but anger does not make a sweeping accusation more accurate."
+          "Your partner gets lost. When the call finally comes you open with “I told you to avoid that road.” Now they’re even more flustered.",
+          "“I’m so glad you called. I was getting worried. What shops can you see?” Lead with what you felt while you waited."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let resistance shape the work",
+        "title": "4. Ten minutes after the show",
         "paragraphs": [
-          "A sculptor finds a knot in a piece of wood. Rather than pretend it is absent, they alter the curve so the knot becomes part of the form.",
-          "The cliff image can illuminate making and problem-solving. The interesting achievement is a shape that answers the material, not a permanent performance of overcoming difficulty."
+          "Everyone wants to leave once the curtain comes down. The clues you need tomorrow are still fresh tonight.",
+          "Ask each person what they noticed just before the jam. Someone remembers hearing that little click at the very first rehearsal."
         ]
       },
       {
         "id": "recovery",
-        "title": "5. Decide what will count as the end",
+        "title": "5. Who’s on call tonight?",
         "paragraphs": [
-          "A crisis role needs an exit condition. 'When everything is perfect' keeps you on duty indefinitely. 'When the queue is cleared and the next coordinator has the record' is something people can actually observe.",
-          "This also protects others from having to remain grateful spectators. Returning a decision to its usual owner is part of completing the response. The original notes celebrate toughness; this interpretation asks whether toughness can include letting a normal rhythm return."
+          "The show is over but questions keep arriving in the group chat. A quick answer usually brings another question.",
+          "Make sure everyone knows who’s on duty next. Those clammy hands could take their time peeling an orange now."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Jia Shen with Ren Shen",
+        "title": "6. Across or upstream?",
         "paragraphs": [
-          "Both pairs contain Shen and its principal Metal. Jia is Yang Wood, regulated by Metal in the five-phase scheme; Ren is Yang Water, generated by Metal. Sharing the Monkey branch does not give the two pairs the same elemental relationship.",
-          "The Spring Monkey article asks whether analysis has been invited. The Ironwood Ape asks when a useful intervention should end. Before help, clarify consent; after urgent help, clarify ownership. These are complementary fictional perspectives, not a ranking of which birth dates handle crises better."
+          "Jia Shen and Ren Shen share the Monkey branch. When the river rises, the Ironwood Ape looks for a branch spanning both banks.",
+          "The Spring Monkey heads upstream to see where the extra water came from."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Notice where the ground has changed",
+        "title": "7. Allow for the journey home",
         "paragraphs": [
-          "Choose a small undertaking that began under difficult conditions. Identify one part that is now easier and one habit of effort that still belongs to the earlier conditions.",
-          "Try using the easier foothold. The exercise lets persistence change its grip as the actual ground changes."
+          "After the last big effort, how long did it take you to feel at ease again? Was it the moment you hung up the phone or the next morning when you woke to the sound of a neighbor walking the dog?",
+          "Leave room for that stretch of time in your next schedule."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A calendar pair is not a conflict forecast",
+        "title": "8. How to check a Jia Shen birthday",
         "paragraphs": [
-          "A Monkey birth year does not establish a Jia Shen day. Start with the complete Gregorian birthday and keep an unknown birth time unknown. Near a day boundary, time, place and the calculation convention may need closer attention.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Monkey year alone can’t tell you whether you were born on a Jia Shen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Ironwood Ape and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "甲申日柱：绝壁神猿",
-    "description": "甲申，是阳木的甲与本气属金的申猴相配，五行关系为金克木。绝壁神猿把它写成攀住难走边缘的活的生长。",
+    "description": "甲申日柱 · 绝壁神猿。最慌的时候你有办法静下来。等大家都放心了，自己的紧张才慢慢冒出来。",
     "topic": "绝壁神猿",
-    "introduction": "甲申，是阳木的甲与本气属金的申猴相配，五行关系为金克木。绝壁神猿把它写成攀住难走边缘的活的生长。长处是在阻力里找路，张力则是脚下已经稳些，手仍照旧紧握。",
-    "takeaway": "生长可以绕过边缘，不必把边缘当成全部身份。绝壁神猿问，用力怎样变成新的落脚处。",
+    "introduction": "演出前十分钟，幕布升到一半卡住了。满后台都是脚步声，绝壁神猿却拉了张凳子坐下，仰头看滑轮到底卡在哪儿。等散了场，才发现手心全是汗。",
+    "takeaway": "最慌的时候你有办法静下来。等大家都放心了，自己的紧张才慢慢冒出来。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 日主是木，申的本气属金",
+        "title": "1. 崖壁上的树根",
         "paragraphs": [
-          "甲申是六十甲子的第二十一组。甲为阳木，申为猴，本气属金，日主仍是木。金克木说明这里两项主要元素的关系，不能据此判断整张命盘的强弱、喜忌或人生需要。",
-          "早期双语笔记把意象称为「绝壁苍松 / The Ironwood」，描写扎根岩石的松树。现行卡面是「绝壁神猿 / The Ironwood Ape」，保留松树并加入披甲的猿。本文沿用现行画面，把韧性作为可讨论的问题，不把它当人格测量。"
+          "甲申在六十甲子中排第21。甲属阳木，是这一日的日主。申对应猴，本气属金。单看这两项，金克木。传统八字还会结合季节和其余三柱来读。",
+          "岩缝里的树根盘得很紧，猿伸手一试，才把身体的分量移过去。画里最惊险的一步，恰好也是最慢的。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 救急时有用的习惯，也可能留得太久",
+        "title": "2. 闲下来反而不习惯",
         "paragraphs": [
-          "压力之下，缩小任务有时很有用：先控制这个故障，找到一条还能走的路，让眼前这一步完成。在这幅画像里，坚定的价值是让行动重新成为可能，而不是证明自己永远不需要帮助。",
-          "但困难过去后，如果还在寻找对手，普通的不确定也容易被理解成有人故意作梗。先问眼前需要的是立即止损、认真调查，还是一次普通沟通。这是三种不同的工作，擅长第一种并不意味着每次都该用它。"
+          "遇上急事，你知道先找谁、该把哪件事往后放。可到了一个没安排的周日，你打开手机，看看有没有谁需要帮忙。",
+          "总有人来找，确实挺让人高兴。电话没响的时候，你还想拿这半天做点什么？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 直言应当让问题更清楚",
+        "title": "3. 别把担心说成责备",
         "paragraphs": [
-          "在一个虚构情境里，伴侣改变晚餐安排，却忘了告诉你。「你这个人根本靠不住」听起来很直接，却把一次可以讨论的事情换成了人格判决。对方必须先为自己辩护，才有机会谈今晚怎么办。",
-          "可以说得更准确：「我一直在等，却没有收到更新。下次计划改变时，请给我发个消息。」如果约定反复失效，就讨论重复发生的模式和自己的界线。准确不要求掩饰生气，但生气也不会让笼统指责变得更准确。"
+          "恋人迷了路，好不容易打通电话，你第一句是「早就叫你别走那边」。他听完更着急了。",
+          "「你总算打来了，刚才我真有点怕。附近看得见什么店？」先让他听见那份惦记。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让阻力参与作品",
+        "title": "4. 散场后的十分钟",
         "paragraphs": [
-          "雕刻者在木料里发现结疤，没有假装它不存在，而是调整弧线，让结疤成为形状的一部分。",
-          "绝壁意象可以照见制作与解题。有意思的成果是回应材料的形状，不是永远表演克服困难。"
+          "把幕布放下来那一刻，全组人都想回家。你却知道，明天最值钱的线索就藏在刚才那些乱七八糟的小动作里。",
+          "请每个人说说出事前最后看见了什么。有人想起头一场彩排就听见过那声轻响。"
         ]
       },
       {
         "id": "recovery",
-        "title": "5. 为危机角色约定结束条件",
+        "title": "5. 今晚谁守电话",
         "paragraphs": [
-          "「等所有事情都完美了」会让你无限期留在岗位上。「队列处理完、下一位协调者拿到记录后」，则是大家都能看见的结束条件。临时承担的责任，也需要明确怎样回到日常安排。",
-          "这能让别人不必一直做感激你的旁观者。把决定交回原本的负责人，也是完成处理的一部分。原稿赞美强韧，本文进一步问：强韧能不能也包括允许普通节奏回来？"
+          "演出已经结束，工作群里还有人发消息。只要你回得快，问题就会一个个找过来。",
+          "确认下一班找谁，再把手机放远一点。那双一直冒汗的手，现在可以安安心心剥个橘子。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与壬申比较：介入之前和之后",
+        "title": "6. 先过河，还是先溯源",
         "paragraphs": [
-          "甲申与壬申都有申支，本气同为金。但甲是阳木，传统关系为金克木；壬是阳水，关系为金生水。同一个猴支，不代表两组干支的元素关系相同。",
-          "源泉灵猴一文问的是：别人是否邀请了你的分析？绝壁神猿问的是：有用的介入何时该结束？帮助之前确认意愿，紧急帮助之后确认责任归属。这是两种互补的原创观察，不是按生日排列危机处理能力。"
+          "甲申和壬申都以猴为伴。遇到水涨，绝壁神猿先找一根两岸都够得着的树枝。",
+          "源泉灵猴沿河往上走，想看看是什么让水涨起来的。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 看看地面哪里已经改变",
+        "title": "7. 给散场留一点时间",
         "paragraphs": [
-          "选一件在困难条件下开始的小事，辨认现在已经容易的一部分，以及一个仍属于早期条件的用力习惯。",
-          "试着用新的落脚点，让坚持随着实际地面改变握法。"
+          "想想上回忙完一件大事，过了多久你才真正放松。是把最后一个电话挂断的时候，还是第二天醒来，听见窗外有人在遛狗的时候？",
+          "下一次排日程，把那段路也算进去。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 日历组合不是冲突预告",
+        "title": "8. 怎样查自己是不是甲申日",
         "paragraphs": [
-          "出生年份属猴，不等于甲申日。查询应使用完整公历生日，不知道时辰就保留未知。接近日界时，实际时间、地点和计算约定可能需要进一步核对。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "猴年出生的人，日柱未必是甲申。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「绝壁神猿」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

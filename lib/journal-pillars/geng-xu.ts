@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Xu Day Pillar (庚戌): The Iron Hound",
-    "description": "Geng Xu places Yang Metal with the Dog branch's principal Earth. The Iron Hound explores reliable form, belonging and the difference between keeping a place safe and keeping it unchanged.",
+    "description": "Geng Xu (庚戌) pairs Yang Metal with the Dog branch. The Iron Hound takes a promise seriously. When does running late call for a conversation, and when can you laugh it off?",
     "topic": "The Iron Hound",
-    "introduction": "Geng Xu pairs 庚, Yang Metal, with 戌, the Dog branch whose principal element is Earth. Earth generates Metal. The Iron Hound turns that supporting relation into a figure standing at a threshold. Its strength is continuity people can recognise; its tension is forgetting what the threshold was meant to welcome.",
-    "takeaway": "A fortress has an entrance as well as walls. The Iron Hound asks which part of a tradition protects what matters, and which part has become only a familiar shape.",
+    "introduction": "The court lights are still off when you arrive. You promised to practice with a friend at seven. Even if he’s usually late, you’d feel odd turning up at one minute past.",
+    "takeaway": "The Iron Hound takes a promise seriously. When does running late call for a conversation, and when can you laugh it off?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Metal supported by Earth",
+        "title": "1. Geng Xu and the five elements",
         "paragraphs": [
-          "Geng Xu is the 47th pair in the sixty-part cycle. Geng is Yang Metal and Xu is Dog with principal Earth. Earth generates Metal; this direction matters because the Day Master is receiving generation, not generating the branch's main element.",
-          "The earlier card imagined iron armour at a mountain pass. The current Iron Hound keeps the image of an enduring boundary. Neither armour nor fortress establishes military ability, moral superiority or a duty to police other people's lives."
+          "Geng Xu is number 47 in the sixty-day cycle. 庚 is Yang Metal, the Day Master. 戌 is the Dog branch. Its main element is Earth. Earth generates Metal. Here the Day Master is Metal.",
+          "The Iron Hound is DestinyPixel’s illustrated card for Geng Xu. A suit of iron at a mountain pass suggests the patience of a long watch."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A familiar form can carry memory",
+        "title": "2. What a promise weighs",
         "paragraphs": [
-          "A door opened at the same hour, a promise remembered after years, or a place cared for through many changes can make continuity tangible. This portrait gives dignity to the person who remembers why something mattered before it became fashionable.",
-          "Its difficulty begins when the inherited form and its purpose become indistinguishable. A ritual can preserve welcome, but it can also outlast the welcome it once expressed. The image becomes richer when steadiness includes the ability to ask what is actually being kept alive."
+          "Friends leave you spare keys knowing that years later you’ll still have them in the original envelope.",
+          "You’d like the same care in return. But one friend means “Let’s play again sometime” as a goodbye. You’ve already cleared next weekend."
         ]
       },
       {
         "id": "love",
-        "title": "3. The tradition is allowed to receive someone new",
+        "title": "3. Love · One reminder or a lecture?",
         "paragraphs": [
-          "Imagine inviting a partner to a yearly family dinner. The same food, seats and sequence have meaning for you. Your partner suggests bringing a dish from their own childhood, and your first reaction is that the evening will no longer be itself.",
-          "That extra dish may be a way for them to belong, rather than a wish to erase your history. In the Iron Hound reading, a shared home is not complete because every custom is defended. It grows when something new can enter without the older story disappearing."
+          "He forgot the vinegar. He’s heading back out when you start explaining how to use a shopping list. By the time you finish, dinner’s cold.",
+          "Could you cook it differently tonight? If there’s a pattern worth discussing, it can wait until after dinner."
         ]
       },
       {
         "id": "career",
-        "title": "4. Preserve what a place is for",
+        "title": "4. Work · Who needs the rule?",
         "paragraphs": [
-          "An old theatre has a heavy entrance door everyone remembers. Repairing it might mean keeping the recognisable handle while making the door easier to open. The craft lies in knowing which qualities carry its identity and which prevent the place from being used.",
-          "This question can inform restoration, archives, design or any work with enduring forms. It is a creative possibility, not an occupational prediction. Reliability is more interesting here than rigid repetition: the place continues to work for the people arriving now."
+          "Every key needs to be accounted for before the warehouse closes. The color of ink in the log might not warrant calling the night crew back.",
+          "People find a rule easier to follow when they know who would be in trouble if a step were skipped."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Geng Xu and Geng Chen: two different guardians",
+        "title": "5. Geng Xu and Geng Chen",
         "paragraphs": [
-          "Both have Yang Metal Geng and branches whose principal element is Earth. Both therefore share Earth generating Metal at this level. Xu and Chen remain different branches; this brief comparison does not establish their complete roles in a chart.",
-          "Our Armored Dragon asks what protection makes it possible to attempt. The Iron Hound asks what protection makes it possible to keep and welcome. Their difference is developed through original stories, not presented as a personality formula derived from the same two elements."
+          "Both days have a Yang Metal Day Master and an Earth branch. The animals give them away. Look for the Dog in Geng Xu and the Dragon in Geng Chen.",
+          "The Armored Dragon surveys the wall for weak spots. At the change of guard the Iron Hound counts the keys."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Name the meaning inside one custom",
+        "title": "6. Before the lecture",
         "paragraphs": [
-          "Choose one custom you care about. Write one sentence about the experience it was meant to preserve: remembering someone, gathering people or marking a transition. Then name a part of its form that could change while that meaning remains.",
-          "You do not have to discard the custom. Try imagining its purpose arriving in a slightly different form. The exercise opens a door in the fortress without pretending that everything inherited is disposable."
+          "Remember the last time you nearly said “I told you so.” If you’d asked what was still missing instead, what might the answer have been?",
+          "Sometimes all it takes is passing someone a pair of chopsticks."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A calendar pair is not a moral verdict",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Dog year does not identify a Geng Xu day. The complete date is needed for day-pillar discovery; unknown time remains unknown. Other pillars and context are needed for a fuller traditional reading.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Geng Xu day, use the year, month and day of your birth in the Gregorian calendar. The Dog here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Iron Hound scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "庚戌日柱：钢铁战犬",
-    "description": "庚戌由阳金与戌土相配，传统关系是土生金。钢铁战犬从关口与守护出发，讨论可靠、传承，以及值得留下的究竟是什么。",
+    "title": "庚戌日柱详解：钢铁战犬",
+    "description": "庚戌日柱，阳金配戌（狗）。钢铁战犬把承诺看得重。同样一次迟到，什么值得认真谈，什么可以笑一笑就算了？",
     "topic": "钢铁战犬",
-    "introduction": "庚戌，是阳金的庚与本气属土的戌犬相配，五行关系为土生金。钢铁战犬把这份生助写成站在门槛处的身影：长处是让延续变得可信，张力则是守得久了，忘记这道门原本要迎接什么。",
-    "takeaway": "有墙的地方，也有入口。钢铁战犬问，一项传统里的什么仍在保护重要之物，什么只是已经习惯的形状。",
+    "introduction": "球场还没开灯，你已经站在门外。答应七点陪朋友练球，哪怕他自己常迟到，你也很少七点零一分才来。",
+    "takeaway": "钢铁战犬把承诺看得重。同样一次迟到，什么值得认真谈，什么可以笑一笑就算了？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 金得到土的生助",
+        "title": "1. 庚戌的五行怎么看",
         "paragraphs": [
-          "庚戌是六十甲子的第47位。庚为阳金，戌对应狗，本气属土。土生金，方向是地支本气生助日主，而不是日主生出地支本气。",
-          "早期卡片描绘山口久立的铁甲。现行钢铁战犬延续耐久边界的画面。铁甲与守关，都不证明军事能力、道德高低，也不赋予谁评判别人生活的职责。"
+          "庚戌排在六十甲子的第47位。庚属阳金，叫作日主。戌对应狗，本气属土。土生金，日主看金，日支本气看土。",
+          "「钢铁战犬」是 DestinyPixel 给这张卡起的名字。山口那身铁甲让人想起长久守在同一个地方的耐心。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 熟悉的形状，可以承载记忆",
+        "title": "2. 说到做到的分量",
         "paragraphs": [
-          "按时打开的门，多年以后仍被记住的承诺，或经历变化却一直有人照看的地方，都让延续有了实感。这幅肖像珍惜一种人：在某件事变得流行之前，就记得它为什么重要。",
-          "困难在于，沿用的形式与原本的意义渐渐分不开。仪式能保存欢迎，也可能在欢迎消失后仍照常进行。当稳定也容得下询问「究竟在延续什么」，这个形象会更丰富。"
+          "朋友把备用钥匙放在你这儿，知道几年以后来拿，还能在原来那个信封里找着。",
+          "你也盼别人这样待你。可有人把“哪天再打场球”当成道别，你已经腾出了下周末。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 传统也可以迎接一个新的人",
+        "title": "3. 感情 · 一句提醒说几遍",
         "paragraphs": [
-          "设想邀请伴侣参加每年的家庭晚餐。食物、座位、先后次序，都对你有意义。对方想带一道自己童年的菜，你的第一反应却是，这个晚上会变得不像从前。",
-          "那道新菜也许是想成为其中一员，而不是抹去你的历史。在钢铁战犬的读法中，共同的家不因每项旧习都守住了就自动完整；新的东西能够进来，旧故事也不消失，才有继续生长的余地。"
+          "他忘了买醋，转身正要回去，你从列清单讲到出门前检查。等你讲完，锅里的菜都凉了。",
+          "若只差一勺醋，今晚能不能改个做法？要谈总忘事这件事，饭后再坐下来谈。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 留住一个地方存在的理由",
+        "title": "4. 工作 · 规矩帮了谁",
         "paragraphs": [
-          "老剧院有一扇大家记得的厚重入口门。修缮时，可能保留熟悉的把手，同时让门更容易打开。手艺在于分辨：哪些特点承载身份，哪些却阻碍这个地方被使用。",
-          "这个问题可以出现在修复、档案、设计或其他面对耐久形式的工作里，是创作的可能，不是职业预告。此处的可靠比机械重复更丰富：地方仍然能服务今天走进来的人。"
+          "仓库关门前清点钥匙，少一把都得找回来。至于登记要用哪种颜色的笔，未必值得让夜班的人跑回去一趟。",
+          "说得清漏掉这一步谁会有麻烦，规矩也容易叫人信服。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 庚戌与庚辰：两种守护的方向",
+        "title": "5. 庚戌和庚辰放在一起看",
         "paragraphs": [
-          "两者都以阳金庚为日主，地支本气属土，这一层关系同为土生金。戌与辰仍是不同地支；简要比较不能确定它们在整张命盘中的完整作用。",
-          "披甲战龙问，有了保护以后，什么才可以去尝试；钢铁战犬问，有了保护以后，什么才可以留下并继续迎接别人。区别通过原创故事展开，不伪装成由同样两个元素直接算出的人格公式。"
+          "庚戌和庚辰都是阳金日主，日支的本气也都属土。看生肖就好分了，戌对应狗，辰对应龙。",
+          "披甲战龙会先看整道城墙哪里薄弱，钢铁战犬到了换班的点，先数清手上的钥匙。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const gengXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 说出一项习惯里面的意义",
+        "title": "6. 讲道理以前",
         "paragraphs": [
-          "选一项在意的习惯，用一句话说明它原本想保存的经验：记住某个人，让大家相聚，或标记一次转变。再找出形式中可以变化、却不一定损伤意义的一部分。",
-          "不必因此丢掉习惯。试着想象，那份意义以稍有不同的样子抵达。这是在守护的地方打开一扇门，不是认定所有继承来的东西都可以随意抛弃。"
+          "想想最近一次差点脱口而出的“我早就跟你说过”。要是当时只问一句“现在还差什么”，对方最可能怎么回答？",
+          "有些时候，递过去一双筷子就能开饭了。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 干支组合不是道德判词",
+        "title": "7. 怎样查自己是不是庚戌日柱",
         "paragraphs": [
-          "狗年不能确定庚戌日。日柱查询需要完整日期，未知时辰仍保留未知；更完整的传统解释还需要其他三柱及背景。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为庚戌日。这里的狗对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「钢铁战犬」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

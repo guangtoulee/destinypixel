@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Xin Wei Day Pillar (辛未): The Oasis Ram",
-    "description": "Xin Wei pairs Yin Metal 辛 with 未, Goat/Sheep, whose principal element is Earth. Earth generates Metal.",
+    "description": "Xin Wei Day Pillar · The Oasis Ram. A distinction that sounds fussy in a meeting can be perfectly clear to the fingertips.",
     "topic": "The Oasis Ram",
-    "introduction": "Xin Wei pairs Yin Metal 辛 with 未, Goat/Sheep, whose principal element is Earth. Earth generates Metal. The Oasis Ram imagines a carefully formed gleam within a sparse landscape. Its strength is quiet discernment; its tension is protecting a cherished shape so closely that nothing new can touch it.",
-    "takeaway": "A jewel's value is not diminished by the landscape around it. The Oasis Ram asks how a clear personal taste can remain open to experience.",
+    "introduction": "The Oasis Ram spends most of the meeting mending a loose button. Then someone suggests the cheaper paper would do just as well. Two samples come out of a bag and onto the windowsill. “Here, feel these.”",
+    "takeaway": "A distinction that sounds fussy in a meeting can be perfectly clear to the fingertips.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A Metal Day Master, not an Earth Day Master",
+        "title": "1. A glint in the sand",
         "paragraphs": [
-          "Xin Wei is the eighth pair in the cycle. Xin is Yin Metal; Wei is the Goat or Sheep branch with principal Earth. The Day Master is the stem, so the Earth below does not make this an Earth Day Master. The principal-element relationship is Earth generating Metal; a full interpretation would still require the branch's internal structure, season and other pillars.",
-          "Earlier creative notes imagined a gem in dry soil. The current animal card calls this image the Oasis Ram. The gemstone is a metaphor for something carefully formed and worth protecting, not proof that a person is inherently precious, superior or destined to endure suffering."
+          "Xin Wei (辛未) is number 8 in the sixty-day cycle. The Day Master is Yin Metal (辛). The Goat branch (未) has Earth as its main element. Earth gives rise to Metal in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A gust lifts the sand. A glint of gold catches the curve of a horn. In a landscape of similar colors even a small shift in light is easy to see."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A quiet distinction",
+        "title": "2. Easygoing about most things",
         "paragraphs": [
-          "This portrait values the private pleasure of recognising a colour, texture or proportion that feels right. It can be present long before anyone else notices or approves.",
-          "The tension is treating a different response as damage to the thing itself. Taste becomes more spacious when another person can encounter the same work differently without erasing what you love."
+          "You’ll eat anywhere your friends suggest. Shopping for a desk chair takes three stores and a careful test of where your elbows come to rest.",
+          "Your companions can’t predict which details matter. A little warning lets them decide whether to stay for store number four."
         ]
       },
       {
         "id": "love",
-        "title": "3. Loyalty does not require fighting every battle",
+        "title": "3. An almost invisible repair",
         "paragraphs": [
-          "The notes give this character a protective side. Remembering a loved one's effort and standing beside them can be meaningful. But defending someone before asking what they want can turn their difficulty into your campaign. They may need a listener, a witness or time to choose their own response.",
-          "Ask what support would help before confronting another person on their behalf. Within the relationship, a disagreement does not cancel loyalty. A partner can respect your work and still dislike one design choice; you can care about them and still decline a request. Making room for both is more useful than testing devotion through constant agreement."
+          "It takes weeks to match the thread on your partner’s worn leather bag. Once you mend the strap, even they can barely find the seam.",
+          "There’s one bit of crooked stitching they’d like to keep. Their father put it there on his first attempt at a repair."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. Repair the sentence that went too far",
+        "title": "4. A remark that lands badly",
         "paragraphs": [
-          "In this invented scene, a partner makes a casual comment about an unfinished creative project. You have spent several evenings on it and answer with a cutting remark about their taste. They stop discussing the project; you feel that no one understands the effort. The original criticism and your response now need separate attention.",
-          "Start with the part you own: 'That comment about your taste was unfair.' Then explain what you need without using it as an excuse: 'I wanted encouragement tonight, not a design review. Can I ask for feedback when the draft is ready?' An apology is not a demand for immediate forgiveness, and a difficult exchange does not prove that all Xin Wei people behave alike."
+          "“You should have replaced that ages ago.” You meant to spare them trouble. It sounded like a judgment about hanging on to old things.",
+          "“What do you love about it?” The answer might change your plans for the repair."
         ]
       },
       {
         "id": "career",
-        "title": "5. Let a material answer back",
+        "title": "5. The fold test",
         "paragraphs": [
-          "A maker begins with a precise design for a small vessel. The clay yields an unexpected curve, and keeping it gives the finished piece a character the sketch did not contain.",
-          "The gemstone image can illuminate craft or design without prescribing a profession. A standard can guide the hand while still allowing the material to contribute."
+          "An invitation looks beautiful against a window. Fold it once to see whether the edge cracks. A bookbinder learns to anticipate what the recipient’s hands will do.",
+          "Send a folded sample along with the proof. Your client can feel the difference you took such care to find."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Xin Wei with Ji Wei",
+        "title": "6. Two views of open country",
         "paragraphs": [
-          "The two share the Wei branch, but Xin is Yin Metal and Ji is Yin Earth. One begins with Earth supporting Metal; the other repeats the principal Earth theme. The Oasis Ram and the Dusty Ram are separate original portraits, even though both use a sheep or ram image.",
-          "Compare their approaches to effort and independence without ranking whose life is harder. Sharing a branch does not create the same whole chart. A useful contrast helps you describe a habit or a situation more accurately; it cannot establish someone's worth or suitability as a partner."
+          "Xin Wei and Ji Wei share the same animal. The Oasis Ram notices a darker patch of sand underfoot.",
+          "The Dusty Ram climbs the ridge to look for shelter for the flock. Two different views of the same terrain."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Name the detail you cherish",
+        "title": "7. Try it as you’d use it",
         "paragraphs": [
-          "Choose a small object you enjoy and describe one detail that matters to you without saying it is better than another person's choice. Invite someone to notice a different detail in the same object.",
-          "Keep both observations. The exercise lets personal taste stay clear without requiring a single authorised way of seeing."
+          "Cover the labels on two things you’ve been choosing between. Try each one as you would on a weekday morning. For a mug, try it half full and pick it up with one hand while you’re sitting at your desk.",
+          "Which difference would you still appreciate five mornings a week?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Use the card as a lens, not a life sentence",
+        "title": "8. How to check a Xin Wei birthday",
         "paragraphs": [
-          "Check a Gregorian birthday in the free finder. The Sheep or Goat of a birth year does not identify a Xin Wei day. The date-only method does not supply an unknown hour; results close to midnight may need comparison with a full time-and-place calculation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Goat year alone can’t tell you whether you were born on a Xin Wei day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Oasis Ram and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "辛未日柱：荒漠金羊",
-    "description": "辛未，是阴金的辛与本气属土的未羊相配，五行关系为土生金。荒漠金羊把它画成简朴地景中仔细成形的一点光。",
+    "description": "辛未日柱 · 荒漠金羊。有些讲究说起来显得固执。把两件东西摆在一块，手指先明白了其中的区别。",
     "topic": "荒漠金羊",
-    "introduction": "辛未，是阴金的辛与本气属土的未羊相配，五行关系为土生金。荒漠金羊把它画成简朴地景中仔细成形的一点光。长处是安静的辨别，张力则是珍惜的形状保护得太紧，新的经验也无法靠近。",
-    "takeaway": "周围地景不同，不会使宝石失去价值。荒漠金羊问，清楚的个人趣味怎样仍向经验开放。",
+    "introduction": "开会时，荒漠金羊一直坐在角落缝袖口的纽扣。直到有人说「用便宜一点的纸也一样」，他才抬头，从包里拿出两张样纸，摊在窗边给大家摸。",
+    "takeaway": "有些讲究说起来显得固执。把两件东西摆在一块，手指先明白了其中的区别。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 日主是金，不是地支下面的土",
+        "title": "1. 沙里有一点亮",
         "paragraphs": [
-          "辛未是六十甲子的第八组。辛为阴金，未为羊，本气属土。日主取天干，所以未土不会把辛未变成土日主。主要元素关系为土生金；完整解读仍要考虑地支内部结构、季节及其他三柱。",
-          "旧创意笔记用干土中的宝石作画面，如今卡面把它变成「荒漠金羊」。宝石是经过打磨、值得保护之物的比喻，不证明一个人天生高贵、优越，也不意味着注定要受苦。"
+          "辛未在六十甲子中排第8。辛属阴金，是这一日的日主。未对应羊，本气属土。单看这两项，土生金。传统八字还会结合季节和其余三柱来读。",
+          "风卷起沙子，羊角上露出一线金光。在这片颜色相近的荒漠里，亮一点、暗一点，都看得特别清楚。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 安静的一点区别",
+        "title": "2. 平时挺随和的一个人",
         "paragraphs": [
-          "这幅肖像珍惜认出合适颜色、质地或比例时私人的快乐。那份喜欢，可以早于其他人的注意或赞同。",
-          "张力是把不同回应当成对东西本身的损伤。别人以另一种方式遇见作品，也不抹掉你喜欢的部分，趣味就更宽敞。"
+          "朋友聚餐，点什么你都随意。可要是挑把写字用的椅子，你会连跑三家店，坐上去试试胳膊放在哪儿。",
+          "外人很难猜到你到底在意哪件事。早点告诉同行的人，他们也好决定要不要陪你再逛一家。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 忠诚，不需要代替对方打每一场仗",
+        "title": "3. 修好的旧皮包",
         "paragraphs": [
-          "原稿有护着亲近之人的一面。记得对方的努力、愿意站在一起，都可以很有意义。但没问对方需要什么就冲出去维护，也可能把对方的难处变成自己的行动计划。对方或许只需要倾听、陪伴，或一点时间自己决定。",
-          "替人出面前，先确认怎样支持有用。在关系内部，意见不同也不取消忠诚。伴侣可以尊重你的作品，却不喜欢其中一个设计；你可以在乎对方，也拒绝一项请求。容得下这两件事，比用事事赞同测试感情，更接近真实相处。"
+          "恋人的皮包背带快断了，你找了好久才配到一样颜色的线。修好以后，连他自己都找不到接缝。",
+          "也有些旧痕他想留下。那道歪歪扭扭的针脚，是他爸爸头一回给他补的。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 把说过头的那句话收回来",
+        "title": "4. 说到心疼的地方",
         "paragraphs": [
-          "设想一个原创场景：伴侣随口评论你尚未完成的作品。你已经做了好几个晚上，忍不住讽刺对方没品位。对方此后不再谈作品，你觉得没人理解努力。此时，最初的评论和你的回应是两件都需要处理的事。",
-          "先承认自己的部分：「刚才那句评价你的品位，不公平。」再说明需要，而不是拿它当借口：「今晚我更需要鼓励，不是设计评审。等草稿整理好，我再请你给建议，可以吗？」道歉不等于要求立刻被原谅，一次难受的争执也不证明所有辛未都如此。"
+          "「这东西早该换了。」原想替他省事，一出口却像嫌弃他舍不得扔。",
+          "再问一句「你最喜欢它哪里？」听完那段往事，怎么修这只包就有了答案。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 让材料也有回应",
+        "title": "5. 选纸的人",
         "paragraphs": [
-          "制作者为小器皿画好精确设计，泥土却形成意外弧度。留下它，成品也许多出草图没有的性格。",
-          "宝石意象可以照见手作或设计，不指定职业。标准指引手，也可以让材料贡献一部分。"
+          "请柬用纸迎着窗看很漂亮，折一道试试，才知道边上会不会裂。做装帧的人，得替收信的人先动一次手。",
+          "把打样寄给客户时，附一张折过的样纸。这样他花时间挑的东西，自己也能摸到。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 辛未与己未，不能只看同一头羊",
+        "title": "6. 同走一片旷野",
         "paragraphs": [
-          "二者同为未支，辛是阴金，己却是阴土。一种从土生金起步，另一种重复主要的土元素主题。荒漠金羊与旷野神羊是不同原创画像，即便都借用了羊的形象。",
-          "可以对照它们讨论努力与独立的方式，不必排名谁的人生更艰难。同支不等于完整八字相同；有用的比较是帮你把习惯和处境说准确，不能给一个人的价值或伴侣资格打分。"
+          "辛未和己未都以羊为伴。荒漠金羊留意脚下哪一处沙子颜色深些。",
+          "旷野神羊走上高坡，想看看羊群可以在哪里过夜。一近一远，眼里装的风景也不同。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 说出珍惜的细节",
+        "title": "7. 把区别摆出来",
         "paragraphs": [
-          "选一个喜欢的小物件，描述在意的一处细节，不把它说成比别人的选择更好。再请一个人在同一物件上注意另一处不同特点。",
-          "把两种观察都留下。练习让个人趣味清楚，不要求所有观看只能有一个答案。"
+          "找两件你犹豫了很久的东西，遮住标签，把平时会做的动作试一遍。比如挑杯子时装上半杯水，试试坐在书桌旁单手拿起它是什么感觉。",
+          "如果一周要用五天，哪一处差别会让你天天都高兴？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 用卡片打开问题，不把一生关进去",
+        "title": "8. 怎样查自己是不是辛未日",
         "paragraphs": [
-          "免费查询使用公历生日。羊年出生，不等于辛未日出生。日期工具不会补出未知时辰；午夜附近的结果可能需要与完整时间地点排盘核对口径。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "羊年出生的人，日柱未必是辛未。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「荒漠金羊」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const renShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ren Shen Day Pillar (壬申): The Spring Monkey",
-    "description": "Ren Shen pairs Yang Water 壬 with 申, Monkey, whose principal element is Metal. Metal generates Water.",
+    "description": "Ren Shen Day Pillar · The Spring Monkey. What changed in the few seconds before something went wrong?",
     "topic": "The Spring Monkey",
-    "introduction": "Ren Shen pairs Yang Water 壬 with 申, Monkey, whose principal element is Metal. Metal generates Water. The Spring Monkey imagines a source that keeps opening into another question. Its strength is lively inquiry; its tension is replacing the experience of discovery with the wish to have an answer for everything.",
-    "takeaway": "A spring is interesting because it continues to flow. The Spring Monkey asks what a discovery lets you notice next.",
+    "introduction": "The radio goes silent. One person changes the batteries. Another thumps the case. The Spring Monkey asks who just turned on the lamp. A curious question, until everyone remembers the socket they haven’t checked.",
+    "takeaway": "What changed in the few seconds before something went wrong?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water with a source, rather than a personality verdict",
+        "title": "1. Following the spring",
         "paragraphs": [
-          "Ren Shen is the ninth pair in the sexagenary cycle. Ren is Yang Water, while Shen is the Monkey branch, whose principal element is Metal. The Day Master remains Water. Looking only at these two main elements, Metal generates Water; this does not decide whether Water is excessive or useful in a complete birth chart.",
-          "The original bilingual notes picture a monkey playing in a spring flowing from a metallic cliff. DestinyPixel calls it The Spring Monkey. We use the continuing source as an image of inquiry: one answer leads to another question. Neither a technical career nor an exceptional intellect follows from that drawing."
+          "Ren Shen (壬申) is number 9 in the sixty-day cycle. The Day Master is Yang Water (壬). The Monkey branch (申) has Metal as its main element. Metal generates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Water slips through a crack in the rock. The monkey follows the wet trail uphill, wondering whether there’s another spring on the far side of the mountain."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const renShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Curiosity that keeps finding a source",
+        "title": "2. One more question",
         "paragraphs": [
-          "A spring does not arrive as a finished answer. In this portrait, one mechanism, story or unexpected connection opens another. The pleasure is in finding that the world still has something to show.",
-          "The tension is rushing from a plausible explanation to certainty. Staying curious includes noticing where the water disappears underground again. A question left open can preserve the very liveliness that began the search."
+          "A friend says a road is always jammed. You wonder whether Wednesdays are as bad as Fridays. Knowing when school lets out does shave a few minutes off the drive.",
+          "Some evenings your friend just wants to grumble. Being asked for an exact departure time might get a laugh."
         ]
       },
       {
         "id": "love",
-        "title": "3. Ask which kind of help would help",
+        "title": "3. What comes after the first sentence",
         "paragraphs": [
-          "In the invented interview scene, the friend first needs to say how embarrassed they feel. An immediate list of improvements can sound like confirmation that they failed in every way. Try asking whether they want company, a second view or help with the next application. Then follow the answer instead of treating the question as a polite introduction to your own plan.",
-          "Practical care matters too. Once invited, editing a résumé together or preparing a difficult conversation can be affectionate. The distinction is not between feelings and intelligence. It is between collaboration and arriving with a solution before the other person has named the problem. A calendar label cannot establish which style someone prefers."
+          "“I had another row with my colleague.” You’d like to reconstruct the conversation and locate the misunderstanding.",
+          "Listen for what comes next. “Come out for a bite with me?” The most useful thing you could do tonight might be to get your coat."
         ]
       },
       {
         "id": "career",
-        "title": "4. Follow the question inside the object",
+        "title": "4. The printer behaves perfectly for you",
         "paragraphs": [
-          "Imagine exploring an old mechanical toy. Finding how one part moves leads to another connection, and explaining it through a drawing becomes part of the pleasure.",
-          "This is an image of inquiry becoming shareable, whether through making, study or storytelling. Its value is curiosity with a visible path, not being the only person who knows the answer."
+          "A printer works flawlessly on your bench. You call the colleague who sent it down. “It only jams on the second side.” Suddenly the search gets much shorter.",
+          "Put those words on the repair slip. The next person to open the machine will know to start with a double-sided print."
         ]
       },
       {
         "id": "decisions",
-        "title": "5. Do not confuse a better model with a guaranteed outcome",
+        "title": "5. A ride or an evening of research?",
         "paragraphs": [
-          "A careful comparison can improve a decision without eliminating uncertainty. If you are choosing between two courses, separate known commitments, estimates and preferences. The cheaper course may require more travel; the more prestigious one may not fit the work you actually want to do. A spreadsheet cannot supply those priorities on your behalf.",
-          "The original notes linked expertise with money that keeps flowing. That is a creative flourish, not an income forecast. A more grounded work question is whether someone can understand and use the result you provide. Learning more and explaining clearly are actions you can take; success, wealth and a particular turning year are not promised by Ren Shen."
+          "You’ve checked the hills and the forecast for a weekend ride. Now you’re looking for pictures from last spring. Outside the sun is setting.",
+          "There may be just one thing left that could change your route. Is the bridge by the river open today?"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Ren Shen and Gui You: similar elements, different questions",
+        "title": "6. A spring and a crystal",
         "paragraphs": [
-          "Gui You also brings Water together with a Metal branch, but Gui is Yin Water and You is the Rooster. Sharing the same principal generating relationship does not make the whole pillars identical. Nor does it make two people's relationships or abilities interchangeable.",
-          "The Spring Monkey article focuses on investigating mechanisms and choosing when to offer a solution. The Crystal Rooster asks how to turn a noticed discrepancy into fair feedback without guessing motives. These are distinct editorial perspectives, not a ranking of intelligence or sensitivity. Read the situations and keep only what helps you describe actual behavior."
+          "Ren Shen and Gui You both pair Metal with Water. The Spring Monkey follows the stream to its source.",
+          "The Crystal Rooster holds a glass up to the light to check for a single grain of sand."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const renShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Let one answer open another question",
+        "title": "7. One fewer tab",
         "paragraphs": [
-          "Choose an ordinary object you use often and investigate one detail you have never understood. Draw or describe what you learn, then name the next question it opens.",
-          "Keep the discovery small and specific. The exercise lets knowing become a fresh encounter rather than a final verdict."
+          "Before opening another tab, ask what you could learn that would change your mind. If the answer is the time of the last bus, go straight to the timetable.",
+          "If you know, go looking for that answer. Otherwise it might be time to ride."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Check the day, then check the claim",
+        "title": "8. How to check a Ren Shen birthday",
         "paragraphs": [
-          "Use a Gregorian birth date to check the day pillar. Being born in a Monkey year does not establish Ren Shen as the day. A date-only lookup does not invent an unknown birth hour; near a day boundary, a full time-and-place calculation may require comparing methods.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Monkey year alone can’t tell you whether you were born on a Ren Shen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Spring Monkey and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const renShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "壬申日柱：源泉灵猴",
-    "description": "壬申，是阳水的壬与本气属金的申猴相配，五行关系为金生水。源泉灵猴把它写成不断打开下一个问题的泉源。",
+    "description": "壬申日柱 · 源泉灵猴。碰上一件怪事，先想想它发生前的那几秒，有什么地方跟平时不同。",
     "topic": "源泉灵猴",
-    "introduction": "壬申，是阳水的壬与本气属金的申猴相配，五行关系为金生水。源泉灵猴把它写成不断打开下一个问题的泉源。长处是活泼的探究，张力则是发现的快乐渐渐被「什么都要有答案」取代。",
-    "takeaway": "泉源有趣，因为仍在流动。源泉灵猴问，一个发现让你接下来还能注意什么。",
+    "introduction": "收音机忽然没了声。有人换电池，有人拍外壳，源泉灵猴问「刚才谁把台灯打开了？」问得有点离题，倒让大家想起还有一个插座没查。",
+    "takeaway": "碰上一件怪事，先想想它发生前的那几秒，有什么地方跟平时不同。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水有来处，不等于性格已有结论",
+        "title": "1. 岩缝里的泉水",
         "paragraphs": [
-          "壬申是六十甲子的第九组。壬为阳水，申为猴，本气属金；日主仍然是水。仅按两项主要元素比较，关系是金生水，但这不能决定完整八字中水是否过旺或有利。季节、其他三柱和地支内部结构都还没有纳入。",
-          "原始双语笔记描绘金属岩壁涌出清泉，灵猴在水流中玩耍。本站采用现名「源泉灵猴 / The Spring Monkey」，把不断涌出的源头理解为持续提问：一个答案打开下一个问题。画面不等于技术职业推荐，更不能从中推导智力高低。"
+          "壬申在六十甲子中排第9。壬属阳水，是这一日的日主。申对应猴，本气属金。单看这两项，金生水。传统八字还会结合季节和其余三柱来读。",
+          "水从岩石的细缝里钻出来，猴子顺着水迹往上找。它想知道，山那头是不是也有这样一眼泉。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const renShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 好奇，还能找到新的源头",
+        "title": "2. 多问一句的乐趣",
         "paragraphs": [
-          "泉水不会以最终答案的样子到来。在这幅画像里，一个机制、故事或意外联系会打开另一个。快乐在于发现，世界仍有东西可以展示。",
-          "张力是从说得通的解释太快走向确定。继续好奇，也包括注意水流又在哪里隐入地下。保留问题，有时正好保存了最初寻找时的鲜活。"
+          "朋友说某条路永远堵车，你偏想知道周三和周五堵得一样吗。摸清校门口几点放学以后，回家的路还真快了一点。",
+          "有时朋友只是想抱怨一下。听到你问他记没记出发时间，难免想笑。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 先问哪一种帮助真的有用",
+        "title": "3. 爱人回家的第一句话",
         "paragraphs": [
-          "在前面的原创面试场景里，朋友首先想说的是自己很难堪。立刻给出改进清单，可能让对方觉得你也认定他们处处做错。可以先问：想让我陪你说说、一起看另一种解释，还是帮忙准备下一次申请？然后认真照着回答做，而不是把提问当成发表自己方案的开场白。",
-          "实际帮忙也能表达关心。得到邀请后，一起改简历、准备难谈的话题，都可以很亲密。差别不在感受与理性谁更重要，而在双方是否共同定义了问题。不能凭日柱判断某人一定喜欢哪种支持。"
+          "「我跟同事又闹别扭了。」你想把两人的对话从头理一遍，好找出误会出在哪儿。",
+          "先听听他接下来说什么。「能不能陪我出去吃点东西？」今晚他最需要的帮忙，可能是你去拿外套。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 跟着物件里的问题走",
+        "title": "4. 修东西也要会问话",
         "paragraphs": [
-          "设想探索一件旧机械玩具，一处零件怎样运动，引出另一处联系。画图把它讲清楚，也成为快乐的一部分。",
-          "这是探究变得可以分享的画面，可以用于制作、学习或叙事。价值是好奇留下看得见的路径，不在于独占答案。"
+          "一台打印机到你手上就好好的。打电话问那位同事，他说「每次印到背面才卡」。谜底突然近了一大截。",
+          "把这句话记在维修单上。下一回换个人来修，他也知道先试一张双面。"
         ]
       },
       {
         "id": "decisions",
-        "title": "5. 模型更好，也不等于结果有保证",
+        "title": "5. 查到什么时候",
         "paragraphs": [
-          "认真比较能改善决策，但不会消除不确定。选两门课程时，分开已知投入、估计和个人偏好：便宜的也许需要更多通勤，名气大的未必贴近真正想做的工作。表格不能替你决定这些优先级。",
-          "原稿把专长与源源不断的钱联系起来，那是创意修辞，不是收入预测。更实际的问题是：别人能否理解并使用你交付的结果？继续学习、解释清楚，是可以采取的行动；成功、财富和某个转折年份，都不由壬申保证。"
+          "选一条周末骑行路线，查完坡度和天气，还想翻一翻去年此时的照片。窗外太阳都快落山了。",
+          "出门前真正缺的也许只有一条消息，河边那座桥今天通不通。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 壬申与癸酉：元素相近，问题不同",
+        "title": "6. 泉水和水晶",
         "paragraphs": [
-          "癸酉同样是水日主遇金支，但癸为阴水，酉为鸡。同一种主要相生关系，不会让两组干支变成相同的完整命局，也不让两个人的能力与关系可以互相替代。",
-          "源泉灵猴关注追问机制，以及何时适合提出解决方案；水晶神凰则关注怎样把发现的差异变成公平反馈，而不是猜测动机。这是不同编辑视角，不给智力或敏感程度排高低。读具体情境，保留能帮助自己描述真实行为的部分。"
+          "壬申与癸酉都有金生水的关系。源泉灵猴看见水，想一路找到源头。",
+          "水晶神凰把杯子举到光下，先看水里有没有一粒细沙。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const renShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 让一个答案打开新问题",
+        "title": "7. 少开一页",
         "paragraphs": [
-          "选一件常用的普通物件，研究一个从来没明白的细节。画下或写下发现，再说出它打开的下一个问题。",
-          "让发现小而具体。练习使知道成为新的相遇，而不只是最后判词。"
+          "下次伸手要开第十个网页，先问自己「查到什么，我才会改主意？」比如你想查的其实是末班车几点开，那就直接去看那张时刻表。",
+          "要是能说出来，就去找那个答案。说不出来，也许该骑车去了。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 核对日柱，也核对说法的边界",
+        "title": "8. 怎样查自己是不是壬申日",
         "paragraphs": [
-          "按公历生日查询日柱。猴年出生不等于壬申日出生。日期查询不会补造未知时辰；日界附近，与完整时间地点排盘的差异应从计算口径核对。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "猴年出生的人，日柱未必是壬申。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「源泉灵猴」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const renChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ren Chen Day Pillar (壬辰): The Abyss Dragon",
-    "description": "Ren Chen is Yang Water over Dragon Earth. Explore the Abyss Dragon's depth, reserve and powerful presence, with a clear distinction between traditional elements and original interpretation.",
+    "description": "Ren Chen Day Pillar · The Abyss Dragon. Taking a step back can reveal a way through the confusion. Let the others in on what you see.",
     "topic": "The Abyss Dragon",
-    "introduction": "Ren Chen is a Water Day Master paired with the Dragon branch, whose principal element is Earth. In the traditional five-phase relationship, Earth controls Water. Our Abyss Dragon turns that meeting into an image of deep water held within a substantial boundary: a portrait of depth and restraint, with a tension between protecting an inner world and making it unreachable.",
-    "takeaway": "The strong feature of this original portrait is composure with substance behind it. Its tension is that reserve can be mistaken for certainty, or become distance. Neither leadership ability nor a need for obedience follows from the calendar pair.",
+    "introduction": "Rain ruins the outdoor screening. Someone runs for the chairs. Someone else is looking for a plug. Under the eaves the Abyss Dragon quietly counts windows across the courtyard. “How many people could we fit in that classroom?”",
+    "takeaway": "Taking a step back can reveal a way through the confusion. Let the others in on what you see.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. What Ren Chen means in the traditional framework",
+        "title": "1. A dragon in deep water",
         "paragraphs": [
-          "Ren Chen is twenty-ninth in the sexagenary cycle. Ren is Yang Water; Chen is the Dragon branch with principal Earth. Water remains the Day Master's element. The Earth-controls-Water relation is not a verdict that Earth wins or Water is weak: season, other pillars and the branch's full composition are not represented by these two labels.",
-          "The bilingual creative notes place a black dragon in deep water. The current name, The Abyss Dragon, preserves that image. We use depth, movement and containment as artistic questions. This article does not rely on the notes' additional claims about special birth categories or guaranteed power, which require separate sources."
+          "Ren Chen (壬辰) is number 29 in the sixty-day cycle. The Day Master is Yang Water (壬). The Dragon branch (辰) has Earth as its main element. Earth regulates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Whitecaps break on the surface. Far below, the dragon watches where the current is carrying the boat."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const renChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Depth is more than being difficult to read",
+        "title": "2. A few quiet minutes",
         "paragraphs": [
-          "The dragon under the surface suggests someone who does not spend every feeling immediately. As a possible reading of the image, this can mean keeping perspective, listening before speaking and allowing an idea to develop beyond its first impression. The attraction is the sense that stillness contains attention rather than emptiness.",
-          "The same image has a shadow: if every preference stays hidden, people may start treating your silence as a judgment. A quiet presence need not become a riddle. Saying 'I am still considering it' gives your reserve a human scale without requiring a performance of openness."
+          "As suggestions come in you try each one in your head. A convenient seating plan could leave a crowd stuck by the doors at the end.",
+          "When you look up, the room has gone quiet. “I’m thinking about how everyone gets out afterward” brings the others back into the discussion."
         ]
       },
       {
         "id": "love",
-        "title": "3. Let another person meet the person beneath the protector",
+        "title": "3. Sharing unfinished news",
         "paragraphs": [
-          "In an invented scene, you plan a special evening with great care but never say why it matters to you. When your partner suggests a change, you experience it as rejection; they think you are simply discussing a restaurant. The large gesture has carried a feeling that was never spoken.",
-          "A sentence such as 'I wanted this evening to mark how much that difficult month meant to us' changes what can be understood. In this portrait, tenderness is not the loss of depth. It is a way for another person to enter it without having to guess what will please the dragon."
+          "You’d like to sort out trouble at work before bringing it home. Watching you lie awake night after night, your partner imagines something far worse.",
+          "“I’m waiting on a decision and I’m worried too. We should hear tomorrow.” A little unfinished news can bring relief."
         ]
       },
       {
         "id": "career",
-        "title": "4. Give a long view a visible form",
+        "title": "4. The very back row",
         "paragraphs": [
-          "The deep-water metaphor can suit work that rewards sustained attention: developing a long narrative, studying a complex collection or holding several possibilities in mind. These are examples of how the image might be used, not occupations assigned to Ren Chen births.",
-          "Imagine a documentary maker who has watched months of interviews and can sense the shape of the story. Showing a short sequence and explaining why it matters lets others encounter that understanding. Keeping all the connections private preserves mystery but makes collaboration depend on trust without a shared object."
+          "Half the chairs are inside when a volunteer at the back says he can’t see the subtitles.",
+          "Ask him to stay there while you shift the screen. Wait for his nod before bringing in another chair. The view you needed was the farthest one from your own."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Ren Chen with Geng Chen",
+        "title": "5. On shore and underwater",
         "paragraphs": [
-          "Both pairs contain Chen, with principal Earth. Geng is Yang Metal, generated by Earth; Ren is Yang Water, controlled by Earth. The Dragon branch therefore does not create the same elemental relationship in each pair.",
-          "The Armored Dragon image emphasizes a visible edge: firmness, rules and how authority can be questioned. The Abyss Dragon emphasizes an unseen interior: how much is held back and how another person gains a way in. Armor and depth can both protect, but they invite different questions about closeness."
+          "Ren Chen and Geng Chen share the Dragon branch. The Armored Dragon leads the group carrying the chairs inside.",
+          "The Abyss Dragon wonders how everyone will find their wet umbrellas after the film."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const renChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Bring one thing to the surface",
+        "title": "6. Share an unfinished thought",
         "paragraphs": [
-          "Choose a feeling, preference or idea that matters to you but has remained mostly private. Give it one small visible form: a sentence to someone close, a paragraph, a sketch or a selected example. You do not need to tell the entire story at once.",
-          "Notice whether the response changes when the other person has something specific to meet. This exercise explores the dragon's passage from depth to contact. It is not a test of how much you can disclose or a demand to share information you want to keep private."
+          "When people turn to you, name the one thing you haven’t figured out. Try “I can read the subtitles from here. What happens when those rows fill up?” Take a walk together and see.",
+          "Who has the view from the back row, and what can they see from there?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. What the day alone leaves open",
+        "title": "7. How to check a Ren Chen birthday",
         "paragraphs": [
-          "A Dragon year is not a Ren Chen day. Check the complete Gregorian birthday; when birth time is unknown, leave it unknown. A date-only reading cannot supply an hour pillar, establish the whole chart's balance or determine what another person will be like in a relationship.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Dragon year alone can’t tell you whether you were born on a Ren Chen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Abyss Dragon and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -122,17 +122,17 @@ export const renChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "壬辰日柱详解：深渊黑龙的深度、含蓄与亲近",
-    "description": "壬辰为阳水坐辰土，传统关系为土克水。深渊黑龙怎样呈现沉稳的吸引力，又为什么需要让内心有一个可进入的地方？",
+    "description": "壬辰日柱 · 深渊黑龙。越忙乱的时候，你越愿意退远一点看。记得告诉旁边的人，你已经看见了什么。",
     "topic": "深渊黑龙",
-    "introduction": "壬辰的日主属水，日支为龙，本气属土，传统五行关系是土克水。深渊黑龙把这组关系画成有边界的深水：能容纳复杂感受，也不急着把一切放到表面。它的张力在于，保护内心与让内心完全无法接近，有时只隔着一句没有说出口的话。",
-    "takeaway": "这幅原创画像的长处，是安静背后有内容、有分量；它的难处，是含蓄可能被误读为笃定，也可能逐渐变成距离。掌权能力或要求别人服从，并不能从日历组合直接推出。",
+    "introduction": "暴雨把户外放映搅黄了。有人忙着收椅子，有人满院子找插头。深渊黑龙站在屋檐下，安静地数起了对面教室的窗户。「那边能坐下多少人？」",
+    "takeaway": "越忙乱的时候，你越愿意退远一点看。记得告诉旁边的人，你已经看见了什么。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 壬辰在传统框架里是什么意思",
+        "title": "1. 深水里的一条龙",
         "paragraphs": [
-          "壬辰是六十甲子的第二十九组。壬为阳水，辰为龙，本气属土，日主仍为水。土克水不等于土一定胜出或水一定弱；季节、其他三柱与地支内部完整构成，都不在这两个标签之内。",
-          "双语创意笔记把黑龙放进深水，现行「深渊黑龙 / The Abyss Dragon」沿用这一画面。本文借深度、流动与容纳展开意象，不采用原稿中需要另行考据的特殊命格和必然掌权等旁支说法。"
+          "壬辰在六十甲子中排第29。壬属阳水，是这一日的日主。辰对应龙，本气属土。单看这两项，土克水。传统八字还会结合季节和其余三柱来读。",
+          "水面上白浪翻滚，黑龙潜在水下，等着看这一股急流会把船推向哪里。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const renChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 深，不只是让别人看不懂",
+        "title": "2. 沉默的几分钟",
         "paragraphs": [
-          "潜在水下的龙，让人想到不急着把每种感受立即用完的人。作为意象的一种读法，它可以是保留观察、先听后说，也让想法经过第一印象之后继续发展。吸引力来自安静里有注意力，而不是一片空白。",
-          "同一画面也有阴影：如果每个偏好都藏着，别人可能逐渐把沉默当作评判。安静不必变成谜题。一句「我还在想」，就能让含蓄有人的尺度，不必为了显得开放而交代全部内心。"
+          "大家轮流出主意，你脑子里在一一试。有些办法眼前方便，到了散场时却会堵住出口。",
+          "等你抬头，才发现已经好一阵没人说话了。一句「我在想怎么散场」，就能把大家请回来一起想。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 让对方遇见保护者下面的那个人",
+        "title": "3. 替家里撑伞的人",
         "paragraphs": [
-          "在一个虚构情境里，你用心安排一个特别的晚上，却没有说明它为什么重要。伴侣提议换个地方时，你感到被拒绝；对方以为只是在讨论餐厅。盛大的安排背后，装着一个没有说出的感受。",
-          "「我想用这个晚上记住我们一起熬过的那个月」，能让对方理解完全不同的东西。在这幅画像里，柔软不是失去深度，而是让另一个人有路进入，不必一直猜怎样才能让龙满意。"
+          "工作上遇到麻烦，你打算等解决了再跟家里说。爱人看你每天半夜还醒着，猜出来的事比真相吓人得多。",
+          "「有件事还没定，我也有点担心。明天应该有消息。」说到这里，两个人都能松口气。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 给长远的理解一个可见形状",
+        "title": "4. 教室里的最后一排",
         "paragraphs": [
-          "深水意象可以用来思考需要持续注意力的工作：发展长篇叙事、研究复杂资料，或同时保留几种可能。这些是意象的使用例子，不是按壬辰生日分配职业。",
-          "设想一位纪录片创作者看了数月访谈，已经隐约知道故事形状。拿出一个短段落，说明它为何重要，别人才能接触这份理解。所有联系都留在心里，固然保留神秘，却会让合作只能依赖信任，缺少共同讨论的对象。"
+          "大家已经搬了半屋椅子，有个小伙子说坐在最后一排根本看不见字幕。",
+          "请他站在原地，自己去前面挪幕布。等他点头再接着搬。最远的那个座位，恰好能帮你把事办好。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与庚辰比较：铠甲与深水",
+        "title": "5. 龙在岸上和水下",
         "paragraphs": [
-          "壬辰和庚辰都有辰支，本气属土。庚为阳金，关系为土生金；壬为阳水，关系为土克水。同一个龙支，没有造出相同的元素关系。",
-          "披甲战龙强调可见的边缘：坚定、规则，以及权力能否被质疑。深渊黑龙更关心看不见的内部：保留了多少，别人怎样找到入口。铠甲和深度都能保护，却让亲近面对不同的问题。"
+          "壬辰和庚辰都配龙。披甲战龙站到人群前面，领着大家把椅子搬进屋。",
+          "深渊黑龙想到电影结束时，几十把湿伞该去哪里领。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const renChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 让一件事浮到水面",
+        "title": "6. 让别人听见一半的想法",
         "paragraphs": [
-          "选一种重要却大多留在心里的感受、偏好或想法，给它一个小的可见形式：对亲近的人说一句话、写一段文字、画一张草图，或挑出一个例子。不必一次讲完整个故事。",
-          "观察对方有了具体对象之后，回应是否不同。这项练习探索的是龙从深处走向接触，不测试你能透露多少，也不要求分享自己想保留的私人信息。"
+          "下次大家等你表态，说说你还没想明白的那一处。例如「我从前面看得到字幕，后两排坐满以后呢？」让现场的人带你去看看。",
+          "谁刚好坐在最后一排，能告诉你那边看见了什么？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 一个日柱还不能告诉你什么",
+        "title": "7. 怎样查自己是不是壬辰日",
         "paragraphs": [
-          "龙年不等于壬辰日。查询要用完整公历生日，不知道时辰就保留未知。仅凭日期的阅读不能补出时柱、确定整盘平衡，也不能认定一个人在亲密关系里会怎样。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "龙年出生的人，日柱未必是壬辰。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「深渊黑龙」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

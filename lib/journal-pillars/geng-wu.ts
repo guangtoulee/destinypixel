@@ -2,17 +2,17 @@ import type { JournalTranslation } from "../journal";
 export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Wu Day Pillar (庚午): The Blade Horse",
-    "description": "Geng Wu pairs Yang Metal 庚 with 午, Horse, whose principal element is Fire. Fire controls Metal.",
+    "description": "Geng Wu Day Pillar · The Blade Horse. How much did that half beat matter? Sometimes you need to hear the whole song.",
     "topic": "The Blade Horse",
-    "introduction": "Geng Wu pairs Yang Metal 庚 with 午, Horse, whose principal element is Fire. Fire controls Metal. The Blade Horse imagines a forged shape learning to move. Its strength is purposeful form; its tension is keeping the forge's rigidity after the moment to run has arrived.",
-    "takeaway": "A forged form is made for use. The Blade Horse asks how precision can become movement instead of remaining a permanent test of correctness.",
+    "introduction": "Rehearsal ends. Everyone packs up the sheet music. The Blade Horse goes back to the drum kit to play the opening four beats again. A rushed entrance that nobody mentioned has been nagging at you all night.",
+    "takeaway": "How much did that half beat matter? Sometimes you need to hear the whole song.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Fire and Metal: a relationship, not a verdict",
+        "title": "1. Steel in the forge",
         "paragraphs": [
-          "Geng Wu is the seventh pair of the sixty-part cycle. Geng is Yang Metal; Wu, written 午, is the Horse branch with principal Fire. Do not confuse this Wu with the Earth stem 戊: the romanized names look similar without tone marks, but the characters and positions differ.",
-          "The notes imagine an armored horse emerging from a forge. This makes the regulating relationship between Fire and Metal visible as an artistic metaphor. It does not mean the person must be punished to improve, or that any experience of pressure is beneficial. Hidden stems, season and the full chart remain outside this two-element comparison."
+          "Geng Wu (庚午) is number 7 in the sixty-day cycle. The Day Master is Yang Metal (庚). The Horse branch (午) has Fire as its main element. Fire shapes Metal in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Sparks fly under the horse’s hooves. A smith watches for the right heat before striking the blade. The Wu in this pair is 午, the Horse branch. The stem 戊 also reads Wu in English."
         ],
         "table": {
           "headings": [
@@ -51,42 +51,42 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Form that can move",
+        "title": "2. A tougher judge than your coach",
         "paragraphs": [
-          "Preparation can give a movement confidence: a practiced phrase, a familiar tool or a gesture repeated until it becomes natural. The armoured horse holds the appeal of readiness.",
-          "The tension is remaining at rehearsal forever. A learned form becomes expressive when it can respond to the moment. The image asks what discipline makes possible, rather than how many deviations it can detect."
+          "After the race you can list every mistake. Your coach wants to know how you thought of changing course in the final stretch.",
+          "Watching the replay, you see how beautifully you handled that turn. You nearly missed it in your search for faults."
         ]
       },
       {
         "id": "love",
-        "title": "3. Commitment does not create a supervisor",
+        "title": "3. Ten minutes early",
         "paragraphs": [
-          "Keeping promises can be an important expression of care. Yet a partner is not a recruit being trained to meet your standards. They should be able to discuss a plan, explain a mistake or propose a different routine without the conversation becoming a judgment of their entire character.",
-          "Say what you need in concrete terms: a message when plans change, a fair division of a recurring task, an agreed quiet period. Then ask what makes that workable for the other person. A rule that both understand and accept is different from a private standard that only becomes visible when someone breaks it."
+          "You promise a lift at ten and park outside at nine fifty. Switch places and by a quarter past ten you’re furious.",
+          "What stings may be the missing text. A little warning would have let you sit down and finish your coffee."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. Ten minutes late is a problem to describe",
+        "title": "4. The words came out fast",
         "paragraphs": [
-          "Imagine an invented scene in which your partner arrives ten minutes late for a date. You open with 'You never respect anyone's time.' They defend their character; you feel that the original inconvenience has been dismissed. A discussion about one missed arrangement has become a trial about what kind of person each of you is.",
-          "Describe the event and its effect: 'I waited outside and didn't know when you would arrive. Please message if the plan changes.' Listen to the explanation without pretending lateness never matters. If this is a repeated pattern, discuss its frequency and a workable boundary. One apology does not solve a pattern, and one incident does not establish a permanent identity."
+          "“Can’t you even get this right?” One look at their face tells you how that sounded.",
+          "An apology belongs here. The practical part can follow once you’ve heard them out. How long were you waiting, and when would you have liked a call?"
         ]
       },
       {
         "id": "career",
-        "title": "5. Let rehearsal become performance",
+        "title": "5. Keeping time for a singer",
         "paragraphs": [
-          "A performer practices a passage carefully, then discovers that the room asks for a slower pace. Keeping the meaning may require releasing the exact timing learned alone.",
-          "This is a craft question about preparation meeting a real setting. The horse's movement matters as much as the forged armour; accuracy has somewhere to go."
+          "A drummer keeps time and listens for the singer’s breath. Practice frees your ears for both.",
+          "When a new player struggles, play the tricky bar together. Let them hear the difference in a room where nobody is keeping score."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Geng Wu with Geng Shen",
+        "title": "6. Two ways to work with Metal",
         "paragraphs": [
-          "Both share the Geng Yang Metal Day Master. Wu's principal element is Fire, whereas Shen's is Metal. The Blade Horse and the Iron Titan therefore offer different starting images; they do not define two grades of toughness or loyalty.",
-          "Compare the work scenes and ask which actual habit you recognize. Having the same Day Master does not make two people interchangeable, and having different branches does not prove that they will clash. A useful comparison reveals another question to ask, not a verdict about a partner."
+          "Geng Wu and Geng Shen share a Metal Day Master. The Blade Horse rehearses a difficult passage until it feels natural.",
+          "The Iron Titan might get down on the floor and adjust the angle of the pedal."
         ],
         "sources": [
           {
@@ -97,18 +97,18 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Use one learned form with attention",
+        "title": "7. Hands off the pause button",
         "paragraphs": [
-          "Choose a familiar skill, such as reading aloud, cooking or drawing. Notice what preparation has made easy, then allow one adjustment in response to the material actually before you.",
-          "Ask whether the adjustment serves the work's purpose. The exercise brings a practiced form into motion without discarding what made it dependable."
+          "Listen to a recording of your work all the way through once. Try a seat farther from the speakers. Give yourself a chance to hear the performance as someone in the audience would.",
+          "Which few seconds would you play again for pleasure? Write down what went well there."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Verify the pair before applying the portrait",
+        "title": "8. How to check a Geng Wu birthday",
         "paragraphs": [
-          "Enter a Gregorian birthday in the free finder. A Horse birth year is not the same as a Geng Wu day. The date-only result does not include an invented birth hour; a fuller time-and-place calculation near midnight may need a method comparison.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Horse year alone can’t tell you whether you were born on a Geng Wu day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Blade Horse and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -129,17 +129,17 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "庚午日柱：烈火战马",
-    "description": "庚午，是阳金的庚与本气属火的午马相配，五行关系为火克金。烈火战马把它写成锻成的形体开始奔跑。",
+    "description": "庚午日柱 · 烈火战马。练到最后，多出来的半拍究竟碍不碍事？有时要听完整首曲子才知道。",
     "topic": "烈火战马",
-    "introduction": "庚午，是阳金的庚与本气属火的午马相配，五行关系为火克金。烈火战马把它写成锻成的形体开始奔跑。长处是有目的的形状，张力则是已经到了前行的时候，却仍守着炉中的僵硬。",
-    "takeaway": "锻造出的形体是为了使用。烈火战马问，准确怎样成为行动，而不是永远检查对错。",
+    "introduction": "排练散场，大家都把谱子收起来了。烈火战马倒回去，又敲了一遍开头那四拍。刚才快了半拍，台下没人听出来，自己却惦记了一整晚。",
+    "takeaway": "练到最后，多出来的半拍究竟碍不碍事？有时要听完整首曲子才知道。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 火与金是一种关系，不是一句判词",
+        "title": "1. 火里磨出来的锋芒",
         "paragraphs": [
-          "庚午是六十甲子的第七组。庚为阳金，午为马，本气属火。午与天干戊不是同一个字；拼音没有声调时都可能写成 Wu，阅读英文资料时仍要核对汉字及其在干支中的位置。",
-          "原稿想象一匹披甲战马从锻炉中奔出，用艺术画面表现火与金的制约关系。这不意味着一个人必须受惩罚才能成长，也不意味着所有压力都有益。这里尚未讨论地支所藏的天干、季节与完整命局，不能从两个主要元素直接断喜忌。"
+          "庚午在六十甲子中排第7。庚属阳金，是这一日的日主。午对应马，本气属火。单看这两项，火克金。传统八字还会结合季节和其余三柱来读。",
+          "马蹄踏过，火星四溅。烈火战马借了锻刀的画面，火候到了才好下锤。午在这里读作马的地支，和天干里的戊是两个字。"
         ],
         "table": {
           "headings": [
@@ -178,42 +178,42 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 能够行动的形状",
+        "title": "2. 有个比老师还严的人",
         "paragraphs": [
-          "准备可以让动作自信：练熟的乐句，熟悉的工具，或重复到自然的手势。披甲战马保存着准备充分的吸引力。",
-          "张力是永远停在排练。学会的形式能够回应当下，才开始有表达。意象问纪律让什么成为可能，不只问能发现多少偏差。"
+          "比赛刚结束，你就知道哪两处没发挥好。教练拿着成绩单过来，倒先问你「最后那一段，怎么想到换路的？」",
+          "回去重看录像，才发现那一段跑得真漂亮。光顾着挑错，差点没看见自己临场做对了什么。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 承诺，不等于有权监督对方",
+        "title": "3. 准时来接你",
         "paragraphs": [
-          "兑现承诺可以是一种很重要的爱。但伴侣不是等待训练达标的新人；对方应当可以讨论计划、解释失误、提出另一种日常习惯，而不必承受对整个人品的审判。",
-          "把需要说具体：计划改变时发一条消息、公平分担重复家务、约定一段安静时间。再问什么安排对另一方也可行。双方都理解并接受的规则，与只有被违反时才突然出现的私人标准，并不是一回事。"
+          "答应十点来接，九点五十车就停在楼下。换成你在门口等，过了十点一刻还没消息，心里就开始冒火。",
+          "你在意的也许是那条没发来的消息。有人提前说晚到，你还能安心坐下把咖啡喝完。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 迟到十分钟，先说清这十分钟",
+        "title": "4. 一句话说得太快",
         "paragraphs": [
-          "设想一个原创场景：约会迟到了十分钟，你开口就是「你从来不尊重别人的时间」。对方开始为人品辩护，你觉得原来的不便被忽视了。本来是一次约定没做到，最后却变成两个人分别是什么样的人的审判。",
-          "先说事件和影响：「我在外面等，不知道你什么时候到。安排变化时，请提前告诉我。」听解释，并不等于说迟到永远没关系。如果反复发生，就讨论频率和可执行的边界。一次道歉不能解决长期模式，一次失误也不能定义一个人。"
+          "「你连这点事都办不好？」话刚出口，看见对方脸色就知道重了。",
+          "把那句收回来，明明白白道个歉。再谈迟到时，说清你在楼下等了多久，希望下回几点收到消息。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 让排练成为演出",
+        "title": "5. 台上的半拍",
         "paragraphs": [
-          "表演者认真练习一段内容，到现场才发现房间适合更慢的节奏。保留意义，也许需要放开独自练过的精确时长。",
-          "这是准备怎样遇见实际场景的手艺问题。战马的移动与锻好的铠甲一样重要；准确也需要一个去处。"
+          "合奏里鼓手要稳，还得听见主唱在哪里换气。练熟了才腾得出耳朵听别人。",
+          "带新人时，把最容易错的地方单独拿出来合一遍。让他听见差别，比当众数落更容易记住。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 庚午和庚申，都属庚金却不必一样",
+        "title": "6. 同样一副金骨头",
         "paragraphs": [
-          "两者日主同为庚阳金，但午的本气为火，申的本气为金。烈火战马与机械神猿由此提供不同起点，不是给坚强或忠诚划分等级。",
-          "对照工作情境，看看哪些真实习惯与你有关。同一个日主不让两个人可以互相替代，不同地支也不证明一定相冲。好的比较应该带来另一个可讨论的问题，而不是替伴侣下判词。"
+          "庚午和庚申的日主都属金。烈火战马会把难处反复练到顺手。",
+          "机械神猿或许先拆开鼓架，看看踏板能不能换个角度。"
         ],
         "sources": [
           {
@@ -224,18 +224,18 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 带着注意使用一种熟悉手艺",
+        "title": "7. 把录音听到最后",
         "paragraphs": [
-          "选一种熟悉技能，例如朗读、做饭或画画。留意准备已经让什么变容易，再针对眼前真实材料允许一个小调整。",
-          "问调整是否服务作品的目的。练习让熟练形式动起来，不丢掉使它可靠的基础。"
+          "挑一遍练习录音，从头到尾听完，手别放在暂停键上。找张离音箱远一点的椅子坐下，就当自己也买了票，第一次来听这场演出。",
+          "哪一段你愿意再听一次？先记下那几秒做得好的地方。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 核对组合，再使用画像",
+        "title": "8. 怎样查自己是不是庚午日",
         "paragraphs": [
-          "输入公历生日可以免费查日柱。马年出生不等于庚午日出生；日期查询不会补出未知时辰，午夜附近与完整时间地点排盘的差异应从计算口径核对。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "马年出生的人，日柱未必是庚午。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「烈火战马」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

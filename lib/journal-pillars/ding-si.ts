@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ding Si Day Pillar (丁巳): The Viper of Sparks",
-    "description": "Yin Fire meets the Snake branch's principal Fire. The Viper of Sparks explores concentrated attention, attraction and the difference between intensity and a complete picture.",
+    "description": "Ding Si (丁巳) pairs Yin Fire with the Snake branch. The Viper of Sparks catches small changes in tone. How do you ask what changed without leaving two people guessing?",
     "topic": "The Viper of Sparks",
-    "introduction": "Ding Si pairs Yin Fire 丁 with 巳, Snake, whose principal element is Fire. Fire repeats at these two levels. The Viper of Sparks imagines a narrow, lively flame making one part of the world vivid. Its strength is absorbed attention; its tension is allowing the brightest detail to become the entire story.",
-    "takeaway": "A candle reveals something precisely, while leaving other things outside its circle. The Viper of Sparks asks what else becomes visible when the light moves.",
+    "introduction": "Most nights the text says “Home at last!” Tonight it just says “Home.” You’ve read that one word four times.",
+    "takeaway": "The Viper of Sparks catches small changes in tone. How do you ask what changed without leaving two people guessing?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Two principal Fire elements",
+        "title": "1. Ding Si and the five elements",
         "paragraphs": [
-          "Ding Si is the 54th pair in the cycle. Ding is Yin Fire and Si is Snake with principal Fire. This repetition does not establish excessive Fire or the overall strength of a complete chart.",
-          "The Viper of Sparks draws on the electric serpent in the early sketches of a neon city. The story also uses candlelight. Both suggest animated brightness, but electricity and flame are artistic choices, not traditional evidence of danger, seduction or supernatural insight."
+          "Ding Si is number 54 in the sixty-day cycle. 丁 is Yin Fire, the Day Master. 巳 is the Snake branch. Its main element is Fire. Fire appears twice, pictured as a sudden spark.",
+          "The Viper of Sparks is DestinyPixel’s illustrated card for Ding Si. A brief flash can bring tiny details into focus."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. The pleasure of looking closely",
+        "title": "2. What caught your eye?",
         "paragraphs": [
-          "This portrait values the moment when a detail comes alive under sustained attention: the turn of a phrase, a face in a painting or the last notes of a song. Concentration can make a small encounter feel rich.",
-          "The tension is narrowing too far. A single sign can become so vivid that other explanations fade. If this image resonates, curiosity can include moving the light, not only looking harder at the same illuminated point."
+          "You’re the first to notice a friend’s tiny trim or a misplaced decimal on a board at the far end of a room.",
+          "A change in wording is easy to see. A change of heart is harder to read. He might have had a bag of groceries in his other hand."
         ]
       },
       {
         "id": "love",
-        "title": "3. A small sign does not tell the whole evening",
+        "title": "3. Love · A shorter question",
         "paragraphs": [
-          "Imagine a partner pausing before answering an invitation. The pause feels important, and you begin building a story around it. They may simply be remembering another arrangement or searching for the right words.",
-          "A direct question can open the scene again: 'What were you thinking about?' In this reading, intimacy grows through a real reply as well as a sensitive impression. Attention becomes warmer when it wants to discover rather than complete the story alone."
+          "You wait an hour to reply to see if he’ll worry. He figures you’re busy and decides to call tomorrow. Neither of you sleeps well.",
+          "“We hung up in a hurry. Are you still upset?” That’s what you wanted to know all along."
         ]
       },
       {
         "id": "career",
-        "title": "4. Make a detail serve the whole",
+        "title": "4. Work · The second it happens",
         "paragraphs": [
-          "A musician shapes one delicate phrase until it sounds exactly right. Listening to the whole piece reveals that the phrase needs less emphasis to belong. Precision remains valuable, but its meaning changes within a larger rhythm.",
-          "This can illuminate editing, performance or any craft of concentrated attention. It does not predict a profession or quick financial gains. The question is whether the polished detail helps the work breathe, rather than holding every eye in one place."
+          "There’s a tiny knock on a video track. Three replays later you hear someone brush the microphone just before a cut.",
+          "Mark the second and play the clip for a colleague. Once you can both hear it, you can decide if it belongs in the film."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ding Si and Bing Wu: candle and sunlight",
+        "title": "5. Ding Si and Bing Wu",
         "paragraphs": [
-          "Both have Fire Day Masters and principal Fire in the branch. Ding Si combines Yin Fire with Snake; Bing Wu combines Yang Fire with Horse. Repetition alone cannot rank their intensity or explain complete charts.",
-          "The Magma Horse spreads brightness through a shared scene. The Viper of Sparks concentrates it on a particular detail. These are original choices of scale, not a rule that one person is public and the other secretive."
+          "Ding Si pairs Yin Fire with the Snake. Bing Wu pairs Yang Fire with the Horse. Both branches have Fire as their main element.",
+          "The Magma Horse draws your eye to a whole hillside. The Viper of Sparks catches a glint between two stones."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Move the circle of light",
+        "title": "6. Back to the message",
         "paragraphs": [
-          "Choose a passage, object or scene that holds your attention. First describe the detail that draws you. Then deliberately notice two features outside that focus and see whether the whole changes.",
-          "The practice does not abandon precision. It gives precision a wider setting, so the first compelling impression can remain interesting without becoming unquestionable."
+          "Next time a reply worries you, put the phone away for a while. When you pick it up, which words did the other person write and which did you fill in?",
+          "If it’s still on your mind, ask about the part you most want to understand."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. Fire is not a diagnosis of jealousy",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Snake year does not determine Ding Si. Use a full date and keep unknown time unknown. Other pillars, season and calculation rules matter to a fuller reading.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ding Si day, use the year, month and day of your birth in the Gregorian calendar. The Snake here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Viper of Sparks scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丁巳日柱：电火灵蛇",
-    "description": "丁巳为阴火配巳火。电火灵蛇从集中的光出发，讨论专注的吸引力，以及最亮的细节为何不等于全部故事。",
+    "title": "丁巳日柱详解：电火灵蛇",
+    "description": "丁巳日柱，阴火配巳（蛇）。电火灵蛇对细微的变化很敏感。心里起了疑问，怎么问才不让两个人都跟着猜？",
     "topic": "电火灵蛇",
-    "introduction": "丁巳，是阴火的丁与本气属火的巳蛇相配，火在这两个层面重复出现。电火灵蛇把它写成一束灵动的小火，让世界的一部分格外鲜明。长处是投入的注意，张力则是让最亮的细节变成全部故事。",
-    "takeaway": "烛光能准确照见一些东西，也会把另一些留在光圈之外。电火灵蛇问，当光移动，什么还能被看见。",
+    "introduction": "平常回家总有一句“我到啦”，今天只有“到了”。少了一个字，你把这条消息读了四遍。",
+    "takeaway": "电火灵蛇对细微的变化很敏感。心里起了疑问，怎么问才不让两个人都跟着猜？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 两个主要元素都属火",
+        "title": "1. 丁巳的五行怎么看",
         "paragraphs": [
-          "丁巳是六十甲子的第54位。丁为阴火，巳对应蛇，本气属火。这样的重复不能确定整盘火过旺，也不能独自说明命盘强弱。",
-          "电火灵蛇沿用早期笔记里的霓虹与电光，本文也借用了烛光。两者都提供灵动的明亮，电流与火焰却属于艺术选择，不证明危险、诱惑力或超常洞察。"
+          "丁巳排在六十甲子的第54位。丁属阴火，叫作日主。巳对应蛇，本气属火。两处都属火，画里用电光来表现一瞬间的明亮。",
+          "「电火灵蛇」是 DestinyPixel 给这张卡起的名字。一道电光很短，偏能把细处照得分明。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 仔细看，本身就有乐趣",
+        "title": "2. 先看见了什么",
         "paragraphs": [
-          "这幅肖像珍惜细节在持续注意下活起来的时刻：一句话的转折，画中的脸，或歌曲最后几个音。专注可以让小小相遇变得丰富。",
-          "张力是视野收得太窄。一个信号格外鲜明，其他解释就渐渐消失。如果这个形象与你相近，好奇也可以包括移动灯光，不只是更用力地盯着同一个亮点。"
+          "朋友新剪了头发，只有你看出发尾短了一点。老师在黑板上写错一个小数点，你坐在最后一排也能发现。",
+          "字变了好确认，心情变没变就难说了。也许发消息那一刻，他另一只手正拎着菜。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 一个停顿，说不完整个晚上",
+        "title": "3. 感情 · 不妨把疑问问短一点",
         "paragraphs": [
-          "设想伴侣在回答邀请以前停顿了一下。停顿很显眼，你开始围着它编出故事；对方也可能只是想起另一个安排，或正在找合适的说法。",
-          "一个直接的问题可以重新打开场景：「刚才你在想什么？」在这套读法中，亲密既来自细腻印象，也来自实际回答。当注意想要发现，而不是独自补完故事，它会更温暖。"
+          "你故意隔了一个钟头才回，想看看他着不着急。他以为你在忙，决定明早再打来。两人都没睡好。",
+          "“刚才咱们挂得挺急，你还在生气吗？”这一句问的，才是你在等的答案。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让细节服务于整首曲子",
+        "title": "4. 工作 · 反复出现的那一秒",
         "paragraphs": [
-          "演奏者反复打磨一句细腻乐句，终于恰到好处。听完整首曲子，却发现那一句需要轻一些才融得进去。准确仍有价值，只是在更大节奏里，意义改变了。",
-          "这个问题可以照见编辑、表演或其他专注的手艺，不预告职业或快钱。值得问的是，打磨好的细节能否帮助作品呼吸，而不是把所有目光永久留在一处。"
+          "剪片时有一下响声很轻，别人都没听见，你把进度条来回拖了三次。原来是换镜头前有人碰了话筒。",
+          "记下秒数，把那一小段放给同事听。大家能在同一个地方听见它，再商量留不留。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丁巳与丙午：烛光，与日光",
+        "title": "5. 丁巳和丙午放在一起看",
         "paragraphs": [
-          "两者都以火为日主，地支本气也属火。丁巳是阴火配巳蛇，丙午是阳火配午马。同属火不能为强度排名，也不能代替完整命盘。",
-          "熔岩天马把明亮铺进共同场景；电火灵蛇把光集中到某个细节。这是原创的尺度选择，不规定一种人必须外向，另一种必须神秘。"
+          "丁巳是阴火配蛇，丙午是阳火配马。虽然生肖不同，两个日支的本气都属火。",
+          "熔岩天马引人看整片山坡，电火灵蛇让人注意到石缝里闪过的那一点光。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 移动一次光圈",
+        "title": "6. 从猜测里退一步",
         "paragraphs": [
-          "选一段文字、一件物品或一个吸引你的场景，先描述最抓住注意的细节。再主动看两个焦点以外的特点，观察整体是否改变。",
-          "练习不放弃准确，而是给准确更宽的背景，让第一个动人的印象仍然有意思，却不必不可质疑。"
+          "下次看着一句回复犯嘀咕，先把手机放一会儿。等再拿起来时，看看哪几个字是对方写的，哪一层意思是自己添的。",
+          "如果还惦记着，挑最想知道的那件事问问。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 火不是嫉妒的诊断",
+        "title": "7. 怎样查自己是不是丁巳日柱",
         "paragraphs": [
-          "蛇年不能确定丁巳日。查询需要完整日期，未知时刻保留未知。完整解释还涉及其他三柱、季节与计算规则。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为丁巳日。这里的蛇对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「电火灵蛇」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

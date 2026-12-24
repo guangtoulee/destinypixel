@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Yin Day Pillar (庚寅): The Battle Tiger",
-    "description": "Geng Yin pairs Yang Metal 庚 with 寅, Tiger, whose principal element is Wood. Metal controls Wood.",
+    "description": "Geng Yin Day Pillar · The Battle Tiger. An old rule can spark an irresistible question. What was it meant to do in the first place?",
     "topic": "The Battle Tiger",
-    "introduction": "Geng Yin pairs Yang Metal 庚 with 寅, Tiger, whose principal element is Wood. Metal controls Wood. The Battle Tiger imagines a definite edge entering a living forest. Its strength is a focused challenge; its tension is making every unfamiliar path into an opponent.",
-    "takeaway": "A forest contains more than obstacles. The Battle Tiger asks which resistance invites a useful effort and which simply asks for another way through.",
+    "introduction": "The second form asks for the same details as the first. Everyone starts copying. The Battle Tiger raises a hand. “Who gets this copy?” The clerk thinks for a moment and turns to ask a colleague.",
+    "takeaway": "An old rule can spark an irresistible question. What was it meant to do in the first place?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. The Tiger branch is Wood; the Day Master is Metal",
+        "title": "1. A fork in the woods",
         "paragraphs": [
-          "Geng Yin is twenty-seventh in the cycle. Geng is Yang Metal and Yin is the Tiger branch, whose principal element is Wood. Metal-controls-Wood describes these main elements. It does not establish a complete chart's strength or justify interpreting every obstacle as an enemy.",
-          "The old notes call the figure The White Tiger, a forceful animal in a forest. The current card name is The Battle Tiger, or 林中战虎. Here the image supports a question about choosing a contest responsibly; we do not carry forward the source notes' labels about violence or profitable aggression."
+          "Geng Yin (庚寅) is number 27 in the sixty-day cycle. The Day Master is Yang Metal (庚). The Tiger branch (寅) has Wood as its main element. Metal cuts Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "The tiger pushes a low branch aside. Half an old trail comes into view. One spring is enough for the forest to reclaim a path few people use."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Challenge the failure, not the person carrying the message",
+        "title": "2. “We’ve always done it this way”",
         "paragraphs": [
-          "This portrait values refusing to accept a broken process merely because it is familiar. The useful version of that refusal identifies a concrete cost: a queue that excludes people, a duplicated task or a decision nobody can explain.",
-          "A less useful version treats disagreement as proof that others lack courage. Before pushing harder, ask whether someone has named a constraint you missed. You can keep the objective while changing the route. A challenge becomes more persuasive when it makes room for information rather than requiring an opponent."
+          "Most people take that as the end of the meeting. You’re ready to ask a veteran colleague for the full story.",
+          "Sometimes you can drop a step. Sometimes you discover that the copy everyone leaves behind was meant to go home with the customer."
         ]
       },
       {
         "id": "love",
-        "title": "3. A refusal is not an invitation to improve your pitch",
+        "title": "3. When the argument is over",
         "paragraphs": [
-          "In an invented scene, you want to enter a demanding weekend activity with your partner. They say they would rather rest. You keep explaining how good the experience would be until the conversation becomes a test of whether they will support you.",
-          "Accepting their answer allows a real choice: go with someone else, choose another date together or let the plan go. Desire can be expressed clearly without making agreement a proof of love. A card never excuses intimidation or turning a partner's independent preference into a defeat you must reverse."
+          "After half an hour hearing about the pleasures of a long trip, your partner still wants to stay home. You’re about to try a different angle.",
+          "“I understand. I’d just like to rest at home this time.” Let that answer stand and you can start planning the holiday."
         ]
       },
       {
         "id": "career",
-        "title": "4. Find the path inside the material",
+        "title": "4. Test the shorter form",
         "paragraphs": [
-          "A maker needs to divide a difficult piece of wood. Looking at the grain reveals a cleaner path than forcing the first chosen line. Strength becomes more precise through attention.",
-          "The tiger image can illuminate craft or exploration. The achievement is a fitting encounter with resistance, not proof that everything yielded to the same force."
+          "You’d like to retire the extra form. The clerk worries about losing names on busy days. The debate lasts all week.",
+          "On a quiet afternoon, try ten sample entries side by side. If a detail keeps slipping through, circle the spot together."
         ]
       },
       {
         "id": "competition",
-        "title": "5. Set a stopping rule before the contest begins",
+        "title": "5. Before the race",
         "paragraphs": [
-          "A friendly challenge can sharpen attention when both people choose it and understand its limits. It becomes corrosive when the prize expands from completing a task to proving the other person inferior. Notice when the original objective has already been met but you still want another round.",
-          "Name what counts as success, what conduct is out of bounds and when the contest ends. In shared work, someone must also be able to say the comparison is no longer useful. Winning has little value if the method destroys the cooperation needed afterward."
+          "You usually race your friend over the last mile. Today he stops on the bridge to watch the sunset.",
+          "You thought the race was already on. He thought you were out for a ride."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Geng Yin with Wu Yin",
+        "title": "6. Two tigers on the trail",
         "paragraphs": [
-          "Both pairs have Yin and its principal Wood. Geng is Yang Metal, which controls Wood; Wu is Yang Earth, controlled by Wood in the traditional scheme. The branch is shared, but the direction of the controlling relationship differs.",
-          "The Mountain Tiger article asks how self-reliance can include bounded help. The Battle Tiger asks how initiative can include a limit on contest. One makes support easier to accept; the other makes disagreement easier to survive. Neither treats toughness as an excuse to ignore other people's choices."
+          "Geng Yin and Wu Yin share the Tiger branch. The Mountain Tiger climbs for a view of the whole slope.",
+          "The Battle Tiger gets close enough to find the loose end in a tangle of vines."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Try another path before adding force",
+        "title": "7. Find the person who remembers",
         "paragraphs": [
-          "Choose a small task that feels unnecessarily difficult. Describe the point of resistance, then try one different angle, sequence or tool before increasing effort.",
-          "Notice what the material teaches. The exercise gives determination a listening phase, without requiring you to give up the thing you care about."
+          "Choose a step that annoys you every time. Ask someone who remembers when it began. For a household rule that goes back a generation, ask the person who first moved into the house.",
+          "What used to go wrong? Could it still happen today?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Keep the calendar separate from conduct",
+        "title": "8. How to check a Geng Yin birthday",
         "paragraphs": [
-          "A Tiger birth year does not determine Geng Yin. Use a full Gregorian birthday, retain unknown time and check time, place and calculation conventions when a day boundary may matter.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Tiger year alone can’t tell you whether you were born on a Geng Yin day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Battle Tiger and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "庚寅日柱：林中战虎",
-    "description": "庚寅，是阳金的庚与本气属木的寅虎相配，五行关系为金克木。林中战虎把明确锋刃带进活的森林。",
+    "description": "庚寅日柱 · 林中战虎。碰上一条沿用很久的老规矩，你最想知道的往往是，当初为什么要这么办？",
     "topic": "林中战虎",
-    "introduction": "庚寅，是阳金的庚与本气属木的寅虎相配，五行关系为金克木。林中战虎把明确锋刃带进活的森林。长处是集中的挑战，张力则是把每条陌生路径都当成对手。",
-    "takeaway": "森林里不只有障碍。林中战虎问，哪种阻力邀请有用的努力，哪种只需要换条路。",
+    "introduction": "报名表上有一栏，填完还得原样再抄到另一张纸上。大家都低头写，林中战虎举手问「第二张最后交给谁？」窗口里的人想了想，转头也去问了同事。",
+    "takeaway": "碰上一条沿用很久的老规矩，你最想知道的往往是，当初为什么要这么办？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 虎支属木，日主仍是金",
+        "title": "1. 林中的岔路",
         "paragraphs": [
-          "庚寅是六十甲子的第二十七组。庚为阳金，寅为虎，本气属木。金克木描述这两项主要元素，不能据此确定完整命盘强弱，更不能把每个障碍都解释成敌人。",
-          "旧双语笔记称画面为「林中战虎 / The White Tiger」，写森林中有力量的虎。现行英文卡名为 The Battle Tiger。本文借意象讨论怎样负责地选择挑战，不沿用原稿关于暴力和掠夺获利的标签。"
+          "庚寅在六十甲子中排第27。庚属阳金，是这一日的日主。寅对应虎，本气属木。单看这两项，金克木。传统八字还会结合季节和其余三柱来读。",
+          "猛虎拨开斜伸的树枝，前头露出半条旧路。有些路走的人少了，过一个春天就会被草木盖住。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 挑战失效的办法，不攻击带来消息的人",
+        "title": "2. 听见一句「一直这样」",
         "paragraphs": [
-          "这幅画像重视不因为熟悉就接受坏流程的人。有用的质疑能指出具体代价：把某些人排除在外的队列、重复劳动，或没人能解释的决定。它让问题成为可以讨论的对象。",
-          "另一种质疑却把不同意见看成别人没胆量。继续加力以前，先问对方是不是指出了自己遗漏的限制。目标可以保留，路径可以改变。容得下信息，而不是一定要找到对手，挑战才更有说服力。"
+          "别人听到这里就散会了。你倒来了精神，想请老同事把这件事从头讲一遍。",
+          "弄清来龙去脉，有时能省去一道手续。有时才知道，那张一直没人拿的复写纸，原来是留给客人带回去的。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 拒绝，不是让你改进说服技巧的邀请",
+        "title": "3. 说服不了的时候",
         "paragraphs": [
-          "在一个虚构情境里，你想和伴侣参加强度较高的周末活动，对方说更想休息。你不断解释体验会有多好，直到讨论变成了对方到底支不支持你的测试。",
-          "接受回答，才会出现真正的选择：找别人同行、一起另约时间，或放下这次计划。愿望可以讲得清楚，不必把同意当作爱的证明。卡片不能为威吓开脱，也不能把伴侣独立的偏好变成你必须扳回的败局。"
+          "你把长途旅行的好处说了半小时，爱人还是想留在家里。你正准备换个角度再讲一遍，他叹了口气。",
+          "「我知道你讲得有道理。我这次就是想在家歇着。」听懂这一句，这个假期才好安排。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 找到材料里面的路径",
+        "title": "4. 试一回新办法",
         "paragraphs": [
-          "制作者需要分开一块难处理的木料，细看纹理，发现比最初切线更顺的路径。力量通过注意变得准确。",
-          "虎的意象可以照见手艺或探索。成果是与阻力恰当相遇，不是证明一切都屈服于同一种用力。"
+          "你想给报名处减张表。负责核对的人怕忙起来漏了名字，两边争了几天。",
+          "找个不忙的下午，请他跟你一起试填十份。真有一处容易出错，坐在一起拿笔圈出来就行。"
         ]
       },
       {
         "id": "competition",
-        "title": "5. 比赛开始以前，先定停止条件",
+        "title": "5. 比赛前先约好",
         "paragraphs": [
-          "双方自愿、边界清楚的友好挑战，能让注意力集中。危险在于目标从完成任务变成证明对方低一等。原定目标已经达到，自己却还想再来一轮时，值得停下来辨认变化。",
-          "说清楚什么算成功、哪些做法不能接受、何时结束。在共同工作里，也应有人能指出这场比较已经没有帮助。如果赢的方法破坏了之后仍需要的合作，胜利的价值就很有限。"
+          "骑车出门，你爱和朋友比最后一公里谁先到。今天他把车停在桥上，想看落日。",
+          "你以为比赛早就开始了，他以为今天是出来兜风。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与戊寅比较：接受帮助与限制竞争",
+        "title": "6. 山上的虎，林中的虎",
         "paragraphs": [
-          "庚寅和戊寅都有寅支，本气属木。庚为阳金，关系为金克木；戊为阳土，关系为木克土。地支相同，制约关系的方向却不同。",
-          "岩上伏虎一文问：独立能不能包括接受有范围的帮助？林中战虎问：主动能不能包括限制竞争？前者让支持更容易被接受，后者让分歧不至于摧毁合作，都不把强韧当成忽视他人选择的理由。"
+          "庚寅和戊寅都配虎。岩上伏虎找个高处，把山势看清楚。",
+          "林中战虎走近了看，那团挡路的藤蔓到底从哪里解得开。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 加力以前，试另一条路",
+        "title": "7. 去问最早做这件事的人",
         "paragraphs": [
-          "选一件显得过分困难的小任务，描述卡住的具体地方。增加用力以前，先试一种不同角度、顺序或工具，看材料怎样回应。",
-          "留意从中学到什么，让决心也有倾听阶段，不要求放弃在意的事。"
+          "挑一道你每次都觉得麻烦的手续，打听一下头一回用它是什么时候。如果是家里用了好多年的规矩，饭后也可以问问最早搬进来的那个人。",
+          "当年最怕出什么差错？今天还会发生吗？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 把日历与现实行为分开",
+        "title": "8. 怎样查自己是不是庚寅日",
         "paragraphs": [
-          "虎年不能确定庚寅日。查询使用完整公历生日，保留未知时辰；日界可能影响结果时，再核对时间、地点与计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "虎年出生的人，日柱未必是庚寅。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「林中战虎」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

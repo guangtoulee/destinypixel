@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Wu Day Pillar (戊午): The Volcanic Horse",
-    "description": "Yang Earth meets the Horse branch's principal Fire. The Volcanic Horse explores the warmth behind a steady ascent and the difference between persistence and a single dramatic push.",
+    "description": "Wu Wu (戊午) pairs Yang Earth with the Horse branch. The Volcanic Horse holds steady through a lot. What’s behind the sharp reply that comes out over something small?",
     "topic": "The Volcanic Horse",
-    "introduction": "Wu Wu pairs 戊, Yang Earth, with 午, Horse, whose principal element is Fire. Fire generates Earth. The Volcanic Horse imagines a solid body animated by warmth, moving upward one stretch at a time. Its strength is sustained commitment; its tension is hiding the need for renewal behind an appearance of steadiness.",
-    "takeaway": "A climb is not only the summit or the steepest push. The Volcanic Horse asks what keeps movement alive between the memorable moments.",
+    "introduction": "Three trips with a car full of luggage and nobody hears you complain. Then someone points out one last box in the corner and you slam your keys down.",
+    "takeaway": "The Volcanic Horse holds steady through a lot. What’s behind the sharp reply that comes out over something small?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. The two Wu sounds name different characters",
+        "title": "1. Wu Wu and the five elements",
         "paragraphs": [
-          "Wu Wu is the 55th pair in the cycle. The first character, 戊, is Yang Earth; the second, 午, is the Horse branch with principal Fire. Similar pronunciation does not make them the same calendar component.",
-          "The relation is Fire generating Earth. The Volcanic Horse takes its name from the peak in the earlier notes. The story follows the climb. We retain warmth inside a solid landscape as an artistic connection, not a claim about temperament or the complete chart."
+          "Wu Wu is number 55 in the sixty-day cycle. 戊 is Yang Earth, the Day Master. 午 is the Horse branch. Its main element is Fire. The repeated Wu in the name stands for two different characters. Fire generates Earth. The Day Master is Earth.",
+          "The Volcanic Horse is DestinyPixel’s illustrated card for Wu Wu. You see the heat first, though the Day Master here is Earth."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. The quiet part of momentum",
+        "title": "2. What about the first three trips?",
         "paragraphs": [
-          "This portrait values returning to something after its exciting beginning: another page, another rehearsal or another stretch of a familiar path. Steadiness can have a lively source even when it looks uneventful from outside.",
-          "The tension is believing that the source never needs attention. Repetition without renewed interest can become mere endurance. If this image fits, ask what makes you want to continue, not only what you are capable of tolerating."
+          "The first trip was easy enough. You could manage the second. Coming downstairs after the third you saw everyone still standing around chatting.",
+          "The box weighs almost nothing. What stings is that nobody thought to help."
         ]
       },
       {
         "id": "love",
-        "title": "3. A dependable evening can also contain a wish",
+        "title": "3. Love · Who hears the sharp reply?",
         "paragraphs": [
-          "Imagine being the person who always prepares the familiar weekend outing. You enjoy making it happen, but this time want to go somewhere different. You say nothing because others depend on your usual steadiness.",
-          "Offering the new idea can reveal a part of you that reliability has concealed. In this reading, closeness includes knowing what animates the dependable person. A changing wish need not cancel a history of being there."
+          "After a miserable afternoon, someone at home asks where the salt is. “Find it yourself.” The look on their face tells you how that came out.",
+          "“Sorry I snapped. I made half the trips by myself today and I’m still angry about it.”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Let the middle of a project have life",
+        "title": "4. Work · A short crew",
         "paragraphs": [
-          "A ceramic artist begins a series with enthusiasm. Halfway through, the repeated shapes become routine. Exploring one new surface restores curiosity without requiring the whole series to be abandoned.",
-          "The climbing image can inform any sustained craft or project. It does not prescribe high-risk ventures or sudden financial gains. Its useful question is how continuity receives fresh energy, so the middle has its own discoveries rather than existing only on the way to completion."
+          "One look at the load tells you how late this crew will be working. Say “I’ve got it” and everybody assumes you’re on schedule.",
+          "Count the trips out loud. It’s easier to call for help now than to find another van at closing time."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Wu Wu and Wu Shen: receiving and giving form",
+        "title": "5. Wu Wu and Wu Shen",
         "paragraphs": [
-          "Both have Yang Earth 戊. Wu's Horse branch has principal Fire, which generates Earth. Shen's Monkey branch has principal Metal, which Earth generates. The direction around the Earth Day Master reverses.",
-          "The Volcanic Horse asks what renews the steady body of an undertaking. The Mineral Ape asks what material that body can offer outward. These are narrative readings of different relationships, not predictions of energy levels or income."
+          "The Day Master stays the same, Yang Earth. Look at the animal to spot the change. The Horse branch carries Fire and the Monkey carries Metal.",
+          "The Volcanic Horse brings to mind heat beneath rock. The Mineral Ape draws attention to what comes out of the rock."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Find one reason to continue today",
+        "title": "6. While you can still ask nicely",
         "paragraphs": [
-          "Choose a familiar undertaking. Name one present detail that still interests you, distinct from the eventual result. Give it a little attention before returning to the whole.",
-          "The exercise does not demand a burst of enthusiasm. It looks for a live step in the middle of the climb, allowing persistence to include curiosity as well as strength."
+          "Next time somebody says there’s only a little left, look at what you’re already carrying. If your hands are full, ask for help with one particular job.",
+          "“Could you take that box upstairs while I park the car?”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A steady image does not explain anger",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Horse year does not identify Wu Wu. Use the full date, keep unknown time unknown and distinguish the day pair from a complete four-pillar interpretation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Wu Wu day, use the year, month and day of your birth in the Gregorian calendar. The Horse here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Volcanic Horse scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "戊午日柱：熔岩神驹",
-    "description": "戊午为阳土配午火，传统关系是火生土。熔岩神驹讨论稳步上行的内在温度，以及坚持怎样保有活的兴趣。",
+    "title": "戊午日柱详解：熔岩神驹",
+    "description": "戊午日柱，阳土配午（马）。熔岩神驹平时撑得住事，积了很久的火气却容易在一句小事上冒出来。那口气从哪儿来的？",
     "topic": "熔岩神驹",
-    "introduction": "戊午，是阳土的戊与本气属火的午马相配，五行关系为火生土。熔岩神驹把它写成有温度支撑的坚实形体，一段一段向上走。长处是持续投入，张力则是外表一直稳妥，内在需要重新获得动力却没有被看见。",
-    "takeaway": "攀登不只有山顶和最用力的一步。熔岩神驹问，值得记住的时刻之间，是什么让前行仍有生命。",
+    "introduction": "一车行李你搬了三趟，谁都没听见你喊累。有人指着墙角说还剩个纸箱，你忽然把手里的钥匙重重往桌上一放。",
+    "takeaway": "熔岩神驹平时撑得住事，积了很久的火气却容易在一句小事上冒出来。那口气从哪儿来的？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 戊与午，不是同一个字",
+        "title": "1. 戊午的五行怎么看",
         "paragraphs": [
-          "戊午是六十甲子的第55位。前一个戊为阳土，后一个午为马支，本气属火。拼音相近，不让它们成为同一种历法组成。",
-          "关系为火生土。熔岩神驹沿用早期笔记中的火山画面，文中也写到攀登；本文以坚实地景内部的温度连接两者，属于艺术解释，不认定脾气或整盘强弱。"
+          "戊午排在六十甲子的第55位。戊属阳土，叫作日主。午对应马，本气属火。戊和午读音相近，前一个看土，后一个看火。这一组是火生土，日主属土。",
+          "「熔岩神驹」是 DestinyPixel 给这张卡起的名字。岩层下面藏着热，画面上很容易先看见火。查日主时要看前一个字，属土。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 动势里安静的那一部分",
+        "title": "2. 前几趟怎么没说",
         "paragraphs": [
-          "这幅肖像珍惜兴奋的开端之后仍会回来：再写一页，再排练一次，再走熟悉路上的一段。外面看起来平常的持续，也可以有鲜活来源。",
-          "张力是以为这个来源永远不需要照看。缺少新兴趣的重复，可能渐渐只剩忍耐。如果意象与你相近，可以问，是什么让自己还想继续，而不仅是还能承受多少。"
+          "头一趟想着顺手，第二趟觉得还能行。第三趟你从楼上下来，几个人还站在原地聊天，心里已经有点不舒服。",
+          "那只纸箱轻得很。让你恼火的是，怎么没一个人想着来搭把手？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 可靠的一天，也可以带着愿望",
+        "title": "3. 感情 · 别让最近的人挨那一下",
         "paragraphs": [
-          "设想你一直负责准备熟悉的周末出游，也享受把事情安排好。这次却想换个地方，因为别人习惯了你的稳妥，便没有说。",
-          "提出新想法，可能让可靠遮住的一部分自己显露。在这套读法中，亲近也包括知道稳妥的人为什么有兴致。愿望变化，不会取消一直在场的过去。"
+          "外头受了气，回家听到一句“盐放哪儿了”，你回了一声“自己找”。对方愣了一下，你也听出这句话有多冲。",
+          "“对不起，刚才话说重了。今天搬家我一个人跑了好几趟，憋了一肚子气。”"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让项目中段也有生命",
+        "title": "4. 工作 · 人手不够时",
         "paragraphs": [
-          "制陶者兴致勃勃地开始一个系列，做到中途，相同形状渐渐成为例行。探索一种新表面，也许就能找回好奇，不必因此抛掉整个系列。",
-          "攀登意象可以用于持续的手艺或项目，不指定高风险事业或财富爆发。值得问的是，延续怎样获得新动力，让中段也有发现，不仅是通向完成的过道。"
+          "开工前看一眼货单，你已经知道靠眼前这几个人得忙到几点。说一句“我来吧”，大家都以为来得及。",
+          "把趟数和时间算给大伙儿听。早些叫人，比快关门时再满街找车从容。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 戊午与戊申：获得生助，与向外成形",
+        "title": "5. 戊午和戊申放在一起看",
         "paragraphs": [
-          "两者都以阳土戊为日主。午马本气属火，火生土；申猴本气属金，土生金。围绕土日主的生助方向改变了。",
-          "熔岩神驹问，什么重新滋养一件持续的事；富矿神猿问，这份坚实可以向外提供什么材料。它们是不同关系的叙事读法，不预测体力或收入。"
+          "两边的日主都是阳土。差别在后一个字，午对应马，本气属火，申对应猴，本气属金。",
+          "熔岩神驹让人想到山底下的热，富矿神猿让人想到从岩层里取出来的矿石。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 找一个今天仍想继续的理由",
+        "title": "6. 趁还有商量的心情",
         "paragraphs": [
-          "选一件熟悉的事，认出一个此刻仍让你感兴趣的细节，与最终结果分开。回到整体以前，先给这个细节一点注意。",
-          "练习不要求突然热情高涨，而是在上行中段找出仍然鲜活的一步，让坚持除了力量，也有好奇。"
+          "下次有人说“就剩这点儿了”，先看看自己手里还有多少东西。真腾不开手，直接点一个说得清的忙请他帮。",
+          "“这个箱子麻烦你拿上去，我去把车停好。”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 稳定意象不能解释愤怒",
+        "title": "7. 怎样查自己是不是戊午日柱",
         "paragraphs": [
-          "马年不能确定戊午日。查询使用完整日期，未知时刻保留未知，单独日柱与完整四柱解释需要区分。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为戊午日。这里的马对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「熔岩神驹」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

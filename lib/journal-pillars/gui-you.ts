@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Gui You Day Pillar (癸酉): The Crystal Rooster",
-    "description": "Gui You pairs Yin Water 癸 with 酉, Rooster, whose principal element is Metal. Metal generates Water.",
+    "description": "Gui You Day Pillar · The Crystal Rooster. An eye for flaws can also spot the detail that makes a photograph worth keeping.",
     "topic": "The Crystal Rooster",
-    "introduction": "Gui You pairs Yin Water 癸 with 酉, Rooster, whose principal element is Metal. Metal generates Water. The Crystal Rooster imagines a clear surface receiving and refracting light. Its strength is fine perception; its tension is mistaking one angle of reflection for the whole object.",
-    "takeaway": "Clarity can reveal a difference without explaining everything behind it. The Crystal Rooster asks what changes when the viewpoint changes.",
+    "introduction": "Everyone likes the picture on the left. The Crystal Rooster saves the one on the right too. It’s slightly out of focus, but Grandpa is laughing and holding on to the edge of Grandma’s sleeve.",
+    "takeaway": "An eye for flaws can also spot the detail that makes a photograph worth keeping.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Crystal is the illustration, Water is the Day Master",
+        "title": "1. Turning a crystal",
         "paragraphs": [
-          "Gui You is tenth in the sixty-pair cycle. Gui is Yin Water, and You is the Rooster branch with principal Metal. Although the image looks like a mineral sculpture, its color and material do not change the Day Master's element. The main relationship considered here is Metal generating Water, not a complete judgment of the chart.",
-          "The current Chinese card name is 水晶神凰 and the English name is The Crystal Rooster. Their different artistic wording belongs to the original character, not to a different calendar animal. The original notes' themes of discernment and exactness are useful starting points; their claims about illness, exceptional insight and inevitable difficult romance are not retained."
+          "Gui You (癸酉) is number 10 in the sixty-day cycle. The Day Master is Yin Water (癸). The Rooster branch (酉) has Metal as its main element. Metal generates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Turn a crystal a little. The brightest facet goes dark and a fine pattern inside comes into view. That’s where the rooster’s eye comes to rest."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. The pleasure of a fine distinction",
+        "title": "2. The older version",
         "paragraphs": [
-          "Two nearly identical colours can change each other when placed side by side. This portrait enjoys that moment of discrimination: a difference becomes perceptible and the familiar object becomes new.",
-          "Its tension is forgetting that light and position also affect what is seen. The crystal remains clear while offering more than one reflection. Exactness can include an awareness of the angle from which a judgement begins."
+          "You remember the heavy bowls at a neighborhood café, down to the chipped blue rims. The new set looks lovely. It’s also hot to hold.",
+          "“I miss the old bowls” sounds like nostalgia. Mention the thickness of the rim and the owner knows exactly what you mean."
         ]
       },
       {
         "id": "love",
-        "title": "3. A changed plan is an event, not yet a motive",
+        "title": "3. A change of plans",
         "paragraphs": [
-          "Consider a fictional partner who moves a planned dinner to another evening. You may feel disappointed and begin connecting it to older disappointments. That history can matter, but the first task is to distinguish the new event, the pattern you suspect and the explanation you have not heard.",
-          "Say what was agreed and what the change costs you, then ask what happened. If changes recur, discuss how much notice and reliability each person needs. You do not have to ignore a pattern in order to avoid mind-reading. Trust can include checking an agreement; it does not require either blind belief or constant investigation."
+          "Dinner becomes lunch without explanation. You recognize the tone from another day when your partner was in a hurry to leave.",
+          "“Do you have plans this afternoon? I was hoping for more time together.” A familiar tone can bring back an old evening. Leave room to hear about today."
         ]
       },
       {
         "id": "career",
-        "title": "4. Compare two ways of seeing",
+        "title": "4. Choosing a portrait",
         "paragraphs": [
-          "A photographer returns to the same window in different light. The object has not changed, yet its edges and reflections tell a different visual story.",
-          "The crystal image can illuminate observation, photography or careful reading. The craft lies in distinguishing what belongs to the object from what the chosen viewpoint contributes."
+          "Eliminating the shots with closed eyes takes minutes. Choosing the most familiar expression from the last three may take a conversation with an old friend.",
+          "The family album and a poster outside the concert hall call for different pictures. It helps to know where the portrait will hang."
         ]
       },
       {
         "id": "boundaries",
-        "title": "5. High standards need a stopping rule",
+        "title": "5. When is a reply late?",
         "paragraphs": [
-          "A fictional editor checks the same paragraph repeatedly while the rest of a project waits. One unresolved phrase may deserve attention; it may also be absorbing time needed elsewhere. List what must be correct before delivery and what can be improved in a later revision. That decision depends on the purpose and consequences, not a symbolic personality label.",
-          "Expertise is not paid merely for finding more faults. A usable review also orders them and explains the next action. This is a practical way to discuss work, not a promise that being selective creates wealth. Nor does the portrait justify an obsessive-compulsive diagnosis, a health prediction or the idea that emotional intensity proves a relationship is meaningful."
+          "You answer messages the same day. Someone takes two days to reply and already you feel slighted.",
+          "There’s a useful distinction between missing an agreed Wednesday deadline and taking time over a reply that never had one."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare the Crystal Rooster with the Spring Monkey",
+        "title": "6. Looking at a scratch",
         "paragraphs": [
-          "Ren Shen and Gui You both combine a Water stem with a Metal branch at this level of comparison. Ren is Yang Water and Shen is Monkey; Gui is Yin Water and You is Rooster. Other chart factors have not been assessed, so this similarity cannot settle compatibility or strength.",
-          "The Spring Monkey asks whether its explanation fits the evidence and whether a solution is wanted. The Crystal Rooster asks whether its feedback names a real discrepancy and offers a fair way to resolve it. These questions overlap in life, but they are not interchangeable versions of one personality claim."
+          "Gui You and Ren Shen both pair Metal with Water. The Crystal Rooster changes the angle of the light to judge the depth of a scratch.",
+          "The Spring Monkey might take the box apart to find out what made the mark."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Observe one thing from two positions",
+        "title": "7. Look through the album again",
         "paragraphs": [
-          "Choose a small object or a short passage. Describe it once, then change your viewing angle or read the surrounding sentences and describe it again.",
-          "Keep both descriptions and note what changed. This practice gives exactness room for context rather than demanding that the first view explain everything."
+          "Choose a picture you couldn’t bear to delete. Where does your eye go first? Cover that spot with a finger for a moment. Would you keep the picture if that little piece were missing?",
+          "Point it out to the person in the picture. All they’ve ever noticed might be the crooked collar."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Keep the calendar and the portrait separate",
+        "title": "8. How to check a Gui You birthday",
         "paragraphs": [
-          "A Rooster birth year is not a Gui You day. Use the complete Gregorian birth date in the finder; do not invent a birth time when it is unknown. Near the day boundary, compare the method used by a date-only result with a full calculation using real time and place.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Rooster year alone can’t tell you whether you were born on a Gui You day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Crystal Rooster and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "癸酉日柱：水晶神凰",
-    "description": "癸酉，是阴水的癸与本气属金的酉鸡相配，五行关系为金生水。水晶神凰把它写成承接并折射光的清澈表面。",
+    "description": "癸酉日柱 · 水晶神凰。看得细的人，既能挑出一处瑕疵，也更容易发现一张照片里最舍不得删的地方。",
     "topic": "水晶神凰",
-    "introduction": "癸酉，是阴水的癸与本气属金的酉鸡相配，五行关系为金生水。水晶神凰把它写成承接并折射光的清澈表面。长处是细微感知，张力则是把某个角度的倒影当成整个物件。",
-    "takeaway": "清晰能显出差别，不等于已经解释全部来由。水晶神凰问，换一个视角，什么会变化。",
+    "introduction": "两张照片摆在一起，大家都选了左边。水晶神凰却把右边那张留了下来。画面稍微有点虚，爷爷笑的时候，手还牵着奶奶的一截袖子。",
+    "takeaway": "看得细的人，既能挑出一处瑕疵，也更容易发现一张照片里最舍不得删的地方。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水晶是画面，日主仍然是水",
+        "title": "1. 换个角度看水晶",
         "paragraphs": [
-          "癸酉是六十甲子的第十组。癸为阴水，酉为鸡，本气属金。画面像矿物雕塑，不会因此改变日主元素。这里讨论的主要关系是金生水，尚未对季节、其他三柱和地支内部结构作完整判断。",
-          "现行中文卡名是「水晶神凰」，英文为 The Crystal Rooster；两种艺术命名不意味着日支生肖不同。原稿里的辨别力、细致可以成为创作起点，健康判断、洞悉所有人心和感情必然坎坷的说法则不保留。"
+          "癸酉在六十甲子中排第10。癸属阴水，是这一日的日主。酉对应鸡，本气属金。单看这两项，金生水。传统八字还会结合季节和其余三柱来读。",
+          "水晶转过一点，刚才亮得刺眼的那一面暗下来，里面细细的纹路现出来了。神凰的眼睛就停在那儿。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 辨认细微差别的快乐",
+        "title": "2. 记得原来那一版",
         "paragraphs": [
-          "两种近似颜色并排，彼此会显得不同。这幅画像珍惜辨别的一刻：差别终于可感，熟悉物件也像重新出现。",
-          "张力是忘记光线与位置同样参与观看。水晶可以清楚，也可以有不止一个倒影。准确也包括知道，判断从哪个角度开始。"
+          "你还记得那家小店从前用的碗，粗瓷，蓝边缺了一小口。新碗整齐光亮，端起汤来却烫手。",
+          "「还是旧的好」说出来像念旧。提到碗沿的厚度，老板立刻听明白了。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 改约是事件，动机还需要问",
+        "title": "3. 改约那天",
         "paragraphs": [
-          "设想一个原创场景：伴侣把约好的晚餐改到另一天。你很失望，开始想起以前类似的不愉快。历史当然可能重要，但先要分开这一次发生的事、自己怀疑的模式，以及尚未听到的解释。",
-          "说清原来怎样约定、改变给自己带来什么影响，再问发生了什么。如果频繁改动，就讨论双方需要怎样的提前通知与可靠程度。避免猜心不等于忽视反复发生的问题；信任也可以包含核对约定，不必在盲信与不断调查之间二选一。"
+          "对方把晚餐改成午饭，你注意到他连理由都没说。上回他想早点走，也是这副口气。",
+          "熟悉的语气容易勾起旧事。问问「下午有安排吗？我还想跟你多待一会儿」，也给他机会说说今天的事。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 比较两种观看",
+        "title": "4. 替人选照片",
         "paragraphs": [
-          "摄影者在不同光线下回到同一扇窗。物件没有改变，边缘和倒影却讲出不同的视觉故事。",
-          "水晶意象可以照见观察、摄影或细读。手艺在于分清什么属于对象，什么由所选视角带来。"
+          "摄影师交来一百多张底片，挑掉闭眼的很快。剩下三张，到底哪一张最像本人，得听听跟他熟的人怎么说。",
+          "一张合影留给家里人看，和印在台前的海报上，用处不同，选法也不同。"
         ]
       },
       {
         "id": "boundaries",
-        "title": "5. 高标准，也需要检查的终点",
+        "title": "5. 什么算失礼",
         "paragraphs": [
-          "一位假设的编辑反复检查同一段文字，项目其他部分都在等。某个词确实可能值得推敲，也可能正在占用更重要任务的时间。分开交付前必须正确的内容，与以后可以继续改善的内容。界线取决于用途与后果，不取决于日柱标签。",
-          "专业价值不只是找出更多毛病，还包括排序和说明下一步。这是讨论工作的方法，不保证挑剔就能赚钱。画像也不能支持强迫症诊断、健康预测，或把情绪越强烈等同于感情越有意义。"
+          "你习惯当天回信，遇到隔两天才回复的人，心里先扣了分。",
+          "有件事值得分开看。约好周三答复却失约，和压根没说过哪天回信，差别很大。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与源泉灵猴比较，问题有什么不同？",
+        "title": "6. 同样一处划痕",
         "paragraphs": [
-          "壬申与癸酉在这个层面上都是水日主与金支组合，但壬为阳水、申为猴，癸为阴水、酉为鸡。尚未考虑其他命局信息，不能仅凭这个相似处定强弱或合盘结论。",
-          "源泉灵猴问：解释是否符合证据，对方是否需要方案？水晶神凰问：反馈是否指出真实差异，是否提供公平的处理办法？现实里这些问题会交叉，却不是把同一套性格形容词换个名字。"
+          "癸酉与壬申都是金生水。水晶神凰会换个方向照照，看这道痕到底有多深。",
+          "源泉灵猴可能转身去找装水晶的盒子，想知道是什么擦伤了它。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 从两个位置看同一样东西",
+        "title": "7. 再翻一下相册",
         "paragraphs": [
-          "选一个小物件或短段文字，先描述一次，再换观看角度或补读前后文，重新描述一次。保留两份记录，留意具体哪里改变。",
-          "练习让准确容得下背景，不要求第一眼解释全部。"
+          "挑一张舍不得删的照片，看看最先吸引你的是什么。把手指放在那个地方，想想如果恰好少了这一小块，你还会不会留着它。",
+          "把这一处指给照片里的人看。说不定他一直只看到自己没整理好的领子。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 分开历法与人物画像",
+        "title": "8. 怎样查自己是不是癸酉日",
         "paragraphs": [
-          "鸡年出生不等于癸酉日。用完整公历生日查询，时辰未知就保持未知。日界附近，应比较日期结果与真实时间地点排盘所采用的方法，不为喜欢的结果补造时刻。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "鸡年出生的人，日柱未必是癸酉。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「水晶神凰」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

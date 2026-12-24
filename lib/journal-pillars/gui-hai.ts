@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const guiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Gui Hai Day Pillar (癸亥): The Galaxy Boar",
-    "description": "Yin Water meets the Pig/Boar branch's principal Water. The Galaxy Boar closes the sixty-part cycle with an image of reflection, spacious imagination and returning to a particular world.",
+    "description": "Gui Hai (癸亥) pairs Yin Water with the Pig branch. The Galaxy Boar lingers over impressions that are hard to name. How do you get a thought you’ve carried for years into one sentence?",
     "topic": "The Galaxy Boar",
-    "introduction": "Gui Hai pairs 癸, Yin Water, with 亥, Pig/Boar, whose principal element is Water. Water repeats at these two levels. The Galaxy Boar imagines a night sky reflected in a dark sea. Its strength is spacious imagination; its tension is allowing the imagined whole to make the nearby world feel too small to enter.",
-    "takeaway": "A reflection of the stars still belongs to a particular stretch of water. The Galaxy Boar asks how a vast inner image can return as one real word, encounter or beginning.",
+    "introduction": "The last bus crosses the bridge. A row of lights on the river brings back a night on a boat when you were little. You can even smell the orange peel in the cabin.",
+    "takeaway": "The Galaxy Boar lingers over impressions that are hard to name. How do you get a thought you’ve carried for years into one sentence?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. The sixtieth pair, not a spiritual ranking",
+        "title": "1. Gui Hai and the five elements",
         "paragraphs": [
-          "Gui Hai is the 60th pair of the cycle. Gui is Yin Water and Hai is Pig/Boar with principal Water. The cycle then returns to Jia Zi; being last in the sequence does not make a pair more evolved or spiritually powerful.",
-          "The earlier and current Galaxy Boar share reflected stars. This is original cosmic imagery, not evidence of clairvoyance or a special connection to the universe. Repeated Water alone cannot establish a complete chart's strength."
+          "Gui Hai is number 60 in the sixty-day cycle. 癸 is Yin Water, the Day Master. 亥 is the Pig branch. Its main element is Water. The next day starts the cycle again with Jia Zi. Water appears twice in this pair.",
+          "The Galaxy Boar is DestinyPixel’s illustrated card for Gui Hai. A short stretch of water can hold a whole night sky."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const guiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Room for an image not yet explained",
+        "title": "2. The long life of a small thing",
         "paragraphs": [
-          "This portrait values the moment before an impression has become a conclusion: a dreamlike scene, a story ending with space around it, or a question that changes as you sit with it. Imagination can hold more than one possible meaning.",
-          "The tension is making the actual world seem inadequate beside that spaciousness. A small beginning may feel unworthy of the image, so nothing is begun. If the portrait resonates, a partial expression can be a return from imagination rather than a betrayal of it."
+          "Someone mentions rain. You’re back under the leaking eaves at home, playing cards with your family around the enamel bowl catching the drips.",
+          "A sad story can stay just as vivid. Long after your friend has gone home you’re lying awake wondering how tomorrow will go for them."
         ]
       },
       {
         "id": "love",
-        "title": "3. A shared silence can also have a beginning",
+        "title": "3. Love · The film in your head",
         "paragraphs": [
-          "Imagine sitting together after a film that moved you. You have many impressions but cannot find the complete explanation. Your companion asks what stayed with you, and you almost say nothing.",
-          "Naming one image is enough to begin: the empty platform, a colour or the last glance. In this reading, closeness can grow from fragments offered honestly. Another person need not enter the entire inner sea in order to meet you at its edge."
+          "You stare out the window the whole way home. Your partner wonders what went wrong at dinner. You’re still on that boat.",
+          "“I was remembering a trip we took when I was little. Have you ever slept on a boat?” Now there are two stories to tell."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let the large image take one small form",
+        "title": "4. Work · Start with a smell",
         "paragraphs": [
-          "A writer imagines a whole world but cannot begin the book. Writing a single room with one object and one person gives the world a point of entry. Some of the original vision changes as it becomes concrete.",
-          "This can illuminate art, writing or any work beginning with an impression. It does not promise effortless success or money attracted by thought. The question is how imagination can participate in making, where form inevitably selects some possibilities and leaves others open."
+          "You’ve tried half a dozen titles for an essay about home. Underneath, a blank page. Yet you remember the hands of the person who peeled that orange.",
+          "Write the scene up to the moment they offer the first slice. You might discover who you’ve wanted to write about all along."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Gui Hai and Ren Zi: reflection and a moving horizon",
+        "title": "5. Gui Hai and Ren Zi",
         "paragraphs": [
-          "Both have Water Day Masters and principal Water in their branches. Gui Hai has Yin Water and Pig/Boar; Ren Zi has Yang Water and Rat. Shared Water does not erase these different components or establish a complete reading.",
-          "The Tsunami Rat explores many outward possibilities and a chosen shore. The Galaxy Boar explores many inward meanings and a first expression. These are narrative directions, not a fixed division between active and passive people."
+          "Gui Hai pairs Yin Water with the Pig. Ren Zi pairs Yang Water with the Rat. Both branches have Water as their main element.",
+          "The Tsunami Rat watches a new wave rise on the horizon. The Galaxy Boar waits for the surface to settle and show its reflection."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const guiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Bring back one fragment",
+        "title": "6. Keep a single line",
         "paragraphs": [
-          "Choose an image or question that has occupied your mind. Give one fragment a concrete form today: a sentence, a sketch or a question asked aloud. Let it be smaller than the whole.",
-          "Notice what happens when the fragment meets paper or another person. The practice makes a return possible. The sea need not be emptied for one reflection to become visible."
+          "Before bed, jot down a moment from today that’s still on your mind. If you’re stuck for a beginning, try a smell or a sound you remember.",
+          "Read it tomorrow. You may want another line, or this one may be enough to bring the day back."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. The end of the cycle is still one day pair",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Pig/Boar year does not establish Gui Hai. Use the full date and keep an unknown time unknown. Other pillars, season and day-boundary conventions are needed for fuller context.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Gui Hai day, use the year, month and day of your birth in the Gregorian calendar. The Pig here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Galaxy Boar scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const guiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "癸亥日柱：星河灵猪",
-    "description": "癸亥为阴水配亥水，是六十甲子的第60位。星河灵猪借星光映海，讨论宽广想象怎样回到具体表达与相遇。",
+    "title": "癸亥日柱详解：星河灵猪",
+    "description": "癸亥日柱，阴水配亥（猪）。星河灵猪爱琢磨那些说不清的感受。一个盘旋很久的念头，怎样慢慢写成第一句？",
     "topic": "星河灵猪",
-    "introduction": "癸亥，是阴水的癸与本气属水的亥猪相配，水在这两个层面重复出现。星河灵猪把它想象成夜空映在深色海面。长处是宽广的想象，张力则是内心整体太辽阔，近处世界反而显得小到不值得进入。",
-    "takeaway": "星光的倒影，也属于具体一段水面。星河灵猪问，宽广的内在画面怎样回来，成为一个真实词语、一次相遇或一个开端。",
+    "introduction": "回家的末班车开过大桥，河里映着一排灯。你忽然想起小时候坐船的一晚，连那天船舱里橘子皮的气味都想起来了。",
+    "takeaway": "星河灵猪爱琢磨那些说不清的感受。一个盘旋很久的念头，怎样慢慢写成第一句？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 第六十位，不是精神等级",
+        "title": "1. 癸亥的五行怎么看",
         "paragraphs": [
-          "癸亥是六十甲子的第60位。癸为阴水，亥对应猪，本气属水。循环随后回到甲子；排在最后，不让一个组合更进化或更有灵性力量。",
-          "早期与现行星河灵猪共用星光倒影，是原创宇宙画面，不证明通灵或与宇宙有特殊连接。单独水的重复也不能确定整盘强弱。"
+          "癸亥排在六十甲子的第60位。癸属阴水，叫作日主。亥对应猪，本气属水。癸亥过完，第二天又从甲子数起。水在这里出现了两次。",
+          "「星河灵猪」是 DestinyPixel 给这张卡起的名字。星河映进水里，整片夜空就藏在眼前这一小段河面上。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const guiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 给尚未解释的画面留位置",
+        "title": "2. 一件小事能想很久",
         "paragraphs": [
-          "这幅肖像珍惜印象还没成为结论的时刻：近似梦境的场景，留着余地的故事结尾，或想了一会儿以后已经变化的问题。想象可以容纳不止一种意义。",
-          "张力是与那份宽广相比，现实世界似乎总不够好。小开端配不上大画面，于是什么也没开始。如果意象与你相近，一部分表达也可以是从想象中归来，不必被视为背叛想象。"
+          "别人随口提起一场雨，你想到了老家漏水的屋檐、廊下那只搪瓷盆，还有一家人围着盆打牌的下午。",
+          "有时朋友讲完难过的事，你回家也跟着难受，躺下还在替他想明天。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 共同的安静，也可以有开头",
+        "title": "3. 感情 · 心里那部电影",
         "paragraphs": [
-          "设想一起看完触动自己的电影。感受很多，却找不到完整解释。对方问留下了什么，你差一点说没有。",
-          "说出一个画面就能开始：空站台，一种颜色，或最后的回望。在这套读法中，亲近可以从真实递出的碎片生长。别人不必进入整片内海，才有机会在岸边遇见你。"
+          "你盯着窗外一路没出声。爱人以为晚饭时说错了什么，其实你还在那艘旧船上。",
+          "“我刚才想起一件小时候的事。你坐过那种要过夜的船吗？”说了一句，两个人都有了故事。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让大画面先有一个小形状",
+        "title": "4. 工作 · 从一个味道写起",
         "paragraphs": [
-          "作者想出整个世界，却迟迟无法动笔。先写一个房间、一件物品和一个人，世界就有了入口。变得具体时，原来的想象也会改变一部分。",
-          "它可以照见艺术、写作或任何从印象开始的工作，不承诺轻松成功或靠想法吸引金钱。问题是想象怎样参与创作；形式总会选择一部分可能，也把另一部分留着。"
+          "想写一篇关于家乡的文章，题目改了又改，底下还是空白。可如果只写那晚谁剥了一只橘子，你连他手指的样子都记得。",
+          "先把这一幕写下来。写到他把第一瓣递给谁，也许就知道你一直想写的是哪个人了。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 癸亥与壬子：倒影，与流动的地平线",
+        "title": "5. 癸亥和壬子放在一起看",
         "paragraphs": [
-          "两者都以水为日主，地支本气也属水。癸亥为阴水配亥猪，壬子为阳水配子鼠。同属水不抹去组成差别，也不等于完整解释。",
-          "海啸神鼠探索向外的许多可能与一处选定的岸；星河灵猪探索向内的许多意义与第一次表达。这是叙事方向，不把人固定成主动与被动两类。"
+          "癸亥是阴水配猪，壬子是阳水配鼠。虽然生肖不同，两个日支的本气都属水。",
+          "海啸神鼠被远处新起的浪头吸引，星河灵猪愿意等水静下来，看看里面映着什么。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const guiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 带回一个片段",
+        "title": "6. 留下一句话",
         "paragraphs": [
-          "选一个占据心里的画面或问题，今天给其中一小部分具体形状：一句话、一张草图，或一个问出口的问题。允许它小于全部。",
-          "看看片段遇见纸面或另一个人之后发生什么。练习让归来成为可能；海不必被倒空，一个倒影也能被看见。"
+          "今晚睡前，记一件今天还在脑海里打转的小事。实在想不出怎么开头，就写当时闻到的气味，或听见的那一声响。",
+          "明天再看。也许想接着写，也许光这一句，就够你记起那天。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 循环的终点，仍然只是一个日柱",
+        "title": "7. 怎样查自己是不是癸亥日柱",
         "paragraphs": [
-          "猪年不能确定癸亥日。查询使用完整日期，未知时刻保持未知。完整背景还需要其他三柱、季节和临近日界的计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为癸亥日。这里的猪对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「星河灵猪」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

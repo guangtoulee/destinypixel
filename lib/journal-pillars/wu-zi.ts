@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const wuZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Zi Day Pillar (戊子): The Treasure Rat",
-    "description": "Wu Zi pairs Yang Earth 戊 with 子, Rat, whose principal element is Water. Earth controls Water.",
+    "description": "Wu Zi Day Pillar · The Treasure Rat. You keep the little things other people throw away, just in case someone asks about them again.",
     "topic": "The Treasure Rat",
-    "introduction": "Wu Zi pairs Yang Earth 戊 with 子, Rat, whose principal element is Water. Earth controls Water. The Treasure Rat imagines a reserve held beneath a steady surface. Its strength is making room for later possibilities; its tension is protecting what is stored so completely that it never enters life.",
-    "takeaway": "A reserve has meaning when something can draw from it. The Treasure Rat asks what the quiet preparation is waiting to make possible.",
+    "introduction": "The shop closed five years ago. A friend misses the apricot jam. The Treasure Rat fishes a card out of a drawer. “Shall we call? The owner said she’d still make a batch every summer.”",
+    "takeaway": "You keep the little things other people throw away, just in case someone asks about them again.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth is the Day Master; Water belongs to the branch",
+        "title": "1. A chest underwater",
         "paragraphs": [
-          "Wu Zi is twenty-fifth in the sexagenary cycle. Wu is Yang Earth and Zi is the Rat, with principal Water. The Day Master does not become Water because of the branch. Earth-controls-Water is a main-element comparison, not a complete assessment of a birth chart.",
-          "The old bilingual notes picture an island peak with treasure beneath the surface. The current name is The Treasure Rat, or 深海金鼠. This article carries forward the contrast between what is visible and what is held in reserve, while leaving behind claims that a birthday predicts assets or income."
+          "Wu Zi (戊子) is number 25 in the sixty-day cycle. The Day Master is Yang Earth (戊). The Rat branch (子) has Water as its main element. Earth regulates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Above the water there’s a single rock. Far below, a chest sits in the hold of a sunken ship. The rat knows exactly where the key is."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const wuZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Preparation becomes useful when its purpose is clear",
+        "title": "2. The right cable",
         "paragraphs": [
-          "This portrait appreciates keeping enough time, materials or attention in reserve for an unexpected need. A spare key with an agreed holder can be more helpful than a dramatic rescue. The important feature is that the provision fits a real situation.",
-          "Trouble begins when only one person knows what exists and everyone else must negotiate with them for access. You may intend to protect a shared resource, while others experience an unexplained refusal. State what the reserve is for and who can make which decisions before a disagreement arises."
+          "You know which cable belongs to which machine. The night everyone wants to watch an old family video, you find the one adapter that will play it.",
+          "Other boxes stay closed for years. Packing to move, you finally wonder what you still want to do with what’s inside."
         ]
       },
       {
         "id": "love",
-        "title": "3. Discuss the shared part without erasing privacy",
+        "title": "3. The spare key",
         "paragraphs": [
-          "In an invented scene, a couple agrees on a weekend trip. One person privately assumes a strict spending ceiling, then criticizes the other's modest booking suggestion as irresponsible. The dispute looks like different attitudes to enjoyment, but the immediate problem is a rule that was never shared.",
-          "Explain the constraint before asking the other person to meet it. Agree which choices belong to the joint plan and which remain individual. Transparency about a shared commitment does not require access to every private account or purchase. Nor does contributing more buy the right to make every decision."
+          "You’ve put the spare key somewhere safe. Your partner still spends forty minutes outside waiting for your meeting to end.",
+          "Decide together who will keep the spare and how to reach them. A little shared knowledge makes the preparation useful."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let the stored material become a work",
+        "title": "4. A collection others can use",
         "paragraphs": [
-          "A collector has kept scraps of coloured paper for years. Choosing a few for a small collage turns an invisible reserve into a form someone can encounter.",
-          "The deep-water image can illuminate archives, making or preparation. The point is not the size of the collection but the relation between keeping and eventually using."
+          "Colleagues know you kept samples from every year. They have to wait for you to return from trips to find anything.",
+          "Photograph a sample and add a year and shelf number. The first time someone finds one alone, you might feel relieved and a little wistful."
         ]
       },
       {
         "id": "trust",
-        "title": "5. Reliability includes being able to say yes",
+        "title": "5. Who gets to know?",
         "paragraphs": [
-          "If every request is rejected to preserve a reserve, the reserve may have lost its purpose. In a shared project, define the circumstances in which the stored time or materials are meant to be used. An emergency plan that nobody can activate is only a private reassurance.",
-          "The opposite mistake is agreeing to everything to appear generous. A clear limit with a reason can be kinder than an impressive promise you cannot fulfill. The question is whether another person can understand the decision and discuss it, not whether you always give or always save."
+          "An old letter contains a wonderful story about the neighbors and a secret of your own.",
+          "You can tell your family what you remember of the neighbors. The letter itself can stay in the drawer."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Wu Zi with Wu Chen",
+        "title": "6. A city and a chest",
         "paragraphs": [
-          "Both have the Yang Earth stem Wu. Zi has principal Water, controlled by Earth in the traditional scheme; Chen has principal Earth, matching the Day Master's element. This difference does not establish which complete chart is stronger.",
-          "The Imperial Dragon article separates supporting a person from deciding for them. The Treasure Rat applies a more specific question to shared resources: are the limits and access arrangements visible? Good intentions do not remove the need for an agreement that others can actually use."
+          "Wu Zi and Wu Chen share Yang Earth. The Imperial Dragon knows the gates and streets well enough to lead a group across town.",
+          "The Treasure Rat knows which drawer holds a map of the neighborhood as it used to be."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const wuZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Bring one saved thing into use",
+        "title": "7. Open one box",
         "paragraphs": [
-          "Choose a small material you have been saving: a notebook, an ingredient or an idea. Use a little of it for its intended purpose and notice what changes when it leaves storage.",
-          "You need not empty the reserve. The experiment gives preparation a present-tense meaning, alongside its promise of future usefulness."
+          "Take out something whose story you remember. Find a use for it today. It could be a stamp you haven’t inked in years or a postcard tucked behind a photo that you never quite got around to sending.",
+          "Does anyone still answer the number on that old card?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A Rat year does not determine this day",
+        "title": "8. How to check a Wu Zi birthday",
         "paragraphs": [
-          "Check Wu Zi using the complete Gregorian birthday rather than the birth-year animal. Leave an unknown time unknown. When a day boundary matters, actual time and place and the calculation convention may require further checking.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Rat year alone can’t tell you whether you were born on a Wu Zi day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Treasure Rat and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const wuZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "戊子日柱：深海金鼠",
-    "description": "戊子，是阳土的戊与本气属水的子鼠相配，五行关系为土克水。深海金鼠把它写成稳静表面下的储备。",
+    "description": "戊子日柱 · 深海金鼠。你收着许多别人随手扔掉的小东西，等着有人再问起它们的那一天。",
     "topic": "深海金鼠",
-    "introduction": "戊子，是阳土的戊与本气属水的子鼠相配，五行关系为土克水。深海金鼠把它写成稳静表面下的储备。长处是为以后留可能，张力则是保护得太完整，保存的东西从未真正进入生活。",
-    "takeaway": "储备有意义，因为可以从中取用。深海金鼠问，安静准备正等待让什么成为可能。",
+    "introduction": "那间小店关门五年了。朋友忽然想起从前吃过的杏酱，深海金鼠翻了翻抽屉，找出一张旧名片。「要不打过去问问？老板说过夏天还会自己熬。」",
+    "takeaway": "你收着许多别人随手扔掉的小东西，等着有人再问起它们的那一天。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 日主是土，子支的本气是水",
+        "title": "1. 水底的箱子",
         "paragraphs": [
-          "戊子是六十甲子的第二十五组。戊为阳土，子为鼠，本气属水。日主不会因为坐子就变成水。土克水是主要元素间的比较，不是对完整命盘的判断。",
-          "旧双语笔记描绘水面上的孤峰和水下宝藏，称为 The Island Peak。现行卡名为「深海金鼠 / The Treasure Rat」。本文保留可见部分与隐藏储备的反差，舍去用生日预测资产、收入的说法。"
+          "戊子在六十甲子中排第25。戊属阳土，是这一日的日主。子对应鼠，本气属水。单看这两项，土克水。传统八字还会结合季节和其余三柱来读。",
+          "水面上只有一块安安静静的岩石。再往下看，才见沉船里有一只箱子，金鼠知道钥匙放在哪儿。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const wuZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 准备的用途，需要说得清楚",
+        "title": "2. 总能翻出来",
         "paragraphs": [
-          "这幅画像重视为意外留下时间、物资或注意力。事先约好由谁保管备用钥匙，可能比一次惊险救场更有用。关键不在储备看起来多厉害，而在它是否对应真实情境。",
-          "问题出现在只有一个人知道有什么，其他人每次使用都要向他争取。你以为是在保护共同资源，别人体验到的却可能是不明原因的拒绝。分歧出现以前，就说清楚储备为了什么、谁能作哪种决定。"
+          "你认得每一根旧电线配哪台机器。聚会那天大家想看旧录像，还真让你找出了合适的接头。",
+          "有些盒子却从没打开过。搬家时你第一次认真想，留下这些东西，自己以后还想拿来做什么？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 讲清共同部分，也保留个人隐私",
+        "title": "3. 家里的备用钥匙",
         "paragraphs": [
-          "在一个虚构情境里，伴侣约好周末出游。一方心里设定了严格预算，却没有告诉对方；看到一个并不夸张的住宿建议，就批评对方不负责任。争执看似是享乐观不同，眼前的问题却是规则从未共有。",
-          "要求别人遵守限制之前，先说明限制。约定哪些选择属于共同计划，哪些仍由个人决定。共同承诺需要透明，不等于可以查看对方每个私人账户或每笔消费；出得更多，也不自动获得全部决定权。"
+          "你把备用钥匙藏得很妥当。家人忘带钥匙那天，却在门外等了四十分钟，直到你开完会。",
+          "两个人商量好谁保管、急用时怎么取，这份预备才真的帮上忙。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让收藏的材料成为作品",
+        "title": "4. 把抽屉变成资料室",
         "paragraphs": [
-          "收藏者保存彩纸碎片多年，选几片做小拼贴，原本看不见的储备便有了别人可以遇见的形状。",
-          "深水意象可以照见档案、制作或准备。重点不是收藏规模，而是保留与最终使用的关系。"
+          "同事知道你留着历年的样品。每次要找，都得等你出差回来。",
+          "给样品拍张照片，写上年份和柜号。头一次有人自己找到，你说不上是轻松还是有点失落。"
         ]
       },
       {
         "id": "trust",
-        "title": "5. 可靠，也包括在适当时候说可以",
+        "title": "5. 该让谁知道",
         "paragraphs": [
-          "如果为了保存储备而拒绝每次请求，储备可能已经失去原本用途。在共同项目里，约定什么情况可以启用预留的时间或物资。无人能够启动的应急方案，只能让保管者自己安心。",
-          "另一端的错误，是为了显得大方而什么都答应。说得出理由的界线，可能比无法兑现的漂亮承诺更体贴。重点是别人能不能理解并讨论决定，而不是永远给或永远省。"
+          "整理旧信时，一封信里有邻居家的旧事，也有你自己的秘密。",
+          "想和家人分享那段邻里往事，可以先讲自己记得的部分。整封信留在抽屉里也很好。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与戊辰比较：支持需要可用的约定",
+        "title": "6. 一座城和一只箱子",
         "paragraphs": [
-          "戊子与戊辰的天干同为阳土戊。子支本气属水，传统关系为土克水；辰支本气属土，与日主同属一个元素。这不能用来判断哪张完整命盘更强。",
-          "皇陵金龙一文区分支持别人和替别人决定。深海金鼠把问题收窄到共同资源：限制和使用安排是否看得见？善意不能取代一个别人实际用得上的约定。"
+          "戊子和戊辰同属阳土。皇陵金龙熟悉城门和道路，带着大家找到地方。",
+          "深海金鼠知道旧柜子里哪一格，还藏着这条街从前的地图。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const wuZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 让一样保存之物进入使用",
+        "title": "7. 取出一样收藏",
         "paragraphs": [
-          "选一直留着的小材料：笔记本、食材或一个想法。取一点用于原来的目的，观察离开储藏之后，它带来什么不同经验。",
-          "不必清空储备。练习让准备除了未来承诺，也有现在的意义。"
+          "从盒子里挑一样你还记得来历的东西，今天就用一回。可以是几年没盖过的印章，也可以是压在相册底下、一直舍不得寄的明信片。",
+          "那张旧名片上的电话，还有人接吗？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 鼠年不能确定戊子日",
+        "title": "8. 怎样查自己是不是戊子日",
         "paragraphs": [
-          "查询戊子应使用完整公历生日，不能只看年份生肖。未知时辰保留未知。涉及日界时，实际时间、地点和计算约定可能还需进一步核对。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "鼠年出生的人，日柱未必是戊子。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「深海金鼠」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

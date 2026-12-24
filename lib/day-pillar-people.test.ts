@@ -106,16 +106,28 @@ test("the original batch still covers 22 pillars, the four current editions each
   }
 });
 
-test("all 75 receipt entries are accounted for and original texts survive alongside the new edition dates", () => {
+test("the 75 original receipts and the December portrait revisions match their edition dates", () => {
+  // Bind each October receipt to the revised copy under the same projection.
+  // Non-portraits and Russian retain the original receipt.
+  const revisions: string[][] = [];
   assert.equal(previousEditions.baseCommit, "f54c97098cfed468d7e3145bd730c41c0b27fdb7");
   for (const article of checkJournalSnapshot(editions, previousEditions.journalCount)) {
     for (const locale of journalLocales) {
       const copy = article.translations[locale];
       const retained = originalTranslation(copy);
-      assert.equal(digest(retained), editions[article.slug][locale].translationSha256, `${article.slug}/${locale}: original translation changed`);
-      assert.equal(journalArticleSchema(article, locale)[0].dateModified, article.pillar ? "2026-12-21" : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: incorrect revision date`);
+      const original = editions[article.slug][locale].translationSha256;
+      const actual = digest(retained);
+      if (article.pillar && locale !== "ru") {
+        assert.notEqual(actual, original, article.slug + "/" + locale);
+        revisions.push([article.slug, locale, original, actual]);
+      } else {
+        assert.equal(actual, original, article.slug + "/" + locale);
+      }
+      assert.equal(journalArticleSchema(article, locale)[0].dateModified, article.pillar ? (locale === "ru" ? "2026-12-21" : "2026-12-24") : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: incorrect revision date`);
     }
   }
+  assert.equal(revisions.length, 180);
+  assert.equal(digest(revisions.sort()), "355f26fdeb1be30cf278196ca13e269190a960c1c878d5f9bb598c01708a66b5");
 });
 
 test("the four legacy birthday tables keep 32 rows and their sources without duplicating new people", () => {

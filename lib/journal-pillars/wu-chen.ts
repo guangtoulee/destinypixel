@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Chen Day Pillar (戊辰): The Imperial Dragon",
-    "description": "Wu Chen pairs Yang Earth 戊 with 辰, Dragon, whose principal element is also Earth. The Imperial Dragon gives that repeated ground the image of a palace that can outlast a passing season.",
+    "description": "Wu Chen Day Pillar · The Imperial Dragon. When everyone turns to you for a decision, whose voice is still missing?",
     "topic": "The Imperial Dragon",
-    "introduction": "Wu Chen pairs Yang Earth 戊 with 辰, Dragon, whose principal element is also Earth. The Imperial Dragon gives that repeated ground the image of a palace that can outlast a passing season. Its strength is continuity; its tension is mistaking a place worth preserving for a place that must never change.",
-    "takeaway": "A lasting foundation matters because life can happen on it. The Imperial Dragon asks what its rooms are for, not only how firmly their walls stand.",
+    "introduction": "“So are we agreed?” The family falls quiet and looks your way. The Imperial Dragon has been drinking tea through the entire debate. You set down the cup. “Can Auntie even get out on Saturday?”",
+    "takeaway": "When everyone turns to you for a decision, whose voice is still missing?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. What does Earth over Earth actually tell you?",
+        "title": "1. A gate in the wall",
         "paragraphs": [
-          "Wu Chen is the fifth pair in the sixty-part stem–branch cycle. Wu is Yang Earth; Chen is the Dragon branch, classified here by its principal Earth element. The repetition offers an image of foundations and continuity. It does not settle whether Earth is excessive, helpful or weak in an individual chart: season, the other pillars and the branch's internal composition have not been assessed.",
-          "DestinyPixel's Imperial Dragon is an original character developed from bilingual card notes about stability, resources and protection. The palace in the artwork makes responsibility visible: something valuable is being maintained. Neither the English title nor the animal's commanding posture is an ancient diagnosis of the person holding the card."
+          "Wu Chen (戊辰) is number 5 in the sixty-day cycle. The Day Master is Yang Earth (戊). The Dragon branch (辰) has Earth as its main element. Earth appears twice in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Packed earth builds up in layers under the Imperial Dragon. From the top of a thick wall it can keep a whole town safe. A good town also needs a gate."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A place that remembers",
+        "title": "2. A memory for practical details",
         "paragraphs": [
-          "This portrait values the familiar doorway, the object kept in good repair and the story someone remembers when everyone else has moved on. Solidity becomes a form of hospitality: something remains available to return to.",
-          "The difficult edge is turning continuity into immobility. A room may need another use as its inhabitants change. The palace image becomes more alive when preserving its meaning can include opening a window or moving a chair."
+          "You remember which building has no lift and who gets tired on a long drive. People listen because they’ve seen how much trouble that memory saves.",
+          "The relative who dreaded travel last year might be itching for a holiday now. A good memory can make it easy to forget to ask again."
         ]
       },
       {
         "id": "love",
-        "title": "3. Support is an offer, not a transfer of ownership",
+        "title": "3. Choosing a home",
         "paragraphs": [
-          "A practical act can communicate affection: covering a difficult errand, remembering an appointment or making space for someone to rest. The relationship question is whether the recipient can say no, change the plan or suggest another kind of help without becoming ungrateful in your eyes.",
-          "Before solving a partner's problem, ask which part they want help with. They may want company while deciding, rather than a completed decision. 'I can compare the routes if that helps; you choose which one works for you' preserves both care and agency. A birth-date label cannot tell you which partner will respond well; their actual preferences can."
+          "You bring a tape measure to the viewing. The old dining table will fit by the window. You even come back to listen to rush-hour traffic. That’s a lot of love in the details.",
+          "Your partner prefers the smaller flat above the market because they could buy fresh flowers every day. That pleasure deserves a place in the decision too."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. A move that was meant to make life easier",
+        "title": "4. How open is the question?",
         "paragraphs": [
-          "Consider an invented scene: one partner researches a move, finds an apartment and presents the other with a nearly finished plan. The research is careful, but the second partner hears that their commute, friends and attachment to the current neighborhood were optional details. The argument is about participation, not whether the apartment is objectively good.",
-          "Separate what is already a shared requirement from what is still open. Put travel time, costs and each person's non-negotiable needs on the same page, then agree who will decide what and when. If you rushed ahead, acknowledge that specifically: 'I treated your agreement as a formality.' Repair does not require pretending the useful research had no value."
+          "“Let’s talk it over,” you say, unfolding a detailed furniture plan for the first flat.",
+          "If the drawing can change, pass the pencil across. If the table is the one thing you can’t bear to lose, tell the story behind it."
         ]
       },
       {
         "id": "career",
-        "title": "5. Give a lasting place another season",
+        "title": "5. A new crew in an old theater",
         "paragraphs": [
-          "Imagine restoring a small reading room. Keeping the old shelves preserves its character; changing where the chairs face may let people use it differently. The work asks which forms carry memory and which merely repeat habit.",
-          "The palace image can illuminate building, making or tending a long project. Its interest is durability with life inside it, not the authority to own every choice."
+          "Somebody has to know which door leaks and which light tends to fail. The real test comes when the crew changes and the audience still gets seated on time.",
+          "Watch from the back row the first night a younger colleague takes charge. They may have a perfectly good reason to move the ticket desk."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Wu Chen is not the same as every Dragon or Earth day",
+        "title": "6. The Golden Serpent next door",
         "paragraphs": [
-          "Chen is a day branch here, not a claim about the zodiac animal of your birth year. Wu Chen and Ji Si share an Earth Day Master element, but Ji is Yin Earth and Si's principal element is Fire. Their portraits therefore start with different combinations and different editorial questions.",
-          "Read Ji Si to compare maintaining a stable structure with adapting to a social setting. Neither story ranks people as stronger, richer or more compatible. If both feel familiar, compare the particular situations instead of forcing yourself into one permanent identity."
+          "Ji Si follows Wu Chen in the cycle. At a family dinner the Imperial Dragon checks whether the table is big enough.",
+          "The Golden Serpent might spot two estranged relatives side by side and pull up a chair to sit between them."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Look at one familiar room again",
+        "title": "7. An afternoon left open",
         "paragraphs": [
-          "Choose a familiar corner or object you have kept for a long time. Name what you value in it, then imagine one change that would make it more usable without erasing its character.",
-          "Try the smallest version of that change. Notice whether continuity feels different when something is allowed to move inside it."
+          "Leave one afternoon blank on the family itinerary. Perhaps there are four hours between lunch and the train. Work out where to leave the bags and keep the rest of the afternoon free.",
+          "Ask the quietest person at the table where they’d like to go. How close was your guess?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Check the date; keep the interpretation in proportion",
+        "title": "8. How to check a Wu Chen birthday",
         "paragraphs": [
-          "Use a Gregorian birth date in the free finder to check the calendar pair. It does not infer your birth hour. A full time-and-place calculation can require a method comparison near midnight; do not invent an hour to obtain a preferred result.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Dragon year alone can’t tell you whether you were born on a Wu Chen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Imperial Dragon and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "戊辰日柱：皇陵金龙",
-    "description": "戊辰，是阳土的戊与本气属土的辰龙相配，两个主要元素同属土。皇陵金龙把这份重复的大地写成能够跨过季节的宫殿。",
+    "description": "戊辰日柱 · 皇陵金龙。一家人都等你拿主意的时候，谁的意见还没听见？",
     "topic": "皇陵金龙",
-    "introduction": "戊辰，是阳土的戊与本气属土的辰龙相配，两个主要元素同属土。皇陵金龙把这份重复的大地写成能够跨过季节的宫殿。长处是延续，张力则是把值得保存的地方，误认成永远不能改变的地方。",
-    "takeaway": "长久的根基之所以重要，是因为生活可以在上面发生。皇陵金龙问，房间用来做什么，不只问墙有多牢。",
+    "introduction": "「那就这么办了？」饭桌上各说各话的人忽然都望向你。皇陵金龙刚才一直在喝茶，连筷子都没放下。你搁下杯子，先问了一句「小姨周六出得了门吗？」",
+    "takeaway": "一家人都等你拿主意的时候，谁的意见还没听见？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土坐土，究竟能说明多少？",
+        "title": "1. 城墙和城门",
         "paragraphs": [
-          "戊辰是六十甲子的第五组。戊为阳土，辰为龙，这里只取辰的本气土来作初步比较。重复的土可以借基础、承载和持续性理解，但不能因此断定命局土过旺、土为喜用或土无力；季节、其他三柱和地支内部组成都还没有展开。",
-          "皇陵金龙是本站根据中英文卡片笔记创作的角色。原稿把稳定、统筹资源、保护与掌控放在一起，画面中的宫殿则把「需要维护的东西」具体化。卡名和威严姿态都不是古籍对现实人格的诊断。"
+          "戊辰在六十甲子中排第5。戊属阳土，是这一日的日主。辰对应龙，本气属土。单看这两项，土与土相逢。传统八字还会结合季节和其余三柱来读。",
+          "厚土一层一层夯实，才筑得起高墙。皇陵金龙伏在墙头，守住了一方安稳。画这座城的时候，还得给人留扇能进出的门。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 一个记得生活的地方",
+        "title": "2. 心里有一本老账",
         "paragraphs": [
-          "这幅肖像珍惜熟悉的门、维护好的物件，以及别人已经走远时仍有人记得的故事。坚实也可以是好客：有些东西一直在，可以回来。",
-          "较难的一面，是把延续变成不动。住的人改变了，房间也许需要另一种用法。当保存意义也容得下开窗或移一把椅子，宫殿的画面会更有生命。"
+          "谁家没有电梯，哪位老人坐不了长途车，你都记得。大家愿意听你一句，多少跟这些年你替他们省过的麻烦有关。",
+          "只是去年怕坐车的人，今年也许很想出趟远门。旧经验太管用，有时就忘了再问一次。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 支持，是邀请，不是接管",
+        "title": "3. 把家安在哪里",
         "paragraphs": [
-          "替伴侣处理麻烦、记得重要约见、让对方有时间休息，都可以是具体的爱。更重要的检验是：对方能不能拒绝、改动安排，或者提出另一种帮助，而不被视为不领情？",
-          "解决问题前，先问对方希望你参与哪一部分。有时需要的是陪着决定，而不是收到一个完成的决定。「我可以帮你比较路线，最后由你选适合自己的」同时保留了关心和自主权。日柱不能替你挑出一定合拍的人，真实偏好和沟通才提供判断依据。"
+          "看房时你带了卷尺，知道那张旧餐桌得靠窗放，还特意下楼听了听早高峰的车声。爱一个人的心思，都用在这些地方了。",
+          "他喜欢的却是另一间小房子，推开门便是菜场，能天天去买鲜花。这份喜欢也有分量。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 一次本来想让生活轻松的搬家",
+        "title": "4. 商量还有没有用",
         "paragraphs": [
-          "设想一个原创场景：一方研究搬家、看中房子，把几乎确定的方案带回家。资料做得很认真，另一方却发现自己的通勤、朋友和对原社区的感情像是可有可无的备注。争执的核心不是房子客观上好不好，而是谁参与了决定。",
-          "把共同确认的条件和仍可讨论的选项分开。通勤时间、成本、各自真正不能放弃的需求都写下来，再约定谁决定什么、什么时候决定。如果你先跑得太快，可以具体承认：「我把你的同意当成了手续。」修复关系，不必否认前面的调查有价值。"
+          "两套房子都看完，你说「咱们商量一下」，手里却拿着给第一套房画好的家具摆放图。",
+          "要是那张图还能改，不妨把铅笔递过去。要是确实舍不得，就说说那张旧桌子对你有多重要。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 让长久地方再过一个季节",
+        "title": "5. 把老地方交给新人",
         "paragraphs": [
-          "设想修复一间小阅览室。旧书架保留气质，椅子换个朝向又能带来新用法。工作要分辨哪些形式承载记忆，哪些只是沿袭习惯。",
-          "宫殿意象可以照见建造、手作或照料长期作品，关注的是里面仍有生活的耐久，而不是掌握每一个选择的权力。"
+          "管一座老剧场，哪盏灯容易坏、哪个门下雨会漏，得有人记得清楚。换一班人，观众照样能准点入座，才见这份功夫。",
+          "头一回让年轻人带班，坐到最后一排看看。只要开场顺利，检票的桌子挪到哪边，也许可以听他的。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 戊辰，不等于所有属龙或土日主",
+        "title": "6. 隔壁的流金灵蛇",
         "paragraphs": [
-          "这里的辰是日支，不是在描述出生年份的生肖。戊辰与己巳虽同属土日主，戊是阳土，己是阴土，巳的本气又是火。两篇因此从不同组合和不同问题出发。",
-          "对照己巳，可以比较「维护稳定结构」与「适应社交场合」两种倾向。不是给人排强弱、财富或配对名次；若两篇都有熟悉之处，比较具体情境，不必把自己塞进一个永久身份。"
+          "戊辰之后是己巳。皇陵金龙去张罗一场家宴，先看桌子坐不坐得下。",
+          "流金灵蛇进门，可能先发现有两个久没来往的人并肩坐着，顺手过去添了把椅子。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 重新看一处熟悉角落",
+        "title": "7. 留一个空白的下午",
         "paragraphs": [
-          "选一个保留很久的角落或物件，先说出珍惜它的什么，再想象一个不会抹掉特点、却能让它更好用的小改变。",
-          "做最小的一步，观察里面允许有东西移动时，延续的感觉是否不同。"
+          "下次排全家的假期，有半天先别填。比如周六吃过午饭，离晚上的火车还有四个钟头。先看看行李能存在哪儿，去哪里玩就留到那天再定。",
+          "问问平时最少提意见的那个人想去哪儿。真去了再看，跟你原来的安排差得远不远。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 先核对日期，再给解读留边界",
+        "title": "8. 怎样查自己是不是戊辰日",
         "paragraphs": [
-          "免费查询用公历生日核对日柱，不会推测你没提供的出生时辰。午夜附近，结合时间、地点的完整排盘可能需要比较计算口径；不要为了得到喜欢的卡片而编造时刻。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "龙年出生的人，日柱未必是戊辰。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「皇陵金龙」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

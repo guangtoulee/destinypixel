@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Bing Chen Day Pillar (丙辰): The Solar Dragon",
-    "description": "Yang Fire meets the Dragon branch's principal Earth. The Solar Dragon explores a broad light becoming a place, and the nearby details a distant view can miss.",
+    "description": "Bing Chen (丙辰) pairs Yang Fire with the Dragon branch. The Solar Dragon makes a crowd feel welcome. Who gets to spend time with you before you’re too tired to talk?",
     "topic": "The Solar Dragon",
-    "introduction": "Bing Chen pairs Yang Fire 丙 with 辰, Dragon, whose principal element is Earth. Fire generates Earth. The Solar Dragon imagines light spreading across a mountain and giving the landscape a visible shape. Its gift is a generous view; its tension is seeing the whole so vividly that nearby details disappear.",
-    "takeaway": "A far-reaching light can also fall on the step directly in front of you. The Solar Dragon asks how a large vision becomes a place someone can actually inhabit.",
+    "introduction": "You see the last guests out and find your family in a corner by two bowls of noodles gone soft. They were waiting for you to sit down and eat with them.",
+    "takeaway": "The Solar Dragon makes a crowd feel welcome. Who gets to spend time with you before you’re too tired to talk?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Fire generating Earth",
+        "title": "1. Bing Chen and the five elements",
         "paragraphs": [
-          "Bing Chen is the 53rd pair in the cycle. Bing is Yang Fire and Chen is Dragon with principal Earth. The Day Master generates the branch's principal element in this comparison.",
-          "The earlier Solar Ridge and current Solar Dragon share a rising landscape. The mountain and sunlight are original imagery, not evidence of public influence, moral virtue or the strength of a complete chart."
+          "Bing Chen is number 53 in the sixty-day cycle. 丙 is Yang Fire, the Day Master. 辰 is the Dragon branch. Its main element is Earth. Fire generates Earth. Think of the ashes left after a wood fire.",
+          "The Solar Dragon is DestinyPixel’s illustrated card for Bing Chen. Morning light spills over the hills and reaches a long way."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Seeing a whole landscape",
+        "title": "2. Making people welcome",
         "paragraphs": [
-          "This portrait values the ability to imagine a place beyond its present fragments: an empty room becoming a gathering, or an unfinished story finding a generous ending. The image offers scale without requiring fame.",
-          "Its tension is overlooking the uneven ground inside a beautiful view. A vision gains depth when an inconvenient detail can enter it. Breadth need not mean smoothing away everything that makes a place specific."
+          "You can sort out a late arrival and find a high chair without leaving the doorway for long.",
+          "Someone asks if you’ve eaten. You say yes. Thinking back, it was a spoonful of soup in the kitchen."
         ]
       },
       {
         "id": "love",
-        "title": "3. A celebration and one remembered detail",
+        "title": "3. Love · What’s left for home?",
         "paragraphs": [
-          "Imagine arranging a wonderful anniversary outing, full of things to see. Your partner most remembers that you brought the old scarf they always borrow. The small detail makes the larger day feel personally theirs.",
-          "In this reading, warmth travels through recognition as well as abundance. A grand gesture can be lovely, but intimacy also asks whether the particular person has appeared inside the picture you made."
+          "After a day of telling stories you can barely manage a hello at home. Your partner has seen the photos and wonders where that smile went.",
+          "“I’m all talked out. Give me a shower and I want to hear about your interview.” You sit down with wet hair. You remembered."
         ]
       },
       {
         "id": "career",
-        "title": "4. Bring the view down to walking height",
+        "title": "4. Work · Who can cover the door?",
         "paragraphs": [
-          "An exhibition maker imagines a whole room of colour. Walking through the first arrangement reveals one painting that needs more quiet around it. The broad idea becomes stronger when it can respond at the scale of a single encounter.",
-          "This question can guide art, teaching or making shared places. It is not a prediction of leadership. The work is to give an expansive idea enough concrete form that another person can enter and see something for themselves."
+          "The stage is ready. Two guests are lost outside. Hosting an event gets difficult when three small things need you at once.",
+          "Show a colleague around the venue beforehand. With someone else at the door you might finally hear the opening remarks."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Bing Chen and Ding Wei: a landscape and a hearth",
+        "title": "5. Bing Chen and Ding Wei",
         "paragraphs": [
-          "Both combine a Fire Day Master with principal Earth in the branch: Fire generates Earth. Bing Chen has Yang Fire and Dragon; Ding Wei has Yin Fire and Goat/Sheep. The shared relation does not erase these differences.",
-          "Our Solar Dragon spreads light across a landscape; the Candle Ram gathers warmth around a remembered place. Scale and gathering are artistic emphases, not a formula assigning public lives to one birthday and domestic lives to another."
+          "Bing Chen pairs Yang Fire with the Dragon. Ding Wei pairs Yin Fire with the Goat. Both branches have Earth as their main element.",
+          "You can see the Solar Dragon’s morning light from miles away. The Candle Ram lights the face of the person sitting beside you."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Find the nearest part of a large wish",
+        "title": "6. Save yourself a seat",
         "paragraphs": [
-          "Choose a broad wish that matters to you. Find one small, visible expression it could take today: an invitation with a personal detail, one arranged corner or a page someone can read.",
-          "Notice what the small form teaches the larger wish. The practice brings sunlight to a particular patch of ground without asking the whole horizon to be finished at once."
+          "If there’s a dinner you really have to attend this week, could you leave a little early? Get home in time to hear the rest of this morning’s story.",
+          "And when you host, save a bowl of hot noodles for yourself too."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. The limits of a date-based portrait",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Dragon year does not establish Bing Chen. Use the full date and leave unknown time unknown. Other pillars, season and day-boundary conventions matter to fuller interpretation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Bing Chen day, use the year, month and day of your birth in the Gregorian calendar. The Dragon here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Solar Dragon scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丙辰日柱：旭日金龙",
-    "description": "丙辰为阳火配辰土，传统关系为火生土。旭日金龙从照亮山野的画面，讨论宽广愿景怎样成为可以亲近的地方。",
+    "title": "丙辰日柱详解：旭日金龙",
+    "description": "丙辰日柱，阳火配辰（龙）。旭日金龙愿意替大家张罗。忙完一屋子人的事，还想把哪段好时光留给亲近的人？",
     "topic": "旭日金龙",
-    "introduction": "丙辰，是阳火的丙与本气属土的辰龙相配，五行关系为火生土。旭日金龙把它想象成照过山野的光，让地景显出形状。长处是宽广而慷慨的视野，张力则是整体太鲜明时，近处的细节反而消失。",
-    "takeaway": "照得远的光，也可以落在眼前这一步。旭日金龙问，一个大的愿景怎样成为具体的人能够生活其中的地方。",
+    "introduction": "宴席散了，你送走最后一桌客人，才看见家里人坐在角落里，面前两小碗面已经坨了。他们一直在等你一起吃。",
+    "takeaway": "旭日金龙愿意替大家张罗。忙完一屋子人的事，还想把哪段好时光留给亲近的人？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 火生土，先看这一层结构",
+        "title": "1. 丙辰的五行怎么看",
         "paragraphs": [
-          "丙辰是六十甲子的第53位。丙为阳火，辰为龙，本气属土。这里比较的是日主生出地支本气对应的元素。",
-          "早期火龙之山与当前旭日金龙，都提供向上展开的地景。山与阳光是原创画面，不证明公众影响力、道德品质或整盘强弱。"
+          "丙辰排在六十甲子的第53位。丙属阳火，叫作日主。辰对应龙，本气属土。这里是火生土，可以想想柴火燃尽后的灰烬。",
+          "「旭日金龙」是 DestinyPixel 给这张卡起的名字。早晨的阳光越过山头，很远的地方也跟着亮起来。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 看见一整片风景",
+        "title": "2. 撑起一场热闹",
         "paragraphs": [
-          "这幅肖像珍惜超出眼前碎片的想象：空房间成为相聚处，尚未完成的故事拥有宽阔结尾。意象提供尺度，不要求一个人必须成名。",
-          "张力是，美丽全景里不平整的地面容易被忽略。当不方便的小细节也能进入，愿景才更有深度。宽广不必磨平一个地方所有具体的特点。"
+          "谁的车晚点了，哪一桌得留把儿童椅，你在门口站一会儿就能把事情安排好。",
+          "别人问你吃了没有，你说吃了。真要算起来，只有在后厨尝过的一口汤。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 一场庆祝，与一个被记住的细节",
+        "title": "3. 感情 · 回家还剩多少话",
         "paragraphs": [
-          "设想安排一次精彩的纪念日出游，有许多地方可看。伴侣最记得的，却是你带了那条对方总爱借用的旧围巾。小细节让盛大的一天真正与这个人有关。",
-          "在这套读法中，温暖通过认得对方抵达，也通过丰富抵达。大动作可以很好，亲密仍会问：那个具体的人，有没有出现在你准备的画面里面？"
+          "在外头讲了一天笑话，回家连“今天怎么样”都懒得答。伴侣看见朋友发的照片，疑惑你怎么一到家就变了个人。",
+          "“我今天说累了。让我洗个澡，出来听你讲讲面试的事。”等你擦着头发坐下来，他才知道你还记得。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 把远景带到行走的高度",
+        "title": "4. 工作 · 有人替你守门吗",
         "paragraphs": [
-          "策展者想象一整间色彩丰富的展厅。第一次实际走过，发现一幅画需要周围更安静些。大想法能够回应一次具体观看，反而更有力量。",
-          "这个问题可以用于艺术、教学或共享空间，不预告领导身份。工作在于让宽广想法得到足够具体的形状，使别人能够进入，也看见自己的发现。"
+          "主持一场活动，最费神的往往是几件小事同时来找你。台上等着开场，门外还有两个找不着路的来宾。",
+          "提前带一位搭档走一遍场地。下次他在门口招呼，你就能坐在第一排听完开场白。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丙辰与丁未：山野，与火边",
+        "title": "5. 丙辰和丁未放在一起看",
         "paragraphs": [
-          "两者都以火为日主，地支本气属土，关系为火生土。丙辰为阳火配辰龙，丁未为阴火配未羊，共同关系不抹去组合的区别。",
-          "旭日金龙让光照向地景；夏夜神羊把温暖聚在有记忆的地方。铺开与聚拢是艺术重点，不是把一种生日分给公众生活、另一种分给家庭生活的公式。"
+          "丙辰是阳火配龙，丁未是阴火配羊。虽然生肖不同，两个日支的本气都属土。",
+          "旭日金龙像山头那片光，远处也看得见。夏夜神羊像桌上一点烛光，照得见坐在身边的人。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 找到大心愿最近的一小部分",
+        "title": "6. 给自己也留个位子",
         "paragraphs": [
-          "选一个在意的宽广心愿，找出今天能出现的小形状：带个人细节的邀请，整理好的一角，或能让人读到的一页。",
-          "看看小形状给大心愿带来什么新认识。练习让光落在具体一片地上，不要求整个地平线同时完成。"
+          "这周如果还有一场非去不可的饭局，看看能不能早走一会儿。回家时趁人还没睡，把早上没听完的事问完。",
+          "下一场由你做东，也记得给自己盛一碗热面。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日期画像的边界",
+        "title": "7. 怎样查自己是不是丙辰日柱",
         "paragraphs": [
-          "龙年不能确定丙辰日。查询使用完整日期，未知时刻保留未知。完整解释还涉及其他三柱、季节及临近日界的计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为丙辰日。这里的龙对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「旭日金龙」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

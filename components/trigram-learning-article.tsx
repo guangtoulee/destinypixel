@@ -6,10 +6,11 @@ import { trigramCopy } from "@/lib/trigram-learning/copy";
 import { trigramIdentities, trigramSlug, type TrigramId } from "@/lib/trigram-learning/identity";
 import { TrigramDiagram } from "@/lib/trigram-learning/diagram";
 import { trigramHref, trigramToolHref } from "@/lib/trigram-learning/paths";
-import { trigramUpdatedAt } from "@/lib/trigram-learning/metadata";
+import { trigramPublishedAt, trigramModifiedAt } from "@/lib/trigram-learning/metadata";
 import { hexagramCatalog } from "@/lib/hexagram-learning/metadata";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
-import { journalLanguageTags } from "@/lib/journal-locales";
+import { editorialUpdate } from "@/lib/editorial-updates";
+import { journalLanguageTags, journalUi } from "@/lib/journal-locales";
 import { absoluteUrl, siteName } from "@/lib/seo";
 import type { ReportLocale } from "@/lib/report-i18n";
 import styles from "@/app/journal/journal.module.css";
@@ -18,12 +19,15 @@ const sourceUrl = "https://zh.wikisource.org/w/index.php?title=易傳/說卦&old
 export default function TrigramLearningArticle({ id, locale }: { id: TrigramId; locale: ReportLocale }) {
   const a = getTrigramArticle(id, locale); if (!a) notFound();
   const c = trigramCopy(locale), identity = trigramIdentities[id], hexagrams = hexagramCatalog(locale), url = absoluteUrl(trigramHref(id, locale));
-  const schema = [{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.summary, url, mainEntityOfPage: url, inLanguage: journalLanguageTags[locale], datePublished: trigramUpdatedAt, dateModified: trigramUpdatedAt, isAccessibleForFree: true, author: { "@type": "Organization", name: siteName, url: absoluteUrl("/") }, publisher: { "@type": "Organization", name: siteName }, citation: [sourceUrl] }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: c.title, item: absoluteUrl(trigramHref(undefined, locale)) }, { "@type": "ListItem", position: 2, name: c.names[id], item: url }] }];
+  const update = editorialUpdate(trigramSlug(id), locale);
+  const schema = [{ "@context": "https://schema.org", "@type": "Article", headline: a.title, description: a.summary, url, mainEntityOfPage: url, inLanguage: journalLanguageTags[locale], datePublished: trigramPublishedAt, dateModified: trigramModifiedAt(id, locale), isAccessibleForFree: true, author: { "@type": "Organization", name: siteName, url: absoluteUrl("/") }, publisher: { "@type": "Organization", name: siteName }, citation: [sourceUrl] }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: c.title, item: absoluteUrl(trigramHref(undefined, locale)) }, { "@type": "ListItem", position: 2, name: c.names[id], item: url }] }];
   return <main className={styles.page} lang={journalLanguageTags[locale]} data-server-localized>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
     <JournalHeader locale={locale} slug={trigramSlug(id)} />
     <article data-trigram-learning={id}>
-      <header className={styles.articleHero}><nav className={styles.breadcrumb}><a href={trigramHref(undefined, locale)}>{c.title}</a><span aria-hidden="true">/</span><span>{c.names[id]}</span></nav><p className={styles.eyebrow}>{identity.symbol} · {identity.pinyin}</p><h1>{a.title}</h1><JournalTopicTags article={{slug:trigramSlug(id)}} locale={locale}/><p className={styles.introduction}>{a.summary}</p><a className={styles.libraryTextLink} href={trigramToolHref(locale)}>{c.tool} →</a></header>
+      <header className={styles.articleHero}><nav className={styles.breadcrumb}><a href={trigramHref(undefined, locale)}>{c.title}</a><span aria-hidden="true">/</span><span>{c.names[id]}</span></nav><p className={styles.eyebrow}>{identity.symbol} · {identity.pinyin}</p><h1>{a.title}</h1><JournalTopicTags article={{slug:trigramSlug(id)}} locale={locale}/><p className={styles.introduction}>{a.summary}</p>
+        {update && <p className={styles.byline} data-editorial-update><span>{journalUi[locale].updated} <time dateTime={update.updatedAt}>{update.updatedAt}</time> · {update.note}</span></p>}
+        <a className={styles.libraryTextLink} href={trigramToolHref(locale)}>{c.tool} →</a></header>
       <div className={styles.readingLayout}>
         <aside className={styles.contents}><p>{c.contents}</p><nav aria-label={c.contents}>{a.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}<a href="#reflection">{c.reflections}</a><a href="#connections">{c.hexagrams}</a><a href="#sources">{c.sources}</a></nav></aside>
         <div className={`${styles.articleBody} ${learn.prose}`}>

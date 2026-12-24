@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Zi Day Pillar (庚子): The Bell Rat",
-    "description": "Geng Zi is Yang Metal over Rat Water. Explore the Bell Rat's clear expression, quick distinctions and the difference between a voice that carries and a conversation that goes cold.",
+    "description": "Geng Zi (庚子) pairs Yang Metal with the Rat branch. The Bell Rat hears the one detail that doesn’t add up. Which questions belong in the meeting and which can wait?",
     "topic": "The Bell Rat",
-    "introduction": "Geng Zi pairs a Yang Metal Day Master with the Rat branch's principal Water. Metal generates Water in the traditional scheme. The Bell Rat gives that outward relation a crisp image: something firm finding movement and a voice. Its possible strength is clarity; its tension is clarity that becomes so cold that the person listening disappears from view.",
-    "takeaway": "This original portrait explores the pleasure of finding the exact distinction or sentence. The question is not whether you can make a point, but what your words allow to happen after they have been heard.",
+    "introduction": "“Hang on. Did you say the fifteenth or fifteen days from now?” Phones come back out around the table. Two groups have spent the afternoon planning for entirely different dates.",
+    "takeaway": "The Bell Rat hears the one detail that doesn’t add up. Which questions belong in the meeting and which can wait?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Metal generates Water; the Day Master stays Metal",
+        "title": "1. Geng Zi and the five elements",
         "paragraphs": [
-          "Geng Zi is thirty-seventh in the sexagenary cycle. Geng is Yang Metal; Zi is the Rat with principal Water. A generating relation describes the two main elements, not a measured supply of intelligence or a guarantee of eloquence. It also does not establish the full chart's temperature or balance.",
-          "The early bilingual notes use The Golden Bell Rat: a bell in cold water sending out ripples. The current card name is The Bell Rat, or 金钟灵鼠. We retain the older image of a clear sound traveling outward while using the current name; the bell is creative material, not an ancient rule about this day."
+          "Geng Zi is number 37 in the sixty-day cycle. 庚 is Yang Metal, the Day Master. 子 is the Rat branch. Its main element is Water. In the traditional cycle Metal generates Water. Here Metal is the Day Master.",
+          "The Bell Rat is DestinyPixel’s illustrated card for Geng Zi. One tap of the bell carries across a room."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A sharp distinction can open a thought",
+        "title": "2. A good ear for a mismatch",
         "paragraphs": [
-          "In this portrait, a mind catches the small difference that changes a question. Two things that looked alike are separated, and an awkward problem suddenly has a shape. The attraction is the feeling of fresh air that can come with an exact observation.",
-          "The harder edge appears when every exchange becomes a chance to demonstrate that exactness. A friend's unfinished idea may need curiosity before correction. The bell does not have to strike at full volume each time; a question can carry the same clarity with more room around it."
+          "Give you two versions of a story and you want to know where they part company. Friends are glad of that when they bring you a bill that makes no sense.",
+          "It feels different to be the friend hearing “But last time you said…” in front of a whole table."
         ]
       },
       {
         "id": "love",
-        "title": "3. Listen for what the sentence is carrying",
+        "title": "3. Love · Before you scroll back",
         "paragraphs": [
-          "In an invented scene, a partner says, 'We never have an evening together.' You can list the last three evenings and prove that 'never' is inaccurate. You may be right about the word while missing the loneliness the sentence was trying to carry.",
-          "Ask which kind of time they have been missing. You can later agree on the facts without making the first response a correction. In the Bell Rat portrait, warmth does not blur thought; it helps thought meet the person who has brought it a question."
+          "“We hardly spend any time together.” You scroll back to Wednesday and show him the dinner photo. You’re both smiling. He looks sadder than ever.",
+          "He might miss the half hour you used to spend by the river afterward, phones away. Ask what he’d love to do together again."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let a clear voice serve a subject",
+        "title": "4. Work · Who needs to know?",
         "paragraphs": [
-          "The image can speak to explanation, dialogue, writing or close analysis. These are ways to use its interest in distinctions, not a prediction that Geng Zi people must become critics or debaters. A voice becomes distinctive through what it notices, not merely through how many claims it defeats.",
-          "Imagine describing a familiar street for a short audio piece. One precise sound—the first shop shutter rising—can convey more than a string of clever judgments. The craft is to choose words that give the listener access to something, rather than leaving only the impression that the speaker is clever."
+          "If the departure date on a ticket is wrong, the whole group needs to know. A misspelled place name on a colleague’s slide might take one quiet message.",
+          "How many people are about to act on the information? That’s a useful way to decide how loudly to speak."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Geng Zi with Wu Zi",
+        "title": "5. Geng Zi and Wu Zi",
         "paragraphs": [
-          "Both contain Zi and its principal Water. Geng is Yang Metal, which generates Water; Wu is Yang Earth, which controls Water. The Rat branch therefore participates in different main-element relationships.",
-          "The Treasure Rat image asks what is kept in reserve and how it becomes available. The Bell Rat asks what travels outward as a voice and how it is received. Holding something carefully and expressing it clearly are different possibilities; neither follows as a fixed personality from the branch alone."
+          "Both are Rat days. The branch keeps its Water association. It’s the Day Master that changes from Yang Metal in Geng Zi to Yang Earth in Wu Zi.",
+          "Given a disputed bill, the Treasure Rat finds the old receipt. The Bell Rat spots the item that was charged twice."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Change one verdict into a real question",
+        "title": "6. Change the first few words",
         "paragraphs": [
-          "Recall a small moment when you were ready to pronounce an answer. Write the distinction you noticed, then turn it into a question whose answer you do not already know. For example, 'That makes no sense' might become 'What led you to that idea?'",
-          "Listen long enough for an unexpected detail. Keep your capacity to reason, but let the other person add something to the picture. The exercise gives the bell a space in which to resonate, rather than asking you to silence a valuable voice."
+          "Open a reply you haven’t sent yet. If it starts with “You got this wrong again,” could you point to the figures that differ on the two sheets?",
+          "“I’ve got two totals for Friday. Which one are you using?” That’s enough to start looking."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A date cannot establish how cold or clever you are",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Rat year is not a Geng Zi day. Use the full Gregorian birthday and keep unknown time unknown. The day alone cannot supply an hour pillar, establish seasonal strength or determine the effect your words will have on another person.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Geng Zi day, use the year, month and day of your birth in the Gregorian calendar. The Rat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Bell Rat scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "庚子日柱详解：金钟灵鼠的清晰、表达与回响",
-    "description": "庚子为阳金坐子水，传统关系是金生水。金钟灵鼠从清音入水的原创线索，讨论准确表达的吸引力，以及话语怎样真正抵达别人。",
+    "title": "庚子日柱详解：金钟灵鼠",
+    "description": "庚子日柱，阳金配子（鼠）。金钟灵鼠听得出一句话里哪里不对。什么时候该当场问，什么时候等散会再谈？",
     "topic": "金钟灵鼠",
-    "introduction": "庚子把阳金日主与本气属水的鼠支放在一起，传统关系为金生水。金钟灵鼠给向外生成的关系一个清澈画面：坚实的东西找到流动，也找到声音。可能的长处是清晰，张力则是清晰变得太冷以后，听话的人反而从视野里消失。",
-    "takeaway": "这幅原创画像讨论找到准确区分、准确句子的快乐。问题不只是能不能说中一点，而是话被听见以后，还能让什么发生。",
+    "introduction": "“等一下，你刚才说的是十五号，还是十五天以后？”一句话问完，满桌的人又掏出手机看日历。两边忙了一下午，原来各自盯着不同的一天。",
+    "takeaway": "金钟灵鼠听得出一句话里哪里不对。什么时候该当场问，什么时候等散会再谈？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 金生水，日主仍是金",
+        "title": "1. 庚子的五行怎么看",
         "paragraphs": [
-          "庚子是六十甲子的第三十七组。庚为阳金，子为鼠，本气属水。相生说明两项主要元素的关系，不测量智力，也不保证口才，更不能单独确定整盘的寒暖与平衡。",
-          "早期双语笔记使用「金钟灵鼠 / The Golden Bell Rat」，让冷水里的钟声激起涟漪。现行卡名为「金钟灵鼠 / The Bell Rat」。本文保留清音向外传播的旧线索，名称以当前卡片为准；钟声属于创意素材，不是关于这个日子的古典规则。"
+          "庚子排在六十甲子的第37位。庚属阳金，叫作日主。子对应鼠，本气属水。五行里有金生水的说法，这里从日主的金看到日支的水。",
+          "「金钟灵鼠」是 DestinyPixel 给这张卡起的名字。钟敲一下，屋里的人都能听见。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 一个准确区分，可以打开想法",
+        "title": "2. 听得出差别",
         "paragraphs": [
-          "这幅画像里的头脑，会注意到足以改变问题的小差别。原本看似相同的两件事被分开，难题突然有了形状。吸引力是准确观察带来的透气感，让原本混在一起的东西能够重新理解。",
-          "较硬的一面是，每次交流都变成展示准确的机会。朋友尚未成形的想法，也许先需要好奇，而不是纠错。钟不必每次都用最大力气敲；一个问题也能传达同样的清楚，同时留下更多空间。"
+          "同一件事听过两种说法，你很想弄明白中间差了哪一步。朋友遇上说不清的账，常愿意拿给你看看。",
+          "可在一桌人面前听你把“上次你明明说”讲完，出错的人大概已经顾不上想怎么改了。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 听见句子正在承载什么",
+        "title": "3. 感情 · 别急着翻聊天记录",
         "paragraphs": [
-          "在一个虚构情境里，伴侣说：「我们从来没有一个晚上好好在一起。」你可以列出最近三个晚上，证明「从来」并不准确。对那个词的判断也许正确，却可能错过句子想承载的孤单。",
-          "先问对方缺少的是哪一种相处。事实可以稍后一起核对，不必让第一个回应成为纠正。在金钟灵鼠的画像里，温度不会让思考模糊，而是帮助思考遇见带着问题来到眼前的人。"
+          "“你最近都没陪我。”你往回翻到周三，把那天一起吃饭的照片亮给他看。照片上两个人都笑着，他看完更难过了。",
+          "也许他想念的是饭后关了手机沿河散步的那半个钟头。问问他最想一起做什么。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让清楚的声音服务于内容",
+        "title": "4. 工作 · 把错处圈给谁看",
         "paragraphs": [
-          "意象可以对应解释、对话、写作或细致分析。这是使用辨别兴趣的方式，不预告庚子人一定要当评论者或辩手。声音的特点来自注意到了什么，不只是击败了多少主张。",
-          "设想为一条熟悉街道写短音频。一种准确声音，例如第一家店卷帘门升起，可能比一串聪明评语传达得更多。手艺在于用词带听者接触某样东西，而不只留下说话者很聪明的印象。"
+          "车票的出发日印错了，得赶紧让整队人知道。汇报里同事把一处地名打错了，发条私信就来得及。",
+          "都能把错改过来。分别在于，眼下有多少人正要照着这个消息行动？"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与戊子比较：储存与传出",
+        "title": "5. 庚子和戊子放在一起看",
         "paragraphs": [
-          "庚子与戊子都有子支，本气属水。庚为阳金，关系为金生水；戊为阳土，关系为土克水。同一个鼠支，参与的主要元素关系不同。",
-          "深海金鼠问，什么被储存，怎样才能被使用。金钟灵鼠问，什么以声音向外传出，又怎样被接收。认真保留与清楚表达，是不同的可能，谁都不能仅凭鼠支就成为固定性格。"
+          "这两天的日支都是子，生肖同为鼠，本气属水。再看前一个字，庚属阳金，戊属阳土。",
+          "碰到一张旧账单，深海金鼠找出当初留好的收据，金钟灵鼠指给你看哪一笔算了两遍。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 把一个结论改成真正的问题",
+        "title": "6. 把开头换几个字",
         "paragraphs": [
-          "回想一次准备马上下结论的小交流。写下自己注意到的区别，再把它改成一个并不知道答案的问题。例如「这说不通」，可以变成「你是怎样想到这个主意的？」",
-          "听到一个意外细节再继续。保留推理能力，也让对方给画面添东西。练习是给钟声一个可以回响的空间，不是要求你压住有价值的声音。"
+          "找一封写好还没发的回信。假如开头是“你又算错了”，能不能直接写清两张表是哪一行的数对不上？",
+          "“周五这笔我看到两个数，你那边以哪个为准？”这就够对方着手查了。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日期不能认定谁冷淡或聪明",
+        "title": "7. 怎样查自己是不是庚子日柱",
         "paragraphs": [
-          "鼠年不等于庚子日。查询使用完整公历生日，未知时辰保留未知。一个日柱不能补出时柱、确定季节强弱，也不能决定你的话对别人会产生怎样的作用。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为庚子日。这里的鼠对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「金钟灵鼠」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

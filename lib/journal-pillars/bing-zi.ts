@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Bing Zi Day Pillar (丙子): The Sunlit Rat",
-    "description": "Bing Zi pairs Yang Fire 丙 with 子, Rat, whose principal element is Water: Water controls Fire. The Sunlit Rat imagines brightness moving over a changing surface.",
+    "description": "Bing Zi Day Pillar · The Sunlit Rat. The Sunlit Rat enjoys a good party and the quiet ride home in equal measure.",
     "topic": "The Sunlit Rat",
-    "introduction": "Bing Zi pairs Yang Fire 丙 with 子, Rat, whose principal element is Water: Water controls Fire. The Sunlit Rat imagines brightness moving over a changing surface. Its strength is a vivid moment of connection; its tension is expecting every later hour to shine in exactly the same way.",
-    "takeaway": "Changing light can be real light. The Sunlit Rat asks how warmth retains meaning when its rhythm changes.",
+    "introduction": "You make the whole table laugh. When someone suggests karaoke, what you really want is the window seat on the last bus and a slow ride across town.",
+    "takeaway": "The Sunlit Rat enjoys a good party and the quiet ride home in equal measure.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Sunlight on water is not a personality test",
+        "title": "1. Light on the river",
         "paragraphs": [
-          "Bing Zi is thirteenth in the sixty-pair cycle. Bing is Yang Fire; Zi is the Rat branch, with principal Water. The main relationship is Water regulating Fire. The Day Master is Fire even though Water appears underneath. This alone says neither whether the full chart is balanced nor whether a person's life is conflicted.",
-          "The card's current name is The Sunlit Rat, or 极光金鼠. The original notes describe sunlight sparkling on water and a bright golden rat. Gold in the image does not mean a Metal Day Master. We use changing light to ask about pace and visibility, without retaining claims that good looks or popularity are guaranteed by birth."
+          "Bing Zi (丙子) is number 13 in the sixty-day cycle. The Day Master is Yang Fire (丙). The Rat branch (子) has Water as its main element. Water checks Fire in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Winter sun glitters on the river. Dip your fingers in and the cold comes as a surprise. Both impressions belong to the same stretch of water."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A social self need not be a false self",
+        "title": "2. The pleasure of a good audience",
         "paragraphs": [
-          "In this portrait, being lively with others and needing privacy afterward can both be real. Trouble comes from treating every change of pace as proof that one of those states was fake. You can enjoy a conversation without wanting an unlimited stream of messages, just as quiet time does not erase the pleasure of meeting someone.",
-          "The practical responsibility is to describe the difference. 'I enjoyed tonight; tomorrow I will be offline for most of the day' gives someone information. It is clearer than leaving them to infer whether a delayed reply means rejection. This is a communication question, not a diagnosis attached to Bing Zi."
+          "You genuinely love telling stories, especially when the most solemn person at the table folds over laughing.",
+          "At home you mute the group chat. Friends who see you sparkle in company rarely guess how much pleasure an evening alone can bring."
         ]
       },
       {
         "id": "love",
-        "title": "3. Let an invitation mean what you actually intend",
+        "title": "3. Is this a date?",
         "paragraphs": [
-          "In an invented dating scene, 'We should spend every weekend together' arrives during an exciting first evening. A week later, one person meant enthusiasm and the other heard an arrangement. Neither interpretation can be settled by looking up an animal card. Ask what was intended, and replace the sweeping promise with a plan both want.",
-          "You can say you are interested while being honest about the pace you can sustain. A specific next meeting offers something real to accept or decline. Public charm is not proof of private commitment; repeated, mutually understood actions provide better information than intensity at a single moment."
+          "“Come on Friday, everyone will be there.” You’re eager to introduce someone to your friends. They’ve been waiting for an invitation meant for two.",
+          "Meet an hour early and walk around the neighborhood. Some stories belong on that walk."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let a bright opening lead somewhere",
+        "title": "4. When the host steps aside",
         "paragraphs": [
-          "A storyteller finds an opening that immediately catches attention. The quieter middle still needs texture: a detail, a pause and a reason to stay with the story.",
-          "The reflected-light image can illuminate performance or communication. Its question is how brightness becomes an experience with duration, not how to remain at peak visibility."
+          "A funny opening gets people talking. Later a guest starts describing the street where he grew up. His voice grows quiet.",
+          "Step back half a pace and let him keep the microphone. Watch the audience lean forward."
         ]
       },
       {
         "id": "attention",
-        "title": "5. Attention is not the same as consent or demand",
+        "title": "5. The line someone remembered",
         "paragraphs": [
-          "An audience responding warmly does not automatically want a sale, another message or a personal relationship. In a fictional small creative business, many people like a new design while only a few ask for its details. Those are different signals. Give people a clear choice about the next interaction instead of treating interest as an obligation.",
-          "Nor does the Sunlit Rat promise an income from appearance or fame. A useful question is what remains when the spotlight moves: a usable product, accurate information, a reliable service or a relationship with agreed expectations. This keeps the article's image of light connected to actual work rather than a prediction of status."
+          "At the door people tell you how funny you were. Later a message arrives from someone who heard your joke about moving house.",
+          "“Are the neighbors upstairs still dragging furniture around at midnight?” Someone heard the worry inside the joke."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Bing Zi and Bing Wu share Fire, not an identical story",
+        "title": "6. Two pictures of Fire",
         "paragraphs": [
-          "Bing Wu also has Yang Fire as its Day Master, but Wu is the Horse branch with principal Fire. Bing Zi has principal Water below. Water regulating Fire differs from repeating Fire at this introductory level; it is not enough to rank either full chart as better.",
-          "Compare how the two original portraits discuss pace, expression and follow-through. The Sunlit Rat asks what others can reasonably expect after a bright moment. A shared stem does not mean equal social preferences, and a different branch does not determine whether two people can get along."
+          "Bing Zi and Bing Wu share Yang Fire. The Sunlit Rat scatters light across water, changing with every ripple.",
+          "Where the Magma Horse runs, even the stones grow warm underfoot."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Notice three kinds of light in one day",
+        "title": "7. Plan the ride home",
         "paragraphs": [
-          "Choose one ordinary day and record a bright, a quiet and a transitional moment. Describe what each offered without ranking them by excitement or how visible you felt.",
-          "Look for continuity between them. The exercise allows warmth to have a rhythm instead of demanding an unbroken high point."
+          "When the next invitation arrives, tell your friends which part you’d love to join. Check the last bus and allow enough time for a leisurely walk from the restaurant to the stop.",
+          "“Count me in for dinner. I’ll skip karaoke.” The ride home belongs in the evening’s plans too."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Keep a calendar result separate from a social label",
+        "title": "8. How to check a Bing Zi birthday",
         "paragraphs": [
-          "A Rat year is not a Bing Zi day. Check the complete Gregorian date and preserve uncertainty about an unknown birth hour. Near the day boundary, a fuller calculation using real time and place may require comparing methods.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Rat year alone can’t tell you whether you were born on a Bing Zi day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Sunlit Rat and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "丙子日柱：极光金鼠",
-    "description": "丙子，是阳火的丙与本气属水的子鼠相配，五行关系为水克火。极光金鼠把它写成变化水面上的明亮。",
+    "description": "丙子日柱 · 极光金鼠。极光金鼠喜欢热闹，也喜欢散场后那一段没人催你说话的路。",
     "topic": "极光金鼠",
-    "introduction": "丙子，是阳火的丙与本气属水的子鼠相配，五行关系为水克火。极光金鼠把它写成变化水面上的明亮。长处是鲜明的相遇，张力则是期待后来的每一刻都用同样方式发光。",
-    "takeaway": "变化的光仍然是真实的光。极光金鼠问，节奏改变以后，温暖怎样保有意义。",
+    "introduction": "晚饭时你把全桌人逗得直笑。散场后，有人问要不要接着唱歌，你却想一个人坐末班车，靠窗把这座城从头看到尾。",
+    "takeaway": "极光金鼠喜欢热闹，也喜欢散场后那一段没人催你说话的路。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水面阳光，不是一道人格测试",
+        "title": "1. 水面上的光",
         "paragraphs": [
-          "丙子是六十甲子的第十三组。丙为阳火，子为鼠，本气属水，主要关系为水克火。下面出现水，不会改变日主为火；仅凭这两项也无法判断整盘平衡，或断定人生充满冲突。",
-          "现行卡名为「极光金鼠 / The Sunlit Rat」。原稿描绘阳光照在水面，金色灵鼠在光斑中跳跃。金色不等于金日主，本文借光的变化讨论节奏与被看见，不保留出生就保证漂亮或受欢迎的说法。"
+          "丙子在六十甲子中排第13。丙属阳火，是这一日的日主。子对应鼠，本气属水。单看这两项，水克火。传统八字还会结合季节和其余三柱来读。",
+          "冬天的太阳映在水上，远看亮得晃眼。手伸进水里，凉意才从指尖传来。两种感觉可以同时出现在同一条河上。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 社交中的自己，也可以是真实的",
+        "title": "2. 热闹时也很自在",
         "paragraphs": [
-          "在这幅画像里，与人相处时活跃、结束后需要独处，都可能真实。问题在于把节奏一变，就认定其中一个状态是假的。你可以享受谈话，却不想持续接收消息；安静下来，也不抹去见面时的愉快。",
-          "实际需要承担的是说明差别。「今晚很开心，明天大部分时间我会离线休息」提供了信息，比让人猜迟回是否代表拒绝更清楚。这是沟通问题，不是附在丙子上的诊断。"
+          "你是真喜欢讲故事，尤其喜欢看一个平时很严肃的人笑得趴在桌上。",
+          "只是回了家就想关掉群消息。朋友看见你在人群里自在的样子，很难想到安静一晚也能让你那么快活。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 让邀请表达自己真正愿意做的事",
+        "title": "3. 怎么才算约会",
         "paragraphs": [
-          "设想一个原创约会场景：第一次见面很兴奋，有人说「以后每个周末都一起过吧」。一周后，一方说的是热情，另一方听成了安排。动物卡不能替双方决定谁理解得对；应该问清原意，把宽泛承诺改成两个人都愿意接受的计划。",
-          "可以表达喜欢，也诚实说明能持续的节奏。一次具体的下次见面，才给了对方真正能接受或拒绝的东西。公开场合有魅力，不证明私下已经承诺；反复兑现、双方理解的行动，比单次强烈气氛提供更多信息。"
+          "「周五来玩吧，大伙儿都来。」你想着把他介绍给朋友。他却一直在等一句只有两个人的邀请。",
+          "提前一小时到附近走走，路上再把想说的悄悄话讲完。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 明亮开场之后，还有可以停留的地方",
+        "title": "4. 主持人退到一旁",
         "paragraphs": [
-          "讲述者找到立刻抓住注意的开头，安静中段仍需要纹理：一个细节、一次停顿，以及继续听下去的理由。",
-          "水面光影可以照见表演或表达，问题是明亮怎样成为有持续时间的经验，不是怎样永远保持最高曝光。"
+          "活动开场冷清，你讲个趣闻就能让大家愿意搭话。后来有位嘉宾谈到自己走过的老街，声音越来越轻。",
+          "这回往后挪半步，把话筒留给他。台下的人也往前坐了坐。"
         ]
       },
       {
         "id": "attention",
-        "title": "5. 被关注，不等于已经得到同意或需求",
+        "title": "5. 被记住的那一句",
         "paragraphs": [
-          "观众热情回应，并不自动意味着愿意购买、继续接收消息或发展私人关系。一个假设的小型创意生意里，许多人点赞新设计，只有少数询问详情。这些是不同信号。让人明确选择下一步，不把兴趣当成义务。",
-          "极光金鼠也不保证靠容貌或名气赚钱。更实际的问题是聚光灯移开后留下什么：可用的产品、准确的信息、可靠服务，或有清楚预期的关系。这样，光的意象才连接实际工作，而不是地位预测。"
+          "散场有人夸你风趣，让你惦记的却是另一个人。他听见你开玩笑说最近想搬家，过后发来一条消息。",
+          "「你那边的楼上还在半夜挪家具吗？」原来那天讲了一桌笑话，也有人听见了你的烦恼。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 丙子与丙午：同为火日主，故事仍不同",
+        "title": "6. 火在什么地方",
         "paragraphs": [
-          "丙午同样以阳火丙为日主，但午为马，本气属火；丙子下面是本气属水的子。水克火与主要火元素重复，在入门层面不同，却不足以给两张完整命盘排优劣。",
-          "比较两篇原创画像怎样讨论节奏、表达与后续行动。极光金鼠尤其问：一个热情瞬间之后，别人可以合理期待什么？同日干不等于社交偏好相同，不同日支也不决定两个人能否相处。"
+          "丙子和丙午都带着太阳的亮。极光金鼠把一片光洒在水面，涟漪一动，光也跟着变。",
+          "熔岩天马跑过的地方，脚下的石头也跟着热起来。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 看见一天里的三种光",
+        "title": "7. 提前说好几点走",
         "paragraphs": [
-          "选普通的一天，记下一处明亮、一处安静和一个过渡时刻，分别写它们带来什么，不按兴奋程度或自己是否被看见来排名。",
-          "寻找三者之间的延续，让温暖有节奏，不要求高点永远不断。"
+          "接下一次邀请时，把你最想参加的那一段告诉朋友。看看回家的末班车几点发，给自己留够从饭馆慢慢走到车站的时间。",
+          "「我来吃饭，唱歌就不去了。」回家那段时间也算进今晚的安排。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 日历结果，不等于社交标签",
+        "title": "8. 怎样查自己是不是丙子日",
         "paragraphs": [
-          "鼠年出生不等于丙子日。核对完整公历日期，未知时辰保留未知。日界附近，真实时间地点的完整计算可能需要比较方法。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "鼠年出生的人，日柱未必是丙子。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「极光金鼠」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

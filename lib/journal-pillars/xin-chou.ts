@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Xin Chou Day Pillar (辛丑): The Pearl Ox",
-    "description": "Xin Chou combines Yin Metal with Ox Earth. Explore the Pearl Ox's contained value, slow disclosure and the difference between protecting something precious and keeping it forever unseen.",
+    "description": "Xin Chou (辛丑) pairs Yin Metal with the Ox branch. The Pearl Ox keeps years of practice out of sight. The best way to show what you’ve learned may be a single repair.",
     "topic": "The Pearl Ox",
-    "introduction": "Xin Chou is a Yin Metal Day Master paired with the Ox branch's principal Earth. Earth generates Metal in the traditional scheme. The Pearl Ox draws on a contrast between a quiet surface and something carefully held beneath it. Its possible strength is depth that does not need immediate recognition; its tension is never finding a moment safe enough to be known.",
-    "takeaway": "This original portrait asks how something precious becomes shareable without becoming exposed to everyone. Privacy can protect a life, while a small chosen disclosure can let another person become part of it.",
+    "introduction": "A friend picks up the album she left with you a few days ago. She’s halfway through the family pictures when she stops. Where’s the crease that used to run through her mother’s eyebrow?",
+    "takeaway": "The Pearl Ox keeps years of practice out of sight. The best way to show what you’ve learned may be a single repair.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth generates Metal, without proving a hidden fortune",
+        "title": "1. Xin Chou and the five elements",
         "paragraphs": [
-          "Xin Chou is thirty-eighth in the sexagenary cycle. Xin is Yin Metal; Chou is the Ox branch with principal Earth. The Day Master's element remains Metal. This generating relation does not establish the strength of the full chart or prove that talents and assets are concealed underground.",
-          "The Pearl Ox (怀珠神牛) guards a pearl in wet soil, as in the bilingual notes. The pearl and the frozen landscape in this story both suggest something not fully visible; this continuity is artistic, not a claim about the weather on Xin Chou days."
+          "Xin Chou is number 38 in the sixty-day cycle. 辛 is Yin Metal, the Day Master. 丑 is the Ox branch. Its main element is Earth. Earth generates Metal here. Earth belongs to the branch and Metal to the Day Master.",
+          "The Pearl Ox is DestinyPixel’s illustrated card for Xin Chou. A pearl kept in shadow asks you to come closer to see its luster."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Quiet value still needs an encounter",
+        "title": "2. Work that almost disappears",
         "paragraphs": [
-          "In one reading of this image, a person would rather know a thing well than announce it early. A carefully kept collection, a private skill or a friendship built through repeated small acts can have a depth that a first impression misses.",
-          "The tension is making complete certainty the condition for every encounter. No audience or friend can prove in advance that they will understand everything. You can choose the person, the moment and the size of the disclosure without requiring the world to become risk-free first."
+          "The better the repair, the less it shows. Someone remarks on how well the photo has aged. You smile, remembering how many other pictures you checked to get that eyebrow right.",
+          "Sometimes you wish they’d ask. Yet the moment anyone thanks you, you’re the first to wave it away."
         ]
       },
       {
         "id": "love",
-        "title": "3. Share a small truth instead of setting an invisible test",
+        "title": "3. Love · Taking your time",
         "paragraphs": [
-          "In an invented scene, you keep a notebook of sketches but always close it when your partner enters. You hope they will somehow notice how important drawing is to you, yet feel uneasy when they ask. The precious thing is protected so thoroughly that even a gentle approach looks intrusive.",
-          "Choose one page you are willing to show and say what you want from the moment: company, curiosity or a response to the image. Keeping the rest private is still possible. The Pearl Ox's tenderness is not instant openness; it is the possibility of being known by degrees."
+          "When your partner invited you to meet the family, you said maybe another time. Weeks later you’re wondering why he never asked again. He thinks you’d like a little longer.",
+          "“I was nervous last time. Will your sister be around this weekend?” You can take your time and still let him know you’d like to go."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let skill leave a trace",
+        "title": "4. Work · Save the before picture",
         "paragraphs": [
-          "The image can speak to work whose quality appears through close attention: restoring an object, studying a difficult text or refining a small piece of craft. These are interpretive examples, not a prediction that Xin Chou belongs in an obscure or secretive profession.",
-          "Imagine repairing the hinge of an old box. Before-and-after movement may reveal the care better than a grand claim about expertise. A modest record of the work lets someone recognize what changed. The pearl does not need a spotlight to become visible, but it does need some light."
+          "A watchmaker hands over the worn gear in a paper envelope and points out the missing teeth. Suddenly the customer can see where the hours on the invoice went.",
+          "With permission, a pair of photos could do the same for your work the next time someone asks what a repair involves."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Xin Chou with Yi Chou",
+        "title": "5. Xin Chou and Yi Chou",
         "paragraphs": [
-          "Both contain Chou and its principal Earth. Xin is Yin Metal, generated by Earth; Yi is Yin Wood, controlling Earth. Sharing the Ox branch does not give the Day Masters the same relation to their ground.",
-          "The Lotus Ox image centers on a living form rising from mud and the resolve within a gentle appearance. The Pearl Ox centers on a valuable thing held within a quiet enclosure and the pace at which it is revealed. Growing outward and allowing a glimpse inward are different movements."
+          "Both are Ox days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Metal in Xin Chou to Yin Wood in Yi Chou.",
+          "The Lotus Ox suggests a shoot just breaking the surface. The Pearl Ox holds something precious in a hand that’s been closed for a long time."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Choose one degree of visibility",
+        "title": "6. Tell one small story",
         "paragraphs": [
-          "Select a small part of something important that you have kept to yourself. Decide who you would like to share it with, what you want them to understand and what remains private. Offer that part without disguising the invitation as a test they have to guess.",
-          "Afterward, consider the actual response rather than every response you feared beforehand. You can adjust the next step without declaring the whole attempt a success or failure. This exercise gives the protected pearl a chosen opening, not a demand for complete exposure."
+          "The next time someone asks how you did it, tell them about the part you enjoyed figuring out. Which old photograph finally gave you the missing half of that eyebrow?",
+          "They just might know the name of someone else in the picture you’ve always wondered about."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. The date does not tell you whom to trust",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "An Ox year does not identify Xin Chou. Use the full Gregorian birthday and retain unknown time. The day alone cannot supply the hour pillar, establish seasonal conditions or decide whether a particular person is trustworthy.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Xin Chou day, use the year, month and day of your birth in the Gregorian calendar. The Ox here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Pearl Ox scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "辛丑日柱详解：怀珠神牛的内蕴、珍惜与慢慢靠近",
-    "description": "辛丑为阴金坐丑土，传统关系是土生金。怀珠神牛从珍珠与冰雪的原创线索，讨论安静的价值怎样被人看见，又不失去私人空间。",
+    "title": "辛丑日柱详解：怀珠神牛",
+    "description": "辛丑日柱，阴金配丑（牛）。怀珠神牛把功夫藏得很深。想让人看见这些年的心血，可以从一处修过的细节说起。",
     "topic": "怀珠神牛",
-    "introduction": "辛丑把阴金日主与本气属土的牛支放在一起，传统关系为土生金。怀珠神牛借安静表面与内部珍藏的反差展开画像。可能的长处，是不依赖立刻被认可的深度；张力则是一直等一个足够安全的时刻，最后始终没有机会被认识。",
-    "takeaway": "这幅原创画像问，珍贵的东西怎样能够分享，又不必对所有人开放。隐私能保护生活，一点经过选择的表达，也能让另一个人成为生活的一部分。",
+    "introduction": "朋友把旧相册递给你，过几天拿回来，翻到那张全家福才愣了愣。原先横过母亲眉梢的那道折痕，去哪儿了？",
+    "takeaway": "怀珠神牛把功夫藏得很深。想让人看见这些年的心血，可以从一处修过的细节说起。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土生金，不等于地下必藏财富",
+        "title": "1. 辛丑的五行怎么看",
         "paragraphs": [
-          "辛丑是六十甲子的第三十八组。辛为阴金，丑为牛，本气属土，日主仍为金。相生关系不能确定整盘强弱，也不证明才能和资产一定藏在不为人知的地方。",
-          "「怀珠神牛 / The Pearl Ox」沿用双语笔记里牛守着湿土中珍珠的意象。珍珠与文中的冰雪风景，都能让人想到尚未完全显现的东西；这种延续是艺术性的，不说明辛丑日的天气。"
+          "辛丑排在六十甲子的第38位。辛属阴金，叫作日主。丑对应牛，本气属土。这一组是土生金，从日支的土看到日主的金。",
+          "「怀珠神牛」是 DestinyPixel 给这张卡起的名字。一颗珠子收在暗处，得凑近了才看得见光。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 安静的价值，也需要一次相遇",
+        "title": "2. 耐得住别人看不见的功夫",
         "paragraphs": [
-          "意象的一种读法，是宁愿把东西了解深入，也不急着宣布的人。仔细保存的收藏、私下练习的手艺，或由许多小事积累的友谊，都可能有第一印象看不见的厚度。",
-          "张力是把完全确定当成每次相遇的条件。观众或朋友不可能提前证明会理解一切。可以选择人、时刻和表达的份量，不必先要求整个世界变得毫无风险。"
+          "修得越好，越像什么也没动过。听见人夸照片保存得真好，你笑了一下，没说自己找了多少张旧照来对那半道眉毛。",
+          "偶尔也盼着有人追问一句。可每回别人刚要夸，你自己就先摆手说了声“小事”。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 分享一点真实，不设一道看不见的考试",
+        "title": "3. 感情 · 慢慢熟起来",
         "paragraphs": [
-          "在一个虚构情境里，你有一本画着草图的笔记，伴侣进来时总会合上。你希望对方知道画画对自己很重要，却又在对方询问时不安。珍贵的东西被保护得太周密，温和靠近也像闯入。",
-          "选一页愿意给对方看的，说明这次想要的是陪伴、好奇，还是对画面的回应。其余部分仍然可以保留。怀珠神牛的柔软，不是瞬间全部敞开，而是允许自己被一点点认识。"
+          "约你去见家人，你说下次吧。等了几周对方再没提，你又猜他改主意了。他以为你还不想去，准备多等一阵。",
+          "“上回我是有点紧张。你姐姐周末还在家吗？”慢一点也可以让人知道你想往哪儿走。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让手艺留下一点痕迹",
+        "title": "4. 工作 · 留一张动手以前的照片",
         "paragraphs": [
-          "意象可以对应需要细看才能发现质量的工作：修复物件、读懂难的文本，或打磨一件小作品。这些是解释的例子，不预测辛丑必须选择冷门或隐秘职业。",
-          "设想修好旧盒子的铰链。修复前后的开合，也许比盛大的专业声明更能呈现用心。一份朴素记录让别人知道发生了什么变化。珍珠不需要聚光灯才能显现，但仍需要一点光。"
+          "修表的师傅把换下的齿轮装在小纸袋里，递给客人看磨损的地方。以前你觉得多此一举，现在知道这是让人看懂一笔工钱。",
+          "你手里也许有这样一处细节。征得同意后，留张前后对照，下一回有人问起就好讲了。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与乙丑比较：向外生长与向内看见",
+        "title": "5. 辛丑和乙丑放在一起看",
         "paragraphs": [
-          "辛丑与乙丑都有丑支，本气属土。辛为阴金，关系为土生金；乙为阴木，关系为木克土。同为牛支，日主与脚下土地的关系并不相同。",
-          "泥沼清莲牛的画面重在生命怎样从泥土中长出，以及温和外表里的坚持。怀珠神牛重在安静包裹中珍藏的东西，以及它显现的速度。向外生长和允许别人向内看一眼，是两种不同的动作。"
+          "这两天的日支都是丑，生肖同为牛，本气属土。再看前一个字，辛属阴金，乙属阴木。",
+          "泥沼清莲牛像刚从泥里探头的新芽，怀珠神牛像掌心握了很久、一时还舍不得摊开的珠子。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 选择一种程度的可见",
+        "title": "6. 这次让人多知道一点",
         "paragraphs": [
-          "从一直留给自己的重要事物里，选一个小部分。想清楚愿意分享给谁、希望对方理解什么，以及哪些仍属私人。把这一部分交出来，不把邀请伪装成对方必须猜对的测试。",
-          "事后看看实际回应，而不是事前担心过的所有回应。可以调整下一步，不必把整次接触判成成功或失败。练习给受保护的珍珠一个经过选择的开口，不要求彻底暴露。"
+          "下次听到“你怎么弄好的”，挑一个最费事、也最有意思的地方讲给人听。比如那张全家福，你最后靠哪张旧照补全了眉毛？",
+          "对方听完，也许认得照片里另一个你叫不上名字的人。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日期不能告诉你应该信任谁",
+        "title": "7. 怎样查自己是不是辛丑日柱",
         "paragraphs": [
-          "牛年不能确定辛丑日。查询使用完整公历生日，未知时辰保留未知。日柱不能补出时柱、确定季节条件，也不能判断某个具体的人是否可信。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为辛丑日。这里的牛对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「怀珠神牛」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

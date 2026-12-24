@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const wuShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Shen Day Pillar (戊申): The Mineral Ape",
-    "description": "Wu Shen combines Yang Earth with the Monkey branch and its principal Metal. The Mineral Ape explores how inner material becomes a skill, a pleasure or something worth sharing.",
+    "description": "Wu Shen (戊申) pairs Yang Earth with the Monkey branch. The Mineral Ape brings good people and good ideas together. Who’s still there when it’s time to put the chairs away?",
     "topic": "The Mineral Ape",
-    "introduction": "Wu Shen pairs 戊, Yang Earth, with 申, the Monkey branch whose principal element is Metal. Earth generates Metal in the five-phase framework. The Mineral Ape imagines a solid interior becoming visible material: something to shape, enjoy and offer. Its strength is bringing richness into experience; its tension is enjoying the display more than the thing itself.",
-    "takeaway": "The Mineral Ape asks what you can make from what you already contain. A worthwhile offering need not prove that its maker has an extraordinary life.",
+    "introduction": "You know a baker and someone with an empty courtyard. They’ve never met. By the end of lunch you’ve arranged a Saturday bread market.",
+    "takeaway": "The Mineral Ape brings good people and good ideas together. Who’s still there when it’s time to put the chairs away?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth giving rise to Metal",
+        "title": "1. Wu Shen and the five elements",
         "paragraphs": [
-          "Wu Shen is the 45th pair of the sixty-part cycle. Its Day Master is Earth. The lava in this story is an artistic image. At the level used here, Earth generates the Monkey branch's principal Metal.",
-          "The earlier bilingual card pictured a mountain opening to reveal minerals. That image supplies the thread of hidden material becoming available. Neither the minerals on the card nor the lava in this story establishes wealth, talent or the balance of a whole birth chart."
+          "Wu Shen is number 45 in the sixty-day cycle. 戊 is Yang Earth, the Day Master. 申 is the Monkey branch. Its main element is Metal. Earth generates Metal, an image of minerals inside rock.",
+          "The Mineral Ape is DestinyPixel’s illustrated card for Wu Shen. Split a stone and the pattern of minerals inside comes into view."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const wuShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Enjoyment that has something to offer",
+        "title": "2. An eye for unlikely company",
         "paragraphs": [
-          "This portrait is drawn toward abundance in a tangible form: a well-told story, several flavours in a meal, or an ordinary material turned into an unexpected object. The interest is not simply possession. It is the pleasure of discovering what something can become.",
-          "The difficult turn is making every experience a showcase. A beautiful meal can become a demonstration of taste, with little attention left for the food or the company. If the image resonates, notice the difference between enjoying richness and needing to be recognised as its owner."
+          "Old crates make good shelves. A friend’s spare chalkboard is just right for prices. You can usually find a use for what others leave lying around.",
+          "In the excitement of meeting customers it’s easy to forget the board is due back before dark."
         ]
       },
       {
         "id": "love",
-        "title": "3. A favourite place can become a new encounter",
+        "title": "3. Love · Staying in tonight",
         "paragraphs": [
-          "Imagine taking a partner to a restaurant you love. You know the menu and want them to have the best possible evening. Halfway through, you realise you have chosen every dish and explained every flavour before they have tasted it.",
-          "Leave one course open to their curiosity. The evening may acquire a pleasure you could not have planned alone. In the Mineral Ape reading, generosity becomes more interesting when it offers material for a shared experience instead of presenting a finished performance."
+          "He’s had a bad day. You suggest three favorite restaurants. He turns down all three. It takes the shine off your evening.",
+          "“Would you like me to sit with you a while?” It might take a bit of quiet before he feels ready to tell the story."
         ]
       },
       {
         "id": "career",
-        "title": "4. Find the grain inside the material",
+        "title": "4. Work · Closing up",
         "paragraphs": [
-          "A maker finds an offcut of wood with an unusual grain. Rather than imitate an impressive object, they make something small whose shape lets that grain be seen. The mountain's imagined richness becomes a useful creative question: what is already here that deserves a form?",
-          "This can apply to making, cooking, storytelling or other work with material and experience. It is not a promise that pleasure will produce income. The value lies in patient selection as well as invention; having many possibilities does not require putting all of them into one piece."
+          "You had a hand in everything up to opening time. Next morning a question about returns and rented furniture lands in a very quiet group chat.",
+          "Plan the next event from closing time backward. Put your name beside a job you can do."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Wu Shen and Ren Shen: offering and discovery",
+        "title": "5. Wu Shen and Ren Shen",
         "paragraphs": [
-          "Both pairs contain 申, Monkey, with principal Metal. Wu is Yang Earth, so Earth generates Metal. Ren is Yang Water, so the branch's Metal generates Water. In one comparison the Day Master gives rise to the branch's principal element; in the other it receives generation from it.",
-          "The Mineral Ape asks how available material becomes an offering. The Spring Monkey asks how investigation opens a path to understanding. These are distinct narrative lenses, not a ranking of creative and intellectual people, and not a conclusion from the Monkey animal alone."
+          "Both are Monkey days. The branch keeps its Metal association. It’s the Day Master that changes from Yang Earth in Wu Shen to Yang Water in Ren Shen.",
+          "The Spring Monkey follows the vein deeper into the hill. The Mineral Ape wonders what to make from the stones already in hand."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const wuShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Make something from one overlooked detail",
+        "title": "6. One last trip",
         "paragraphs": [
-          "Choose a small material you already have: a remembered phrase, an ingredient or a piece of paper. Find one quality worth noticing and make a modest expression of it. Keep the scale small enough to enjoy the act itself.",
-          "Afterwards, describe what pleased you without referring to its price, rarity or likely applause. This experiment returns the portrait to the mineral rather than the impressive mountain: value can be present before it becomes a display."
+          "At the end of your next get-together, look around before making plans for another. Who’s carrying two full bags with another trip still to go?",
+          "“I’m going that way. Shall I take the board back?”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. The day pair does not promise an easy life",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Monkey year is not a Wu Shen day. Use the full date for day-pillar discovery and leave an unknown birth time unknown. A day pair alone does not establish a complete chart or measure someone's resources.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Wu Shen day, use the year, month and day of your birth in the Gregorian calendar. The Monkey here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Mineral Ape scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const wuShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "戊申日柱：富矿神猿",
-    "description": "戊申为阳土与申金相配，传统关系是土生金。富矿神猿从山中材料显露的意象，讨论才思、享受与真正愿意分享的东西。",
+    "title": "戊申日柱详解：富矿神猿",
+    "description": "戊申日柱，阳土配申（猴）。富矿神猿擅长把人和好点子凑在一起。热闹散了，还有谁在料理剩下的事？",
     "topic": "富矿神猿",
-    "introduction": "戊申，是阳土的戊与本气属金的申猴相配，五行关系为土生金。富矿神猿把它想象成坚实内部的材料逐渐显露，可以被塑形、享用，也可以送到别人面前。它的长处是让丰富变成具体经验；张力则是，是否渐渐更享受展示，而不是东西本身。",
-    "takeaway": "富矿神猿问，你能用自己已有的东西做出什么。一份有意思的分享，不必先证明分享者过着非凡的生活。",
+    "introduction": "你认识会做面包的人，也认识有个空院子的人。两人原本八竿子打不着，一顿饭的工夫，周末院子里有了第一场面包集。",
+    "takeaway": "富矿神猿擅长把人和好点子凑在一起。热闹散了，还有谁在料理剩下的事？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土生金，日主不是火",
+        "title": "1. 戊申的五行怎么看",
         "paragraphs": [
-          "戊申是六十甲子的第45位。日主为土，文中的熔岩只是比喻。在这里采用的主要元素层面，土生申支本气之金。",
-          "早期双语卡描绘山体打开、矿石显露，提供了内部材料终于可以被使用的线索。画面里的矿藏与文中的熔岩，都不证明财富、天赋或整张命盘的平衡。"
+          "戊申排在六十甲子的第45位。戊属阳土，叫作日主。申对应猴，本气属金。土生金，土石之间包着矿藏。",
+          "「富矿神猿」是 DestinyPixel 给这张卡起的名字。山里藏着矿，打开山石，里面的花纹才显出来。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const wuShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 丰富，最好有可以体验的形状",
+        "title": "2. 看得出什么能凑一块儿",
         "paragraphs": [
-          "这幅肖像关注能被实际感受到的丰富：一个讲得生动的故事，一顿有不同滋味的饭，或普通材料变成意想不到的小物件。它的兴趣不只是拥有，也在于发现一样东西还能成为什么。",
-          "较难的一面，是把每次体验都变成展示。好吃的一顿饭可能渐渐成为品味证明，留给食物和同伴的注意反而减少。如果这个意象与你相近，可以分辨：此刻是在享受丰富，还是希望自己被认作丰富的拥有者？"
+          "旧木箱可以当货架，朋友家闲着的黑板正好写价钱。别人眼里的杂物，到你这里各有各的用场。",
+          "等集市开了，你忙着招呼新面孔，倒忘了黑板要在天黑前还回去。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 熟悉的好地方，也可以重新相遇",
+        "title": "3. 感情 · 今晚不想出去玩",
         "paragraphs": [
-          "设想带伴侣去自己很喜欢的餐厅。你熟悉菜单，希望对方拥有最好的一个晚上。吃到一半才发现，每道菜都由你决定，每种味道也在对方尝到之前就被你解释完了。",
-          "留一道菜给对方的好奇。这个晚上可能因此多出一种你独自安排不出的快乐。在富矿神猿的读法中，慷慨更有意思的时刻，是提供共同体验的材料，而不只是交出一场准备完美的表演。"
+          "他心情不好，你连着提了三家好吃的店，他一家也不想去。你有点扫兴。",
+          "“要我留下来陪你坐会儿吗？”也许坐了很久他才愿意说，今天到底出了什么事。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 找到材料里面的纹路",
+        "title": "4. 工作 · 谁来收摊",
         "paragraphs": [
-          "一位制作者捡到一小块纹路特别的余木，没有模仿宏大的作品，而是做成能让纹理显现的小物件。山中丰富的意象，在这里变成一个创作问题：眼前已经存在的什么，值得得到一种形状？",
-          "它可以出现在手作、烹饪、叙事或其他与材料和经验有关的工作里，并不承诺享受一定带来收入。选择和发明一样有价值；拥有很多可能，不等于必须把它们全部放进同一件作品。"
+          "一场活动从想法到开门，你样样都能搭把手。可隔天谁答复退货、谁送还桌椅，群里突然安静了。",
+          "下一场从最后一件事排起。你能揽下哪一件，先写上自己的名字。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 戊申与壬申：拿出来，与探进去",
+        "title": "5. 戊申和壬申放在一起看",
         "paragraphs": [
-          "两者都有申支，生肖为猴，本气属金。戊为阳土，土生金；壬为阳水，申金生水。简要比较中，一组由日主生出地支本气对应的元素，另一组由地支本气生助日主。",
-          "富矿神猿问，现有材料怎样成为一份可以分享的东西；源泉灵猴问，探究怎样打开理解的路径。这是不同的叙事视角，不给创作型与思考型的人排高低，也不能仅由猴的生肖推出。"
+          "这两天的日支都是申，生肖同为猴，本气属金。再看前一个字，戊属阳土，壬属阳水。",
+          "源泉灵猴想沿矿脉找下去，富矿神猿已经在想这几块漂亮的石头能做点什么。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const wuShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 从一个被略过的细节开始",
+        "title": "6. 最后再走一趟",
         "paragraphs": [
-          "选一点已经拥有的材料：记得的一句话、一种食材，或一张纸。找到其中值得注意的一个特点，做出小小的表达，让规模小到仍能享受过程本身。",
-          "之后，说说哪里让你愉快，不借助价格、稀有程度或预期掌声来解释。这个练习让目光回到矿石，而不是那座令人惊叹的大山：价值可以先存在，再被看见。"
+          "下次和朋友合办什么事，散场时别急着约下次。环顾一下四周，看看谁两只手都提满了东西，还得再回来一趟。",
+          "问问他：“我顺路，黑板交给我送吧？”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 一个日柱不保证轻松的人生",
+        "title": "7. 怎样查自己是不是戊申日柱",
         "paragraphs": [
-          "猴年不等于戊申日。查询日柱应使用完整日期，出生时刻未知就保留未知。一个日柱不能确定完整命盘，也不能衡量某个人实际拥有的资源。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为戊申日。这里的猴对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「富矿神猿」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

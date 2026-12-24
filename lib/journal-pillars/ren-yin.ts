@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ren Yin Day Pillar (壬寅): The River Tiger",
-    "description": "Ren Yin is Yang Water over Tiger Wood. Explore the River Tiger's movement, appetite for discovery and the difference between following a living direction and needing constant escape.",
+    "description": "Ren Yin (壬寅) pairs Yang Water with the Tiger branch. The River Tiger is willing to go first when a plan falls apart. Can you hear the person behind you asking for a minute?",
     "topic": "The River Tiger",
-    "introduction": "Ren Yin brings a Yang Water Day Master together with the Tiger branch's principal Wood. Water generates Wood in the traditional scheme. The River Tiger imagines movement that feeds growth: a river meeting the living edge of a forest. Its possible strength is discovery with momentum; its tension is mistaking any pause for the end of freedom.",
-    "takeaway": "The original portrait asks what your movement is nourishing. Travel, changing interests and a lively inner world can be meaningful without becoming proof that you cannot stay, belong or finish anything.",
+    "introduction": "Rain has closed the mountain road. While everyone on the bus debates turning back, you’ve been to the corner store and learned there’s a path along the river to the ferry.",
+    "takeaway": "The River Tiger is willing to go first when a plan falls apart. Can you hear the person behind you asking for a minute?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water generates Wood; Water remains the Day Master",
+        "title": "1. Ren Yin and the five elements",
         "paragraphs": [
-          "Ren Yin is thirty-ninth in the cycle. Ren is Yang Water; Yin is the Tiger branch with principal Wood. The main-element relation runs from Water to Wood. It is not a measure of physical energy, emotional stability or how often a person should move.",
-          "The River Tiger (江流猛虎) carries forward the early sketch of a tiger swimming upstream. Ren is Water and the Tiger branch’s principal element is Wood."
+          "Ren Yin is number 39 in the sixty-day cycle. 壬 is Yang Water, the Day Master. 寅 is the Tiger branch. Its main element is Wood. Water feeds Wood, like a river nourishing a grove of trees.",
+          "The River Tiger is DestinyPixel’s illustrated card for Ren Yin. The river bends with the land and feeds the trees along its banks."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Movement can gather a world",
+        "title": "2. Thinking on your feet",
         "paragraphs": [
-          "A tiger entering a river is not standing outside its experience. In this reading, curiosity wants contact: walking a street, trying a language, following a sound through a doorway. The possible gift is learning through participation, allowing an unfamiliar place or idea to change the next step.",
-          "The tension is chasing the sensation of departure instead of meeting the place you reach. A pause can let an experience take root. Staying long enough to recognize a face, repeat a path or return to a difficult page may deepen the same freedom that first drew you outward."
+          "When you’ve been going round in circles, a walk and a conversation can shake a good idea loose. There’s a particular pleasure in seeing a way through.",
+          "A passenger asks about the last boat. You’re impatient to get going, but that question could save everyone a long wet walk."
         ]
       },
       {
         "id": "love",
-        "title": "3. Adventure can include a recognizable return",
+        "title": "3. Love · A rough trip home",
         "paragraphs": [
-          "In an invented scene, you return from a spontaneous day out full of stories. Your partner is glad you enjoyed it but hurt that the afternoon you loosely planned together vanished without a word. You hear an objection to freedom; they missed a chance to know where they stood.",
-          "A brief message and a real plan to reconnect can preserve both movement and closeness. The River Tiger does not have to become motionless to belong. The image becomes richer when the river includes a bank where someone can recognize your return."
+          "An hour in traffic and the first thing you hear at home is “What took so long?” You snap back. Your partner was wondering whether to warm up the fish.",
+          "“Sorry I barked at you. I’m still mad about the traffic.” A splash of water on your face and dinner can begin again."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let encounters become material",
+        "title": "4. Work · See the place yourself",
         "paragraphs": [
-          "This portrait can inspire work made from encounters: gathering oral histories, reporting from a place, observing a landscape or developing a performance from new experiences. These are interpretive examples, not careers or incomes assigned to Ren Yin.",
-          "Imagine collecting sounds during a journey. Another destination adds more recordings, but listening afterward reveals the relation between them. Selecting a sequence turns movement into a piece someone else can enter. The pause is not the opposite of the journey; it is where part of the journey becomes shareable."
+          "Nobody on the phone can explain the late deliveries. Ride along once and you see the problem. There are two entrances with the same name.",
+          "Sketch the turn on the back of a delivery slip so the next driver gets the benefit of your trip."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Ren Yin with Geng Yin",
+        "title": "5. Ren Yin and Geng Yin",
         "paragraphs": [
-          "Both contain Yin and its principal Wood. Ren is Yang Water, generating Wood; Geng is Yang Metal, controlling Wood. The same Tiger branch meets different main-element directions.",
-          "The Battle Tiger image asks which obstacle deserves a challenge and where the contest ends. The River Tiger asks which direction is feeding a living interest. One foregrounds force at a boundary; the other foregrounds movement into growth. Neither means every Tiger day must be combative or restless."
+          "Both are Tiger days. The branch keeps its Wood association. It’s the Day Master that changes from Yang Water in Ren Yin to Yang Metal in Geng Yin.",
+          "The Battle Tiger looks for a way over a fallen tree. The River Tiger follows the water to see where else it leads."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Return to one discovery",
+        "title": "6. Before you set off",
         "paragraphs": [
-          "Choose something you discovered recently: a place, a book, a sound or a conversation. Return to it once before looking for the next discovery. Notice one detail you could not have seen on the first encounter, and give that detail a small form in words, a photograph or a sketch.",
-          "Ask whether staying briefly has changed what freedom feels like. The exercise does not require settling permanently. It gives the river time to nourish a patch of forest instead of measuring the value of the day only by distance traveled."
+          "Next time a group has to change plans, ask the person checking their watch what’s on their mind. A last bus? Someone who can’t walk that far?",
+          "You’ll know a little more about where to lead."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A day-only portrait cannot prescribe your pace",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Tiger year does not determine Ren Yin. Check the complete Gregorian birthday and retain unknown time. Without the hour and wider chart context, the day cannot establish full-chart balance, forecast opportunities on a journey or explain a person's changing feelings.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ren Yin day, use the year, month and day of your birth in the Gregorian calendar. The Tiger here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the River Tiger scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "壬寅日柱详解：江流猛虎的流动、探索与归来",
-    "description": "壬寅为阳水坐寅木，传统关系是水生木。江流猛虎从江流与森林的原创画面，讨论探索怎样滋养生活，而不只是不断离开。",
+    "title": "壬寅日柱详解：江流猛虎",
+    "description": "壬寅日柱，阳水配寅（虎）。江流猛虎在事情卡住时敢先走一步。走得快的人，怎样才能听见身后那一声“等一等”？",
     "topic": "江流猛虎",
-    "introduction": "壬寅把阳水日主与本气属木的虎支放在一起，传统关系为水生木。江流猛虎把它想象成滋养生长的流动：河水遇见活着的森林边缘。可能的长处是带着势头去发现，张力则是把任何停顿都误当成自由的结束。",
-    "takeaway": "这幅原创画像问，你的流动正在滋养什么。旅行、变化的兴趣与活跃的内心可以有意义，不必变成无法停留、归属或完成事情的证明。",
+    "introduction": "大雨封了山路，一车人还在争该不该原路返回。你已经跑去问过小卖部的老板，沿河走，有条路能到渡口。",
+    "takeaway": "江流猛虎在事情卡住时敢先走一步。走得快的人，怎样才能听见身后那一声“等一等”？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水生木，日主仍然是水",
+        "title": "1. 壬寅的五行怎么看",
         "paragraphs": [
-          "壬寅是六十甲子的第三十九组。壬为阳水，寅为虎，本气属木，主要关系由水指向木。这不测量体力、情绪稳定程度，也不规定一个人应该多久改变一次生活。",
-          "「江流猛虎 / The River Tiger」沿用早期笔记里猛虎逆流游动的画面。壬为水，寅支本气为木。"
+          "壬寅排在六十甲子的第39位。壬属阳水，叫作日主。寅对应虎，本气属木。水生木，让人想起靠河生长的树林。",
+          "「江流猛虎」是 DestinyPixel 给这张卡起的名字。水沿着地势拐弯，一路滋养两岸的树。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 流动，也可以积累一个世界",
+        "title": "2. 走动起来才有主意",
         "paragraphs": [
-          "进入河水的虎，不是站在经验之外旁观。作为画像的一种读法，好奇想要接触：走过街道、试用一种语言，或跟着声音进入一扇门。可能的长处是通过参与学习，让不熟悉的地方或想法改变下一步。",
-          "张力是追逐出发的感觉，却没有真正遇见抵达的地方。停顿能让经验扎根。待到认出一张脸、再走一次小路，或回到难读的一页，也许反而加深了最初把你带出去的自由。"
+          "有些事坐着越想越烦，出去问个人、跑一趟，办法反倒来了。你也喜欢这种路又通了的痛快。",
+          "可同伴刚开口问最后一班船几点，你先嫌他磨蹭。万一赶不上呢？刚才找到的好办法还缺这一问。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 冒险，也能包含可辨认的归来",
+        "title": "3. 感情 · 把那股急劲儿留在门外",
         "paragraphs": [
-          "在一个虚构情境里，你临时出去玩了一天，带着许多故事回来。伴侣替你开心，却也因原本含糊说好共度的下午无声消失而失落。你听见的是对自由的反对，对方缺少的却是知道自己处在什么位置的机会。",
-          "一个简短消息和确实会重聚的安排，可以同时保留流动与亲近。江流猛虎不必完全不动才有归属。河流如果有一处能让人认出你归来的岸，意象会更丰富。"
+          "路上堵了一个钟头，进门听见“怎么这么晚”，你脱口就是“我能怎么办”。他只是想知道锅里的鱼还热不热。",
+          "“路上把我堵急了，刚才冲你嚷什么呢。”洗把脸，两个人坐下吃饭。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让相遇成为材料",
+        "title": "4. 工作 · 跑一趟现场",
         "paragraphs": [
-          "画像可以启发由相遇形成的工作：搜集口述故事、走访一个地方、观察地景，或把新经验发展成演出。这是解释的例子，不是给壬寅分配职业和收入。",
-          "设想沿途采集声音。另一个目的地会带来更多录音，但回来听一遍，才发现它们之间的关系。选成一个顺序，流动便成为别人可以进入的作品。停顿不是旅程的反面，有一部分旅程正是在这里变得可以分享。"
+          "送货总是迟到，电话里谁都说不清。跟车跑一次才知道，门牌旁边还有个同名的旧入口。",
+          "回来顺手画张图，下次换了司机也能照着走。这趟路才算没白跑。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与庚寅比较：越过阻碍与滋养方向",
+        "title": "5. 壬寅和庚寅放在一起看",
         "paragraphs": [
-          "壬寅和庚寅都有寅支，本气属木。壬为阳水，关系为水生木；庚为阳金，关系为金克木。同一个虎支，遇见的主要元素方向不同。",
-          "林中战虎问，什么阻碍值得挑战，比赛在哪里结束。江流猛虎问，什么方向正在滋养仍有生命的兴趣。前者突出边界上的力量，后者突出通往生长的流动；都不意味着每个虎日必须好斗或坐不住。"
+          "这两天的日支都是寅，生肖同为虎，本气属木。再看前一个字，壬属阳水，庚属阳金。",
+          "林中战虎在倒木前找能跨过去的地方，江流猛虎沿着水往下走，看看有没有别的路。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 再去遇见一次发现",
+        "title": "6. 出发前回个头",
         "paragraphs": [
-          "选一种最近发现的东西：地方、书、声音或谈话。寻找下一个发现以前，先回去一次。留意一个初次接触时不可能看见的细节，用文字、照片或草图给它一个小形状。",
-          "问问短暂留下以后，自由的感觉有没有变化。练习不要求永久安定，而是让河水有时间滋养一片森林，不仅以走了多远来衡量一天的价值。"
+          "下次大伙儿临时要改路线，等那个一直在看表的人说完。他担心的是赶不上末班车，还是有人走不了那么远？",
+          "把答案问出来再领路，脚下会更有数。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日柱画像不能规定生活速度",
+        "title": "7. 怎样查自己是不是壬寅日柱",
         "paragraphs": [
-          "虎年不能确定壬寅日。查询使用完整公历生日，未知时辰保留未知。缺少时柱与更广命盘信息，不能确定整盘平衡、预告旅行中的机会，也不能解释一个人变化的感受。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为壬寅日。这里的虎对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「江流猛虎」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

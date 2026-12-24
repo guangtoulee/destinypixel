@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const bingWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Bing Wu (丙午) Day Pillar: The Magma Horse",
-    "description": "Bing Wu pairs Yang Fire with the Horse branch, whose principal element is Fire. Explore the Magma Horse image, its warmth, visibility and need for room to breathe.",
+    "title": "Bing Wu Day Pillar (丙午): The Magma Horse",
+    "description": "Bing Wu (丙午) pairs Yang Fire with the Horse branch. The Magma Horse steps forward in a hurry. What might you miss when someone tries to slow you down?",
     "topic": "The Magma Horse",
-    "introduction": "Bing Wu brings 丙, Yang Fire, together with 午, the Horse branch whose principal element is Fire. Repeated Fire gives this portrait its central image: brightness that is already present, rather than a spark waiting to be lit. DestinyPixel calls it the Magma Horse. Its gift is wholehearted participation; its tension is mistaking constant intensity for aliveness.",
-    "takeaway": "The Magma Horse does not need to become dim. Its more interesting question is how brightness can make a shared day larger, with space for a quieter rhythm too.",
+    "introduction": "The lights go out in a crowded hall. “I’ve got a light over here. Take your time,” you call from the door. Friends tease you about that big voice. Tonight everyone recognizes it.",
+    "takeaway": "The Magma Horse steps forward in a hurry. What might you miss when someone tries to slow you down?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Fire meeting Fire",
+        "title": "1. Bing Wu and the five elements",
         "paragraphs": [
-          "Bing Wu is the 43rd pair in the sixty-part stem–branch cycle. 丙 names Yang Fire; 午 corresponds to the Horse and has Fire as its principal element. At this level, the relationship is a shared element. It is not a generating or controlling relationship between two different elements.",
-          "This does not establish that a whole birth chart has excessive Fire, or that Bing Wu is the strongest of the sixty pillars. Those would require more than the day pair. Our earlier card imagined a horse of magma; the current Magma Horse keeps its vivid presence while giving the image a broader emotional range: celebration, generosity, exposure and the pleasure of being fully awake."
+          "Bing Wu is number 43 in the sixty-day cycle. 丙 is Yang Fire, the Day Master. 午 is the Horse branch. Its main element is Fire. Fire appears in both parts of the pair.",
+          "The Magma Horse is DestinyPixel’s illustrated card for Bing Wu. Fire in both places inspired the image of flowing lava."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const bingWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. The pleasure of showing up wholeheartedly",
+        "title": "2. Hearing the call to stop",
         "paragraphs": [
-          "The Magma Horse is a useful image for the moment when interest becomes visible. Someone tells a story, laughs without hiding the laugh, or brings a half-empty gathering to life by taking real delight in being there. In this reading, Fire is less about defeating an opponent than about making experience feel immediate.",
-          "Its shadow appears when a quieter moment is treated as a failed one. A walk can be good without becoming an adventure; an ordinary evening need not prove anything. If this portrait resonates, notice whether your enthusiasm is enjoying what is happening or asking every moment to become more dramatic."
+          "When nobody knows what to do, you want to make a start. Seeing people follow is reassuring.",
+          "Then someone at the back shouts no. Give him another breath and you learn there’s scaffolding outside the side door."
         ]
       },
       {
         "id": "love",
-        "title": "3. Two people can have different kinds of morning",
+        "title": "3. Love · Whose fight is it?",
         "paragraphs": [
-          "Imagine a free morning together. One person wants music, a busy market and a long conversation over breakfast; the other wants to sit by the window with a book. The Magma Horse reading makes the first impulse easy to picture, but it does not tell us which partner you are.",
-          "The tender move is to keep the invitation warm without making a shared mood compulsory. A lively breakfast followed by separate hours can still be an affectionate day. For this image, closeness becomes more spacious when another person's calm is allowed to be a form of presence, rather than read immediately as rejection."
+          "You hear your partner’s been treated unfairly and reach for the phone. She puts a hand over yours. “Let me finish.”",
+          "She may want to speak for herself tomorrow and spend tonight trying out the words with you."
         ]
       },
       {
         "id": "career",
-        "title": "4. A voice that makes room for the chorus",
+        "title": "4. Work · A question under pressure",
         "paragraphs": [
-          "Picture a singer at a small community concert. A strong opening voice helps the room join in. Once the chorus arrives, singing every line at the same volume can hide the very voices that the opening invited. Here the Magma Horse's central creative question is one of range: when to carry the sound and when to hear what has gathered around it.",
-          "That question can suit performance, teaching, making or any work in which visible enthusiasm matters. These are examples of the image, not careers prescribed by a birthday. A useful contribution may be an energetic beginning, a generous demonstration or simply the ability to return to a familiar piece without treating it as lifeless."
+          "It’s closing time at the exhibition. You’ve got everyone packing except the storekeeper. You nearly tell him to get moving.",
+          "“Anything we can’t take out yet?” He points at the door. The biggest piece will only fit with its base off."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Bing Wu and Jia Wu: sunlight and lightning",
+        "title": "5. Bing Wu and Jia Wu",
         "paragraphs": [
-          "Jia Wu and Bing Wu share 午, the Horse branch and its principal Fire element. Their stems differ: Jia is Yang Wood, while Bing is Yang Fire. Wood generates Fire in the five-phase framework; Bing Wu instead repeats Fire at the stem and principal-branch level.",
-          "Our Lightning Horse portrait of Jia Wu asks how an idea or growing possibility becomes expression. The Magma Horse begins with expression already in the foreground and asks what kind of light it offers. This comparison does not rank their energy or predict how either person behaves. It distinguishes two images that would otherwise collapse into the same generic passionate Horse."
+          "Both are Horse days. The branch keeps its Fire association. It’s the Day Master that changes from Yang Fire in Bing Wu to Yang Wood in Jia Wu.",
+          "The Lightning Horse dreams up a show. The Magma Horse steps to the edge of the stage and calls the audience closer."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const bingWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Give a bright moment a little range",
+        "title": "6. One more voice",
         "paragraphs": [
-          "Choose something you enjoy sharing: a song, a story, a meal or a walk. Notice three parts of it—the invitation, the liveliest point and the quiet afterwards. Let the last part remain part of the experience instead of immediately filling it with the next event.",
-          "You might discover that a story lands more clearly after a pause, or that the best part of a gathering is the unhurried conversation at its end. This is a small experiment with the Magma Horse metaphor: brightness can include variation without losing its warmth."
+          "Before a meeting ends, go back to the person who started to speak and stopped. “You sounded unsure about Friday. What are we missing?”",
+          "Hear them out before you check the calendar. There may still be half a day to spare."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. What the day pair can and cannot establish",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Horse year and a Bing Wu day are different positions in a calendar reading. A year animal alone does not identify your day pillar. DestinyPixel's date-based discovery provides an entry point into the day cycle; it does not supply a complete four-pillar reading from a single pair.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Bing Wu day, use the year, month and day of your birth in the Gregorian calendar. The Horse here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Magma Horse scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const bingWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丙午日柱：熔岩天马",
-    "description": "丙午由阳火日主与午马相配，午的本气也是火。从熔岩天马的明亮、热情与节奏，理解这一日柱的文化意象和解释边界。",
+    "title": "丙午日柱详解：熔岩天马",
+    "description": "丙午日柱，阳火配午（马）。熔岩天马遇到急事敢带头。有人唱反调时，能不能听清他究竟在担心什么？",
     "topic": "熔岩天马",
-    "introduction": "丙午，是阳火的丙与本气属火的午马相配。天干与地支本气同属火，让这幅肖像的中心不再是等待点燃的火星，而是已经照亮眼前的光。DestinyPixel 称它为「熔岩天马」：长处在于全心投入，让喜悦变得鲜明；张力则在于，是否只有足够热烈的一刻，才算真正活着。",
-    "takeaway": "熔岩天马不必把自己变暗。更值得问的是：这份明亮能否让共同度过的一天更宽敞，也容得下另一种安静的节奏。",
+    "introduction": "停电了，礼堂里几百个人摸黑等着。你站到门边喊了一声：“我这里有光，慢慢来。”平时朋友嫌你嗓门大，今天倒都认得这个声音。",
+    "takeaway": "熔岩天马遇到急事敢带头。有人唱反调时，能不能听清他究竟在担心什么？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 火与火相遇，具体指什么",
+        "title": "1. 丙午的五行怎么看",
         "paragraphs": [
-          "丙午是六十甲子的第43位。丙为阳火，午对应马，地支本气为火。在这一层关系上，两者同属一个元素，并不是两个不同元素之间的相生或相克。",
-          "这不能直接证明一张完整命盘「火过旺」，也不能据此把丙午列为六十日柱中最强的一种；那都超出了单独日柱能够提供的信息。早期创作卡以熔岩战马的画面呈现它的鲜明力量，当前的熔岩天马则把画面展开为更多可能：庆祝、慷慨、被看见，以及充分感受当下的兴致。"
+          "丙午排在六十甲子的第43位。丙属阳火，叫作日主。午对应马，本气属火。日主和日支本气都属火。",
+          "「熔岩天马」是 DestinyPixel 给这张卡起的名字。两处火放在一起，画里便有了熔岩奔涌的样子。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const bingWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 全心在场，本身就有感染力",
+        "title": "2. 听得见别人喊停吗",
         "paragraphs": [
-          "熔岩天马适合描写一种兴趣变得可见的时刻：讲故事时眼睛亮起来，开心时不急着收住笑声，或因为真心享受相聚，让原本冷清的场面渐渐热闹。在这套读法里，火首先意味着经验的鲜活，不必总被写成战胜谁的力量。",
-          "它的阴影，是把平静误认为失败。散步不一定要成为冒险，普通的夜晚也不必证明什么。如果这个形象让你有共鸣，可以观察自己的热情：此刻是在享受已经发生的事，还是要求每一刻都比上一刻更有戏剧性？"
+          "越是没人拿主意的时候，你越想先做点什么。有人跟着你走，心里也踏实些。",
+          "这时后排有人喊不行。等他把话说完，才知道侧门外头正搭着脚手架。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 两个人可以拥有不同的早晨",
+        "title": "3. 感情 · 替谁出头",
         "paragraphs": [
-          "设想一个共同休息的早晨。一个人想放音乐、逛热闹的市场、边吃早饭边长谈；另一个人想靠窗读书。熔岩天马让前一种兴致很容易被想象出来，却不能据此判定你一定是哪一方。",
-          "温柔的做法，是保留邀请的热度，也允许两个人暂时不在同一种情绪里。热热闹闹地吃完早饭，再各自度过一段时间，依然可以是亲密的一天。对这个意象而言，关系变宽敞的时刻，是不再立刻把对方的安静理解成拒绝，而能看见那也是一种在场。"
+          "听说爱人受了委屈，你撸起袖子就准备打电话。她一把按住你的手，说：“先让我讲完。”",
+          "也许明天她想自己去谈，只盼今晚有人陪她把想说的话顺一遍。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 领起歌声，也听得见合唱",
+        "title": "4. 工作 · 赶工时留一句话",
         "paragraphs": [
-          "想象一场小型社区演出。明亮的领唱能把屋里的人带进歌曲；等大家一起唱起来，如果每一句仍用同样大的音量，最初邀请来的声音反而可能被盖住。熔岩天马在这里面对的是表现幅度的问题：何时把声音送出去，何时听见身边已经聚起的回应。",
-          "这个问题可以出现在表演、教学、创作，以及许多需要把兴趣表现出来的工作中。它们是意象的例子，不是生日指定的职业。一次有兴致的开场、一段愿意分享的示范，或重新面对熟悉作品时仍能发现乐趣，都可以是这份明亮的实际形状。"
+          "赶着撤展，你分头派完活儿，大伙儿都忙起来了。只有守库房的人没动，你差点催他。",
+          "“还有什么搬不走？”他指指门，最大的那件得拆了底座才出得去。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丙午与甲午：阳光和雷火的不同起点",
+        "title": "5. 丙午和甲午放在一起看",
         "paragraphs": [
-          "甲午与丙午都以午为地支，生肖为马，本气属火。差别在天干：甲为阳木，丙为阳火。五行框架中，木生火；丙午则是天干与地支本气同属火。",
-          "甲午的雷火天马，着重写一个想法或正在生长的可能如何走向表达。丙午的熔岩天马，则从已经鲜明的表达出发，追问这份光照向哪里、怎样照。这个比较不为两者排能量高低，也不预言行为，而是让两个形象不至于都缩成一句笼统的「热情的马」。"
+          "这两天的日支都是午，生肖同为马，本气属火。再看前一个字，丙属阳火，甲属阳木。",
+          "雷火天马最先想到办场演出，熔岩天马站到台口，把台下交头接耳的人都喊到了跟前。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const bingWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 让明亮的一刻有一点起伏",
+        "title": "6. 听听不同的意见",
         "paragraphs": [
-          "选一件你愿意与人分享的事：一首歌、一个故事、一顿饭或一次散步。留意它的三个部分——发出邀请、最热闹的一刻、之后的安静。试着让最后一部分也留在体验里，不急着安排下一场热闹。",
-          "你可能发现，停顿让故事更有回味，或聚会最好的部分恰好是散场前不赶时间的闲谈。这是在熔岩天马意象里做一个小实验：明亮可以有变化，并不会因此失去温度。"
+          "散会前，找找刚才开了个头又没说下去的人。把当时的话补问一句：“你说那个日期有点悬，差在哪儿？”",
+          "听他讲完再看日程表，兴许还能挪出半天。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日柱能说明到哪里",
+        "title": "7. 怎样查自己是不是丙午日柱",
         "paragraphs": [
-          "属马的年份与丙午日，是历法阅读中不同的位置。知道年份生肖，不能直接得出自己的日柱。DestinyPixel 的日期查询提供日柱循环的入口，单独一个干支组合并不等于完整四柱。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为丙午日。这里的马对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「熔岩天马」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

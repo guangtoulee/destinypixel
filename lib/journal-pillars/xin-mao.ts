@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const xinMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Xin Mao Day Pillar (辛卯): The Jade Rabbit",
-    "description": "Xin Mao pairs Yin Metal 辛 with 卯, Rabbit, whose principal element is Wood. Metal controls Wood.",
+    "description": "Xin Mao Day Pillar · The Jade Rabbit. A small cut can bring a picture into focus. One cut too many can take the story out of it.",
     "topic": "The Jade Rabbit",
-    "introduction": "Xin Mao pairs Yin Metal 辛 with 卯, Rabbit, whose principal element is Wood. Metal controls Wood. The Jade Rabbit imagines a fine cutting edge beside a living shape. Its strength is revealing a clear outline; its tension is removing the very irregularity that made the shape worth seeing.",
-    "takeaway": "A clean outline is useful when something living remains inside it. The Jade Rabbit asks what a small cut reveals, and what it might erase.",
+    "introduction": "The Jade Rabbit uses two sheets of white paper to crop a print. One edge stops just beside a hand reaching into the frame. “Keep that bit. He’s holding his mother’s hand.”",
+    "takeaway": "A small cut can bring a picture into focus. One cut too many can take the story out of it.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Metal and Wood, with a limited scope",
+        "title": "1. The first cut",
         "paragraphs": [
-          "Xin Mao is twenty-eighth in the sexagenary cycle. Xin is the Yin Metal Day Master; Mao is the Rabbit branch, with principal Wood. Metal-controls-Wood is a comparison of these main elements. It does not establish what should be removed from someone's life or determine the needs of a complete chart.",
-          "The old notes use The Jade Cutter, a tool carving green stone. The current animal name is The Jade Rabbit, or 雕玉灵兔. The carving idea remains useful as an editorial metaphor, but the Chinese name should not be taken as a claim that these relationship scenes come from an ancient Moon Rabbit story."
+          "Xin Mao (辛卯) is number 28 in the sixty-day cycle. The Day Master is Yin Metal (辛). The Rabbit branch (卯) has Wood as its main element. Metal cuts Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A pale green streak runs through the jade. Turn the stone a few times and the streak lands exactly where the rabbit’s ear could be."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const xinMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A neat result can hide an untidy transfer",
+        "title": "2. What earns a place",
         "paragraphs": [
-          "This portrait appreciates removing a genuinely unnecessary step. A shorter form or a clear arrangement can make participation easier. The useful question is whose effort has decreased and whether anything important was lost.",
-          "When only your own part becomes faster, call the result a change in your workload rather than a universal improvement. Ask the person receiving the output what they now have to do. Their answer may reveal a cost that an attractive diagram leaves out."
+          "You can pack for three days in a small bag. One less shirt is fine. The thick novel is coming with you.",
+          "Your friends notice the size of the bag. You’re already picturing the page you’ll open as the train comes out of the tunnel."
         ]
       },
       {
         "id": "love",
-        "title": "3. Offer help without taking ownership of the day",
+        "title": "3. Before tidying up",
         "paragraphs": [
-          "In an invented scene, your partner mentions a busy week. You reorganize their calendar and decide which social visit they should cancel. The schedule may look efficient to you, but they did not ask you to rank their commitments.",
-          "Offer a choice: 'Would you like help looking at the week, or would one practical task off your hands be better?' If they invite planning, let them define what matters and make the final decisions. Someone else's rest, friendship or unstructured time is not automatically wasted capacity."
+          "You clear the scraps off the desk. Your partner spends an hour looking for a train ticket with three chords scribbled on it.",
+          "A shallow dish will keep the odds and ends together. The person who wrote on them can choose what stays."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let a small omission reveal the scene",
+        "title": "4. In the editing room",
         "paragraphs": [
-          "An illustrator removes a few background lines so a rabbit's posture becomes clearer. Removing every surrounding detail would instead leave the figure without a place.",
-          "The carving image can illuminate editing and visual craft. Simplicity is a relation between what remains and what has gone, not an automatic reward for having fewer parts."
+          "The interview runs two minutes long. The speaker pauses before talking about her mother. Cut the silence and the words flow smoothly.",
+          "A colleague remembers that pause above everything else. You go back and trim the long introduction instead."
         ]
       },
       {
         "id": "tradeoffs",
-        "title": "5. Say what you are choosing not to optimize",
+        "title": "5. What are you saving?",
         "paragraphs": [
-          "Every arrangement serves priorities. A volunteer schedule might preserve familiar partners even if another arrangement fills every slot more tightly. The continuity may matter to the people doing the work, and should be discussed rather than silently treated as a defect.",
-          "State the goal and the things that must not be sacrificed to it. Then compare options against both. This does not mean keeping every old step; it means making the cost of a proposed cut visible enough for the affected people to decide."
+          "You’ll walk ten extra minutes to avoid changing trains. Your friend with the heavy suitcase would rather change than cross the footbridge.",
+          "Which part wears each of you out? The answer changes what counts as an easier journey."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Xin Mao with Ji Mao",
+        "title": "6. Grass and jade",
         "paragraphs": [
-          "Both contain Mao and its principal Wood. Xin is Yin Metal, which controls Wood; Ji is Yin Earth, controlled by Wood. The same Rabbit branch thus sits in different controlling relationships with the Day Master.",
-          "The Meadow Rabbit article asks how to state a position without hiding it behind tact. The Jade Rabbit asks what that position costs other people when turned into a process change. Clear preference is the start of a discussion, not automatic permission to reorganize someone else's work or life."
+          "Xin Mao and Ji Mao share the Rabbit branch. The Meadow Rabbit moves a chair to clear a path for guests.",
+          "The Jade Rabbit studies the group photo and keeps the old scarf hanging over the chair."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const xinMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Remove one detail and look again",
+        "title": "7. Put both versions side by side",
         "paragraphs": [
-          "Choose a small drawing, arrangement or paragraph. Temporarily remove one detail, then compare what becomes clearer and what becomes harder to understand before deciding whether to keep the change.",
-          "Restore what carries necessary character or context. The exercise treats simplification as seeing, rather than as a contest to leave the least behind."
+          "Open the original of a photo you cropped or a passage you shortened. Make both versions the same size. Look at the people at the edges or the little joke that used to close a paragraph.",
+          "Which small detail would you put back today?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Calculate the day without prescribing a life",
+        "title": "8. How to check a Xin Mao birthday",
         "paragraphs": [
-          "A Rabbit year does not identify a Xin Mao day. Use the full Gregorian birthday, leave unknown time unknown and consider time, place and calculation conventions near a day boundary.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Rabbit year alone can’t tell you whether you were born on a Xin Mao day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Jade Rabbit and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const xinMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "辛卯日柱：雕玉灵兔",
-    "description": "辛卯，是阴金的辛与本气属木的卯兔相配，五行关系为金克木。雕玉灵兔把细刃放在活的形状旁。",
+    "description": "辛卯日柱 · 雕玉灵兔。删掉一点，画面会清楚些。再多删一点，故事就跟着没了。",
     "topic": "雕玉灵兔",
-    "introduction": "辛卯，是阴金的辛与本气属木的卯兔相配，五行关系为金克木。雕玉灵兔把细刃放在活的形状旁。长处是显出清楚轮廓，张力则是把原本值得看的那点不规则也一并削掉。",
-    "takeaway": "清楚轮廓有用，因为里面仍有活的东西。雕玉灵兔问，一小刀显出什么，也可能抹掉什么。",
+    "introduction": "照片洗出来，雕玉灵兔拿两张白纸挡住杂乱的背景。纸边刚好停在一只伸出画面的手旁边。「这儿得留着，孩子在牵他妈妈呢。」",
+    "takeaway": "删掉一点，画面会清楚些。再多删一点，故事就跟着没了。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 金与木，解释范围有限",
+        "title": "1. 玉石上的第一刀",
         "paragraphs": [
-          "辛卯是六十甲子的第二十八组。日主辛属阴金，卯为兔，本气属木。金克木只比较这两项主要元素，不规定该从谁的生活里删掉什么，也不能确定完整命盘的需要。",
-          "旧笔记使用「雕玉尖刀 / The Jade Cutter」，画面是工具雕刻绿石。现行动物名为「雕玉灵兔 / The Jade Rabbit」。雕刻线索仍可用作编辑比喻，但名字不表示本文的相处场景出自古代月兔故事。"
+          "辛卯在六十甲子中排第28。辛属阴金，是这一日的日主。卯对应兔，本气属木。单看这两项，金克木。传统八字还会结合季节和其余三柱来读。",
+          "玉料上有一道淡淡的青色。下刀前转着看几遍，才发现那道颜色恰好能留作兔子的耳朵。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const xinMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 整齐的结果，也可能隐藏不整齐的转移",
+        "title": "2. 留哪一样",
         "paragraphs": [
-          "这幅画像欣赏真正去掉多余步骤的能力。更短的表格、更清楚的安排，可能让参与容易一些。要问的是，谁的负担减少了，有没有重要作用随之丢失。",
-          "如果只是自己这一段变快，就先把结果称为自己的工作量变化，而不是所有人的改进。问问接收成果的人，现在还要补做什么。对方的回答，可能揭示漂亮流程图里没有画出来的成本。"
+          "出门三天，你能把行李收进一个小包。衣服少带一件没事，那本厚厚的小说倒得塞进去。",
+          "别人看见的是包小。你心里已经想好，火车钻出隧道时，要从哪一页接着读。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 提供帮助，不接管对方的一天",
+        "title": "3. 帮忙收拾以前",
         "paragraphs": [
-          "在一个虚构情境里，伴侣提到这周很忙。你重新安排了对方的日历，还决定应该取消哪次朋友聚会。日程在你看来可能高效了，但对方并没有请你替自己的承诺排序。",
-          "可以给出选择：「你想一起看看这周的安排，还是我替你完成一件具体的事更有帮助？」如果确实邀请你规划，也让对方定义什么重要，并作最终决定。别人的休息、友谊或没有安排的时间，不自动等于可以随意占用的空档。"
+          "你顺手清空了桌上的碎纸。恋人回来，翻了半天也没找见那张记着和弦的车票。",
+          "下次拿个空盘子，把零碎先放在一起。哪一张值得留下，让写字的人来挑。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 用一次小省略显出场景",
+        "title": "4. 剪片子的时候",
         "paragraphs": [
-          "插画者删去几条背景线，兔子的姿态更清楚；若周围细节全删，角色又没有了所在的地方。",
-          "雕刻意象可以照见编辑与视觉手艺。简洁是留下与离开之间的关系，不是部件越少就自动越好。"
+          "采访超出了两分钟。受访人提起妈妈时，中间停了好一会儿。剪掉那几秒，说话就流畅多了。",
+          "放给同事看，他却说最记得的就是那个停顿。于是你回去，把开头那段过长的介绍缩短了。"
         ]
       },
       {
         "id": "tradeoffs",
-        "title": "5. 说清哪些东西不拿来换效率",
+        "title": "5. 省下来的是什么",
         "paragraphs": [
-          "每种安排都有优先项。例如志愿者排班可能保留熟悉的搭档，即使另一种安排能把每个时段塞得更紧。连续合作对实际做事的人可能有价值，需要讨论，而不是默默当作缺点。",
-          "把目标与不能为目标牺牲的部分一起写出来，再用两者比较方案。这不意味着保留所有旧步骤，而是让删减的代价足够清楚，使受到影响的人能够参与决定。"
+          "为了少换一次车，你愿意多走十分钟。同行的人拉着大箱子，宁肯换车也不想过天桥。",
+          "各自说清哪一段最累，才知道该省脚力还是省时间。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与己卯比较：表达立场之后，还要看影响",
+        "title": "6. 草地和玉石",
         "paragraphs": [
-          "辛卯与己卯都有卯支，本气属木。辛为阴金，关系是金克木；己为阴土，关系是木克土。同一个兔支，与日主组成的制约关系不同。",
-          "春原灵兔一文问，怎样不把真实立场藏在客气后面。雕玉灵兔问，当立场变成流程改变，它会让别人承担什么？清楚表达偏好只是讨论的起点，不自动获得重排他人工作或生活的许可。"
+          "辛卯与己卯都配兔。春原灵兔挪开一把椅子，给来客留出过道。",
+          "雕玉灵兔看着那张合影，决定把椅背上搭着的旧围巾留下。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const xinMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 暂时去掉一个细节，再看一次",
+        "title": "7. 把两个版本摆在一起",
         "paragraphs": [
-          "选一个小画面、布置或段落，暂时去掉一处细节，比较什么更清楚、什么更难理解，再决定是否保留这次变化。",
-          "把承载必要特点与背景的部分恢复。练习把简化当成观看，不比赛谁留下最少。"
+          "找一张裁过的照片或一段删过的文字，调出原版。把两个版本放到同样大小，找找画面四角的人，或是那句原本放在段末的玩笑。",
+          "有哪一个小地方，今天你想把它添回来？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 查询日柱，不替人生开处方",
+        "title": "8. 怎样查自己是不是辛卯日",
         "paragraphs": [
-          "兔年不能确定辛卯日。查询使用完整公历生日，未知时辰保留未知；接近日界时，还需考虑时间、地点及计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "兔年出生的人，日柱未必是辛卯。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「雕玉灵兔」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

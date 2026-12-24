@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const wuYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Yin Day Pillar (戊寅): The Mountain Tiger",
-    "description": "Wu Yin pairs Yang Earth 戊 with 寅, Tiger, whose principal element is Wood. Wood controls Earth.",
+    "description": "Wu Yin Day Pillar · The Mountain Tiger. You can be proud of climbing under your own steam and still enjoy having company on the trail.",
     "topic": "The Mountain Tiger",
-    "introduction": "Wu Yin pairs Yang Earth 戊 with 寅, Tiger, whose principal element is Wood. Wood controls Earth. The Mountain Tiger imagines a watchful body resting on a ridge. Its strength is readiness; its tension is forgetting that a place can be safe enough for the watch to end.",
-    "takeaway": "The ridge offers a view as well as a lookout. The Mountain Tiger asks what becomes visible when vigilance no longer fills the whole landscape.",
+    "introduction": "Someone reaches for your bag on a steep trail. “I’ve got it,” you say. Fifty steps later the Mountain Tiger quietly changes hands.",
+    "takeaway": "You can be proud of climbing under your own steam and still enjoy having company on the trail.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Read the ridge as an image, not a sentence",
+        "title": "1. A ledge on the mountain",
         "paragraphs": [
-          "Wu Yin is the fifteenth pair of the cycle. Wu is Yang Earth; Yin is the Tiger branch, with principal Wood. The traditional relationship considered here is Wood regulating Earth. It does not prove that the Earth Day Master is weak or that a person must struggle: a full interpretation would require more than two main elements.",
-          "The bilingual notes place a watchful tiger on a rocky ridge. The current card name is The Mountain Tiger, or 岩上伏虎. Watchfulness can be a useful fictional image for preparation; the original notes' language of an inevitably difficult life is not a calendar fact. The article asks what vigilance costs and when it can be shared."
+          "Wu Yin (戊寅) is number 15 in the sixty-day cycle. The Day Master is Yang Earth (戊). The Tiger branch (寅) has Wood as its main element. Wood regulates Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "The tiger folds its paws underneath its chest. Wind ruffles the fur by its ears. One well-chosen ledge offers both a view and a place to rest."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const wuYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Self-reliance is a skill, not a ban on assistance",
+        "title": "2. The missing instructions",
         "paragraphs": [
-          "In this portrait, you prepare for the difficult part instead of assuming somebody else will handle it. That can make you resourceful. It becomes limiting when asking for help feels like surrendering all competence, so even a task another person could do stays on your list.",
-          "A specific request preserves agency: 'Can you check these two measurements while I finish the drawing?' is different from handing over an entire project. It names the gap, the useful contribution and what remains yours. You can judge the quality of the help without turning the request into a verdict about your worth."
+          "The bookcase arrives without instructions. You sort the pieces by length and fit the last shelf just before dinner. It’s a pleasure to stand back and look.",
+          "A friend suggests hiring someone next time. You’d have missed the fun. Moving day, with a van waiting outside, might be a different story."
         ]
       },
       {
         "id": "love",
-        "title": "3. Tell the next room what happened in the previous one",
+        "title": "3. Ten minutes in the car",
         "paragraphs": [
-          "In the invented opening scene, your partner asks about dinner after a tense work call. You answer sharply, although the question did not create the problem. They may begin adjusting every ordinary request around a pressure they cannot see. Protection is not being achieved if home becomes a place where everyone must guess your mood.",
-          "Name the transition without making it an excuse: 'That call left me tense. I need twenty minutes to settle, then let's decide dinner.' Return when you said you would, and acknowledge a harsh reply if you gave one. The other person need not absorb the strain to prove loyalty."
+          "After a rough day you sit in the car until you feel ready to go upstairs. All your partner sees is that you’ve been getting home later.",
+          "“I’m still angry about work. Could you sit with me a while?” There’s room for two in the car."
         ]
       },
       {
         "id": "career",
-        "title": "4. Know the terrain beyond the obstacle",
+        "title": "4. Walking the route twice",
         "paragraphs": [
-          "A landscape painter first sees the steep rock and plans how to represent its weight. Looking longer reveals the small path, the grass and the shade that make the scene inhabitable.",
-          "The ridge image can illuminate patient observation and making. A difficult feature can matter without becoming the entire identity of the work."
+          "You scout the trail before leading a group. You know the loose stones and the spots that flood in rain.",
+          "A colleague takes a child along and finds three places that need a handrail. A steady stride can hide how wide a step feels to someone else."
         ]
       },
       {
         "id": "support",
-        "title": "5. Compare the cost of doing it alone",
+        "title": "5. Which bit needs a hand?",
         "paragraphs": [
-          "Doing everything yourself can appear efficient because no explanation is needed. But compare the whole task: repeated interruptions, work waiting for your attention and knowledge no one else can use. In a fictional workshop, teaching one routine check may take time today while freeing both people to work independently next week.",
-          "This does not mean every offer of help is suitable. Specify the task, the needed skill and a check of the result. A clear boundary can coexist with assistance. The Mountain Tiger does not promise that struggle creates wealth, prescribe a risky venture or assign an age when effort will finally be rewarded."
+          "An offer of help catches you off guard. You can’t quite see how to divide the job.",
+          "“Could you hold the left side while I tighten this?” You still get to do the bit you enjoy."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Wu Yin and Wu Chen ask different questions of Earth",
+        "title": "6. Mountain and city wall",
         "paragraphs": [
-          "Both have Wu, Yang Earth, as the Day Master. Yin has principal Wood; Chen has principal Earth. Wood regulating Earth and the repetition of Earth are different starting points, though neither is a whole-chart conclusion.",
-          "The Mountain Tiger asks whether self-protection has become doing everything alone. The Imperial Dragon asks whether dependable support has become deciding for others. These are different difficulties: one withholds a request for help, the other may withhold decision space. Comparing them can clarify behavior without ranking strength."
+          "Wu Yin and Wu Chen share Yang Earth. The Mountain Tiger goes ahead to scout the path.",
+          "The Imperial Dragon thinks about where the travelers will sleep when they come back."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const wuYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Look beyond the hardest feature",
+        "title": "7. Walk at the back",
         "paragraphs": [
-          "Choose a familiar place or undertaking you mostly describe by its difficulty. Notice three features that are not obstacles: a useful path, an enjoyable detail or something already working.",
-          "Let those details enter your description. The exercise broadens the landscape without pretending the difficult part has vanished."
+          "Next time the path climbs, spend a stretch with the last person in the group. If they stop for a picture, give them time to frame it. Turn round to see the hills you’ve just walked through.",
+          "At their pace you might hear the story they’ve been trying to tell you."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A Tiger year is not this particular day",
+        "title": "8. How to check a Wu Yin birthday",
         "paragraphs": [
-          "Check Wu Yin with the complete Gregorian birthday, not the birth-year animal. Keep unknown time unknown; near a day boundary, compare methods with the real time and place rather than supplying a convenient guess.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Tiger year alone can’t tell you whether you were born on a Wu Yin day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Mountain Tiger and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const wuYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "戊寅日柱：岩上伏虎",
-    "description": "戊寅，是阳土的戊与本气属木的寅虎相配，五行关系为木克土。岩上伏虎把它画成在山脊停驻的警觉身影。",
+    "description": "戊寅日柱 · 岩上伏虎。自己能走完一段山路，和愿意有人陪你走，原来可以是同一份心情。",
     "topic": "岩上伏虎",
-    "introduction": "戊寅，是阳土的戊与本气属木的寅虎相配，五行关系为木克土。岩上伏虎把它画成在山脊停驻的警觉身影。长处是准备，张力则是忘记有些地方已经足够安心，守望可以结束。",
-    "takeaway": "山脊不只有哨位，也有风景。岩上伏虎问，警觉不再占满地景以后，还能看见什么。",
+    "introduction": "山道上有人伸手要帮你提袋子。你脱口而出「没事，我拿得动」。再走几十级台阶，岩上伏虎悄悄把袋子换到了另一只手。",
+    "takeaway": "自己能走完一段山路，和愿意有人陪你走，原来可以是同一份心情。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 把山脊读作画面，不读作判词",
+        "title": "1. 岩石上的虎",
         "paragraphs": [
-          "戊寅是六十甲子的第十五组。戊为阳土，寅为虎，本气属木，主要关系为木克土。这不证明土日主一定弱，也不能断定现实中的人必须奋斗受苦；完整解读需要多于两项主要元素的信息。",
-          "双语笔记把警惕的虎放在岩石山脊上，现行卡名为「岩上伏虎 / The Mountain Tiger」。警觉可借作准备的意象，原稿里人生必走困难模式的说法则不是历法事实。本文问的是警觉要付出什么，以及何时可以分享它。"
+          "戊寅在六十甲子中排第15。戊属阳土，是这一日的日主。寅对应虎，本气属木。单看这两项，木克土。传统八字还会结合季节和其余三柱来读。",
+          "虎伏在岩石上，前爪藏在身下，风把耳边的毛吹得直抖。它选了个既看得见远处、又能歇脚的地方。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const wuYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 自立是一种能力，不是禁止求助",
+        "title": "2. 自己试过才放心",
         "paragraphs": [
-          "这幅画像会提前准备困难部分，而不是默认总有人收尾。这能让人有办法。限制出现在求助仿佛意味着全部能力都被否定，于是连别人也能做的小任务，都留在自己清单上。",
-          "明确的请求可以保留自主权：「我画完图时，你能帮忙复核这两处尺寸吗？」并不是把整个项目交出去。它说清缺口、对方有用的贡献，以及自己仍负责什么。可以判断帮助的质量，不必把请求变成人的价值判断。"
+          "买回来的书架少了张图纸。你把零件按长短摆开，一个下午过去，最后一块板也装上了。光看着就高兴。",
+          "旁人说早知道叫师傅来，你还真舍不得这半天折腾。只是下一回赶着搬家，心情或许就不同了。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 告诉下一间房，上一间发生了什么",
+        "title": "3. 进门前的十分钟",
         "paragraphs": [
-          "在开头的原创场景里，伴侣在紧张工作电话之后询问晚饭，你却尖锐回应，尽管问题并非对方造成。对方可能开始围着看不见的压力调整每个日常请求。如果家里人人都得猜情绪，这并没有实现保护。",
-          "说明转换，不把它当借口：「刚才电话让我很紧绷，我需要二十分钟缓一下，再一起决定晚饭。」按约定回来，若刚才说话伤人，也承认。别人不必吸收你的压力来证明忠诚。"
+          "外头受了气，你习惯一个人坐在车里，等脸色好看些再上楼。爱人只见你一天比一天晚回家。",
+          "「我今天有点窝火，能不能陪我坐一会儿？」车里也坐得下两个人。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 看见障碍以外的地形",
+        "title": "4. 走过一遍才好带路",
         "paragraphs": [
-          "风景画者先看到陡岩，想着怎样画出重量；再看一会儿，小路、草与阴影让场景变得可以生活。",
-          "山脊意象可以照见耐心观察和制作。困难特点可以重要，不必成为作品全部身份。"
+          "第一次带队走山路，你提前去踩过点，知道哪一段石头松，哪一段下雨容易积水。",
+          "同事带了孩子再走一遍，又发现好几处需要扶手。你的脚步稳，容易忘了别人迈不开那么大一步。"
         ]
       },
       {
         "id": "support",
-        "title": "5. 比较一下独自完成的全部成本",
+        "title": "5. 想请人搭哪把手",
         "paragraphs": [
-          "全由自己来，好像不用解释所以更快。但应比较整件事：反复打断、排队等你决定的工作，以及别人不会使用的知识。在一个假设的工作室里，今天教会一次常规检查，也许能让下周两个人都更独立。",
-          "这不意味着所有帮助都合适。说明任务、需要的能力和结果检查方式；清楚边界可以与接受支持并存。岩上伏虎不保证苦干带来财富，不推荐冒险创业，也不指定哪年努力终于有回报。"
+          "别人说「要不要帮忙」，你一时想不到怎么分工。",
+          "试试「你帮我扶一下左边，我来拧螺丝」。手里那件喜欢做的事，照旧归你。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 戊寅与戊辰，对土提出不同问题",
+        "title": "6. 山和城墙",
         "paragraphs": [
-          "两者日主同为戊阳土，但寅本气属木，辰本气属土。木克土与主要土元素重复，是不同起点，都不是整盘结论。",
-          "岩上伏虎问自我保护是否变成了凡事独扛，皇陵金龙问可靠支持是否变成替别人决定。一个可能不愿提出求助，另一个可能没留决定空间；比较能把行为讲清楚，不给强弱排名。"
+          "戊寅与戊辰的日主都属土。岩上伏虎想先去探探前头的路。",
+          "皇陵金龙守着城门，惦记的是走出去的人回来时有没有地方住。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const wuYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 看向最难的一部分之外",
+        "title": "7. 回头看看同伴",
         "paragraphs": [
-          "选一个平常总用困难描述的地方或事情，注意三个并非障碍的特点：可走的路、喜欢的细节，或已经运转好的部分。",
-          "让它们进入描述，扩展地景，不假装困难已经消失。"
+          "下次一起爬坡，试着陪最后那个人走一段。要是他想停下来拍照，就等他挑好角度，顺着他的镜头看看身后那片山。",
+          "走慢一点，能听见他一路上想跟你聊的事。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 虎年，不等于这个具体日柱",
+        "title": "8. 怎样查自己是不是戊寅日",
         "paragraphs": [
-          "按完整公历生日核对戊寅，不看出生年生肖来替代。未知时辰保留未知；日界附近比较方法时使用真实时间地点，不补一个方便的猜测。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "虎年出生的人，日柱未必是戊寅。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「岩上伏虎」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const yiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Yi You Day Pillar (乙酉): The Potted Rooster",
-    "description": "Yi You pairs Yin Wood 乙 with 酉, Rooster, whose principal element is Metal. Metal controls Wood.",
+    "description": "Yi You Day Pillar · The Potted Rooster. A gardener with good shears knows when to leave a crooked stem alone.",
     "topic": "The Potted Rooster",
-    "introduction": "Yi You pairs Yin Wood 乙 with 酉, Rooster, whose principal element is Metal. Metal controls Wood. The Potted Rooster imagines growing flowers beside a shaping edge. Its strength is responsive form; its tension is refining so thoroughly that the living voice disappears.",
-    "takeaway": "Pruning has meaning because something continues to grow. The Potted Rooster asks which part of a work must remain alive through revision.",
+    "introduction": "A colleague asks you to read his essay. The Potted Rooster hovers over the opening with a red pen. That sentence goes on forever. It also sounds so wonderfully like him.",
+    "takeaway": "A gardener with good shears knows when to leave a crooked stem alone.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Wood and Metal, not a diagnosis of perfectionism",
+        "title": "1. A pair of silver shears",
         "paragraphs": [
-          "Yi You is twenty-second in the cycle. Yi is the Wood Day Master; You contributes principal Metal. Their controlling relationship is a limited elemental description, not a conclusion about the complete chart, emotional life or health.",
-          "The old notes call the image The Potted Rose. The current card is The Potted Rooster, with roses and shears still present. The Chinese card name is 繁花神凰. It is an artistic name; the calendar animal for You remains the Rooster. The image lets us discuss refinement without turning clinical labels in the old notes into facts."
+          "Yi You (乙酉) is number 22 in the sixty-day cycle. The Day Master is Yin Wood (乙). The Rooster branch (酉) has Metal as its main element. Metal cuts Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A bird perches among flowers beside an open pair of shears. Before cutting, a gardener looks for the direction the next bud will take."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const yiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Notice what works before looking for defects",
+        "title": "2. A picture hanging crooked",
         "paragraphs": [
-          "A precise eye can catch an inconsistency that everyone else missed. Its value depends on what the work is trying to do. A handwritten invitation and a technical instruction sheet do not need the same kind of uniformity.",
-          "Before suggesting a change, identify one feature that should survive: warmth, an unusual rhythm, a useful distinction. Otherwise, editing becomes a list of deletions with no positive purpose. 'More polished' is not a complete brief if nobody can say what the polish should reveal."
+          "You spot a crooked picture as you walk in. A few steps back, the little boat in the painting lines up with the river outside.",
+          "Straighten the frame and the boat loses its river. Sometimes it pays to stay a minute and ask the owner about the view."
         ]
       },
       {
         "id": "love",
-        "title": "3. A person is not an unsolicited redesign",
+        "title": "3. A new shirt",
         "paragraphs": [
-          "In an invented scene, a partner shows you an outfit they are excited to wear. You immediately suggest a different color, better shoes and a neater hairstyle. They were sharing their pleasure; you answered a request for styling advice that they had never made.",
-          "Ask what kind of response is welcome. If they want advice, keep it within that invitation. If their choice simply differs from yours, preference does not need to become correction. Mutual attraction does not require either person to pass a continuous inspection."
+          "Your partner turns round in a new shirt. You reach to straighten the collar. “Is that all you have to say?”",
+          "You loved the color on them right away. Say so first and the little adjustment might feel like affection too."
         ]
       },
       {
         "id": "career",
-        "title": "4. Keep the voice inside the shape",
+        "title": "4. Keeping the writer’s voice",
         "paragraphs": [
-          "An editor encounters a repeated phrase in an oral history. Removing every repetition makes the prose smoother but erases the speaker's rhythm. Keeping a chosen repetition can let the person remain recognisable.",
-          "This is shaping with attention to living character. The flower-and-edge image values a clear form that still contains the original voice."
+          "Back at the desk, you cut two lines of repeated background and read the opening aloud. Now you can manage that long sentence in a single breath.",
+          "Your colleague grins. He was afraid you’d take out the phrases that sounded like home."
         ]
       },
       {
         "id": "completion",
-        "title": "5. Finished is a shared decision",
+        "title": "5. One last change",
         "paragraphs": [
-          "An endless revision loop often hides an unstated standard. A collaborator says 'nearly there' each time you deliver, while the target keeps moving. Name the actual acceptance criteria and distinguish a missed requirement from a newly requested preference.",
-          "In a fictional poster project, factual errors must be fixed before printing; trying a fifth shade of blue can wait unless color accuracy is part of the agreed requirement. This is not an argument for careless work. It is a way to spend attention where it changes the result."
+          "The printer is waiting. Someone wonders if the title should sit a little higher on the exhibition panel.",
+          "Stand where visitors will stand. If heads block the title, move it. If two people simply have different tastes, you have an approved proof."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Yi You with Gui You",
+        "title": "6. Two careful eyes",
         "paragraphs": [
-          "Both have the Rooster branch and principal Metal. Yi is Yin Wood, controlled by Metal; Gui is Yin Water, generated by Metal. The shared branch therefore participates in different relationships with the Day Master.",
-          "The Crystal Rooster article separates an observed discrepancy from an assumed motive. The Potted Rooster asks whether you have permission to change what you noticed, and when the change is complete. Seeing a detail accurately does not automatically make you its editor."
+          "Yi You and Gui You share the Rooster branch. The Crystal Rooster holds a glass to the light to look for specks.",
+          "The Potted Rooster studies a flowering plant to see which stems will look good together in the window."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const yiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Preserve one living feature",
+        "title": "7. Before the red pen",
         "paragraphs": [
-          "Choose a short passage or small design to revise. Before changing it, name the feature that gives it life: a rhythm, an uneven line or a surprising detail.",
-          "Make one improvement while keeping that feature visible. The exercise asks what shaping serves, rather than how many traces of imperfection can be removed."
+          "When someone asks for comments, pick one line you’d hate to lose. For a drawing, point to the little corner your eye went to first, before you noticed anything you’d change.",
+          "Tell the writer why. Now you both know what to protect as you edit."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A birthday does not issue an editing license",
+        "title": "8. How to check a Yi You birthday",
         "paragraphs": [
-          "A Rooster year is different from a Yi You day. Use the complete Gregorian birthday to check the day, preserving unknown time. A calculation near a day boundary may need additional time and place information.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Rooster year alone can’t tell you whether you were born on a Yi You day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Potted Rooster and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const yiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "乙酉日柱：繁花神凰",
-    "description": "乙酉，是阴木的乙与本气属金的酉鸡相配，五行关系为金克木。繁花神凰把它写成生长的花遇见塑形锋刃。",
+    "description": "乙酉日柱 · 繁花神凰。会修枝的人，知道哪一枝虽然长得歪，偏偏开着最有意思的那朵花。",
     "topic": "繁花神凰",
-    "introduction": "乙酉，是阴木的乙与本气属金的酉鸡相配，五行关系为金克木。繁花神凰把它写成生长的花遇见塑形锋刃。长处是能回应的形状，张力则是修整得太彻底，活的声音也一并消失。",
-    "takeaway": "修剪有意义，因为还有东西继续生长。繁花神凰问，修改以后作品的哪一部分必须仍然活着。",
+    "introduction": "同事请你看看他的文章。繁花神凰把第一段读了两遍，手里的红笔悬了半天。那一句确实长得出奇，偏偏又像极了他说话的样子。",
+    "takeaway": "会修枝的人，知道哪一枝虽然长得歪，偏偏开着最有意思的那朵花。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 木与金，不是完美主义的诊断",
+        "title": "1. 花枝旁的一把剪刀",
         "paragraphs": [
-          "乙酉是六十甲子的第二十二组。日主乙属阴木，酉支本气属金。金克木是有限范围内的元素说明，不足以判断完整命盘、情绪生活或健康状况。",
-          "旧笔记称它为「锦簇利剪 / The Potted Rose」。现行英文卡名是 The Potted Rooster，画面仍保留玫瑰与剪刀，中文沿用「繁花神凰」。神凰是艺术命名，酉的历法动物仍为鸡。我们借画面讨论精修，不把旧稿中的诊断性标签当事实。"
+          "乙酉在六十甲子中排第22。乙属阴木，是这一日的日主。酉对应鸡，本气属金。单看这两项，金克木。传统八字还会结合季节和其余三柱来读。",
+          "神凰停在花枝头，身旁的银剪刀刚刚张开。往哪儿剪，得先看看这朵花将来朝哪边开。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const yiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 找缺点之前，先看见有效的部分",
+        "title": "2. 先看见哪一处",
         "paragraphs": [
-          "细致的眼光能发现别人漏掉的不一致，但它的价值取决于作品想完成什么。手写邀请函与技术操作说明，不需要同一种整齐。把所有差异都消除，有时反而消除了用途。",
-          "建议修改之前，先指出一个值得保留的特点：亲切感、特别的节奏，或有用的区分。否则编辑只剩下删减清单，却没有正面目标。如果说不出打磨后要显现什么，「再精致一点」就还不是完整要求。"
+          "进门第一眼，你看见墙上的画歪了。往后退几步，才发现画里那条小船和窗外的河正好连在一起。",
+          "要是先把画扶正，船和河就错开了。有时候你愿意再站一会儿，看看屋主人怎么想。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 一个人不是未经邀请的改造项目",
+        "title": "3. 出门前的夸奖",
         "paragraphs": [
-          "在一个虚构情境里，伴侣兴致勃勃地给你看准备穿出门的衣服。你立刻建议换颜色、换鞋、整理头发。对方分享的是开心，你回答的却是一个从未提出的造型咨询。",
-          "先问对方期待怎样的回应。若确实想听建议，就停留在这次邀请的范围内；若选择只是与你不同，偏好不必升级成纠正。相互吸引不要求任何一方长期接受检查。"
+          "对方穿上新衬衫，转了个身。你伸手去理衣领，他忽然问「你就没别的话想说吗？」",
+          "你本来觉得这个颜色很衬他。要是早点说出来，理衣领的动作也有了亲昵的意思。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 把声音留在形状里面",
+        "title": "4. 留住原来的声音",
         "paragraphs": [
-          "编辑在口述史里遇见重复短语，删完会更顺，却抹掉讲述者的节奏。选择留下一次重复，也许就让这个人仍可被认出。",
-          "这是留意生命特点的塑形。花与锋刃的画面珍惜清楚形式，也珍惜其中原来的声音。"
+          "回到那篇文章。你替作者把两句重复的背景删掉，又把第一段读出声。这回长句子一口气就能念下来了。",
+          "同事拿回去笑了。他最怕你把那几句家乡话也改成书面语。"
         ]
       },
       {
         "id": "completion",
-        "title": "5. 完成，需要双方能辨认的标准",
+        "title": "5. 最后一次修改",
         "paragraphs": [
-          "没有尽头的修改，常常藏着没有说清的标准。每次交稿都得到「快好了」，目标却不断移动。把验收条件写清楚，分开讨论遗漏的原要求与后来新增的偏好。",
-          "例如在一个虚构海报项目中，印刷前必须改正事实错误；如果没有约定精确色值，第五种蓝色可以留到下一轮。不是提倡粗糙，而是让有限注意力用在真正改变结果的地方。"
+          "展板印刷前一晚，有人说标题再往上挪一点会更好看。印厂在等，设计师也有点拿不准。",
+          "站到观众会站的地方看一眼。如果人群挡住了标题，值得挪。若只是两个人各有喜好，就照说好的那版印。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与癸酉比较：看见，不等于有权修改",
+        "title": "6. 同一双细眼睛",
         "paragraphs": [
-          "乙酉与癸酉都以酉为日支，本气同为金。乙是阴木，关系为金克木；癸是阴水，关系为金生水。同一地支与不同日主相遇，元素关系并不相同。",
-          "水晶神凰一文区分观察到的差异与猜测出来的动机。繁花神凰进一步问：你有没有得到修改它的许可，改到什么程度算完成？准确看见一个细节，并不自动使你成为它的编辑。"
+          "乙酉与癸酉都配鸡。水晶神凰举起杯子，察看光线里的杂质。",
+          "繁花神凰看着一盆花，先想哪几枝能一起留在窗前。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const yiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 保留一个活的特点",
+        "title": "7. 红笔先别动",
         "paragraphs": [
-          "选一段短文字或小设计，修改前先认出让它有生命的特点：节奏、不齐的线条或意外细节，再选择一个具体地方改善。",
-          "改善时让那个特点仍可见。练习问塑形服务什么，不只计算能去除多少不完美。"
+          "下次有人请你提意见，先挑一句最想保留的话。如果看的是一张画，也可以把你第一眼就喜欢的那个小角落指给他看。",
+          "告诉他为什么。这样等两个人开始改稿，手里都有个准头。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 生日不会授予修改别人的资格",
+        "title": "8. 怎样查自己是不是乙酉日",
         "paragraphs": [
-          "鸡年与乙酉日是不同概念。查询日柱要用完整公历生日，并保留未知时辰；接近日界的计算，可能还需核对时间和地点。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "鸡年出生的人，日柱未必是乙酉。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「繁花神凰」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

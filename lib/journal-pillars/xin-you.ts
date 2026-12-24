@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Xin You Day Pillar (辛酉): The Diamond Rooster",
-    "description": "Yin Metal meets the Rooster branch's principal Metal. The Diamond Rooster explores a fine edge, aesthetic distinction and recognising the moment refinement has revealed enough.",
+    "description": "Xin You (辛酉) pairs Yin Metal with the Rooster branch. The Diamond Rooster notices fine differences. Would another pass make the work better, or is it ready for someone to see?",
     "topic": "The Diamond Rooster",
-    "introduction": "Xin You pairs 辛, Yin Metal, with 酉, Rooster, whose principal element is Metal. Metal repeats at these two levels. The Diamond Rooster imagines an edge that makes small differences visible. Its strength is discerning form; its tension is continuing to refine after the living character of a thing has already appeared.",
-    "takeaway": "A fine edge can reveal a shape without reducing it to flawlessness. The Diamond Rooster asks what deserves to remain, including the detail that resists perfect symmetry.",
+    "introduction": "You slide two invitations across the table. Your friends struggle to tell them apart. Then you cover the bottom line with your hand and everyone sees how much easier one is to read.",
+    "takeaway": "The Diamond Rooster notices fine differences. Would another pass make the work better, or is it ready for someone to see?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yin Metal with principal Metal",
+        "title": "1. Xin You and the five elements",
         "paragraphs": [
-          "Xin You is the 58th pair in the cycle. Xin is Yin Metal and You is Rooster with principal Metal. This repeated element does not establish a complete chart's strength or make one person more refined than another.",
-          "The Diamond Rooster retains the diamond bird from the early notes. The story also draws on the edge of a blade. Facet and blade are original ways to explore distinction, not evidence of elite status, physical beauty or flawless judgement."
+          "Xin You is number 58 in the sixty-day cycle. 辛 is Yin Metal, the Day Master. 酉 is the Rooster branch. Its main element is Metal. Metal in both places inspired the gleam of a cut gem.",
+          "The Diamond Rooster is DestinyPixel’s illustrated card for Xin You. A small shift in angle changes which facet of a diamond catches the light."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A difference worth noticing",
+        "title": "2. A fraction of an inch",
         "paragraphs": [
-          "This portrait values a slight change that alters the whole: spacing in a line of text, the curve of a vessel or a colour beside another colour. Attention can uncover pleasure that a quick glance misses.",
-          "The tension is giving every difference the status of a defect. Some irregularities carry the character of the work. If the image fits, ask what your eye wants to preserve before deciding what it wants to correct."
+          "A picture hangs crooked. A collar sits unevenly. Straightening either in passing gives you real pleasure.",
+          "By midnight you’ve moved that line of type a dozen times. Someone needs the address tomorrow. How will you know when you’re done?"
         ]
       },
       {
         "id": "love",
-        "title": "3. A gift is more than its finish",
+        "title": "3. Love · The part they chose for you",
         "paragraphs": [
-          "Imagine receiving a handmade note. You immediately notice a crooked line, while the sender remembers choosing the words for you. The line and the intention are both present, but they do not carry the same meaning.",
-          "In this reading, tenderness lets the whole gesture be seen. Fine perception need not disappear; it can notice the particular care in the note as readily as its uneven form. A relationship is not a collection awaiting perfect presentation."
+          "You reach for a yellow leaf on a bouquet. The person who brought it is waiting for you to recognize the two flowers in the middle, the ones you photographed on a trip.",
+          "“You remembered that hillside.” The leaf can wait until you find a vase."
         ]
       },
       {
         "id": "career",
-        "title": "4. Leave the stroke that gives the work life",
+        "title": "4. Work · The last proof",
         "paragraphs": [
-          "An illustrator cleans a drawing until every contour is smooth, then misses the energy of the original sketch. Restoring one uneven stroke can make the image recognisable again.",
-          "This question can inform design, editing and many crafts. It does not predict a premium profession or a price someone deserves. Refinement is useful when it reveals the work's intention; the most polished version is not automatically the most alive."
+          "Half an hour before the print deadline, have someone read out the date, venue and phone number. A missing street number is worth stopping the press for.",
+          "As for ivory or warm white, keep both samples to compare in daylight next time."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Xin You and Yi You: edge and growing form",
+        "title": "5. Xin You and Yi You",
         "paragraphs": [
-          "Both share You, Rooster, with principal Metal. Xin is Yin Metal, repeating that element. Yi is Yin Wood, which Metal controls in the five-phase framework.",
-          "The Diamond Rooster asks how discernment recognises a finished shape. The Potted Rooster asks how shaping meets something still growing. These are original emphases, not a ranking of taste or a licence for one person to reshape another."
+          "Both are Rooster days. The branch keeps its Metal association. It’s the Day Master that changes from Yin Metal in Xin You to Yin Wood in Yi You.",
+          "The Potted Rooster follows the curve of the stem. The Diamond Rooster notices a bright sliver between two petals."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Name what you would not change",
+        "title": "6. A stopping point",
         "paragraphs": [
-          "Choose a small work you like. Before listing improvements, identify three details you would preserve, including one that is not perfectly regular.",
-          "If you revise it, keep those details in view. The practice gives judgement an affirmative task: protecting the character of something, not only finding reasons it is unfinished."
+          "Give the nearly finished piece to someone who’ll use it. Before you point out what still bothers you, see where they pause as they read.",
+          "If they reach for a map, your invitation is already doing its job."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A refined image does not prove superiority",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Rooster year does not establish Xin You. Use the full date and retain unknown time. A fuller interpretation needs other pillars, season and calculation context.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Xin You day, use the year, month and day of your birth in the Gregorian calendar. The Rooster here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Diamond Rooster scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "辛酉日柱：璀璨神凰",
-    "description": "辛酉为阴金配酉金。璀璨神凰讨论细微区别、审美判断，以及打磨何时已经显出作品原有的生命。",
+    "title": "辛酉日柱详解：璀璨神凰",
+    "description": "辛酉日柱，阴金配酉（鸡）。璀璨神凰对细节很挑剔。再改一次会更好吗，还是已经可以让别人看看了？",
     "topic": "璀璨神凰",
-    "introduction": "辛酉，是阴金的辛与本气属金的酉鸡相配，金在这两个层面重复出现。璀璨神凰把它写成让细微差别显现的锋刃。长处是辨认形状，张力则是东西已经有了生命，却仍觉得必须继续打磨。",
-    "takeaway": "细刃可以显出形状，不必把它削成毫无瑕疵。璀璨神凰问，什么值得留下，包括那个不完全对称的细节。",
+    "introduction": "你把两张请柬并排推过来，问大家喜欢哪一张。朋友们看了半天没看出区别。你伸手挡住下面那行字，他们才发现，一张看着确实更舒服。",
+    "takeaway": "璀璨神凰对细节很挑剔。再改一次会更好吗，还是已经可以让别人看看了？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 阴金，与地支本气的金",
+        "title": "1. 辛酉的五行怎么看",
         "paragraphs": [
-          "辛酉是六十甲子的第58位。辛为阴金，酉对应鸡，本气属金。元素重复不能确定整盘强弱，也不让一个人天然比别人精致。",
-          "璀璨神凰沿用早期笔记的钻石鸟意象，文中也借用锋刃作比喻。切面与剑刃是探索区别的原创方式，不证明精英身份、外貌或判断无误。"
+          "辛酉排在六十甲子的第58位。辛属阴金，叫作日主。酉对应鸡，本气属金。这两个位置都属金，画里借钻石的光泽打了个比方。",
+          "「璀璨神凰」是 DestinyPixel 给这张卡起的名字。光落在不同切面上，同一颗钻石也会换个神采。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 值得留意的一点差别",
+        "title": "2. 差一点点也看得出来",
         "paragraphs": [
-          "这幅肖像珍惜足以改变整体的小变化：一行文字的间距，器物的弧度，或两种颜色相邻。注意能发现匆匆一眼错过的快乐。",
-          "张力是把每一种差别都当成缺点。有些不规则，恰好承载作品的性格。如果意象与你相近，决定纠正什么以前，可以先问自己的眼睛想保留什么。"
+          "照片挂歪了一点，衣领两边不齐，你路过时顺手就能理好。小地方顺眼了，你也舒坦。",
+          "只是到了夜里，那行字已经挪了十几回。要是明天还有人等着地址，哪一次算改完了？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 一份礼物，不只有完成度",
+        "title": "3. 感情 · 看见对方花过的心思",
         "paragraphs": [
-          "设想收到手写便条，第一眼注意到歪斜的线条；送的人记得的，是为你挑选那些话。线条与心意都在，却不具有相同分量。",
-          "在这套读法中，温柔让完整举动被看见。细腻眼光不必消失，也可以像注意不平整一样，注意其中具体的用心。关系不是一批等待完美陈列的藏品。"
+          "收到一束花，你先伸手去摘一片发黄的叶子。送花的人还在等你认出中间那两支，是你旅行时拍过的花。",
+          "“你还记得那片山坡啊。”叶子可以等插瓶的时候再摘。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 留下让画活起来的一笔",
+        "title": "4. 工作 · 最后一次校样",
         "paragraphs": [
-          "插画者把轮廓整理得处处光滑，后来却想念草图原本的生气。恢复一笔不太规整的线，也许让画面重新有了特点。",
-          "这个问题可以用于设计、编辑与许多手艺，不预测高价职业或谁应该获得多少报酬。打磨在显出作品意图时有用；最光滑的版本，不自动是最鲜活的版本。"
+          "交印前还有半小时，日期、地点、电话各找一个人读出来。地址少了个门牌号，值得把文件退回去。",
+          "至于米白和暖白哪一个更耐看，可以留两张纸样，下次放在日光下慢慢挑。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 辛酉与乙酉：锋刃，与仍在生长的形状",
+        "title": "5. 辛酉和乙酉放在一起看",
         "paragraphs": [
-          "两者都有酉支，生肖为鸡，本气属金。辛为阴金，与地支本气相同；乙为阴木，传统关系为金克木。",
-          "璀璨神凰问，辨别怎样认出已经成形的作品；繁花神凰问，塑形怎样遇见仍在生长的东西。这是原创重点，不给品味排名，也不赋予改造别人的权利。"
+          "这两天的日支都是酉，生肖同为鸡，本气属金。再看前一个字，辛属阴金，乙属阴木。",
+          "繁花神凰眼里有花枝伸展的姿态，璀璨神凰留意的是两片花瓣之间那一道细细的光。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 说出不想改变的部分",
+        "title": "6. 这次就改到这里",
         "paragraphs": [
-          "选一件喜欢的小作品。列改进项以前，先认出三个想保留的细节，其中包含一个不完全规整的地方。",
-          "若继续修改，把这些细节留在视野里。练习让判断也有肯定的任务：保护特点，不只是寻找尚未完成的理由。"
+          "把手头这份快做完的东西给一个真会用它的人看看。别先指出哪里还不满意，等他自己读一遍，看看在哪儿停下来。",
+          "他要是直接拿起手机查路线，你的请柬已经派上用场了。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 精致意象不证明优越",
+        "title": "7. 怎样查自己是不是辛酉日柱",
         "paragraphs": [
-          "鸡年不能确定辛酉日。查询使用完整日期，未知时刻保留未知。完整解释需要其他三柱、季节与计算背景。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为辛酉日。这里的鸡对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「璀璨神凰」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

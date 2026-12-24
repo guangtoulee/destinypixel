@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ji Mao Day Pillar (己卯): The Meadow Rabbit",
-    "description": "Ji Mao pairs Yin Earth 己 with 卯, Rabbit, whose principal element is Wood. Wood controls Earth.",
+    "description": "Ji Mao Day Pillar · The Meadow Rabbit. What do you put back the moment the guests leave?",
     "topic": "The Meadow Rabbit",
-    "introduction": "Ji Mao pairs Yin Earth 己 with 卯, Rabbit, whose principal element is Wood. Wood controls Earth. The Meadow Rabbit imagines cultivated ground meeting living growth. Its strength is making a setting hospitable; its tension is tending every new shoot without noticing the shape of the garden it wants to keep.",
-    "takeaway": "A welcoming garden can still have a recognisable shape. The Meadow Rabbit asks how gentleness can carry a clear preference.",
+    "introduction": "As the last guest leaves, the Meadow Rabbit takes a chipped mug out of the cupboard. The white china looked lovely on the table. For a cup of tea on the sofa, the old mug fits just right.",
+    "takeaway": "What do you put back the moment the guests leave?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A cultivated meadow still has conditions",
+        "title": "1. Paths in the grass",
         "paragraphs": [
-          "Ji Mao is sixteenth in the sixty-pair cycle. Ji is Yin Earth, and Mao is the Rabbit branch, whose principal element is Wood. The introductory relationship is Wood regulating Earth. It is not a complete chart assessment and does not determine whether the Wood is helpful, excessive or needed elsewhere.",
-          "The bilingual notes imagine a rabbit tending a flourishing garden. The current names are The Meadow Rabbit and 春原灵兔. We use tending as a metaphor for making an environment workable for different people. The picture is not evidence that sociability conceals bad intentions; an agreeable manner and an honest position can coexist."
+          "Ji Mao (己卯) is number 16 in the sixty-day cycle. The Day Master is Yin Earth (己). The Rabbit branch (卯) has Wood as its main element. Wood regulates Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "The rabbit disappears among spring flowers. From a distance the meadow is a wash of green. Up close there’s a whole network of familiar paths."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Tact should make the message easier to receive",
+        "title": "2. A room that feels easy",
         "paragraphs": [
-          "In this portrait, you notice what helps a group feel at ease: a useful introduction, a comfortable setting or an explanation that avoids unnecessary embarrassment. Those are real contributions. But softening a message should not remove the information the other person needs to make a decision.",
-          "Compare 'Perhaps we could think about the timing' with 'I cannot finish this by Friday; Monday is possible.' The second can be said gently. It gives the listener something concrete to plan around. A clear limitation is not an attack, and an indirect phrase is not automatically manipulative; the question is whether the important meaning arrived."
+          "You test the lamps and move the chair that bumps against the table. Everyone remarks on how comfortable the room feels.",
+          "Then a friend swaps seats. A word about that chair could save you an evening of watching their knees."
         ]
       },
       {
         "id": "love",
-        "title": "3. Do not make disappointment into a guessing game",
+        "title": "3. The laugh at dinner",
         "paragraphs": [
-          "In an invented scene, you agree to host visitors on a weekend you had hoped to keep quiet. During the visit you make pointed jokes about never getting a break. The guests and your partner can hear displeasure, but cannot tell which agreement you want to change. An unspoken preference has become everybody's puzzle.",
-          "Raise the preference with the person who can discuss it: 'I agreed too quickly. Next time, can we check with each other before inviting people for the whole weekend?' Own the earlier yes without pretending it must govern every future occasion. The repair is a clearer agreement, not proving who should have understood the hints."
+          "Your partner tells a funny story at your expense. You laugh along and feel embarrassed all the way home. They have no idea.",
+          "“I felt awkward stopping you in front of everyone. Could we keep that story between us?” Now neither of you has to interpret the laugh."
         ]
       },
       {
         "id": "career",
-        "title": "4. Give the garden a readable shape",
+        "title": "4. A sign at the garden gate",
         "paragraphs": [
-          "A gardener places a small path through flowers so visitors can encounter them without flattening the beds. The path is not a rejection of growth; it makes the growing place accessible.",
-          "The garden image can illuminate design, arrangement and careful explanation. Form supports the experience instead of merely imposing a rule on it."
+          "Your map of the community garden has beautiful lettering. On opening day someone carries a heavy pot around the garden looking for the tap.",
+          "Enlarge the water symbol and step outside to check again. A good map should get that pot watered sooner."
         ]
       },
       {
         "id": "presentation",
-        "title": "5. Let presentation reveal the limits as well as the appeal",
+        "title": "5. Leave the scraps out",
         "paragraphs": [
-          "The original notes connect this image with taste and presentation. In a fictional design proposal, good presentation helps a client imagine using the result. It becomes misleading if the beautiful rendering hides maintenance needs, an unfinished part or a feature outside the agreed scope.",
-          "A useful proposal shows both the appeal and the conditions. Name what is included, what still needs testing and which choices belong to the client. This does not guarantee a sale or make personal taste objectively superior. It gives another person a fair basis for deciding, which is more durable than keeping every conversation agreeable."
+          "You fold away half a dozen fabric samples to clear the table. Next morning it takes an hour to match the colors again.",
+          "Give unfinished work a surface of its own. Tell everyone to leave it alone and enjoy the extra hour of sleep."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Ji Mao and Ji Si: the same stem, another challenge",
+        "title": "6. The same dinner",
         "paragraphs": [
-          "Ji Mao and Ji Si share Ji, Yin Earth. Mao has principal Wood, while Si has principal Fire. Wood regulating Earth and Fire generating Earth are different introductory relationships; neither describes the entire chart or guarantees a particular personality.",
-          "The Golden Serpent article asks whether social adaptability leaves room for truthful requests and consent. The Meadow Rabbit asks whether tact leaves the actual disagreement audible. Both involve other people, but one focuses on managing presentation and promises, the other on making a decision's limits unmistakable."
+          "Ji Mao and Ji Si share Yin Earth. The Meadow Rabbit softens the lamplight before anyone arrives.",
+          "The Golden Serpent notices the quiet guest and picks up the story they were trying to tell."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Make one gentle preference visible",
+        "title": "7. A table for one",
         "paragraphs": [
-          "Choose a small arrangement you share with someone, such as a meal or a corner of a room. Name one thing you would genuinely like and show how it could fit beside what is already there.",
-          "Notice whether clarity adds to the shared place. Gentleness need not mean leaving every choice invisible."
+          "If nobody were coming over, where would you eat tonight? Which bowl would you reach for? Look in the cupboard for the dish you always admire and put back because it feels too grand for supper alone.",
+          "Your favorite things can come out on an ordinary Wednesday too."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A Rabbit year is not a motive",
+        "title": "8. How to check a Ji Mao birthday",
         "paragraphs": [
-          "Use a complete Gregorian birth date to identify the day pillar. A Rabbit birth year does not establish Ji Mao, and neither result reveals hidden motives. Preserve an unknown birth time; around the day boundary, compare calculation methods with real information.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Rabbit year alone can’t tell you whether you were born on a Ji Mao day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Meadow Rabbit and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "己卯日柱：春原灵兔",
-    "description": "己卯，是阴土的己与本气属木的卯兔相配，五行关系为木克土。春原灵兔把它写成整理过的土地遇见活的生长。",
+    "description": "己卯日柱 · 春原灵兔。把一切收拾得体面的人，也会盼着有个地方，可以照自己的喜好过日子。",
     "topic": "春原灵兔",
-    "introduction": "己卯，是阴土的己与本气属木的卯兔相配，五行关系为木克土。春原灵兔把它写成整理过的土地遇见活的生长。长处是让环境宜人，张力则是照看每株新芽，却忘记自己也想保留花园的形状。",
-    "takeaway": "欢迎人的花园，仍可以有可辨认的样子。春原灵兔问，温柔怎样承载清楚的偏好。",
+    "introduction": "客人刚走，春原灵兔从柜子里拿出一只带缺口的杯子，给自己倒了杯茶。那一套白瓷是为了待客好看。真要捧在手里，还是这只旧杯子最舒服。",
+    "takeaway": "把一切收拾得体面的人，也会盼着有个地方，可以照自己的喜好过日子。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 打理好的草地，也有生长条件",
+        "title": "1. 草地里的小路",
         "paragraphs": [
-          "己卯是六十甲子的第十六组。己为阴土，卯为兔，本气属木，主要关系为木克土。这不是完整命局判断，也没有决定木是有益、过量，还是在别处被需要。",
-          "双语笔记描绘打理繁盛花园的兔子，现行名称为「春原灵兔 / The Meadow Rabbit」。本文借照料环境讨论怎样让不同的人一起做事，不把社交舒服当成暗藏坏意的证据。温和态度与诚实立场可以同时存在。"
+          "己卯在六十甲子中排第16。己属阴土，是这一日的日主。卯对应兔，本气属木。单看这两项，木克土。传统八字还会结合季节和其余三柱来读。",
+          "春草长得旺，灵兔从花丛里钻过去，脚下有一条常走的小路。站在远处只见满眼绿，近看才知道这里有自己的章法。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 得体，应该让信息更容易被听见",
+        "title": "2. 事先悄悄排好了",
         "paragraphs": [
-          "这幅画像会留意怎样让一群人更自在：合适的介绍、舒服的环境，或避免不必要尴尬的解释。这些都是贡献。但把话说柔和，不应删掉对方作决定所需的重要信息。",
-          "比较「时间上也许还能想想」与「周五完成不了，周一可以」。第二句同样能温和地说，也给对方一个安排依据。明确限度不是攻击，间接表达也不自动等于操控；关键是重要意思有没有送到。"
+          "请朋友来家里吃饭，你提前试过灯光，把容易撞膝盖的椅子挪走。大家都说坐得很自在。",
+          "有人顺手换了座位，你却有点着急。要是那把椅子有毛病，直接提醒一句比整晚盯着他坐得稳不稳轻松。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 别把失望变成大家的猜谜",
+        "title": "3. 在外面给足面子",
         "paragraphs": [
-          "设想原创场景：你原本想安静过周末，却答应招待客人。接待时，又拿「反正我从来没机会休息」开带刺的玩笑。客人与伴侣都听见不高兴，却不知道你想改变哪份约定。没说出口的偏好，成了所有人的难题。",
-          "找能商量的人把偏好说清楚：「我刚才答应太快了，下次邀请别人住整个周末前，我们先互相确认好吗？」承认之前的同意，也不必假装它能决定以后每一次。修复是得到更清楚的约定，不是证明谁本该猜懂暗示。"
+          "伴侣在朋友面前说起你出过的糗，你跟着笑了。一路回家越想越尴尬，他却没看出哪里不对。",
+          "「刚才当着大家我没好意思拦你。那段以后咱俩私下讲吧。」谁都不用回头去猜那一笑。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 给花园可以读懂的形状",
+        "title": "4. 花园门口的一块牌子",
         "paragraphs": [
-          "园丁在花间留小路，让人能够靠近，而不踩坏花床。小路并不反对生长，而是让生长的地方可以进入。",
-          "花园意象可以照见设计、布置和解释。形式支持体验，不只是在上面加一条规则。"
+          "你替社区花园画了地图，颜色温柔，花名也好看。第一天却有人抱着花盆绕了一圈，没找到水龙头。",
+          "把水滴的图案画大些，再站到门外看一遍。漂亮的地图也要让人腾得出手浇花。"
         ]
       },
       {
         "id": "presentation",
-        "title": "5. 呈现吸引力，也呈现限制",
+        "title": "5. 有些地方用不着收拾",
         "paragraphs": [
-          "原稿把意象与审美、包装相连。一份假设的设计提案，好的呈现帮助客户想象使用效果；如果精美图像遮住维护需求、尚未完成的部分，或不在约定内的功能，就可能误导。",
-          "有用的方案同时说明吸引力与条件：包括什么，哪里仍需验证，哪些选择交给客户。这不保证成交，也不让个人品味变成客观优越；它给了别人公平的判断基础，比让每次谈话都毫无分歧更持久。"
+          "为了让桌面清爽，你把做了一半的布样统统叠起来。第二天又得花一小时重配颜色。",
+          "留张桌子给没做完的事。家里人知道这里不能动，你也能多睡一会儿。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 己卯与己巳：同一天干，另一种难题",
+        "title": "6. 同一顿晚饭",
         "paragraphs": [
-          "两者同为阴土己日主，但卯的本气为木，巳的本气为火。木克土与火生土是不同主要关系，都不描述整盘，也不保证特定性格。",
-          "流金灵蛇问社交适应有没有给真实请求和同意留空间；春原灵兔问得体表达有没有让真正分歧被听见。都涉及别人，但一篇侧重形象与承诺，另一篇侧重把决定的限度说得不含糊。"
+          "己卯和己巳都属阴土。春原灵兔在客人到来前，把桌边的灯光调得柔和些。",
+          "流金灵蛇在入座以后发现谁还没说上话，顺着他的话头聊下去。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 让一个温和偏好被看见",
+        "title": "7. 按自己喜欢的样子",
         "paragraphs": [
-          "选一个与人共有的小安排，例如一顿饭或房间一角，说出一样真正想要的东西，再试着说明它怎样与现有部分相处。",
-          "看看清楚是否为共同地方添东西。温柔不必让每个选择都隐形。"
+          "假如今晚一个客人也没有，你想在哪儿吃饭，用哪一只碗？打开橱柜，看看有没有一只盘子你每回都觉得好看，却总嫌一个人用太隆重。",
+          "把自己最喜欢的那套拿出来，平常的星期三也用得上。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 兔年，不是一种动机",
+        "title": "8. 怎样查自己是不是己卯日",
         "paragraphs": [
-          "按完整公历生日查日柱。兔年出生不能确定己卯，两种历法结果都不揭示隐藏动机。未知时辰保留未知；日界附近用真实信息比较计算方法。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "兔年出生的人，日柱未必是己卯。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「春原灵兔」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

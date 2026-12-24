@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ji Hai Day Pillar (己亥): The Riverside Boar",
-    "description": "Ji Hai pairs Yin Earth with Pig Water. Explore the Riverside Boar's hospitable steadiness, responsiveness to change and the need for a shore of its own.",
+    "description": "Ji Hai (己亥) pairs Yin Earth with the Pig branch. The Riverside Boar can always squeeze in one more guest. Sometimes the hardest words are “I’d like the weekend to myself.”",
     "topic": "The Riverside Boar",
-    "introduction": "Ji Hai combines a Yin Earth Day Master with the Pig or Boar branch's principal Water. Earth controls Water in the traditional scheme. The Riverside Boar turns that meeting into land beside moving water: a place to arrive, rest and grow. Its possible strength is welcoming steadiness; its tension is making room for every current until your own ground becomes hard to find.",
-    "takeaway": "The original image asks how openness can have a home of its own. Warmth does not need to mean agreeing with everyone, and an easy manner does not tell us that someone's life has been easy.",
+    "introduction": "A friend asks if she can stay a couple of nights. Your thumb is still on the screen when you regret sending that cheerful “Of course!” There go your first two days off in weeks.",
+    "takeaway": "The Riverside Boar can always squeeze in one more guest. Sometimes the hardest words are “I’d like the weekend to myself.”",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yin Earth meets principal Water",
+        "title": "1. Ji Hai and the five elements",
         "paragraphs": [
-          "Ji Hai is thirty-sixth in the sexagenary cycle. Ji is Yin Earth; Hai is the Pig or Boar with principal Water. The Day Master remains Earth. Earth-controls-Water is the main-element relationship, not a guarantee that a person can direct events or that either element dominates a full chart.",
-          "The bilingual notes use a fertile riverbank and call the image The Riverbank Boar. The current card name is The Riverside Boar, with Chinese 金穗灵猪. We keep the shared idea of a living place beside water, without treating riverbank and island as identical scenes or importing the notes' promises of effortless luck."
+          "Ji Hai is number 36 in the sixty-day cycle. 己 is Yin Earth, the Day Master. 亥 is the Pig branch. Its main element is Water. Earth controls Water, like the banks that hold water in a rice field.",
+          "The Riverside Boar is DestinyPixel’s illustrated card for Ji Hai. Ripe grain by the river brings a bowl of fresh rice to the table."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Hospitality is different from having no preference",
+        "title": "2. Such an easy yes",
         "paragraphs": [
-          "The island image can suggest a presence that gives other people room to arrive as they are. As an original reading, its appeal is an unforced welcome: noticing what makes a guest comfortable, accepting a changed plan without drama, finding something pleasant in an imperfect afternoon.",
-          "Its tension is becoming so agreeable that nobody knows what would please you. A home is more welcoming when it contains a real person's tastes, not an empty surface adjusted to every visitor. Saying what you enjoy can be an invitation rather than an obstacle."
+          "You know who hates cilantro and who’s still finding their feet at a new job. When a guest goes quiet you pass the potatoes and keep them company.",
+          "Ask what you’d like for dinner, though, and you say anything will do. How’s anyone going to know how much you wanted the fish?"
         ]
       },
       {
         "id": "love",
-        "title": "3. Let togetherness include your own wish",
+        "title": "3. Love · After the guests leave",
         "paragraphs": [
-          "In an invented scene, a couple is choosing a place to live. You answer every suggestion with 'Anywhere is fine,' hoping to keep the conversation easy. Much later, it emerges that being near water and within walking distance of friends mattered deeply to you.",
-          "Naming those wishes earlier does not force the other person to grant them. It gives the relationship something real to consider. The Riverside Boar's gentleness becomes more intimate when the other person can know the place you hope to inhabit, rather than always asking you to adapt to theirs."
+          "You welcome friends in. Your partner clears up. To you it’s one extra place at the table. To him it’s the pile of dishes he was still washing at midnight last time.",
+          "“Shall I meet them in town instead? I’d love to get back early and finish that episode with you.”"
         ]
       },
       {
         "id": "career",
-        "title": "4. A welcoming place has a character",
+        "title": "4. Work · When a friend hires you",
         "paragraphs": [
-          "The image can inspire work involving reception, gathering or connection: a reading room, a small food stall, a community event or an exchange of stories. These are interpretive possibilities, not a promise of commercial success or a prescribed profession.",
-          "Imagine hosting a neighborhood meal. Instead of trying to reproduce every guest's favorite restaurant, choose a simple food tradition that is meaningful to you and explain it. Invite others to contribute. Hospitality then becomes an exchange between distinct people rather than a performance of having no needs or history of your own."
+          "A quick look at a friend’s menu turns into editing it, finding a printer and arranging delivery. Somehow your weekend is booked.",
+          "“I’m happy to read it through. Printing takes two trips. Who’s got time for those?” It’s easier to ask while the favor is still small."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Ji Hai with Wu Zi",
+        "title": "5. Ji Hai and Wu Zi",
         "paragraphs": [
-          "Both combine an Earth stem with a branch whose principal element is Water. Wu Zi is Yang Earth with the Rat; Ji Hai is Yin Earth with the Boar. The shared controlling relationship does not erase the different polarities and branches.",
-          "The Treasure Rat image asks how stored resources can become understandable shared support. The Riverside Boar asks how a place can remain open without losing its own character. A reserve and a welcome both support life, but one foregrounds provision and the other the experience of belonging."
+          "Ji Hai pairs Yin Earth with the Pig. Wu Zi pairs Yang Earth with the Rat. Both branches have Water as their main element.",
+          "The Treasure Rat saves a sack for winter. The Riverside Boar is counting how many friends can come to dinner."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Put one personal thing into a shared space",
+        "title": "6. Before you say yes",
         "paragraphs": [
-          "Choose an ordinary occasion you share with someone: a meal, an afternoon or a small gathering. Name one preference that genuinely belongs to you—a recipe, a route, a song or a way of spending the time. Offer it with a reason, leaving room for another person's wish as well.",
-          "Notice what becomes possible when both preferences are present. This exercise does not demand a firm opinion on everything. It gives the island a recognizable shore, so generosity can begin somewhere instead of meaning that you disappear."
+          "When the next request comes in, look at the dates. Even if both squares are blank, what were you hoping to do with those days?",
+          "“I need a quiet weekend. Could we get lunch on Sunday?” Your friend knows to look elsewhere for a bed."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. Date-only information cannot establish a fortunate life",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Pig year does not identify Ji Hai. Use the complete Gregorian birthday and keep unknown birth time unknown. Without the hour and wider chart context, this portrait cannot establish overall balance, predict helpful patrons or tell you that ease will replace effort.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ji Hai day, use the year, month and day of your birth in the Gregorian calendar. The Pig here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Riverside Boar scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "己亥日柱详解：金穗灵猪的安顿、温和与自己的岸",
-    "description": "己亥为阴土坐亥水。金穗灵猪从土地与流动水的原创风景，讨论能够容人的温和，以及开放怎样保留自己的位置。",
+    "title": "己亥日柱详解：金穗灵猪",
+    "description": "己亥日柱，阴土配亥（猪）。金穗灵猪总能多招待一位客人。有时，最难说出口的一句话是“这周我想自己待着”。",
     "topic": "金穗灵猪",
-    "introduction": "己亥把阴土日主与本气属水的猪支放在一起，传统关系为土克水。金穗灵猪把这组相遇展开成水边的土地：让人抵达、休息，也让东西生长。可能的长处是温和而可安顿，张力则是接纳每一道水流以后，反而找不到自己的地面。",
-    "takeaway": "这幅原创意象问的是，开放能不能也有自己的家。温暖不需要同意所有人，随和的样子也不说明谁的人生一直容易。",
+    "introduction": "朋友问能不能来家里借住两天。你回了个“当然”，手指还停在屏幕上，心里已经开始后悔。好不容易空出来的这个周末，又要洗床单了。",
+    "takeaway": "金穗灵猪总能多招待一位客人。有时，最难说出口的一句话是“这周我想自己待着”。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 阴土遇见亥支本气的水",
+        "title": "1. 己亥的五行怎么看",
         "paragraphs": [
-          "己亥是六十甲子的第三十六组。己为阴土，亥为猪，本气属水，日主仍是土。土克水是主要元素关系，不保证一个人能够左右事情，也不说明哪种元素必然主导整盘。",
-          "双语笔记采用肥沃河岸，称为「河畔灵猪 / The Riverbank Boar」。现行卡名为「金穗灵猪 / The Riverside Boar」。本文保留水边有生命之地的共同线索，不把河岸和岛屿当作同一个场景，也不沿用原稿不费力就有好运的承诺。"
+          "己亥排在六十甲子的第36位。己属阴土，叫作日主。亥对应猪，本气属水。土克水，像田埂把水留在田里。",
+          "「金穗灵猪」是 DestinyPixel 给这张卡起的名字。河边的谷穗熟了，桌上添了一碗新米饭。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 能够待客，不等于没有偏好",
+        "title": "2. 顺口答应之后",
         "paragraphs": [
-          "岛屿意象让人想到一种能容别人按原样抵达的存在。作为原创读法，吸引力是自然的欢迎：注意什么让客人舒服，计划改变时不过分惊动，也能在不完美的下午找到愉快。",
-          "张力是过于好商量，直到没人知道什么会令你开心。有真实主人的兴趣，家才更像可以相遇的地方，而不是为每个来访者调整的空白表面。说出喜欢什么，也可以是邀请，不一定是阻碍。"
+          "你记得谁不吃香菜，谁换了工作头几天不习惯。有人坐在桌边一直没说话，你递过去一盘菜，陪他聊两句。",
+          "有意思的是，轮到别人问你想吃什么，你倒说随便。这顿饭吃完，谁会记得你其实很想点鱼？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 一起生活，也要让自己的愿望在场",
+        "title": "3. 感情 · 客人走了以后",
         "paragraphs": [
-          "在一个虚构情境里，伴侣商量住在哪里，你对每个建议都回答「哪里都行」，希望讨论轻松。很久以后才发现，靠近水、能够步行去见朋友，对你其实特别重要。",
-          "早一点说出愿望，不等于强迫对方全部满足，而是给关系一个真实的讨论对象。金穗灵猪的温和，若让对方认识你希望栖身的地方，就会更亲密，不必永远由你适应别人的地形。"
+          "每次朋友来家里，你负责招呼，爱人负责收拾。你说“也就多双筷子”，他想起的是上回洗到半夜的碗。",
+          "下回先问一句：“要不改在外头见？我也想早点回来，咱俩把那集看完。”"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让人愿意来的地方，也有自己的特点",
+        "title": "4. 工作 · 熟人的忙怎么算",
         "paragraphs": [
-          "意象可以启发与接待、相聚和连接有关的工作：阅览室、小食摊、社区活动，或故事交流。这些是解释的可能，不是商业成功保证或指定职业。",
-          "设想组织一顿邻里饭。与其试着复刻每位客人最喜欢的餐厅，不如选择对自己有意义的一种简单食物传统，讲讲来历，再邀请别人加入。待客便成为不同的人之间的交流，而不是表演自己没有需要、也没有过去。"
+          "替朋友看一眼菜单，后来帮着改字、找印厂，最后连送货都排进了你的周末。谁也想不起这是从哪天变成一份差事的。",
+          "“头一遍我帮你看。印刷要跑两趟，咱们先商量谁去。”趁事情还小，熟人之间也好开口。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与戊子比较：储备与归属",
+        "title": "5. 己亥和戊子放在一起看",
         "paragraphs": [
-          "己亥与戊子都由土天干搭配本气属水的地支。戊子是阳土与鼠，己亥是阴土与猪。相同的制约关系，不抹去阴阳和地支的区别。",
-          "深海金鼠问，储存的资源怎样成为别人能够理解的共同支持。金穗灵猪问，一个地方怎样保持开放，又不丢失自己的特点。储备与欢迎都能支持生活，前者突出供给，后者突出归属的经验。"
+          "己亥是阴土配猪，戊子是阳土配鼠。虽然生肖不同，两个日支的本气都属水。",
+          "深海金鼠会为过冬多留一袋米，金穗灵猪已经在数今天能请几个人来吃饭。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const jiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给共同空间放进一点属于自己的东西",
+        "title": "6. 给自己留一会儿",
         "paragraphs": [
-          "选一个和别人共享的普通场合：一顿饭、一个下午或小聚会。说出一种确实属于自己的偏好，例如食谱、路线、歌曲，或度过时间的方式。讲一点原因，也给别人的愿望留位置。",
-          "观察两种偏好都在场以后，出现了什么可能。练习不要求你对每件事都有坚定意见，而是让岛屿有能够辨认的岸，使慷慨有一个出发处，不等于自己消失。"
+          "再收到借住的消息，先把日历翻到那两天。就算格子里一个字也没有，也想一想，原本打算怎么过？",
+          "“这周我想自己待着，周日中午请你吃饭行吗？”听见这句，朋友也知道该另找住处了。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日期资料不能认定谁天生有福",
+        "title": "7. 怎样查自己是不是己亥日柱",
         "paragraphs": [
-          "猪年不能确定己亥日。查询使用完整公历生日，未知时辰保留未知。缺少时柱及更广命盘信息，本文不能确定整体平衡、预告贵人，也不能说明轻松会取代努力。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为己亥日。这里的猪对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「金穗灵猪」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

@@ -2,17 +2,17 @@ import type { JournalTranslation } from "../journal";
 export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ji Si Day Pillar (己巳): The Golden Serpent",
-    "description": "Ji Si pairs Yin Earth 己 with 巳, Snake, whose principal element is Fire: Fire generates Earth. The Golden Serpent imagines warmth meeting a receptive surface.",
+    "description": "Ji Si Day Pillar · The Golden Serpent. Making room for other voices comes easily. Saying “I’d rather stay home” can take practice.",
     "topic": "The Golden Serpent",
-    "introduction": "Ji Si pairs Yin Earth 己 with 巳, Snake, whose principal element is Fire: Fire generates Earth. The Golden Serpent imagines warmth meeting a receptive surface. Its strength is making an encounter feel fluent; its tension is becoming so attentive to the room that its own texture disappears.",
-    "takeaway": "The golden surface belongs to the card's art, not to a Metal Day Master. Its interesting question is what a graceful encounter can reveal, rather than conceal.",
+    "introduction": "A guest tries three times to join the conversation. The Golden Serpent reaches for the teapot and turns to him. “Did they ever fix that bridge back home?” At last the table settles down to listen.",
+    "takeaway": "Making room for other voices comes easily. Saying “I’d rather stay home” can take practice.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yin Earth, a Fire branch and an original golden image",
+        "title": "1. Gold in motion",
         "paragraphs": [
-          "Ji Si is the sixth stem–branch pair. Ji is Yin Earth; Si is the Snake branch, whose principal element is Fire. The generating relationship runs from the branch's Fire toward the Day Master's Earth. This is a comparison of principal elements, not an assessment of hidden stems, seasonal strength or a whole chart's useful elements.",
-          "The golden appearance belongs to the artwork and does not turn Ji into a Metal stem. The current card is called the Golden Serpent; older creative notes used Golden Snake. Both describe an original social character, not a literal translation of 己巳. Keep the calendar identity separate from the costume."
+          "Ji Si (己巳) is number 6 in the sixty-day cycle. The Day Master is Yin Earth (己). The Snake branch (巳) has Fire as its main element. Fire gives rise to Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A glint of fire runs down the serpent’s scales. One turn and the gold appears somewhere else. The name describes that sheen. The calendar pair brings together Earth and Fire."
         ],
         "table": {
           "headings": [
@@ -51,42 +51,42 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Adaptation can help people feel included",
+        "title": "2. Where to sit",
         "paragraphs": [
-          "The notes describe someone attentive to tone, setting and presentation. In the useful version of that story, you explain an unfamiliar custom to a guest, notice who has not entered the conversation and choose words a particular audience can understand. Adapting an explanation is not the same as changing your principles.",
-          "The strain comes from monitoring every impression while concealing every need. After an event, ask two different questions: did I treat people well, and did I allow anyone to know what was true for me? A polished evening can answer the first without answering the second. The portrait is an invitation to notice that gap, not a label for an inauthentic person."
+          "You take a moment at the door to see who knows whom before choosing a chair. Soon even the newest guest is laughing.",
+          "On the ride home a friend asks about the fish. You realize you spent dinner passing the plate and never tasted it."
         ]
       },
       {
         "id": "love",
-        "title": "3. What remains when there is no audience?",
+        "title": "3. Good company",
         "paragraphs": [
-          "Shared taste and the pleasure of going out together can be real parts of attraction. Trouble begins if a relationship is evaluated mainly by how it appears to guests, relatives or a feed. A partner also needs access to preferences that do not photograph well: a quieter weekend, a worry about an obligation or a wish not to attend.",
-          "Try making a small request before turning it into a polished explanation. 'I enjoyed meeting your friends, but I need tomorrow evening at home' gives the other person something definite to respond to. Honesty does not require telling everyone everything; it requires that the person affected by a decision can understand the relevant truth."
+          "At dinner one of you tells the story and the other supplies the funniest detail. At home you collapse on the sofa, too tired to entertain another soul.",
+          "Try a squeeze of the hand before dinner ends. “Walk me home the long way?” The quiet stretch together might be what you’ve looked forward to all evening."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. The invitation that became an obligation",
+        "title": "4. When politeness sounds like a yes",
         "paragraphs": [
-          "In this invented scene, you accept a dinner invitation for both of you because declining in the moment feels awkward. Your partner has already planned a quiet night. When they object, you answer that cancelling would look bad. A social promise has silently become an obligation they never agreed to.",
-          "A repair starts with the choice you made: 'I answered before checking with you.' Ask the host about changing the arrangement yourself rather than making your partner defend the refusal. Next time, a simple 'Let me check our plans' protects both relationships. Being graceful can include leaving a question temporarily unanswered."
+          "“Any day is fine” sounded perfectly clear to you. You meant any day except Sunday. Of course they picked Sunday.",
+          "“I want to spend that day with Dad. How about Saturday?” That saves a whole afternoon of smiling and checking the time."
         ]
       },
       {
         "id": "career",
-        "title": "5. Translate an atmosphere into a welcome",
+        "title": "5. Two shops and a band",
         "paragraphs": [
-          "Imagine preparing the entrance to a small exhibition. A simple introduction, one well-placed object and a warm greeting can help a visitor enter an unfamiliar world. The skill lies in sensing where someone needs a first foothold.",
-          "The serpent's fluid movement can illuminate hosting, design or storytelling. The aim is an encounter with a particular place, not an impressive collection of contacts."
+          "One shop worries about the neighbors. The other has already booked a band for their joint event. You can hear what’s at stake for each owner.",
+          "Put the agreed finish time on the invitation. Otherwise you may spend the week carrying two different stories back and forth."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Ji Si and Xin Si are not interchangeable Snake days",
+        "title": "6. Two serpents at the same party",
         "paragraphs": [
-          "Both have the Si branch, but Ji is Yin Earth and Xin is Yin Metal. The principal Fire relationship therefore differs: Fire generates Earth and regulates Metal in the traditional model. A shared Snake image does not erase the different stems or establish the same temperament.",
-          "The existing Xin Si portrait offers a comparison around reinvention and presentation. Read the distinctions as editorial lenses, not a test to decide which person is more sincere. Neither animal name nor a shared branch is sufficient for a marriage judgment."
+          "Ji Si and Xin Si share the Fire branch. The Golden Serpent notices how the guests are getting along.",
+          "The Molten Serpent might read the toast aloud in the kitchen, listening for the words that still need work."
         ],
         "sources": [
           {
@@ -97,18 +97,18 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Let one personal detail enter the room",
+        "title": "7. Choose a dish",
         "paragraphs": [
-          "Before a familiar gathering, choose one modest detail you genuinely want to share: a book, a question or something that amused you. Let it enter the conversation without shaping it entirely around the expected response.",
-          "Notice whether a little personal texture makes the meeting warmer. Ease can include being recognisable, not only making everyone else comfortable."
+          "Next time you have the menu, order something you’d genuinely love to eat. Once you’ve checked what everyone can eat, mention the sweet and sour ribs you were hoping for while there’s still room on the order.",
+          "When it arrives, take a helping while it’s hot."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A calendar pair is not a social reputation",
+        "title": "8. How to check a Ji Si birthday",
         "paragraphs": [
-          "Use the free finder with a Gregorian birth date; a Snake birth year alone does not identify a Ji Si day. The finder does not guess a birth hour. Near a day boundary, compare the date-only method with any fuller time-and-place calculation instead of choosing an invented time.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Snake year alone can’t tell you whether you were born on a Ji Si day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Golden Serpent and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -129,17 +129,17 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "己巳日柱：流金灵蛇",
-    "description": "己巳，是阴土的己与本气属火的巳蛇相配，五行关系为火生土。流金灵蛇把温度写成遇见能够承接它的表面。",
+    "description": "己巳日柱 · 流金灵蛇。让别人开口很有一套的人，轮到自己说「我不想去」，也可能要费点劲。",
     "topic": "流金灵蛇",
-    "introduction": "己巳，是阴土的己与本气属火的巳蛇相配，五行关系为火生土。流金灵蛇把温度写成遇见能够承接它的表面。长处是让相遇顺畅，张力则是太留意整个房间，自己的纹理反而消失。",
-    "takeaway": "金色属于卡面艺术，不会把日主变成金。优雅相遇有趣之处，在于能显出什么，而不只是藏好什么。",
+    "introduction": "席间有人第三次想插话，又把嘴闭上了。流金灵蛇接过茶壶，转头问他「你刚才说老家那座桥，后来修好了没有？」一桌人终于安静下来听他讲。",
+    "takeaway": "让别人开口很有一套的人，轮到自己说「我不想去」，也可能要费点劲。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 阴土、巳火和卡面的金色要分开",
+        "title": "1. 金光从哪里来",
         "paragraphs": [
-          "己巳是六十甲子的第六组。己为阴土，巳为蛇，地支本气属火，相生方向是巳火生助己土。这里比较的是主要元素，没有展开地支所藏的天干、季节强弱与整盘喜用。一个「生」字也不是顺利人生的保证。",
-          "卡面的金色属于艺术形象，不会把己日主变成金。当前英文卡名为 The Golden Serpent，旧创意稿曾用 Golden Snake；它们都不是「己巳」的古籍直译。先把历法身份和角色服装分清，才不会从颜色反推五行。"
+          "己巳在六十甲子中排第6。己属阴土，是这一日的日主。巳对应蛇，本气属火。单看这两项，火生土。传统八字还会结合季节和其余三柱来读。",
+          "火光掠过蛇鳞，一转身，金色就换了地方。流金说的是这层光泽。看五行，还得看土和火。"
         ],
         "table": {
           "headings": [
@@ -178,42 +178,42 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 会适应场合，也是一种体贴",
+        "title": "2. 一把空椅子",
         "paragraphs": [
-          "原稿强调语气、场合和呈现方式。在有用的一面，你会替客人解释陌生习惯，留意谁一直插不上话，换一种表达让听众听懂。调整说法不等于改变原则；熟悉社交细节，也不必被直接贴成虚伪。",
-          "吃力之处在于：始终管理别人对自己的印象，却把所有需要藏起来。活动之后，不妨分别问：我有没有善待别人？有没有允许谁知道我真实的状态？一个很体面的晚上，可能只回答了前一个问题。画像用来观察这个落差，不是给人判定品性。"
+          "你进门先看看谁跟谁熟，再挑一把椅子坐下。没过多久，第一次来的客人也跟着笑了起来。",
+          "回家的车上，朋友问那道鱼好不好吃，你才想起自己一直忙着给人夹菜，连一口都没尝。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 没有观众时，还能不能提出请求？",
+        "title": "3. 别人都说般配",
         "paragraphs": [
-          "相近的审美、一起出门的愉快，可以是真实的吸引。但若主要按亲友或社交平台眼中的样子评价关系，双方都容易缺少展示普通需要的空间：一个安静的周末、对某项约定的担忧，或者不想参加聚会。",
-          "不必先把请求修饰得很完美。「认识你的朋友很开心，但明晚我想在家休息」已经足够让对方理解。真实也不等于向所有人交代一切；它意味着受决定影响的人，能知道与自己有关的实情。"
+          "一起出门，你们一个讲故事，一个补上最有趣的细节。回到家却各自靠着沙发刷手机，谁也累得不想再招呼人。",
+          "偶尔在外面就拍拍对方的手，说「我想走了，陪我绕点路回去吧」。那段没旁人的路，可能比饭局更让你期待。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 一份邀请，怎样变成了未经同意的义务",
+        "title": "4. 客气话容易被当真",
         "paragraphs": [
-          "设想一个原创场景：当面拒绝有点尴尬，于是你替两个人答应了晚餐邀请。伴侣本来安排了休息，提出异议时，你说临时取消很没面子。一句社交承诺，就这样变成对方从未同意的义务。",
-          "修复从承认自己的选择开始：「我没有先问你就答应了。」由你去和邀请者讨论调整，而不是让伴侣独自为拒绝辩护。下次一句「我先确认一下安排」，就能同时照顾两段关系。得体，也可以是暂时不急着回答。"
+          "「哪天都行」说出口时，你心里想的是除了周日。偏偏对方定了周日。",
+          "再说一句「那天我想陪我爸，周六我来找你吧」，省得见面时一边笑一边看表。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 把气氛变成可以进入的欢迎",
+        "title": "5. 把难听的话说清楚",
         "paragraphs": [
-          "设想准备一场小展览的入口。一句简单介绍、一件位置合适的物品和温暖招呼，能让参观者进入陌生世界。手艺在于知道哪里需要第一个落脚点。",
-          "灵蛇流动的画面可以照见接待、设计或叙事，目的是与具体地方相遇，不是积累令人羡慕的通讯录。"
+          "两家店合办活动，一家怕吵到邻居，一家已经请了乐队。你能听出各自着急的地方，也知道先找谁谈。",
+          "散场时间写进邀请函再发出去。光靠你在两边传话，过几日很可能又有两种说法。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 己巳和辛巳，为何不能只看同一条蛇？",
+        "title": "6. 两条蛇的不同讲究",
         "paragraphs": [
-          "二者同为巳支，但己是阴土，辛是阴金。按主要元素比较，火生土与火克金并不相同。同一个蛇的形象，不能抹平日干差别，更不能证明两个人有同一种性格。",
-          "可以对照辛巳关于形象与改变的画像。把差异当作观察角度，不拿来测试谁更真诚。无论动物名字还是共同日支，都不足以决定一段婚姻好坏。"
+          "己巳和辛巳都遇上火。流金灵蛇在意的是这一席人坐得舒不舒服。",
+          "金火灵蛇也许会把开场白读出声，听听哪几个字还值得推敲。"
         ],
         "sources": [
           {
@@ -224,18 +224,18 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 让一点自己的细节进入房间",
+        "title": "7. 给自己挑一道菜",
         "paragraphs": [
-          "参加熟悉聚会以前，选一件真想分享的小事：一本书、一个问题，或使你觉得有趣的东西。让它进入谈话，不完全依照预期回应修剪它。",
-          "观察个人纹理是否让相遇更温暖。自在也可以包括自己被认出来，不只是让其他人舒服。"
+          "下次点菜，趁菜单还在你手上，先点一道自己想吃的。想吃了很久的那盘糖醋排骨，大可排在「大家有什么忌口」之后，早一点端上来。",
+          "上桌的时候别忘了趁热尝一口。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 日柱不是社交名誉的证明",
+        "title": "8. 怎样查自己是不是己巳日",
         "paragraphs": [
-          "用公历生日进入免费查询；属蛇的出生年份不能证明某天就是己巳。工具不会推测出生时辰。临近日界时，应比较日期查询与完整时间地点排盘的口径，而不是编造一个时间凑出结果。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "蛇年出生的人，日柱未必是己巳。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「流金灵蛇」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

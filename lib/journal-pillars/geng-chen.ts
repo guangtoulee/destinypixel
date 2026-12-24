@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const gengChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Chen Day Pillar (庚辰): The Armored Dragon",
-    "description": "Geng Chen pairs Yang Metal 庚 with 辰, Dragon, whose principal element is Earth. Earth generates Metal.",
+    "description": "Geng Chen Day Pillar · The Armored Dragon. How easy is it for someone to say “Wait a minute” after you’ve made a decision?",
     "topic": "The Armored Dragon",
-    "introduction": "Geng Chen pairs Yang Metal 庚 with 辰, Dragon, whose principal element is Earth. Earth generates Metal. The Armored Dragon imagines a firm shape receiving support from the ground. Its strength is a protected readiness; its tension is keeping every layer of armour after the danger has passed.",
-    "takeaway": "Armour matters because something living can move inside it. The Armored Dragon asks what protection makes possible.",
+    "introduction": "The meeting breaks up. By the lift a new colleague quietly points out a missing door on the plan. The Armored Dragon looks down. She’s right. Why didn’t she say so in the ten minutes set aside for questions?",
+    "takeaway": "How easy is it for someone to say “Wait a minute” after you’ve made a decision?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth supports Metal; it does not appoint a commander",
+        "title": "1. Listening through armor",
         "paragraphs": [
-          "Geng Chen is seventeenth in the sexagenary cycle. Geng is Yang Metal; Chen is the Dragon branch, with principal Earth. The Day Master is Metal. Considering the main elements alone, Earth generates Metal; season, other pillars and the branch's internal composition remain outside that summary.",
-          "The bilingual notes portray a dragon in heavy armor. The current name is The Armored Dragon, or 披甲战龙. The armor offers a fictional way to discuss firmness. It is not an ancient certificate of leadership, a promise of political power or evidence that a forceful manner is always effective."
+          "Geng Chen (庚辰) is number 17 in the sixty-day cycle. The Day Master is Yang Metal (庚). The Dragon branch (辰) has Earth as its main element. Earth gives rise to Metal in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Armor over scales keeps out the worst of the weather. It can also muffle a quiet voice just behind you."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const gengChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Confidence needs a way to receive contrary evidence",
+        "title": "2. A canceled train",
         "paragraphs": [
-          "This portrait values a person who can stop an endless discussion and choose a direction. A clear decision can release other people to act. The risk is treating every challenge as an attempt to take your place, so relevant information arrives too late or not at all.",
-          "Before closing a decision, ask what would make it fail and who will experience its costs. Give the answer time to develop. If you immediately rebut each concern, the invitation was only ceremonial. Confidence becomes more useful when it can distinguish a threat to your status from information about the work."
+          "The train is canceled. While everyone’s staring at their phones, you’re already in the queue at the ticket desk. The group breathes easier.",
+          "Which train to take is another question. Someone would happily arrive tomorrow for one more dinner with family tonight."
         ]
       },
       {
         "id": "love",
-        "title": "3. A partner does not need to win a hearing",
+        "title": "3. A vote at home",
         "paragraphs": [
-          "In an invented scene, your partner disagrees with you while friends are present. You correct them at length, partly because you dislike looking uncertain. Later, they avoid raising small disagreements at all. The practical loss is not just a pleasant evening; you have made ordinary honesty harder.",
-          "Return to the specific moment: 'I turned that disagreement into a public examination. I want to hear what you were trying to say.' Listening does not require pretending you agree. It requires leaving the other person equal standing in the conversation instead of making your approval the condition for being heard."
+          "Your comparison of two moving plans covers everything from commuting time to furniture costs. Your partner reads it and says, “I’d miss this street.”",
+          "That counts too. Walk round the block together and see how many old friends they’d have to say goodbye to."
         ]
       },
       {
         "id": "career",
-        "title": "4. Build a frame that lets the work appear",
+        "title": "4. Feedback by the lift",
         "paragraphs": [
-          "A frame maker chooses support for a painting. A strong frame is useful, but its proportions should help the viewer meet the image rather than notice only the frame.",
-          "The armour image can illuminate building and design. Protection is most interesting when it gives another form room to become visible."
+          "You opened with “I like this version” and then asked for comments. The new colleague put her hand down after the first sentence.",
+          "Next time lay out the drawings and speak last. You might hear about the missing door half an hour sooner."
         ]
       },
       {
         "id": "authority",
-        "title": "5. Separate an urgent decision from a permanent entitlement",
+        "title": "5. An exception for rain",
         "paragraphs": [
-          "A short deadline may require one person to decide before everyone can contribute. That does not mean the arrangement should quietly become permanent. In a fictional event team, agree who handles an immediate change and when the team will review what happened afterward.",
-          "The original notes associate the armored figure with power and assets. A more grounded question is whether authority has a stated scope, a reason and a way to be checked. The card cannot legitimize domination, guarantee wealth or tell you which financial risk to take."
+          "Rain starts an hour before the concert. You move the show inside. Everyone has equipment to carry and little time to debate.",
+          "When the sun comes out, the musicians still deserve a say in where the next concert goes."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Geng Chen with Xin Wei",
+        "title": "6. Two sounds of Metal",
         "paragraphs": [
-          "Xin Wei also places a Metal stem above a branch with principal Earth, but Xin is Yin Metal and Wei is the Goat or Sheep. The common generating relationship does not make the complete pairs equivalent.",
-          "The Oasis Ram article asks how to protect a standard without turning criticism into personal injury. The Armored Dragon asks how a person setting standards remains answerable to those affected. One concerns receiving feedback about work; the other concerns whether the rules themselves can be questioned."
+          "Geng Chen and Xin Wei both pair Earth with Metal. The Armored Dragon listens for the rhythm of the whole company.",
+          "The Oasis Ram might hear a loose shoe on the very last horse."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const gengChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Notice what one protection allows",
+        "title": "7. Share the pencil",
         "paragraphs": [
-          "Choose a small structure that helps you create: a regular time, a workspace or a familiar tool. Describe the activity it makes possible, then notice any part that has become heavier than the activity needs.",
-          "Try one modest adjustment while preserving the useful support. The experiment lets protection serve movement rather than replace it."
+          "Show a nearly finished plan to someone who had no hand in drawing it. For a kitchen, ask the person who washes up to mark where they’d like a towel within reach of wet hands.",
+          "“Where would this get awkward for you?” Let them mark the page before you explain."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Check the day without assigning a rank",
+        "title": "8. How to check a Geng Chen birthday",
         "paragraphs": [
-          "A Dragon year does not establish a Geng Chen day. Use the full Gregorian birthday and keep unknown time unknown. Near a day boundary, a fuller calculation may require comparing methods with real time and place.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Dragon year alone can’t tell you whether you were born on a Geng Chen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Armored Dragon and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const gengChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "庚辰日柱：披甲战龙",
-    "description": "庚辰，是阳金的庚与本气属土的辰龙相配，五行关系为土生金。披甲战龙把它写成获得地面支撑的坚实形体。",
+    "description": "庚辰日柱 · 披甲战龙。你开口定下来的事，别人还有没有机会说一句「等一下」？",
     "topic": "披甲战龙",
-    "introduction": "庚辰，是阳金的庚与本气属土的辰龙相配，五行关系为土生金。披甲战龙把它写成获得地面支撑的坚实形体。长处是受到保护的准备，张力则是危险已经过去，铠甲仍一层不肯卸。",
-    "takeaway": "铠甲有意义，因为里面有活的东西能够行动。披甲战龙问，保护让什么成为可能。",
+    "introduction": "会议散了，新来的同事追到电梯口，才小声告诉你图纸上少了一道门。披甲战龙低头一看，他说得对。可刚才给大家留了十分钟提意见，怎么没人开口呢？",
+    "takeaway": "你开口定下来的事，别人还有没有机会说一句「等一下」？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土生金，不等于天生获任统帅",
+        "title": "1. 盔甲里的声音",
         "paragraphs": [
-          "庚辰是六十甲子的第十七组。庚为阳金，辰为龙，本气属土，日主仍为金。仅按主要元素比较是土生金；季节、其他三柱和地支内部结构都还没有纳入这份概括。",
-          "双语笔记描绘披重甲的龙，现行卡名为「披甲战龙 / The Armored Dragon」。铠甲提供讨论坚定的原创画面，不是古籍颁发的领导资格，也不保证政治权力，更不证明强硬方式总有效。"
+          "庚辰在六十甲子中排第17。庚属阳金，是这一日的日主。辰对应龙，本气属土。单看这两项，土生金。传统八字还会结合季节和其余三柱来读。",
+          "龙鳞外又披了一层甲，迎面来的风雨轻了。隔着这层铁，身后有人轻轻叫一声，也容易听漏。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const gengChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 自信，也要有接收相反证据的办法",
+        "title": "2. 谁来拿主意",
         "paragraphs": [
-          "这幅画像重视能结束无休止讨论、选出方向的人。明确决定可以让大家开始行动。风险是把每次质疑都看成争夺位置，于是重要信息很晚才到，甚至不再出现。",
-          "定案前问：什么会让这个方案失败，谁会承担代价？给回答一点展开时间。如果每条担忧刚说出口就被反驳，邀请就只是形式。分清对地位的挑战与关于工作的有效信息，自信才更有用。"
+          "出门赶上列车取消，大家围着手机发愁，你已经排到改签窗口了。有人在前面走一步，同行的人都轻松不少。",
+          "只是换哪趟车还得问问。有个人宁愿明天晚点到，也想今晚多陪家里人吃顿饭。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 伴侣不需要先赢得一次听证",
+        "title": "3. 家里的一票",
         "paragraphs": [
-          "设想原创场景：朋友在场时，伴侣提出不同意见。你不喜欢显得没把握，于是长篇纠正。后来，对方连小分歧都不太说了。失去的不只是一顿愉快聚餐，而是普通诚实变得更难。",
-          "回到具体时刻：「我把刚才的分歧变成了公开考问，现在想听完你真正要说的。」倾听不要求假装赞同，但要让对方在谈话里地位平等，不把得到你的许可当成被听见的条件。"
+          "你把两个搬家方案列得明明白白，从通勤时间一直算到家具运费。对方翻完只说「我还是舍不得这条街」。",
+          "舍不得也是个理由。跟他到楼下走一圈，你可能才知道他有多少老熟人要告别。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 做一个让作品显现的框",
+        "title": "4. 电梯口的意见",
         "paragraphs": [
-          "制框者为画选择支撑。牢固画框很有用，比例却应帮助观看者遇见画，而不只注意框本身。",
-          "铠甲意象可以照见建造和设计。保护最有意思的地方，是给另一种形体显现的空间。"
+          "开会时你先说「我看这版挺好」，接着才问大家有没有意见。新同事听到第一句，已经把手放下了。",
+          "下回先把图铺开，自己最后再说。电梯口才听见的提醒，也许能早来半小时。"
         ]
       },
       {
         "id": "authority",
-        "title": "5. 紧急决定，不自动变成永久权限",
+        "title": "5. 赶时间的例外",
         "paragraphs": [
-          "期限很紧时，可能需要一人先决定，来不及等所有人参与。但这不意味着临时安排应该悄悄永久化。一个假设的活动团队，可以先明确谁处理眼前变化，再约定事后何时共同复盘。",
-          "原稿把披甲角色与权力、资产相连。更实际的问题是：权限有没有范围、理由和检查办法？卡片不能给支配别人提供正当性，也不保证财富或替人选择财务风险。"
+          "演出前一小时突然下雨，你决定把舞台搬进大厅。大家赶着搬设备，顾不上慢慢商量。",
+          "等天晴了，下回在哪儿演，仍旧值得听听演员的想法。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与辛未比较：制定标准的人怎样接受检验",
+        "title": "6. 金属的两种声音",
         "paragraphs": [
-          "辛未同样是金日主遇本气属土的地支，但辛为阴金，未为羊。相同的主要生助关系，不让完整组合变成一样。",
-          "荒漠金羊问怎样保护作品标准，而不把批评变成人身伤害；披甲战龙问制定标准的人，怎样仍向受影响者交代。一篇关注接收作品反馈，另一篇关注规则本身能不能被质疑。"
+          "庚辰与辛未都有土生金。披甲战龙先听整队人马的脚步齐不齐。",
+          "荒漠金羊可能已经听出，最后那匹马的蹄铁有点松。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const gengChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 看见一项保护允许的事",
+        "title": "7. 把笔递给旁边的人",
         "paragraphs": [
-          "选一个帮助创作的小结构：固定时间、工作角落或熟悉工具。描述它让什么活动成为可能，再留意有没有一部分已经比活动所需更沉重。",
-          "保留有用支撑，试一个小调整，让保护服务行动，而不取代行动。"
+          "拿一份你觉得差不多可以定的图，给没参与的人看。比如要改厨房，就请平时洗碗的人画一画，手上还滴着水的时候，抹布放哪儿最好拿。",
+          "「要是你来用，哪儿最别扭？」等他画完那一笔再解释。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 核对日期，不给人排等级",
+        "title": "8. 怎样查自己是不是庚辰日",
         "paragraphs": [
-          "龙年出生不能确定庚辰日。用完整公历生日查询，未知时辰保持未知。日界附近，完整计算可能需要按真实时间地点比较方法。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "龙年出生的人，日柱未必是庚辰。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「披甲战龙」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

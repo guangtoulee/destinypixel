@@ -121,6 +121,9 @@ test("all 38 approved Nobel Facts birthdays fill exactly the previously uncovere
 });
 
 test("all 75 receipts check out, including pillar translations and citations after removing the second batch", () => {
+  // Bind each October receipt to the revised copy under the same projection.
+  // Non-portraits and Russian retain the original receipt.
+  const revisions: string[][] = [];
   const unchanged = checkJournalSnapshot(editions, baseline.journalCount);
   const newSourceUrls = new Set(secondPeople.flatMap(person => person.sources.map(source => source.url)));
   const allSourceUrls = new Set(verifiedDayPillarPeople.flatMap(person => person.sources.map(source => source.url)));
@@ -129,16 +132,25 @@ test("all 75 receipts check out, including pillar translations and citations aft
       const copy = article.translations[locale];
       const hadFirstBatch = locale === "en" || locale === "zh";
       const restored = beforeSecondBatch(copy, hadFirstBatch);
-      assert.equal(digest(restored), editions[article.slug][locale].translationSha256, `${article.slug}/${locale}: pre-second-batch body changed`);
+      const original = editions[article.slug][locale].translationSha256;
+      const actual = digest(restored);
+      if (article.pillar && locale !== "ru") {
+        assert.notEqual(actual, original, article.slug + "/" + locale);
+        revisions.push([article.slug, locale, original, actual]);
+      } else {
+        assert.equal(actual, original, article.slug + "/" + locale);
+      }
       const schema = journalArticleSchema(article, locale)[0];
       const previousCitations = schema.citation.filter(url => !(hadFirstBatch ? newSourceUrls : allSourceUrls).has(url));
       assert.equal(digest(previousCitations), editions[article.slug][locale].citationSha256, `${article.slug}/${locale}: previous citation order/duplicates changed`);
       const edited = editedSlugs.includes(article.slug);
-      assert.equal(schema.dateModified, article.pillar ? "2026-12-21" : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: wrong edition date`);
+      assert.equal(schema.dateModified, article.pillar ? (locale === "ru" ? "2026-12-21" : "2026-12-24") : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: wrong edition date`);
       const newPeople = copy.sections.flatMap(section => section.people ?? []).filter(person => newIds.has(person.id));
       assert.equal(newPeople.length, edited ? 1 : 0, `${article.slug}/${locale}: new person outside approved scope`);
     }
   }
+  assert.equal(revisions.length, 180);
+  assert.equal(digest(revisions.sort()), "6a505cd7212ad2386f914639619a56466c0d15b28736bd79d750fe4b3f89c6a7");
 });
 
 test("all four editions each show 68 distinct people across all 60 pillars and four-language legacy data brings the total to 70", () => {

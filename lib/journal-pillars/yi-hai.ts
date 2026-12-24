@@ -4,17 +4,17 @@ import type { JournalTranslation } from "../journal";
 export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Yi Hai Day Pillar (乙亥): The Driftwood Boar",
-    "description": "Yi Hai pairs Yin Wood 乙 with 亥, Pig/Boar, whose principal element is Water. Water generates Wood.",
+    "description": "Yi Hai Day Pillar · The Driftwood Boar. Choosing one ending can take longer than dreaming up ten beginnings.",
     "topic": "The Driftwood Boar",
-    "introduction": "Yi Hai pairs Yin Wood 乙 with 亥, Pig/Boar, whose principal element is Water. Water generates Wood. The Driftwood Boar imagines luminous wood carried through a dark sea. Its strength is receptivity to possibilities; its tension is remaining afloat so long that no possibility gains a shore.",
-    "takeaway": "Receiving a current does not remove the question of direction. The Driftwood Boar asks how an inner possibility finds its first visible form.",
+    "introduction": "You have a folder called “Beginnings.” A letter, two songs, half a travel diary. The Driftwood Boar loves the moment after the first line when a story could still go anywhere.",
+    "takeaway": "Choosing one ending can take longer than dreaming up ten beginnings.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Driftwood isn't lost; it's carried",
+        "title": "1. A piece of driftwood",
         "paragraphs": [
-          "Yi Hai is the twelfth pair of the sexagenary cycle. Yi is Yin Wood; Hai is the Pig or Boar branch, with principal Water. The main relationship is Water generating Wood. This is an introduction to the pair, not a judgment of the whole chart: season, the other pillars and the branch's internal composition still matter in a fuller traditional interpretation.",
-          "The bilingual card notes imagine luminous driftwood moving through a dark sea. The current animal is The Driftwood Boar, or 深海灵猪. We use floating as a metaphor for receiving support while still choosing a direction. Neither psychic ability nor a fixed attachment style follows from a birth date or a picture."
+          "Yi Hai (乙亥) is number 12 in the sixty-day cycle. The Day Master is Yin Wood (乙). The Pig branch (亥) has Water as its main element. Water nourishes Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A glimmer rises and falls on dark water. Each current carries the wood toward a stretch of shore it could never have found on its own."
         ],
         "table": {
           "headings": [
@@ -53,10 +53,10 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A current can bring a new beginning",
+        "title": "2. Easily transported",
         "paragraphs": [
-          "In this original portrait, receptivity resembles wood meeting a current: a conversation, a sound or an unfamiliar place can suggest another possible direction. The attraction is not fixed knowledge but room for something to arrive.",
-          "The tension is following each new current without letting any one possibility take form. A small chosen shore does not destroy openness. It lets one part of the imagined world become an experience rather than remain indefinitely possible."
+          "A friend tells you about two years on an island. By the time you get home you know exactly where you’ll eat noodles by the pier.",
+          "Tomorrow someone describes mountain life and you start looking up trails. A good storyteller can lend you a whole other life."
         ],
         "table": {
           "headings": [
@@ -81,10 +81,10 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "love",
-        "title": "3. Hoping to be understood without translation",
+        "title": "3. Anywhere with you",
         "paragraphs": [
-          "In love, this portrait hopes for understanding that needs no explanation: someone who can share a comfortable quiet and meet your mood without being told. Kindness and depth attract it more than polish. Early on, imagination runs ahead. After a few good evenings you may be picturing a shared kitchen and a dog, while the person across the table has quietly become a character in that story.",
-          "Even deep rapport needs a little translation. Turning a feeling into a sentence your partner can answer, such as \"I felt left out at dinner; can we sit together next time?\", is not a failure of romance. It gives them something to respond to instead of a mood to decode."
+          "“I’ll come wherever you want to go.” It sounds lovely. After planning three holidays your partner might wonder where you’d like to take them.",
+          "Send the picture of the pier you’ve kept all this time. Maybe they’d love a bowl of noodles too."
         ],
         "sources": [
           {
@@ -95,10 +95,10 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "love-friction",
-        "title": "4. The message you keep meaning to answer",
+        "title": "4. The unanswered invitation",
         "paragraphs": [
-          "Here is a scene invented for this portrait, not taken from anyone's life. Your partner texts about something practical: the rent is rising, or their parents want a date to meet you. Pressure floods in, and the message sits opened but unanswered for two days. To you, it is breathing room. To them, you have vanished, and the question is still waiting.",
-          "The repair starts before the disappearance. Send a placeholder that names a time: \"I need tonight to settle. I'll answer properly before nine tomorrow.\" Then come back before nine. The Lotus Ox stays in the room, says nothing and keeps count; the Driftwood Boar leaves the room altogether. Neither is a diagnosis. A named time turns leaving into a pause the other person can trust."
+          "You’d love to go if you can get away. You open the message four times and still haven’t answered.",
+          "“I need to swap shifts. Can I tell you tomorrow night?” Now your friend can work out how many tickets to buy today."
         ],
         "sources": [
           {
@@ -113,18 +113,18 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "career",
-        "title": "5. Give the drifting idea a first shore",
+        "title": "5. An ending for the travel piece",
         "paragraphs": [
-          "A writer has several possible openings for a story. Choosing one small scene and finishing it allows the imagined world to meet a reader, even while much of that world remains undecided.",
-          "This is a creative question about form, not a prescribed profession. The shore need not imprison the idea; it gives the next piece something to grow from."
+          "A fisher teaches you the names of the catch. A shopkeeper remembers moving house. You have material for a book and space for a page.",
+          "Follow the noodle stall from dawn until closing. When the last customer sets down a bowl, you have an ending."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Yi Hai and Yi Si: receiving and expressing",
+        "title": "6. At sea or among flowers",
         "paragraphs": [
-          "Yi Hai and Yi Si share the Yin Wood stem, but Hai has principal Water and Si principal Fire. Water generating Wood is a different main relationship from Wood generating Fire. This comparison does not settle the strength, needs or compatibility of complete charts.",
-          "The Driftwood Boar asks how an inward impression becomes a reply or a finished draft. The Blooming Serpent offers another creative angle on expression and visibility. Compare actual situations rather than assuming that either image reveals a person's motives."
+          "Yi Hai and Yi Si share Yin Wood. The Driftwood Boar lets the current take it a little farther.",
+          "The Blooming Serpent catches a scent and picks out one flower among hundreds."
         ],
         "sources": [
           {
@@ -135,18 +135,18 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Finish one small landing",
+        "title": "7. Open the folder",
         "paragraphs": [
-          "Choose an unfinished sketch, paragraph or melody and give one small part a complete shape. Show that part to someone and notice what becomes visible outside your own imagination.",
-          "Keep the existing pause-and-return habit in relationships: an unfinished thought can have time while another person still knows you intend to return."
+          "Choose the piece you’d most like a friend to read. Try writing the last line first. For the travel diary it could be a ship’s horn. The letter might end with a simple invitation to come back next summer.",
+          "Leave a gap in the middle if you need to. At least you know where the boat is headed."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Check the day and keep the context",
+        "title": "8. How to check a Yi Hai birthday",
         "paragraphs": [
-          "A Pig year is not a Yi Hai day. Check a complete Gregorian birthday in the date-only finder, and keep an unknown birth time unknown. Near the day boundary, use the real time and place when comparing fuller calculation methods; do not choose a convenient hour to obtain a preferred card.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Pig year alone can’t tell you whether you were born on a Yi Hai day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Driftwood Boar and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -167,17 +167,17 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "乙亥日柱：深海灵猪",
-    "description": "乙亥，是阴木的乙与本气属水的亥猪相配，五行关系为水生木。深海灵猪把它想象成暗海中发光的浮木。",
+    "description": "乙亥日柱 · 深海灵猪。在许多种可能里选一个结尾，有时比想出十个开头还费劲。",
     "topic": "深海灵猪",
-    "introduction": "乙亥，是阴木的乙与本气属水的亥猪相配，五行关系为水生木。深海灵猪把它想象成暗海中发光的浮木。长处是能承接很多可能，张力则是漂浮太久，没有一个可能真正找到岸。",
-    "takeaway": "得到水流承托，方向的问题仍在。深海灵猪问，内在可能怎样找到第一种可见的形状。",
+    "introduction": "你电脑上有个文件夹叫「开头」。一封信、两首歌、半本海边小城的游记。深海灵猪喜欢那种感觉，第一行刚写完，后面的故事还可以往任何地方去。",
+    "takeaway": "在许多种可能里选一个结尾，有时比想出十个开头还费劲。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 浮木没有迷路，只是被托着走",
+        "title": "1. 海上的一段浮木",
         "paragraphs": [
-          "乙亥是六十甲子的第十二组。乙为阴木，亥为猪，本气属水，主要关系为水生木。这只是组合入门，不是完整命局结论；传统分析仍需考虑季节、其他三柱和地支内部结构。",
-          "双语卡片笔记用暗海里发光的浮木构图，现行动物名为「深海灵猪 / The Driftwood Boar」。本文把漂浮借作得到支持却仍需选择方向的比喻；出生日期与插画都不能证明通灵能力，也不能诊断依恋类型。"
+          "乙亥在六十甲子中排第12。乙属阴木，是这一日的日主。亥对应猪，本气属水。单看这两项，水生木。传统八字还会结合季节和其余三柱来读。",
+          "深海里一点微光，随浪忽高忽低。浮木遇见不同的水流，兴许会漂到自己从没想过的岸边。"
         ],
         "table": {
           "headings": [
@@ -216,10 +216,10 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 水流可以带来新的开端",
+        "title": "2. 很容易听入迷",
         "paragraphs": [
-          "在这幅原创画像里，承接像浮木遇见水流：谈话、声音或陌生地方，都可能提示另一个方向。吸引力不是早已知道，而是仍有位置让东西到来。",
-          "张力是跟着每股新水流，却没有让任何可能成形。选择一小段岸，不会破坏开放，而是让想象世界的一部分成为经验，不必永远停在可能。"
+          "朋友说起在海岛住过的两年，回家路上你就想好了，到岛上第一件事是去码头吃面。",
+          "隔天别人说起山里的日子，你又开始查山路。光听人讲，你已经跟着过了好几种生活。"
         ],
         "table": {
           "headings": [
@@ -244,10 +244,10 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "love",
-        "title": "3. 想被懂，不必翻译",
+        "title": "3. 两个人都说随便",
         "paragraphs": [
-          "感情里，这幅画像向往的是不用解释的懂：能一起安安静静待着，看得出你累了，不必开口就跟上你的情绪。比起光鲜体面，善良和有深度更打动它。关系刚开始时，想象力跑得飞快：才约会几次，脑子里已有了共用的厨房和一条狗，对面那个人也成了故事里的角色。",
-          "可再深的默契，也需要一点“翻译”。把感受说成对方接得住的话，比如“今天吃饭时我有点被冷落，下次我们坐一起好吗”，并不是浪漫的失败。它给了对方一个能回应的东西，而不是一团要去猜的情绪。先让几个小约定兑现，再让想象里的未来搬进来。"
+          "「你想去哪儿我都陪你。」听起来很甜。连续几个假期都由对方做决定，他也想知道，你有没有特别想带他去的地方。",
+          "把手机里存了好久的码头照片发过去。说不定他也馋那碗面。"
         ],
         "sources": [
           {
@@ -258,10 +258,10 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "love-friction",
-        "title": "4. 那条一直想回、却没回的消息",
+        "title": "4. 消息搁到第二天",
         "paragraphs": [
-          "下面是为这幅画像编写的示例，不是谁的真实经历：伴侣发来一件很现实的事，房租要涨了，或者父母想定个日子见你。你一下子被压得喘不过气，消息点开了，却放了两天没回。对你来说，这是在透口气；对对方来说，是人不见了，问题也还悬在那里。",
-          "修复要赶在“消失”之前。先回一句带时间的占位话：“我今晚需要缓一缓，明早九点前给你答复。”然后九点前真的回来。泥沼清莲牛往往是人还坐在那里，不吭声，心里默默记一笔；深海灵猪更可能直接离场。两种都不是诊断。一个具体的时间点，就能让“离开”变成对方信得过的“暂停”。"
+          "一句邀请，答应了怕没空，不答应又怕扫兴。手机翻开好几次，最后连一句收到都没发。",
+          "「我得先换班，明晚告诉你。」等你答复的人也就知道票先买几张了。"
         ],
         "sources": [
           {
@@ -276,18 +276,18 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "career",
-        "title": "5. 给漂流的想法第一处岸",
+        "title": "5. 给游记找个结尾",
         "paragraphs": [
-          "作者想出几个故事开头，选一个小场景完成，便让想象世界遇见读者，即使还有许多部分尚未决定。",
-          "这是关于成形的创作问题，不是指定职业。岸不必囚住想法，而是给下一部分生长的起点。"
+          "真到海边采访，渔民教你认鱼，店主讲起搬家的旧事，素材多得一篇写不完。",
+          "单写面摊从天亮到收摊的几个钟头呢？等最后一位客人把碗放下，文章也就有了结尾。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 乙亥与乙巳：得到支持，与向外表达",
+        "title": "6. 花间还是海上",
         "paragraphs": [
-          "乙亥和乙巳都以阴木乙为日主，但亥的本气为水，巳的本气为火。水生木与木生火，是不同的主要元素关系；这种比较并没有完成整盘强弱、需求或适配判断。",
-          "深海灵猪问的是，内心的感受怎样成为一句回应或一份完成的草稿；花间灵蛇则提供关于表达和被看见的另一个创作角度。比较具体情境，不把任何一种意象当成看透动机的证据。"
+          "乙亥和乙巳都属阴木。深海灵猪让水流带着自己多看一段。",
+          "花间灵蛇循着一缕香气钻进花丛，很快就挑中了一朵。"
         ],
         "sources": [
           {
@@ -298,18 +298,18 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 完成一次小小的靠岸",
+        "title": "7. 打开那个文件夹",
         "paragraphs": [
-          "选一份未完成的草图、文字或旋律，让其中一个小部分有完整形状。拿给一个人看，观察它离开自己想象以后，什么变得清楚。",
-          "关系中也保留暂停后返回的做法：想法可以还没完成，另一个人仍然知道你会回来。"
+          "挑最想让朋友读的一篇，先写最后一句。游记的末尾可以只有一声船笛，信写到最后，也许只有一句「明年夏天再来吧」。",
+          "中间空着也没关系，至少你知道船准备靠在哪儿了。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 核对日柱，也保留完整背景",
+        "title": "8. 怎样查自己是不是乙亥日",
         "paragraphs": [
-          "猪年出生不等于乙亥日。按完整公历生日核对日期结果，时辰未知就保持未知。日界附近，比较完整计算口径时使用真实时间地点，不选择一个方便的时刻去得到喜欢的卡片。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "猪年出生的人，日柱未必是乙亥。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「深海灵猪」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

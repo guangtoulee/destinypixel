@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const dingHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ding Hai Day Pillar (丁亥): The Sparkler Boar",
-    "description": "Ding Hai pairs Yin Fire 丁 with 亥, Pig/Boar, whose principal element is Water. Water controls Fire.",
+    "description": "Ding Hai Day Pillar · The Sparkler Boar. A detail glimpsed in daylight may wait until midnight to tell its story.",
     "topic": "The Sparkler Boar",
-    "introduction": "Ding Hai pairs Yin Fire 丁 with 亥, Pig/Boar, whose principal element is Water. Water controls Fire. The Sparkler Boar imagines a small moving light above dark water. Its strength is an evocative impression; its tension is treating that first illumination as a map of everything below.",
-    "takeaway": "A glimpse can begin a work without completing its explanation. The Sparkler Boar asks what the first light invites you to explore.",
+    "introduction": "The Sparkler Boar takes three pages of meeting notes. At bedtime all you can picture is the woman who walked past the window carrying a pair of red shoes. Where was she going? You feel around in the dark for a pen.",
+    "takeaway": "A detail glimpsed in daylight may wait until midnight to tell its story.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Keep the direction of the relationship clear",
+        "title": "1. Light on the lake",
         "paragraphs": [
-          "Ding Hai is twenty-fourth in the sexagenary cycle. Ding is the Yin Fire Day Master; Hai is the Pig or Boar branch with principal Water. The controlling relationship is Water controlling Fire, not Fire controlling Water. This comparison leaves the other pillars and the branch's full composition outside its scope.",
-          "The early notes describe a candle floating on a dark lake. The current Sparkler Boar card places a luminous boar above water alongside a lotus candle. That continuity is artistic. It cannot establish a special source of knowledge unavailable to other people."
+          "Ding Hai (丁亥) is number 24 in the sixty-day cycle. The Day Master is Yin Fire (丁). The Pig branch (亥) has Water as its main element. Water checks Fire in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "A floating lantern trails a long ribbon of light across a dark lake. Follow it back and the whole thing begins with a flame the size of a wick."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const dingHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. An impression can start an inquiry",
+        "title": "2. A memory for odd details",
         "paragraphs": [
-          "An intuition may help you notice a question you had not yet put into words. Treating it as a prompt keeps that creative value: 'What changed here?' is worth investigating even when the first explanation proves wrong.",
-          "Problems begin when the strength of a feeling becomes its only evidence. Keep three things separate: what you directly noticed, what you think it might mean and what you could ask or check. A clear distinction lets you stay curious without demanding that everyone accept your first interpretation."
+          "You forget the figure everyone agreed on. You remember the pen that stopped spinning when someone mentioned home.",
+          "The number is in the minutes. Whom he remembered just then is a question you might get to ask someday."
         ]
       },
       {
         "id": "love",
-        "title": "3. Ask about the changed routine",
+        "title": "3. Shorter goodnights",
         "paragraphs": [
-          "In an invented scene, a partner starts taking a walk alone after dinner. You notice the change and imagine they are withdrawing from you. You could spend the evening interpreting every small sign, or ask how the walks fit into their day.",
-          "'I noticed you have been walking after dinner. Is that time you want to keep to yourself, or would you sometimes like company?' leaves room for an answer you did not predict. Their reply and subsequent behavior matter more than the story you built beforehand. An uneasy feeling does not authorize checking private messages."
+          "For two nights your partner has sent just an emoji. You lie awake going over the last few dates for anything that went wrong.",
+          "Try a daytime message. “I miss hearing about your day before we fall asleep.” That gives the two of you something real to talk about."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let the first impression become a scene",
+        "title": "4. A story in red shoes",
         "paragraphs": [
-          "A sound storyteller feels that an ending needs silence rather than another line. Making both versions allows the impression to encounter the actual work, not only the imagined one.",
-          "The light-over-water image can illuminate artistic intuition. A felt beginning gains form through making and listening again; it need not claim certainty in order to be useful."
+          "You sketch three destinations for the woman. A daughter’s birthday. A cobbler’s shop. A long walk home from a dance in shoes too painful to wear.",
+          "In the third version you can suddenly hear bare feet on the pavement. Start there."
         ]
       },
       {
         "id": "uncertainty",
-        "title": "5. Allow a question to remain unresolved",
+        "title": "5. Half a story",
         "paragraphs": [
-          "Sometimes a respectful question or a practical check does not settle things. You can write 'not enough information yet' without treating uncertainty as a personal failure. Decide whether another observation is useful, whether a boundary needs stating or whether the issue can simply remain open.",
-          "The original notes connect the image to mysterious certainty. This article instead gives the small light a limited job: illuminate the next step. A card cannot identify what another person secretly feels or turn a dream into evidence about their actions."
+          "Fiction can hold ten endings. All your friend actually said was “Let’s talk another day.”",
+          "If it can wait until morning, leave a little blank space on the page."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Ding Hai with Yi Hai",
+        "title": "6. Two views across dark water",
         "paragraphs": [
-          "Both pairs use Hai and its principal Water. Ding is Yin Fire, controlled by Water; Yi is Yin Wood, generated by Water. The shared Boar branch therefore does not imply the same relation to the Day Master.",
-          "The Driftwood Boar article explores returning from a pause and turning an idea into a first version. The Sparkler Boar asks how that version, or an inner impression, meets evidence. Making an idea visible and being willing to revise it are separate steps, and both can matter."
+          "Ding Hai and Yi Hai share the Boar branch. The Driftwood Boar goes looking for the color of the next bay.",
+          "The Sparkler Boar watches a single light on the water and remembers a night years ago."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const dingHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Make one impression visible",
+        "title": "7. A bedside note",
         "paragraphs": [
-          "Choose a recent impression and give it a small form: a scene, a few lines or a sequence of sounds. Name one concrete feature that prompted it and one part that remains open.",
-          "Return to the form after a pause. Notice what still speaks and what changes, allowing imagination to begin a conversation rather than end one."
+          "Write down something you saw today. Give it an ending of your own. An empty seat on a crowded bus or a new shop opening downstairs can give you enough material for a couple of lines.",
+          "Tomorrow, can you tell exactly where the invention begins?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. The image begins after the calendar check",
+        "title": "8. How to check a Ding Hai birthday",
         "paragraphs": [
-          "A Pig year is not a Ding Hai day. Check the full Gregorian birthday, leave unknown time unknown and examine time, place and calculation conventions when a day boundary is relevant.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Pig year alone can’t tell you whether you were born on a Ding Hai day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Sparkler Boar and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const dingHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "丁亥日柱：极光灵猪",
-    "description": "丁亥，是阴火的丁与本气属水的亥猪相配，五行关系为水克火。极光灵猪把它写成暗水上移动的一束光。",
+    "description": "丁亥日柱 · 极光灵猪。有些白天一闪而过的念头，到了晚上才肯讲完自己的故事。",
     "topic": "极光灵猪",
-    "introduction": "丁亥，是阴火的丁与本气属水的亥猪相配，五行关系为水克火。极光灵猪把它写成暗水上移动的一束光。长处是有回味的印象，张力则是把初次照亮当成水下全部事物的地图。",
-    "takeaway": "一瞥可以开始作品，不必完成全部解释。极光灵猪问，第一束光邀请你探索什么。",
+    "introduction": "白天开会，极光灵猪认认真真记了三页纸。夜里快睡着，脑子里却只剩窗外那个拎着一双红鞋走过的人。她要去哪儿？你摸黑找到了床头的笔。",
+    "takeaway": "有些白天一闪而过的念头，到了晚上才肯讲完自己的故事。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 先把元素关系的方向说清楚",
+        "title": "1. 水上的小灯",
         "paragraphs": [
-          "丁亥是六十甲子的第二十四组。日主丁为阴火，亥为猪，本气属水。传统制约关系是水克火，不是火克水。这份比较尚未包含其他三柱，也没有展开地支内部的完整构成。",
-          "早期笔记描写暗湖上漂浮的烛光。现行「极光灵猪 / The Sparkler Boar」卡面把发光的猪放在水面上，旁边仍有莲花烛灯。这种延续属于艺术表达，不能证明某人拥有别人无法获得的特殊知识。"
+          "丁亥在六十甲子中排第24。丁属阴火，是这一日的日主。亥对应猪，本气属水。单看这两项，水克火。传统八字还会结合季节和其余三柱来读。",
+          "一盏花灯漂过夜湖，灯火在水面拖出一条长长的亮线。真正发光的地方，只有灯芯那么一点。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const dingHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 印象可以成为调查的起点",
+        "title": "2. 让人想多看一眼",
         "paragraphs": [
-          "直觉有时帮助你注意到一个还没有说出口的问题。把它当作提示，就能保留创意价值：「这里发生了什么变化？」值得继续了解，即使最初猜到的原因并不正确。",
-          "困难出现在感觉的强烈程度成了唯一证据。把三件事分开：直接注意到了什么、猜测它可能意味着什么，以及还能询问或核对什么。清楚区分，才能保持好奇，又不要求别人立刻接受自己的第一种解释。"
+          "你记东西有自己的办法。忘了那天下午谈妥的数字，却记得对方讲到家乡时，手里转着的笔停了。",
+          "数字能翻记录。至于那一刻他想起了谁，下次有机会还可以亲口问问。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 对改变的习惯，先问一个真实问题",
+        "title": "3. 晚安怎么变短了",
         "paragraphs": [
-          "在一个虚构情境里，伴侣开始饭后独自散步。你注意到变化，猜想对方是不是在疏远自己。接下来可以花一晚解释每个细小信号，也可以询问散步在对方一天里承担什么作用。",
-          "「我注意到你最近饭后会出去走走。这是你想留给自己的时间，还是有时也想有人一起？」给了对方说出意料之外答案的空间。回答与后续行为，比预先编好的故事更值得关注。不安的感觉不会授予查看私人消息的许可。"
+          "恋人这两天睡前只发一张表情。你躺在床上想，最近哪次见面不太愉快？",
+          "白天找个空当说「我有点想听你睡前跟我讲今天的事了」。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让初始印象成为场景",
+        "title": "4. 一双红鞋能写多久",
         "paragraphs": [
-          "声音故事作者觉得结尾需要安静，而不是再加一句。做出两个版本，让印象遇见实际作品，不只遇见想象中的作品。",
-          "水上光可以照见创作直觉。感受到的开端通过制作与重听成形，不必先宣称确定才有用。"
+          "写故事时，你给那个过路人安排了三种来历。鞋是给女儿的礼物，或是准备送去修，也许她刚跳完舞，脚疼得实在穿不住。",
+          "第三种让你忽然听见了赤脚踩在路面上的声音。就从这一声往下写。"
         ]
       },
       {
         "id": "uncertainty",
-        "title": "5. 允许问题暂时没有答案",
+        "title": "5. 猜到一半的时候",
         "paragraphs": [
-          "有时，尊重地询问或实际核对仍不能解决疑问。可以写下「目前信息不足」，不把不确定当成个人失败。再决定是否值得继续观察、是否需要说明界线，或者这件事能否暂时留白。",
-          "原稿把意象连向神秘的确定感，本文给微光安排更有限的工作：照亮下一步。卡片不能认定别人心里真正想什么，也不能把梦变成关于他人行为的证据。"
+          "编故事容得下十种结局，现实里的朋友只说了一句「改天再谈」。",
+          "能放到明天再问的事，就让那一行先空着。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与乙亥比较：让想法成形，再接触证据",
+        "title": "6. 同一片夜海",
         "paragraphs": [
-          "丁亥与乙亥都有亥支，本气属水。丁为阴火，关系是水克火；乙为阴木，关系是水生木。同一个猪支，与日主的关系并不相同。",
-          "深海灵猪一文讨论暂停后如何返回，以及怎样把想法做成第一版。极光灵猪问的是：这个版本，或一个内在印象，怎样接触证据？让想法可见与愿意修正它，是两步不同的工作，也都可能重要。"
+          "丁亥和乙亥都配猪。深海灵猪跟着浮木一路漂去，想看看下一湾海水什么颜色。",
+          "极光灵猪守着水面那点火光，一时想起许多年前的一个夜晚。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const dingHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 让一个印象可见",
+        "title": "7. 床头那张纸",
         "paragraphs": [
-          "选最近的一份印象，给它小形状：一个场景、几行文字或几段声音。说出引出它的一个具体特点，以及仍然开放的一部分。",
-          "暂停后回来，听什么仍在说话、什么改变，让想象开启谈话，不急着结束谈话。"
+          "今晚记一件今天看见的事，再写一个你替它想出来的结尾。楼下新开的小铺、巴士上空着的座位，哪怕只瞥见一眼，也够写两三行。",
+          "第二天读的时候，认得出哪一句开始是自己编的吗？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 先做日历核对，再进入意象",
+        "title": "8. 怎样查自己是不是丁亥日",
         "paragraphs": [
-          "猪年不等于丁亥日。查询使用完整公历生日，未知时辰保留未知；日界相关的问题需进一步考虑时间、地点和计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "猪年出生的人，日柱未必是丁亥。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「极光灵猪」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

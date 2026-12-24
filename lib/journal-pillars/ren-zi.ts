@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ren Zi Day Pillar (壬子): The Tsunami Rat",
-    "description": "Ren Zi pairs Yang Water with the Rat branch, whose principal element is also Water. The Tsunami Rat explores momentum, many possibilities and the experience of choosing a shore.",
+    "description": "Ren Zi (壬子) pairs Yang Water with the Rat branch. The Tsunami Rat hears one piece of news and sees a dozen possibilities. Which one would you like to see through?",
     "topic": "The Tsunami Rat",
-    "introduction": "Ren Zi brings 壬, Yang Water, together with 子, the Rat branch whose principal element is Water. Water repeats at these two levels. The Tsunami Rat gives that repetition a sweeping image of motion and possibility. Its strength is imagining a wider horizon; its tension is treating every unchosen possibility as a loss.",
-    "takeaway": "A wide horizon does not require moving toward every point on it. The Tsunami Rat asks what becomes possible when motion has somewhere particular to arrive.",
+    "introduction": "A friend mentions a vacant shop by the station. Before dinner’s over you’ve pictured a breakfast counter, a tiny theater and a place to wash your hair before the early train.",
+    "takeaway": "The Tsunami Rat hears one piece of news and sees a dozen possibilities. Which one would you like to see through?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water meeting Water",
+        "title": "1. Ren Zi and the five elements",
         "paragraphs": [
-          "Ren Zi is the 49th pair in the sixty-part cycle. Ren is Yang Water and Zi is Rat with principal Water. Here the two main elements are the same; this is not a generating or controlling relation between different elements.",
-          "Repeated Water does not establish that a complete chart contains excessive Water or that a person has limitless energy. The wave is an original dramatic image, not a literal disaster prediction, a measure of intelligence or an instruction to pursue high-risk opportunities."
+          "Ren Zi is number 49 in the sixty-day cycle. 壬 is Yang Water, the Day Master. 子 is the Rat branch. Its main element is Water. Water appears twice in this pairing.",
+          "The Tsunami Rat is DestinyPixel’s illustrated card for Ren Zi. The big wave is an artistic image. Water appears twice in the calendar pair."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. The attraction of a wider horizon",
+        "title": "2. How far a rumor travels",
         "paragraphs": [
-          "This portrait begins with the pleasure of seeing another connection: a road beyond the familiar neighbourhood, a book leading to another question, or an unexpected conversation opening a different world. Possibility can make experience feel spacious.",
-          "Its harder edge is the sense that choosing one thing destroys all the others. A day full of openings may leave little that was actually encountered. If the image fits, ask whether breadth is enriching the present or continually pulling you away from it."
+          "You talk to people in all sorts of jobs. Yesterday a driver mentioned nowhere was open for breakfast. Today you remember the empty shop.",
+          "By the third promising lead it’s easy to forget you’d already promised to go see the first place."
         ]
       },
       {
         "id": "love",
-        "title": "3. Stay long enough for the afternoon to happen",
+        "title": "3. Love · A change of scene",
         "paragraphs": [
-          "Imagine planning a day together in an unfamiliar city. At each stop, you hear about a better café, a different view or another district. Your partner wants to remain by the river, but you feel that staying means missing the city.",
-          "Choosing that riverbank for an hour may let the shared day acquire a memory of its own. In this reading, affection includes attention that stays, not only exciting invitations. A chosen moment need not be the best available moment to become meaningful."
+          "You’re tired of dates at the same noodle shop. He’s surprised. He thought you loved the broth.",
+          "“I do. Could we ride to the end of the line and walk back this time? We’ll stop for noodles when we’re hungry.”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Many streams, one readable journey",
+        "title": "4. Work · What’s missing from the story?",
         "paragraphs": [
-          "A storyteller has gathered voices from several neighbourhoods. Each recording suggests another interview. At some point, a listener needs a sequence they can follow: an opening, a change and a place to pause.",
-          "The water image can inform research, narration or any work that connects varied material. It does not forecast success in trade, technology or speculation. The creative challenge is giving movement a perceivable form, so that others can enter what would otherwise remain an endless collection."
+          "You hear the station is busy at dawn. Spend a morning there and you may find the passengers leaving through a different exit.",
+          "Which door do they use? Are they already carrying breakfast? These details tell you more than a head count."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ren Zi and Geng Zi: breadth and a clear voice",
+        "title": "5. Ren Zi and Geng Zi",
         "paragraphs": [
-          "Both contain Zi, the Rat branch with principal Water. Ren is Yang Water, repeating the branch's main element. Geng is Yang Metal, which generates Water. Shared Rat does not make the two relationships identical.",
-          "The Bell Rat asks how a precise distinction becomes a voice someone can hear. The Tsunami Rat asks how a broad field of possibilities becomes a lived direction. The comparison separates clarity from breadth without claiming that either birthday guarantees those abilities."
+          "Both are Rat days. The branch keeps its Water association. It’s the Day Master that changes from Yang Water in Ren Zi to Yang Metal in Geng Zi.",
+          "The Bell Rat checks the exact wording. The Tsunami Rat connects it with something heard last week."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Give one possibility a full hour",
+        "title": "6. A place for new ideas",
         "paragraphs": [
-          "Choose one modest possibility you keep passing: a chapter, a local walk, a conversation or a sketch. Spend an hour with it without using the time to search for a more promising alternative.",
-          "At the end, note something that only appeared because you stayed. This is not a permanent narrowing of life. It is a small test of whether a shore can make a stretch of water more memorable, rather than less free."
+          "Look down that growing list on your phone. Is someone waiting for you on one of those plans? The person showing you the shop could probably use a call.",
+          "Put the new idea at the end and ask, “What time tomorrow?”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A day pair cannot predict fidelity or risk appetite",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Rat year does not determine a Ren Zi day. Use the complete date for day-pillar discovery and keep unknown birth time unknown. The other pillars, seasonal context and day-boundary conventions matter to fuller interpretation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ren Zi day, use the year, month and day of your birth in the Gregorian calendar. The Rat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Tsunami Rat scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "壬子日柱：海啸神鼠",
-    "description": "壬子由阳水与子水相配，天干和地支本气同属水。海啸神鼠讨论宽广的可能、流动的兴致，以及选择一处抵达的意义。",
+    "title": "壬子日柱详解：海啸神鼠",
+    "description": "壬子日柱，阳水配子（鼠）。海啸神鼠听到一条新消息，就能想到好几条路。眼下最想走完的是哪一条？",
     "topic": "海啸神鼠",
-    "introduction": "壬子，是阳水的壬与本气属水的子鼠相配，水在这两个层面重复出现。海啸神鼠把它画成宽广的动势与可能：长处是能想象更远的地平线，张力则是把每一种没有选择的可能，都当成失去。",
-    "takeaway": "地平线宽广，不等于必须同时走向每一个方向。海啸神鼠问，当流动有了一处具体的抵达，会多出什么。",
+    "introduction": "朋友说车站旁空出一间铺子。饭还没吃完，你已经想到早餐店、小剧场，甚至一间专门给赶早车的人洗头的店。",
+    "takeaway": "海啸神鼠听到一条新消息，就能想到好几条路。眼下最想走完的是哪一条？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水与水相遇",
+        "title": "1. 壬子的五行怎么看",
         "paragraphs": [
-          "壬子是六十甲子的第49位。壬为阳水，子对应鼠，本气属水。这里两个主要元素相同，不是不同元素之间的相生或相克。",
-          "水的重复不能证明完整命盘水过旺，也不能证明某个人精力无穷。巨浪是原创的戏剧性画面，不是灾害预言、智力测量，也不指示谁应该追逐高风险机会。"
+          "壬子排在六十甲子的第49位。壬属阳水，叫作日主。子对应鼠，本气属水。日主和日支本气都属水。",
+          "「海啸神鼠」是 DestinyPixel 给这张卡起的名字。大浪是卡里的想象，两处水说的是五行，跟人的运气好坏无关。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 更远的地方，总有吸引力",
+        "title": "2. 从一句闲话想到很远",
         "paragraphs": [
-          "这幅肖像从看见另一种联系的快乐开始：熟悉街区以外的路，一本书带出的新问题，或一次意外谈话打开的不同世界。可能性让经验显得宽敞。",
-          "较难的一面，是觉得选了一件事，其他东西便都消失了。满是入口的一天，也可能没有真正遇见多少东西。如果意象与你相近，可以问：宽广正在丰富眼前，还是不断把自己从眼前拉走？"
+          "你爱跟各行各业的人闲聊。昨天听司机说清早没地方吃饭，今天就想起那间空铺子。",
+          "新消息一多，前几天认真约好要去看的地方，反倒没人去了。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 留得够久，让这个下午真的发生",
+        "title": "3. 感情 · 想换个地方，还是想换种过法",
         "paragraphs": [
-          "设想两个人游览陌生城市。每到一处，就听说还有更好的咖啡馆、不同的景色、另一个街区。伴侣想在河边待一会儿，你却觉得停下就错过了这座城市。",
-          "选择这一段河岸坐一个小时，也许会让共同的一天长出自己的记忆。在这套读法中，喜欢不只有令人兴奋的邀请，也有愿意停留的注意。选中的时刻不必是所有选项里最好的一刻，仍然可以有意义。"
+          "每回约会都去同一家面馆，你提不起劲。他挺吃惊，以为你最爱那里的汤。",
+          "“面还想吃。这回咱们坐到终点站，沿路走回来，饿了再进去？”熟悉的人也能陪你试条新路。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 很多支流，也能成为可跟随的旅程",
+        "title": "4. 工作 · 消息还差哪一半",
         "paragraphs": [
-          "讲述者采集了几个街区的声音，每段录音都提示还有另一个人值得访问。但听众终究需要可以跟随的顺序：一个开端，一次变化，以及可以暂停的地方。",
-          "水的意象可以启发研究、叙事或其他连接不同材料的工作，不预测贸易、技术或投机的成功。创作的问题，是让流动有可以辨认的形状，别人才能进入，而不是始终面对没有尽头的收藏。"
+          "听说附近早班车多，你想赶在开春前把早餐摊支起来。到车站站一早上才看见，有的是下车的人，多数往另一条街走。",
+          "从哪扇门出去、手里有没有早餐，这些都比“人很多”更有用。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 壬子与庚子：宽度，与清楚的声音",
+        "title": "5. 壬子和庚子放在一起看",
         "paragraphs": [
-          "两者都有子支，生肖为鼠，本气属水。壬为阳水，与地支本气相同；庚为阳金，金生水。同是鼠支，主要元素的关系并不一样。",
-          "金钟灵鼠问，准确区分怎样成为别人听得见的声音；海啸神鼠问，宽广的可能怎样成为真正经历过的方向。比较分开清晰与宽度，不认定哪种生日必然拥有这些能力。"
+          "这两天的日支都是子，生肖同为鼠，本气属水。再看前一个字，壬属阳水，庚属阳金。",
+          "金钟灵鼠要先听准那一句话，海啸神鼠关心它跟上周的哪条消息连得上。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给一个可能完整的一小时",
+        "title": "6. 新主意先记在哪里",
         "paragraphs": [
-          "选一件常常经过、却没有留下来的小事：一章书、一段附近的路、一次谈话，或一张草图。给它一个小时，不用这段时间继续寻找更值得做的替代项。",
-          "结束时，记下一件只有留下来才出现的东西。练习不是永久缩小生活，而是看看一处岸，能不能让一段水流更值得记住，而不只是更受限制。"
+          "打开手机里那份越写越长的计划，看看哪一件已经有人在等你。约好看铺子的人，大概比下一个点子更需要你回个电话。",
+          "把新想法写在末尾，先问一句：“明早几点见？”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日柱不能预测忠诚或冒险倾向",
+        "title": "7. 怎样查自己是不是壬子日柱",
         "paragraphs": [
-          "鼠年不能确定壬子日。查询使用完整日期，未知出生时刻保留未知。完整解释还涉及其他三柱、季节背景与临近日界时的计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为壬子日。这里的鼠对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「海啸神鼠」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

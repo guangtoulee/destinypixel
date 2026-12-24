@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Jia Xu Day Pillar (甲戌): The Sacred Dog",
-    "description": "Jia Xu pairs Yang Wood 甲 with 戌, Dog, whose principal element is Earth. Wood controls Earth.",
+    "description": "Jia Xu Day Pillar · The Sacred Dog. After years of lighting the way for others, you might like a seat by the fire yourself.",
     "topic": "The Sacred Dog",
-    "introduction": "Jia Xu pairs Yang Wood 甲 with 戌, Dog, whose principal element is Earth. Wood controls Earth. The Sacred Dog gives that relationship the story of a living purpose held beside a lasting flame. Its strength is devotion; its tension is forgetting the beloved purpose while keeping the watch.",
-    "takeaway": "The flame matters because something is still worth caring about. The Sacred Dog asks what renews a promise after its first solemn moment.",
+    "introduction": "The Sacred Dog is still at the gate. Last winter a newcomer walked twice round the courtyard before finding the right door. Ever since, you’ve gone out ten minutes early to switch on the light.",
+    "takeaway": "After years of lighting the way for others, you might like a seat by the fire yourself.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A Wood Day Master beside an Earth branch",
+        "title": "1. A watch by the fire",
         "paragraphs": [
-          "Jia Xu is the eleventh pair in the cycle. Jia is Yang Wood, while Xu is the Dog branch with principal Earth. At the level of these main elements, Wood regulates Earth. That description does not mean a person must control a partner, and it does not settle the balance or useful elements of a full chart.",
-          "The original notes picture a dog keeping watch beside a lasting flame. The current card name is The Sacred Dog, or 圣火神犬. The fire in the drawing expresses what the guardian cares about; it does not change Jia into a Fire Day Master. We retain the question of commitment while discarding the idea that being burdened proves virtue."
+          "Jia Xu (甲戌) is number 11 in the sixty-day cycle. The Day Master is Yang Wood (甲). The Dog branch (戌) has Earth as its main element. Wood regulates Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "What does the dog see in the firelight? Familiar faces and a place to come home to. The flame represents something worth protecting. The Day Master remains Wood."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Keeping something worth returning to",
+        "title": "2. Keeping the list",
         "paragraphs": [
-          "The guardian beside the flame offers an image of chosen devotion: a story retold, a place revisited or a craft kept alive after novelty has faded. Attention gives a promise duration.",
-          "The tension is remaining beside the fire after forgetting its meaning. Returning to the original affection can renew the watch, or reveal that the form of the promise needs to change. The image values a living attachment, not weight for its own sake."
+          "Ten years of annual gatherings and you still have the first guest list. You know who moved away and who owes the group a song.",
+          "“Same place as usual,” somebody says. You know it closed last year. Guess who’s about to spend an afternoon finding another room."
         ]
       },
       {
         "id": "love",
-        "title": "3. Care is not a debt the other person never agreed to",
+        "title": "3. Three weekends of packing",
         "paragraphs": [
-          "Imagine an invented couple in which one person always rearranges weekends to help the other. Eventually they say, 'After everything I've given up, you should know what I need.' Their disappointment may be real, but the sacrifice did not communicate the request. The partner cannot fairly be held to an agreement that was never stated.",
-          "Ask for the particular change: an evening together, more notice or a different division of a recurring task. Listen to what the other person can actually offer. Staying loyal does not require accepting every arrangement, and setting a limit does not erase earlier care. A day pillar cannot determine whether a relationship should continue."
+          "After three weekends helping your partner move, it’s your turn to sort out the flat. They’ve arranged a game with friends.",
+          "You wish they’d thought to offer. “That bookcase wore me out. Could you give me a hand on Sunday?” lets them hear what you need."
         ]
       },
       {
         "id": "career",
-        "title": "4. Keep a story in circulation",
+        "title": "4. Ten years of storytelling",
         "paragraphs": [
-          "Imagine tending a small local storytelling evening. Remembering the early voices matters, but inviting a new story can keep the gathering alive rather than turning it into a repeated tribute.",
-          "The guardian image can illuminate long creative work and cultural memory. Faithfulness is active here: it remembers what the gathering is for and lets that purpose meet another season."
+          "An elderly speaker can no longer make the walk. Someone suggests moving the event to his garden. He’d rather hear young people talk about the new subway.",
+          "Take a recorder and trade stories between the two places. An old gathering gets a new subject."
         ]
       },
       {
         "id": "commitment",
-        "title": "5. Trust grows from explicit commitments",
+        "title": "5. A favor that lasted a year",
         "paragraphs": [
-          "The notes associate this character with long-term reputation. Reputation, however, cannot guarantee income or make an unclear arrangement safe. In a practical collaboration, explain the deliverable, the review point and what happens if circumstances change. Quiet endurance is not a substitute for shared expectations.",
-          "Sometimes the responsible action is to renegotiate before a promise is broken. Describe what changed, what you can still do and what needs another owner. This is not an invitation to abandon obligations casually; it distinguishes an accountable change from disappearing or making promises you already know you cannot keep. No lucky year or financial outcome follows from Jia Xu."
+          "You agreed to open up once. A year later the key is still in your pocket.",
+          "Who lives nearby and could take a turn? You love these people. Arriving first every time is another matter."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Jia Xu is not simply another Jia Chen",
+        "title": "6. Two kinds of devotion",
         "paragraphs": [
-          "Jia Xu and Jia Chen share the Yang Wood stem and branches whose principal element is Earth. Xu is Dog and Chen is Dragon, so the complete pairs are different even before the rest of a birth chart is considered. A two-element summary does not make them equivalent.",
-          "The Sacred Dog uses keeping watch as a question about obligations and consent. The Azure Dragon article offers another image of building and sustaining something over time. Compare the questions rather than deciding that one pillar is more loyal or that matching main elements guarantee harmony."
+          "Jia Xu and Jia Chen both pair Wood with Earth. The Azure Dragon wants to carry the stories farther afield.",
+          "The Sacred Dog wonders whether the first listeners can still find their way home."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Revisit the reason for one promise",
+        "title": "7. Try a different seat",
         "paragraphs": [
-          "Choose a modest promise you still value. Write what first made it meaningful, then find one present experience that makes you want to continue it now.",
-          "If the meaning has changed, name that change. The exercise brings a living reason back beside the flame, rather than measuring how much burden you can carry."
+          "Ask a friend to open up and walk in with the guests for once. Listen from the hallway before you walk in. Does anyone recognize your footsteps and call out your name?",
+          "From the back row, whose voice are you most looking forward to hearing?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A guardian story is not a duty assigned at birth",
+        "title": "8. How to check a Jia Xu birthday",
         "paragraphs": [
-          "Use a full Gregorian birthday to find the day pillar. A Dog year does not establish a Jia Xu day. Do not fill an unknown birth hour with a guess; around a day boundary, compare date-only and full time-and-place methods using the information actually available.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Dog year alone can’t tell you whether you were born on a Jia Xu day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Sacred Dog and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "甲戌日柱：圣火神犬",
-    "description": "甲戌，是阳木的甲与本气属土的戌犬相配，五行关系为木克土。圣火神犬把关系写成守在长明火旁的活的心意。",
+    "description": "甲戌日柱 · 圣火神犬。守了好几年的一盏灯，偶尔也可以把钥匙交给朋友，自己坐进去听一回故事。",
     "topic": "圣火神犬",
-    "introduction": "甲戌，是阳木的甲与本气属土的戌犬相配，五行关系为木克土。圣火神犬把关系写成守在长明火旁的活的心意。长处是投入，张力则是一直守望，却忘记起初珍视的是什么。",
-    "takeaway": "火值得留下，因为仍有东西值得在意。圣火神犬问，庄重许诺之后，什么让承诺重新有生命。",
+    "introduction": "人都散了，圣火神犬还在门口等。去年有人头一次来，绕着院子走了两圈才找到地方。从那以后，每次聚会你都提早十分钟出去亮灯。",
+    "takeaway": "守了好几年的一盏灯，偶尔也可以把钥匙交给朋友，自己坐进去听一回故事。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 木日主，旁边是土支",
+        "title": "1. 火边的守夜人",
         "paragraphs": [
-          "甲戌是六十甲子的第十一组。甲为阳木，戌为狗，本气属土。仅比较主要元素，是木克土；这不意味着人应该控制伴侣，也没有完成整盘平衡和喜用判断。",
-          "原稿画的是守在长明火焰旁的犬，当前卡名为「圣火神犬 / The Sacred Dog」。火焰表现守卫所珍视的东西，不会把甲变成火日主。本文保留承诺这个问题，舍弃「负担越重越能证明品德」的暗示。"
+          "甲戌在六十甲子中排第11。甲属阳木，是这一日的日主。戌对应狗，本气属土。单看这两项，木克土。传统八字还会结合季节和其余三柱来读。",
+          "神犬守着一小堆火。火光里有它熟悉的人，也有等它回去的地方。画里的火是它珍爱的东西，日主仍然属木。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 留住值得回来的东西",
+        "title": "2. 还记得头一次",
         "paragraphs": [
-          "火旁守卫提供主动投入的画面：再讲一次故事，再去一个地方，或在新鲜感退去后继续一门手艺。注意让承诺有持续时间。",
-          "张力是已经忘记意义，却仍守在火旁。回到起初的喜欢，可能重新点亮守望，也可能发现承诺需要换个形式。意象珍惜活的联系，不珍惜负重本身。"
+          "说好一年聚一次，转眼就过了十年。你留着第一回的名单，知道谁搬了家，谁还欠着大家一首歌。",
+          "有人说「老地方见」，你却知道那家店去年就关了。找新地方的事，又落在你身上。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 关心，不是未经约定的人情债",
+        "title": "3. 总有一个周末空出来",
         "paragraphs": [
-          "设想一对原创场景中的伴侣，一方总为帮助另一方调整周末。后来终于说：「我都放弃这么多了，你应该知道我要什么。」失望可能真实，但牺牲并没有把请求传递出去；对方不能公平地为一份从未说清的约定负责。",
-          "直接提出希望改变什么：一起度过一个晚上、提前通知，或重新分担重复任务。也听对方实际能提供什么。忠诚不要求接受所有安排，设限也不抹掉之前的关心。日柱不能替人决定一段关系应该继续与否。"
+          "恋人忙着搬家，你连着三个周末都去帮忙。到了自己要收拾屋子那天，他偏偏约了人打球。",
+          "你盼他也能主动来。说一句「上回搬书柜累坏我了，这周日你来帮我搭把手吧」，让他知道你也需要人陪。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让一个故事继续流传",
+        "title": "4. 故事会办到第十年",
         "paragraphs": [
-          "设想照料一场小型地方故事会，记住早期声音很重要，邀请新故事进入又让相聚继续活着，不只反复致敬从前。",
-          "守护意象可以照见长期创作与文化记忆。此处的忠实是主动的：记得为何相聚，也让目的遇见下一季。"
+          "从前讲故事的老人走不动了。有同事提议把聚会搬到他家院子里，他却想听年轻人讲讲新开的地铁。",
+          "你带个录音机过去，把两边的故事换着听。一场老活动就有了新内容。"
         ]
       },
       {
         "id": "commitment",
-        "title": "5. 信任，需要看得见的约定",
+        "title": "5. 临时帮忙帮了一年",
         "paragraphs": [
-          "原稿把角色与长期口碑联系起来，但口碑不能保证收入，也不能让含糊安排自动可靠。实际合作中，说清交付物、复核节点，以及情况改变时怎么处理。默默忍耐不等于大家已有共同预期。",
-          "有时负责任的行动，是在失约之前重新商量：哪里变了，自己仍能做到什么，哪部分需要换人负责。这不是鼓励随意放弃义务，而是区分有交代的调整，与失联或明知做不到仍继续答应。甲戌不提供发财或转折年份。"
+          "起初你只答应替朋友开一次门。一年过去，钥匙还在你口袋里。",
+          "问问谁住得近，排个轮值表。你喜欢的是那群人，未必喜欢每次都头一个到。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 甲戌，不只是另一个甲辰",
+        "title": "6. 两种长久的打算",
         "paragraphs": [
-          "甲戌和甲辰都以阳木甲为日主，两支本气也都属土，但戌为狗，辰为龙；即使还没看其他三柱，完整组合也不同。两项元素的概括不能把它们当成同一回事。",
-          "圣火神犬用守夜的画面讨论义务与同意，苍龙出海则提供关于长期建设和维持的另一幅意象。比较问题本身，不给谁更忠诚排位，也不把主要元素一致当成感情和谐的保证。"
+          "甲戌与甲辰同为木与土的组合。苍龙出海想把故事带到更远的地方。",
+          "圣火神犬惦记的是，最早来听的人还认不认得回来的路。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 重访一个承诺的理由",
+        "title": "7. 换个座位",
         "paragraphs": [
-          "选一个仍在意的小承诺，写下起初为什么有意义，再找一件当下经验，让你今天仍然想继续，而不仅是已经坚持了很久。",
-          "意义改变也可以说清。练习把活的理由带回火旁，不衡量还能承担多少负重。"
+          "下次请一个朋友替你开门，自己跟大家一道进去。从门外听见那一屋子熟悉的声音时，留意一下，有没有谁还没见到你就喊出了你的名字。",
+          "坐到最后一排，你最期待听见谁的声音？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 守卫故事，不是出生时领到的义务",
+        "title": "8. 怎样查自己是不是甲戌日",
         "paragraphs": [
-          "用完整公历生日查询。狗年出生不能确定甲戌日；时辰未知就不要猜。日界附近，应根据已有的真实资料比较日期查询和时间地点完整排盘的方法。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "狗年出生的人，日柱未必是甲戌。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「圣火神犬」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

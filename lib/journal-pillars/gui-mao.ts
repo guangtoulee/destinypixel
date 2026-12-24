@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Gui Mao Day Pillar (癸卯): The Dewy Rabbit",
-    "description": "Gui Mao is Yin Water over Rabbit Wood. Explore the Dewy Rabbit's subtle perception, gentle expression and the difference between a quiet feeling and a feeling that can never find words.",
+    "description": "Gui Mao (癸卯) pairs Yin Water with the Rabbit branch. The Dewy Rabbit notices when someone feels awkward. When it’s your turn, what could you say before slipping away?",
     "topic": "The Dewy Rabbit",
-    "introduction": "Gui Mao pairs a Yin Water Day Master with the Rabbit branch's principal Wood. Water generates Wood in the traditional scheme. The Dewy Rabbit imagines this as a small amount of moisture meeting living leaves: an understated image of nourishment. Its possible strength is sensitivity to the nearly unnoticed; its tension is leaving so much unsaid that even kindness cannot find the way in.",
-    "takeaway": "This original portrait gives quiet perception a place without making fragility a destiny. A feeling does not need to become loud to become clear, and gentleness can include taking up a little space.",
+    "introduction": "Everyone laughs except the man by the window. He stirs the ice in his glass. You ask about his new kitten and he comes alive, scrolling through a whole screenful of pictures.",
+    "takeaway": "The Dewy Rabbit notices when someone feels awkward. When it’s your turn, what could you say before slipping away?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water nourishes Wood in the main-element comparison",
+        "title": "1. Gui Mao and the five elements",
         "paragraphs": [
-          "Gui Mao is fortieth in the cycle. Gui is Yin Water; Mao is the Rabbit with principal Wood. Water remains the Day Master's element. The generating relation describes the traditional scheme, not a biological mechanism or a measurement of emotional sensitivity.",
-          "The bilingual notes picture a rabbit in dewy grass. The current name is The Dewy Rabbit, or 雨露灵兔. Morning dew is an original visual metaphor for a small but tangible presence. It does not establish that someone has an avoidant personality or cannot cope with difficulty."
+          "Gui Mao is number 40 in the sixty-day cycle. 癸 is Yin Water, the Day Master. 卯 is the Rabbit branch. Its main element is Wood. Water nourishes Wood. A drop on a leaf adds a point of light to this scene.",
+          "The Dewy Rabbit is DestinyPixel’s illustrated card for Gui Mao. A single drop of dew catches the light on a blade of grass."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Small perceptions can become a real contribution",
+        "title": "2. The brief silence",
         "paragraphs": [
-          "In this reading, the rabbit notices the softened edge of a sound, a hesitant pause or a detail of color that others passed over. Such attention can enrich a story, a friendship or an ordinary walk. It need not announce itself dramatically to matter.",
-          "The tension is assuming that what feels obvious inside is equally visible outside. Another person may care and still not know what you noticed. Naming one detail is a way of giving it a place in the shared world, rather than waiting for someone to discover it without help."
+          "Changing the subject comes easily. It’s harder to leave the party without replaying the joke on the way home, wondering who upset him.",
+          "He may simply have missed the punch line. A friendly question can tell you more than an evening spent guessing."
         ]
       },
       {
         "id": "love",
-        "title": "3. Give tenderness a sentence",
+        "title": "3. Love · A little time to think",
         "paragraphs": [
-          "In an invented scene, a partner changes a plan you had quietly been looking forward to. You say 'It's fine' because disappointment feels too small to justify a conversation, then become distant. The other person has no clear chance to respond to the feeling.",
-          "A gentle sentence can hold both truths: 'I understand why it changed, and I was sad because I had been looking forward to that time.' You need not accuse or erase yourself. The Dewy Rabbit's closeness grows through a small visible feeling, not through a test of whether love can read minds."
+          "After a quarrel you put your phone face down to give yourself time to think. Someone else is still looking at that last message at midnight.",
+          "“I’m having trouble putting this into words. Can we talk on our way to breakfast tomorrow?” Now you both know when you’ll pick it up again."
         ]
       },
       {
         "id": "career",
-        "title": "4. Delicacy becomes expression through selection",
+        "title": "4. Work · Where a newcomer hesitates",
         "paragraphs": [
-          "The image can speak to work with a light touch: choosing words for a short text, illustrating a scene, listening to an account or noticing a small change in a place. These are ways to explore attention, not professions assigned to Gui Mao births.",
-          "Imagine making a sketch of a courtyard after rain. Drawing every brick can bury the thing that caught you: a reflection under one leaf. Choose the detail and let some of the page remain open. A quiet contribution becomes distinctive through a choice, not through disappearing completely."
+          "Showing someone a ticket machine, you see their finger hover. Instead of tapping for them, you ask what they think the two options mean.",
+          "They sound almost identical. A few words of clearer labeling could help everyone in line."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Gui Mao with Gui You",
+        "title": "5. Gui Mao and Gui You",
         "paragraphs": [
-          "Both have the Yin Water stem Gui. You's principal Metal generates Water; Gui's Water generates Mao's principal Wood. In this simplified comparison, one relation supplies the Day Master and the other extends outward from it.",
-          "The Crystal Rooster image asks how a noticed discrepancy can be separated from an assumed motive. The Dewy Rabbit asks how a subtle perception can become an expression another person can meet. Checking the meaning of a detail and offering the detail are different stages of attention."
+          "The Day Master stays the same, Yin Water. Look at the animal to spot the change. The Rabbit branch carries Wood and the Rooster carries Metal.",
+          "The Crystal Rooster gathers light in a crystal. The Dewy Rabbit leaves moisture on the grass. Who’s looking out for you today?"
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Say the smallest true thing",
+        "title": "6. An unfinished message",
         "paragraphs": [
-          "Choose one moment from today that stayed with you. Write a single concrete sentence about it, then a sentence about what it meant to you. Keep the scale small: a sound, an interrupted plan, a kind gesture or a color you wanted to remember.",
-          "If you wish, share the two sentences with someone who can receive them. The exercise is not a demand to explain every feeling. It lets a drop of dew become visible without asking it to become a flood."
+          "Is there a message you’ve opened half a dozen times, worried you won’t get the answer right? The sender might just want to know it reached you.",
+          "“I saw this. I need to think it over. I’ll get back to you by Friday.” Pick a day you can manage."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A day is not an attachment diagnosis",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Rabbit year does not establish Gui Mao. Use a complete Gregorian birthday and preserve unknown time. The day alone cannot supply an hour pillar, determine the full chart's balance or identify how a person will handle intimacy.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Gui Mao day, use the year, month and day of your birth in the Gregorian calendar. The Rabbit here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Dewy Rabbit scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "癸卯日柱详解：雨露灵兔的细腻、表达与轻轻在场",
-    "description": "癸卯为阴水坐卯木，传统关系是水生木。雨露灵兔从露水与叶片的原创画面，讨论细微感受如何成为可分享的表达。",
+    "title": "癸卯日柱详解：雨露灵兔",
+    "description": "癸卯日柱，阴水配卯（兔）。雨露灵兔听得出别人的为难。自己心里不舒服，除了悄悄走开，还可以怎么说？",
     "topic": "雨露灵兔",
-    "introduction": "癸卯把阴水日主与本气属木的兔支放在一起，传统关系为水生木。雨露灵兔把它想象成一点水分遇见活着的叶片，是不张扬的滋养画面。可能的长处是注意几乎被忽略的东西，张力则是留白太多以后，即使善意也找不到进入的路。",
-    "takeaway": "这幅原创画像为安静的感知留位置，不把脆弱定成命运。感受不必变得响亮才算清楚，温柔也可以占有一点空间。",
+    "introduction": "满桌人都笑了，只有靠窗那位低头搅了搅杯里的冰。你接过话头，问他新养的小猫怎么样了。他抬起头，给你看了一整屏照片。",
+    "takeaway": "雨露灵兔听得出别人的为难。自己心里不舒服，除了悄悄走开，还可以怎么说？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水滋养木，是主要元素的比较",
+        "title": "1. 癸卯的五行怎么看",
         "paragraphs": [
-          "癸卯是六十甲子的第四十组。癸为阴水，卯为兔，本气属木，日主仍为水。相生说明传统框架，不是生物机制，也不测量情感敏感度。",
-          "双语笔记描绘露水草丛里的兔，现行卡名为「雨露灵兔 / The Dewy Rabbit」。清晨露水是微小却真实在场的原创比喻，不认定谁有回避型人格，或无法面对困难。"
+          "癸卯排在六十甲子的第40位。癸属阴水，叫作日主。卯对应兔，本气属木。水生木，落在草叶上的水珠正好给这张画添了一点光。",
+          "「雨露灵兔」是 DestinyPixel 给这张卡起的名字。一滴露水很小，落在草尖上却亮得显眼。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 微小的感知，也能成为真实贡献",
+        "title": "2. 注意到那一小会儿的安静",
         "paragraphs": [
-          "在这种读法里，兔会注意声音柔下来的边缘、一点犹豫的停顿，或别人略过的颜色。这样的注意能丰富故事、友谊或普通散步，不必用戏剧性方式宣布自己才有意义。",
-          "张力是以为内心很明显的东西，在外面也同样可见。别人可以在乎，却仍不知道你注意到了什么。说出一个细节，是让它在共同世界里有位置，而不是等人毫无线索地发现。"
+          "饭桌上换个话题，你做得很自然。难的是回家路上还在猜，是谁那句话惹他不高兴了？",
+          "也有可能他只是没听清那个笑话。看到一个人低头，和知道他为什么低头，中间还隔着一句问候。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 给温柔一句话",
+        "title": "3. 感情 · 晚点再谈也有个约定",
         "paragraphs": [
-          "在一个虚构情境里，伴侣改变了一个你一直暗暗期待的安排。你说「没关系」，因为失落似乎太小，不值得谈，随后却渐渐疏远。对方没有清楚的机会回应那个感受。",
-          "一句轻的话可以同时容纳两件事：「我理解为什么要改，但我有点难过，因为一直期待那段时间。」不必指责，也不必抹去自己。雨露灵兔的亲近通过一点看得见的感受生长，不通过爱情能否读心的考试。"
+          "吵完架你把手机扣在桌上，想等心里平静些再回。对方看着发出去的最后一句，等到半夜。",
+          "“我现在说不清楚，明早去买早点的时候咱们聊聊，好吗？”留给自己一晚，也让对方知道还有下文。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 细腻经过选择，才成为表达",
+        "title": "4. 工作 · 看见新手停在哪儿",
         "paragraphs": [
-          "意象可以对应轻手落笔的工作：为短文选词、画一个场景、听一段讲述，或发现地方的小变化。这是探索注意力的方式，不是给癸卯生日指定职业。",
-          "设想画雨后的庭院。每块砖都画出来，可能埋没真正吸引你的东西：一片叶子下面的倒影。选出那个细节，也让纸面有一部分空着。安静的贡献通过选择而有特点，不通过完全消失。"
+          "教人用自助机，对方手指在屏幕上悬了好一会儿。你没替他按，问了句：“这儿你觉得该选哪个？”",
+          "原来两个选项名字太像。改动几个字，后面排队的人都省了事。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与癸酉比较：被滋养与向外滋养",
+        "title": "5. 癸卯和癸酉放在一起看",
         "paragraphs": [
-          "癸卯与癸酉的天干同为阴水癸。酉支本气属金，关系是金生水；卯支本气属木，关系是水生木。仅看这层比较，一组指向日主获得生助，一组从日主向外。",
-          "水晶神凰问，怎样分开观察到的差异与猜出的动机。雨露灵兔问，细微感知怎样成为别人能够接触的表达。核对一个细节的含义，与把细节交出来，是注意力的不同阶段。"
+          "两边的日主都是阴水。差别在后一个字，卯对应兔，本气属木，酉对应鸡，本气属金。",
+          "水晶神凰像把光收在晶面里，雨露灵兔把那点水留给草木。想一想，你今天也有人照顾吗？"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 说一件最小的真事",
+        "title": "6. 给那条搁着的消息回个音",
         "paragraphs": [
-          "选今天一个仍留在心里的时刻，先写一句具体发生了什么，再写一句它对你意味着什么。保持小尺度：声音、被打断的计划、一个善意动作，或想记住的颜色。",
-          "愿意的话，把两句话分享给能接住它们的人。练习不要求解释每种情绪，而是让一滴露水能够被看见，不要求它成为洪流。"
+          "看看有没有一条消息，你点开好几次又退出来，生怕答得不好。对方此刻最想知道的，可能只是你看见了没有。",
+          "“看到了，我得再想想，周五前给你回音。”选个自己做得到的时间。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 一个日子不是依恋诊断",
+        "title": "7. 怎样查自己是不是癸卯日柱",
         "paragraphs": [
-          "兔年不能确定癸卯日。查询使用完整公历生日，未知时辰保留未知。一个日柱不能补出时柱、确定整盘平衡，也不能认定一个人会怎样处理亲密。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为癸卯日。这里的兔对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「雨露灵兔」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

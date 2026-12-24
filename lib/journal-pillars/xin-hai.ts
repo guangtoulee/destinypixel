@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Xin Hai Day Pillar (辛亥): The Jewel Boar",
-    "description": "Xin Hai joins Yin Metal with the Pig/Boar branch's principal Water. The Jewel Boar explores a precise inner impression finding a flowing form that another person can enter.",
+    "description": "Xin Hai (辛亥) pairs Yin Metal with the Pig branch. The Jewel Boar likes to let an impression settle. How do you ask for time when someone is waiting on your answer?",
     "topic": "The Jewel Boar",
-    "introduction": "Xin Hai pairs 辛, Yin Metal, with 亥, the Pig/Boar branch whose principal element is Water. Metal generates Water. The Jewel Boar imagines a small clear gleam meeting a wide, moving world. Its strength is giving a private impression an evocative form; its tension is waiting for perfect understanding before allowing any encounter.",
-    "takeaway": "A pearl need not become ordinary to be shared. The Jewel Boar asks what small expression could let someone approach the world you see.",
+    "introduction": "At the party you sit off to one side, barely saying a word. On the way home you tell a vivid story about something the people in the middle of it never even noticed.",
+    "takeaway": "The Jewel Boar likes to let an impression settle. How do you ask for time when someone is waiting on your answer?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Metal giving rise to Water",
+        "title": "1. Xin Hai and the five elements",
         "paragraphs": [
-          "Xin Hai is the 48th pair in the sixty-part cycle. Xin is Yin Metal, while Hai is Pig/Boar with principal Water. The direction is Metal generating Water, not Water generating Metal.",
-          "The earlier creative notes placed a pearl in a dark sea. The current Jewel Boar preserves this contrast of a distinct object and surrounding depth. The pearl is an artistic thread, not proof that the day grants rare talent or a superior sensibility."
+          "Xin Hai is number 48 in the sixty-day cycle. 辛 is Yin Metal, the Day Master. 亥 is the Pig branch. Its main element is Water. Metal generates Water in this pairing, starting from the Metal Day Master.",
+          "The Jewel Boar is DestinyPixel’s illustrated card for Xin Hai. A pearl looks different through water than it does in the hand."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A distinct impression wants a form",
+        "title": "2. Finding words on the way home",
         "paragraphs": [
-          "A particular colour at dusk, a phrase that will not leave, or a melody heard differently on the way home can become the beginning of a private world. This portrait values that specificity. Not every experience needs to be translated immediately into something obvious.",
-          "Its tension is deciding in advance that no one could understand. Sometimes the missing piece is not a perfectly matched soul, but a first image or sentence offered to another person. A form can carry part of an experience without exhausting everything it means."
+          "Friends ask what you thought of the film. Your mind goes blank. Hanging out the washing next morning, you suddenly understand why that last window stayed open.",
+          "The group chat has moved on. The person who asked last night might still love to hear it."
         ]
       },
       {
         "id": "love",
-        "title": "3. Let a song have a sentence beside it",
+        "title": "3. Love · Two answers, two clocks",
         "paragraphs": [
-          "Imagine sending a partner a song because it says something you cannot quite explain. They reply that they like the guitar. You feel that the real message has been missed, although you never said which part of the song mattered.",
-          "Try adding one sentence: 'The last verse reminds me of how I felt when we met.' Their response may then open a different conversation. In this reading, intimacy does not require losing mystery, but it benefits from a small doorway into it."
+          "You want to see the apartment in evening light. Your partner needs to know whether to renew the old lease.",
+          "“I like it. Can we see it again at six and decide after dinner?” You’ve got time to think and your partner knows the plan."
         ]
       },
       {
         "id": "career",
-        "title": "4. Give atmosphere one recognisable detail",
+        "title": "4. Work · Give a feeling a reference point",
         "paragraphs": [
-          "A writer wants to convey loneliness in a seaside town. Rather than explain every feeling, they choose a light left on in an empty café. The scene becomes accessible because one precise detail carries something larger.",
-          "This may be useful in writing, photography, music or other forms of expression. It is not a career assigned to Xin Hai. The creative task is to make a personal impression available without sanding away its particularity; obscurity and depth are not automatically the same thing."
+          "You want a set of photos to feel like the moment the rain stops. A colleague is trying different blues. You’re thinking of warm light reflected on pavement.",
+          "Pull up the street photo on your phone and point to the reflection. Now you can work together."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Xin Hai and Xin Chou: a gleam offered or protected",
+        "title": "5. Xin Hai and Xin Chou",
         "paragraphs": [
-          "Both have Yin Metal Xin. Hai's principal element is Water, so Metal generates Water. Chou's principal element is Earth, which generates Metal. The elemental direction changes even though the Day Master stays the same.",
-          "The Pearl Ox portrait asks how a protected value can become visible. The Jewel Boar asks how a distinct impression can move outward into expression. The pearl appears in both earlier creative notes, but its role differs: one highlights shelter, the other a passage into a wider medium."
+          "The Day Master stays the same, Yin Metal. Look at the animal to spot the change. The Pig branch carries Water and the Ox carries Earth.",
+          "The Pearl Ox keeps the pearl safe. The Jewel Boar wants to tell you about the ring of light it casts in water."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Make one small doorway",
+        "title": "6. One thing you can answer",
         "paragraphs": [
-          "Choose an impression you have kept to yourself. Give it a short form: three sentences, a sketch or a small selection of sounds. Include one concrete detail that another person could recognise.",
-          "If you share it, notice what they actually encounter rather than testing whether they reproduce your entire inner world. The practice lets an expression begin a conversation, without making complete agreement the price of entry."
+          "Find an invitation you’ve been meaning to answer. If you know when you’re free but haven’t picked a place, send the day ahead of the details.",
+          "“Saturday works. Can I pick a place tonight?”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. Sensibility cannot be measured from a birthday",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Pig/Boar year does not determine Xin Hai. Use a full date for day-pillar discovery and preserve an unknown birth time. A single pair cannot establish the whole chart or explain a person's emotional distance.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Xin Hai day, use the year, month and day of your birth in the Gregorian calendar. The Pig here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Jewel Boar scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "辛亥日柱：宝珠神猪",
-    "description": "辛亥为阴金与亥水相配，传统关系是金生水。宝珠神猪讨论独特感受怎样获得流动的表达，让别人有机会走近。",
+    "title": "辛亥日柱详解：宝珠神猪",
+    "description": "辛亥日柱，阴金配亥（猪）。宝珠神猪喜欢把见闻留在心里慢慢回味。回消息慢一点，怎样也让在等的人心里有数？",
     "topic": "宝珠神猪",
-    "introduction": "辛亥，是阴金的辛与本气属水的亥猪相配，五行关系为金生水。宝珠神猪把它想象成一点清楚的光，遇见宽广流动的世界。它的长处是让私人的感受得到有回味的形状；张力则是，等到完全被理解才肯相遇，最后没有相遇发生。",
-    "takeaway": "珍珠不必变得普通，才能被分享。宝珠神猪问，哪一种小小的表达，能让别人靠近你所看见的世界。",
+    "introduction": "聚会时你坐在边上，没说几句话。回家路上却把一个小细节讲得活灵活现，连当时站在正中间的人都没注意到。",
+    "takeaway": "宝珠神猪喜欢把见闻留在心里慢慢回味。回消息慢一点，怎样也让在等的人心里有数？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 金生水，方向不能颠倒",
+        "title": "1. 辛亥的五行怎么看",
         "paragraphs": [
-          "辛亥是六十甲子的第48位。辛为阴金，亥对应猪，本气属水。这里的关系是金生水，而不是水生金。",
-          "早期创作笔记把珍珠放进深海。当前宝珠神猪保留清楚物件与周围深度的反差。珍珠是艺术线索，不证明这个日子赋予罕见天赋或高人一等的感受力。"
+          "辛亥排在六十甲子的第48位。辛属阴金，叫作日主。亥对应猪，本气属水。这里说的金生水，起点是日主的金。",
+          "「宝珠神猪」是 DestinyPixel 给这张卡起的名字。水里一颗珠子，光透过来，颜色跟在岸上看很不一样。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 独特的感受，也想得到一种形状",
+        "title": "2. 热闹过后才有话说",
         "paragraphs": [
-          "黄昏的一种颜色，始终忘不掉的句子，或回家路上忽然听出新意味的旋律，都可能成为私人世界的开端。这幅肖像珍惜那份具体，不要求每种经验立刻变成浅显的说明。",
-          "它的张力，是提前认定没有人会懂。有时缺少的并非绝对契合的灵魂，而是一幅先递出去的画面、一句先说出来的话。表达可以承载一部分经验，不必把全部意义一次用完。"
+          "看完电影，朋友追着问好不好看，你一时答不上来。第二天晾衣服，忽然想起片尾那扇窗为什么一直开着。",
+          "等你把这段话写进手机，群聊早换了话题。不过，昨晚问你的那个人可能还想听。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 在一首歌旁边，添一句自己的话",
+        "title": "3. 感情 · 有些回答可以分开说",
         "paragraphs": [
-          "设想给伴侣发一首歌，因为它说出了你还讲不清的感受。对方回复吉他很好听，你却觉得真正的信息完全没有抵达，尽管从未说过哪一部分对自己重要。",
-          "可以添一句：「最后那段歌词让我想起我们刚认识时的心情。」回应也许就会打开另一种谈话。在这套读法中，亲密不要求神秘消失，但可以有一个走进去的小入口。"
+          "一起看完房，你还想回去看看傍晚的采光。爱人在等你说要不要续租，来回问了好几次。",
+          "“我喜欢那套，想六点再看一眼。今晚吃完饭我们定。”想清楚需要时间，报个信只用一小会儿。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让气氛落在一个可辨认的细节上",
+        "title": "4. 工作 · 把感觉说得具体些",
         "paragraphs": [
-          "作者想写海边小城的孤独，没有逐一解释所有情绪，而是选了空咖啡馆里仍亮着的一盏灯。一个准确细节承载更大的感受，场景因此变得可以进入。",
-          "这可以用于写作、摄影、音乐或其他表达，不是分配给辛亥的职业。创作的问题，是让私人的印象可被接触，又不磨掉它的特点；晦涩与深度并不自动相等。"
+          "给一组照片配色，你说想要“雨刚停的感觉”。同事找了半天蓝色，你心里惦记的却是路面上反着的暖光。",
+          "把手机里那张街景翻出来指给他看。两个人很快就能说到一起去。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 辛亥与辛丑：递出的光，与被保护的光",
+        "title": "5. 辛亥和辛丑放在一起看",
         "paragraphs": [
-          "两者都以阴金辛为日主。亥支本气属水，金生水；丑支本气属土，土生金。日主相同，主要元素的生助方向却改变了。",
-          "怀珠神牛问，被保护的价值怎样慢慢显露；宝珠神猪问，一份独特感受怎样向外流动，成为表达。旧创作笔记都出现珍珠，作用却不同：一幅强调庇护，一幅强调进入更宽广的媒介。"
+          "两边的日主都是阴金。差别在后一个字，亥对应猪，本气属水，丑对应牛，本气属土。",
+          "怀珠神牛舍不得把珠子拿出来，宝珠神猪更想说说珠子映在水里的那圈光。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const xinHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 做一个很小的入口",
+        "title": "6. 只先回一件事",
         "paragraphs": [
-          "选一份一直留给自己的感受，给它简短的形状：三句话、一张草图，或几段声音的组合。放进一个别人能够辨认的具体细节。",
-          "如果分享，留意对方实际接触到了什么，不把交流变成能否完整复现你内心的测验。这个练习让表达成为谈话的开端，不要求完全一致才能进门。"
+          "找一条迟迟没有回复的邀请。要是已经知道哪天有空，只差去哪儿没定，不妨先把日期告诉等你的人。",
+          "“周六可以，地方容我晚上再挑。”"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 生日不能测量感受力",
+        "title": "7. 怎样查自己是不是辛亥日柱",
         "paragraphs": [
-          "猪年不能确定辛亥日。查询需要完整日期，未知出生时刻保持未知。一个干支组合不能确定整盘，也不能解释一个人为什么显得疏远。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为辛亥日。这里的猪对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「宝珠神猪」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

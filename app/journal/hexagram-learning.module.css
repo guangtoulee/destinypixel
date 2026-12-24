@@ -5,3 +5,6 @@
 @media(max-width:650px){.grid{width:calc(100% - 40px);grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tile>a{padding:16px}.tile h2{font-size:18px}.tile p{font-size:13px}.prose pre{padding:18px;font-size:17px}.prose h2{font-size:24px}.prose h3{font-size:20px}.opening{padding:16px 18px;font-size:18px}}
 
 .opening {margin:26px 0}.opening p{margin:0}
+
+.lead {font-size: 1.05rem; line-height: 1.85; max-width: 68ch; overflow-wrap: anywhere}
+.lead p {margin: 0 0 1em}

@@ -1,3 +1,4 @@
+import { readingEdition } from "../lib/hexagram-learning/reading-edition";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import React from "react";
@@ -32,13 +33,17 @@ async function main(){
   assert.equal((directory.match(/<div[^>]*data-hexagram-diagram/g)??[]).length,64);
   console.log(`PASS ${locale} directory: 64 complete links, accessible diagrams, metadata and ItemList`);
   for(let start=0;start<64;start+=4)await Promise.all(catalog[locale].slice(start,start+4).map(async({id}:{id:string})=>{
-   const a=JSON.parse(readFileSync(`content/hexagrams/${locale}/${id}.json`,'utf8')),page=await get(href(id,locale));
+   const a=readingEdition(JSON.parse(readFileSync(`content/hexagrams/${locale}/${id}.json`,'utf8')),locale),page=await get(href(id,locale));
    const schema=metadata(page,id,locale,sitemap).find(s=>s['@type']==='Article');assert.equal(schema.headline,a.title);assert.equal(schema.inLanguage,tags[locale]);assert.deepEqual(schema.citation,sources.filter((s:{id:string})=>a.sourceIds.includes(s.id)).map((s:{url:string})=>s.url));
    const body=page.match(/<div[^>]*data-full-manuscript[^>]*>([\s\S]*?)<\/div>/)?.[1];assert.ok(body,`${id}: missing manuscript`);
-   const opening=page.match(/<div[^>]*data-manuscript-opening[^>]*>([\s\S]*?)<\/div>/)?.[1];assert.ok(opening);assert.ok(page.indexOf('data-manuscript-opening')<page.indexOf('class="journal_contents'));
-   const actual=text(`<h1>${a.title}</h1>`+opening+body),expected=text(renderToStaticMarkup(<Markdown>{a.articleMarkdown}</Markdown>));assert.equal(actual,expected,`${locale}/${id}: full manuscript differs`);
-   for(const line of a.lineNotes){assert.ok(actual.includes(line.classical));assert.ok(actual.includes(line.label));for(const paragraph of line.paragraphs)assert.ok(actual.includes(text(renderToStaticMarkup(<p>{paragraph}</p>))));}
-   const pre=body.match(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/);assert.ok(pre);assert.equal(attrs(pre[1]).role,'img');assert.ok(attrs(pre[1])['aria-label']);
+   const opening=page.match(/<div[^>]*data-manuscript-opening[^>]*>([\s\S]*?)<\/div>(?=<(?:p|a)\b)/)?.[1];assert.ok(opening);assert.ok(page.indexOf('data-manuscript-opening')<page.indexOf('class="journal_contents'));
+   const h1 = page.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/)?.[0];
+   assert.equal(text(h1 ?? ""), a.title, locale + id);
+   const subtitle = a.subtitle ? page.match(/<p[^>]*class="[^"]*subtitle[^"]*"[^>]*>[\s\S]*?<\/p>/)?.[0] : "";
+   if (a.subtitle) assert.equal(text(subtitle ?? ""), a.subtitle, locale + id);
+   const actual=text([h1,subtitle,opening,body].join("")),expected=text(renderToStaticMarkup(<Markdown>{a.articleMarkdown}</Markdown>));assert.equal(actual,expected,`${locale}/${id}: full manuscript differs`);
+   for(const line of a.lineNotes){assert.ok(actual.includes(line.classical));assert.ok(actual.includes(line.label));for(const paragraph of line.paragraphs)assert.ok(actual.includes(text(renderToStaticMarkup(<Markdown>{paragraph}</Markdown>))),locale+id+line.label+" "+paragraph.slice(0,75));}
+   const pre=body.match(/<pre\b([^>]*)>([\s\S]*?)<\/pre>/);assert.ok(pre, locale+id+" missing diagram in "+body.slice(0,96));assert.equal(attrs(pre[1]).role,'img');assert.ok(attrs(pre[1])['aria-label']);
    const strokes=decode(pre[2].replace(/<[^>]*>/g,'')).trim().split('\n');assert.equal(strokes.length,6);
    for(const [i,line] of [...a.lineNotes].reverse().entries()){assert.ok(strokes[i].endsWith(line.label));assert.equal(strokes[i].slice(0,strokes[i].lastIndexOf(line.label)).trim().includes(' '),line.polarity==='yin');}
    const sections=[...body.matchAll(/<h2 id="(section-\d+)"/g)].map(m=>m[1]);assert.equal(new Set(sections).size,sections.length);for(const s of sections)assert.ok(page.includes(`href="#${s}"`));

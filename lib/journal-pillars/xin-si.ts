@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const xinSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Xin Si Day Pillar (辛巳): The Molten Serpent",
-    "description": "Xin Si pairs Yin Metal 辛 with 巳, Snake, whose principal element is Fire. Fire controls Metal.",
+    "description": "Xin Si Day Pillar · The Molten Serpent. The Molten Serpent knows the awkward weeks of practice behind a polished entrance.",
     "topic": "The Molten Serpent",
-    "introduction": "Xin Si pairs Yin Metal 辛 with 巳, Snake, whose principal element is Fire. Fire controls Metal. The Molten Serpent imagines a precise surface becoming fluid enough to take another form. Its strength is revision; its tension is mistaking a new appearance for a complete new self.",
-    "takeaway": "A changing form can keep a recognisable thread. The Molten Serpent asks what survives a transformation and what is still being learned.",
+    "introduction": "On the way to meet your first client you practiced your introduction in the lift mirror twice. Years later you take the stage in an old sweater. Someone asks where you learned to look so comfortable.",
+    "takeaway": "The Molten Serpent knows the awkward weeks of practice behind a polished entrance.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Transformation is the story, not a guaranteed destiny",
+        "title": "1. Between shapes",
         "paragraphs": [
-          "Xin Si is the eighteenth pair of the cycle. Xin is Yin Metal, while Si is the Snake branch with principal Fire. The main relationship is Fire regulating Metal. This does not establish the strength of the Day Master or whether Fire is useful in a complete chart.",
-          "The current name is The Molten Serpent, or 金火灵蛇. The original bilingual notes show a snake changing in a furnace, with a liquid-metal sheen. We keep the image of revision while separating it from claims of inevitable social ascent. A change of appearance is not evidence of either dishonesty or personal growth."
+          "Xin Si (辛巳) is number 18 in the sixty-day cycle. The Day Master is Yin Metal (辛). The Snake branch (巳) has Fire as its main element. Fire shapes Metal in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Old edges disappear in the heat. Some time passes before you can make out the curve of the serpent. Waiting is hardest when you can’t yet see the new shape."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const xinSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Learning a new role does not erase the earlier one",
+        "title": "2. The first class",
         "paragraphs": [
-          "This portrait is interested in adaptation that has a visible history. You may learn a new vocabulary, change a working method or become more comfortable in unfamiliar company. Those are ordinary forms of development. They need not be presented as qualities you always possessed.",
-          "In an invented introduction, 'I recently moved from operations into design and am building experience in research' tells people where you can contribute and where you are learning. It is more useful than a polished label that leaves everyone guessing. You can show direction without claiming you have already arrived."
+          "You watch the demonstration three times before dance class. When the teacher calls you to the front, you’re still anxious about falling behind.",
+          "From the back row one evening you see the most elegant dancer in the room look down and laugh at her own feet."
         ]
       },
       {
         "id": "love",
-        "title": "3. Leave some room for an unpolished evening",
+        "title": "3. After a bad day",
         "paragraphs": [
-          "Imagine a fictional couple who photograph the best moments of their trips but cannot discuss a disappointing afternoon. Both feel pressure to keep the relationship looking as successful as its pictures. The missing conversation does not prove the affection was false; it shows that their way of presenting it has become too narrow.",
-          "Try describing the ordinary experience before deciding how it should look: 'I was lonely while we were arranging everything for the photo.' Ask what the other person experienced too. A private disagreement need not become public content, and privacy need not mean that the two people inside the relationship cannot speak honestly."
+          "You admire your partner’s poise. They love seeing you in your element. No wonder it’s tempting to pretend today’s presentation went well.",
+          "Try telling them about the moment your mind went blank. They might clear a spot on the sofa and ask you to sit closer."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let a new technique meet an old intention",
+        "title": "4. Learning a new tool",
         "paragraphs": [
-          "A maker learns a new way to shape metal. The first objects look different, yet a familiar curve gradually reappears. Learning the technique becomes a conversation with an existing taste.",
-          "The molten image can illuminate creative change without promising social ascent. The interesting result is not a spotless reinvention but a form carrying both discovery and continuity."
+          "In your first week with new software even a straight line takes forever. You miss the curve you could get with one turn of a pen.",
+          "Work beside an older drawing. Which effects are worth learning all over again? Where would you still reach for the pen?"
         ]
       },
       {
         "id": "change",
-        "title": "5. Ask which part of the change you would keep without applause",
+        "title": "5. Away from the camera",
         "paragraphs": [
-          "A new role can bring useful opportunities and unfamiliar expectations. Before accepting every expectation as improvement, identify what you actually want to learn and what merely helps you appear to belong. In a fictional club, you might enjoy the work but not the expensive social routine around it.",
-          "You can keep the useful relationship while declining a demand that does not fit. The original notes link status with wealth; the article does not preserve that promise. A more concrete measure is whether the new arrangement lets you do work you value while stating your limits truthfully."
+          "The beautiful jacket came out for one group photo. An unremarkable stool under your desk gets used every day.",
+          "Looking back on what made this year more comfortable, you might be particularly grateful for the afternoon you picked out the stool."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Xin Si and Ji Si: the same Snake, different starting elements",
+        "title": "6. Two serpents in the firelight",
         "paragraphs": [
-          "Ji Si has Yin Earth as its Day Master; Xin Si has Yin Metal. Both have the Si branch with principal Fire, but Fire generating Earth differs from Fire regulating Metal. The shared branch cannot establish identical motives or a shared relationship pattern.",
-          "The Golden Serpent asks how social coordination can retain consent and accurate promises. The Molten Serpent asks how personal change can retain a truthful account of what is still being learned. Compare those questions without treating either card as a test of sincerity."
+          "Xin Si and Ji Si share the Snake branch. The Golden Serpent gets a table of strangers talking.",
+          "The Molten Serpent goes home thinking about how to make the opening sound more natural next time."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const xinSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Keep a record of one transformation",
+        "title": "7. Keep a beginner’s photo",
         "paragraphs": [
-          "Choose a small work you have revised. Place an early and later version together and name one change, one surviving feature and one question the new version has opened.",
-          "Let the unfinished part remain visible. The exercise treats transformation as an ongoing craft rather than a before-and-after claim of perfection."
+          "Put a picture from your first week of learning beside one from today. Look at where you held your hands, how high your shoulders were and whether you were smiling.",
+          "Does the detail you once wanted to hide still make you cringe?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A calendar pair does not certify a new identity",
+        "title": "8. How to check a Xin Si birthday",
         "paragraphs": [
-          "Being born in a Snake year does not establish a Xin Si day. Check the full Gregorian date, preserving an unknown birth hour. Near a day boundary, use real time and place when comparing full calculation methods.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Snake year alone can’t tell you whether you were born on a Xin Si day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Molten Serpent and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const xinSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "辛巳日柱：金火灵蛇",
-    "description": "辛巳，是阴金的辛与本气属火的巳蛇相配，五行关系为火克金。金火灵蛇把它写成明确表面变得流动，能够获得另一种形状。",
+    "description": "辛巳日柱 · 金火灵蛇。金火灵蛇每换一次新模样，都有一段生疏的日子，只有自己见过。",
     "topic": "金火灵蛇",
-    "introduction": "辛巳，是阴金的辛与本气属火的巳蛇相配，五行关系为火克金。金火灵蛇把它写成明确表面变得流动，能够获得另一种形状。长处是修订，张力则是把新外表误认为完整的新自己。",
-    "takeaway": "形状改变，仍可以保留可辨认的线索。金火灵蛇问，变化之后什么还在，什么仍在学习。",
+    "introduction": "第一次穿新西装去见客人，你对着电梯的镜子练了两遍自我介绍。几年后穿着旧毛衣上台，反倒有人来问你，怎么能这么从容。",
+    "takeaway": "金火灵蛇每换一次新模样，都有一段生疏的日子，只有自己见过。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 蜕变是故事，不是保证兑现的命运",
+        "title": "1. 金属刚熔开的时候",
         "paragraphs": [
-          "辛巳是六十甲子的第十八组。辛为阴金，巳为蛇，本气属火，主要关系为火克金。这不等于完成日主强弱判断，也不能说明整盘中火是否有利。",
-          "现行名称是「金火灵蛇 / The Molten Serpent」。原始双语笔记画炉中变化的蛇，带着液态金属的光泽。本文保留修订自己的意象，不保留阶层必然上升的承诺。外表变化既不证明虚假，也不自动证明成长。"
+          "辛巳在六十甲子中排第18。辛属阴金，是这一日的日主。巳对应蛇，本气属火。单看这两项，火克金。传统八字还会结合季节和其余三柱来读。",
+          "火光里，金属原来的棱角慢慢消失。要过一阵子，才看得清灵蛇弯曲的身形。中间那段没个准形的工夫，最考验耐心。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const xinSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 学会新角色，不需要抹掉旧起点",
+        "title": "2. 第一次做的事",
         "paragraphs": [
-          "这幅画像关注有迹可循的适应：学习新词汇、改工作方法，或在陌生人群中慢慢自在。这些都是普通的发展，不必被包装成自己一直拥有的天赋。",
-          "一个原创自我介绍可以说：「我最近从运营转到设计，正在积累研究经验。」别人因此知道哪些事情能合作、哪些仍在学习，比只有光鲜头衔却让人猜更有用。可以展示方向，不必声称已经抵达。"
+          "报了舞蹈班，上课前你在家看了三遍示范。被老师叫到前排，心里还是很怕跟不上。",
+          "有回站在后排，才发现那个跳得最轻松的同学，踩错脚的时候也会低头偷笑。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 给一个不够好看的晚上留位置",
+        "title": "3. 回家以后",
         "paragraphs": [
-          "设想一对原创场景中的伴侣，旅行最好的时刻都会拍下来，却难以讨论失望的下午。双方都感到关系必须像照片一样成功。缺少这段对话，不证明感情是假的，而是呈现方式已经太窄。",
-          "先描述实际经历，再决定它应该看起来怎样：「大家一直安排拍照时，我有些孤单。」也问对方体验如何。私人分歧不必公开发布；保留隐私，也不等于关系里的两个人不能诚实谈。"
+          "你喜欢恋人把事情办得漂亮，他也爱看你神采奕奕的样子。难怪今天汇报讲砸了，进门还想装作一切顺利。",
+          "试着把那句忘词的狼狈讲给他听。也许他会挪开沙发上的东西，叫你过来坐近点。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让新技法遇见旧心意",
+        "title": "4. 新手艺还生的时候",
         "paragraphs": [
-          "制作者学习新的金属塑形方式，起初作品很不一样，后来熟悉的弧度又慢慢出现。学习技法成为与原有趣味的对话。",
-          "流动金属可以照见创作变化，不承诺阶层上升。有意思的结果不是无瑕重生，而是同时带着发现与延续的形状。"
+          "改用一套新工具画图，头一周连画条直线都慢。你想念原先那支笔，手腕一拐就有了合适的弧度。",
+          "把旧作品放在旁边试，看看什么地方值得重学，什么地方还可以照旧用笔。"
         ]
       },
       {
         "id": "change",
-        "title": "5. 没有掌声，哪部分改变仍值得保留",
+        "title": "5. 没人看见的时候",
         "paragraphs": [
-          "新角色能带来机会，也带来陌生期待。把所有要求都当进步之前，分清真正想学什么，什么只是让自己看起来属于这里。比如一个假设的社群，你喜欢共同工作，却不适应外围昂贵的社交安排。",
-          "可以保留有用关系，也拒绝不合适的要求。原稿把地位与财富相连，本篇不保留保证。更具体的衡量是，新安排是否让你做重视的事，同时能诚实说明限度。"
+          "那件外套只在合影时穿过一次。桌下那张不起眼的脚凳，你每天都在用。",
+          "说起这一年过得舒服了些，最想谢谢的或许是买脚凳那天的自己。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 辛巳与己巳：同为蛇支，元素起点不同",
+        "title": "6. 同在火光里",
         "paragraphs": [
-          "己巳日主为阴土，辛巳为阴金，两者巳支本气同为火；火生土与火克金并不一样。同一地支不证明相同动机或相同关系模式。",
-          "流金灵蛇问社交协调怎样保留同意与准确承诺；金火灵蛇问自我改变怎样保留真实的学习记录。比较这些问题，不把任何一张卡当成真诚测验。"
+          "辛巳与己巳都配蛇。流金灵蛇进到陌生场合，先想办法让同桌的人聊起来。",
+          "金火灵蛇回家以后，可能还在琢磨今晚那段开场白，下一次怎么讲会更自然。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const xinSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 为一次变化留下记录",
+        "title": "7. 留一张生疏的照片",
         "paragraphs": [
-          "选一件修改过的小作品，把早期与后期版本放在一起，说出一个变化、一个保留的特点，以及新版本打开的一个问题。",
-          "让未完成部分也可见。练习把变化看作持续手艺，不是完美前后的宣传对照。"
+          "找出刚开始学一样东西时拍的照片，和今天的摆在一起。尤其看看那时候你把手放在哪里，肩膀抬多高，笑起来是什么样子。",
+          "当年最怕别人看到的那一点，现在还让你难为情吗？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 干支，不为新身份发证",
+        "title": "8. 怎样查自己是不是辛巳日",
         "paragraphs": [
-          "蛇年出生不等于辛巳日。查完整公历日期，保留未知时辰。日界附近，比较完整方法时使用真实出生时间与地点。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "蛇年出生的人，日柱未必是辛巳。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「金火灵蛇」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

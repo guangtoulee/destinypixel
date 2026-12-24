@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const wuXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Xu Day Pillar (戊戌): The Volcano Dog",
-    "description": "Wu Xu brings Yang Earth and Dog Earth together. Explore the Volcano Dog's steadfast presence, unspoken warmth and the difference between keeping a promise and preserving its old form.",
+    "description": "Wu Xu (戊戌) pairs Yang Earth with the Dog branch. The Volcano Dog keeps a promise. How does someone close to you know you still care when a quarrel leaves you speechless?",
     "topic": "The Volcano Dog",
-    "introduction": "Wu Xu pairs a Yang Earth Day Master with the Dog branch, whose principal element is also Earth. The repeated element gives the Volcano Dog an artistic starting point of weight and continuity. The volcano adds a second layer: what looks unmoving can contain warmth. The portrait's question is whether loyalty can remain recognizable while its expression changes.",
-    "takeaway": "The possible strength of this image is staying present after the dramatic moment has passed. Its tension is mistaking the familiar form of a promise for the promise itself, or leaving affection so unspoken that others cannot feel it.",
+    "introduction": "You’re at the bike shop first thing, getting your partner’s flat fixed even after last night’s row. You come home surprised to find she’s still upset. The bike is fine now. Those last few words are still hanging in the air.",
+    "takeaway": "The Volcano Dog keeps a promise. How does someone close to you know you still care when a quarrel leaves you speechless?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Two main Earth elements do not settle the chart",
+        "title": "1. Wu Xu and the five elements",
         "paragraphs": [
-          "Wu Xu is thirty-fifth in the sexagenary cycle. Wu is Yang Earth; Xu is the Dog branch with principal Earth. Their shared element is the starting fact, not proof that the whole chart has excessive Earth or needs a particular remedy. The seasonal setting and other components still matter.",
-          "The creative notes place a stone dog at a volcanic pass. The current name is The Volcano Dog, or 火山神犬. The hidden heat belongs to the original landscape; it is not a prediction that people born on Wu Xu days will eventually erupt."
+          "Wu Xu is number 35 in the sixty-day cycle. 戊 is Yang Earth, the Day Master. 戌 is the Dog branch. Its main element is Earth. Both characters belong to Earth.",
+          "The Volcano Dog is DestinyPixel’s illustrated card for Wu Xu. The heat in a quiet volcano gives the card its name. Both entries in the table are Earth."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const wuXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Steadiness can be warm",
+        "title": "2. Standing your ground",
         "paragraphs": [
-          "In this portrait, the dog stays when the crowd has gone. Its possible appeal is dependable presence: remembering an old friendship, caring for something through an unglamorous season, treating a promise as more than the mood in which it was made.",
-          "But a stone surface can make warmth hard to read. 'You should already know' asks another person to interpret all the feeling you have left inside. A small direct expression of affection does not make constancy less solid. It gives the solid thing a temperature that someone else can actually feel."
+          "When a friend calls about a midnight move, you turn up with rope already in the trunk. It’s good to have someone you can call at that hour.",
+          "But if your friend wants to leave half the boxes for tomorrow, is it worth driving till dawn to keep a promise they’ve just let you out of?"
         ]
       },
       {
         "id": "love",
-        "title": "3. Keep the meaning of the promise",
+        "title": "3. Love · What your silence sounds like",
         "paragraphs": [
-          "In an invented scene, a couple has always spent Sunday visiting relatives together. A new work pattern makes the trip exhausting for one person. The other hears a request to change the routine as a rejection of the family.",
-          "They can ask what the visit was meant to preserve: connection, help with a task or time with someone who lives alone. A shorter visit or a different day may honor that meaning better now. The Volcano Dog's loyalty need not be measured by how little its habits move."
+          "You’re keeping quiet for fear of saying something cruel. Across the table someone has been waiting long enough to wonder if they deserve an answer.",
+          "“That hurt. I need a walk around the block. Can we talk when I get back?” Coming back matters."
         ]
       },
       {
         "id": "career",
-        "title": "4. Continuity needs a living reason",
+        "title": "4. Work · The test of a new method",
         "paragraphs": [
-          "The image can illuminate work that keeps something usable over time: maintaining a venue, tending a collection or practicing a craft with a long history. This is an interpretive theme, not a profession determined by the pillar.",
-          "Imagine caring for an old theater curtain. Keeping every damaged fastening unchanged would preserve its appearance briefly while making it harder to use. A careful repair can keep the curtain part of a living theater. Continuity lies partly in continued purpose, not only in leaving every detail untouched."
+          "Your battered logbook tells you exactly which machines have had trouble. A switch to digital records makes you worry that years of experience will disappear.",
+          "Give the new system last month’s breakdown as a test. How long does it take a new hire to find the part that needed replacing?"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Wu Xu with Wu Chen",
+        "title": "5. Wu Xu and Wu Chen",
         "paragraphs": [
-          "Both use the Yang Earth stem Wu, and both branches have principal Earth. That shared summary does not make Chen and Xu the same branch or erase their different place in a full chart. It also gives no basis for ranking the two people who might share those labels.",
-          "Our Imperial Dragon asks how a large, protective presence can avoid deciding for others. The Volcano Dog asks how a steadfast presence can remain warm and responsive. These distinctions come from the original dragon and volcanic-dog narratives, rather than claiming that the two main Earth labels alone prove them."
+          "Both days have a Yang Earth Day Master and an Earth branch. The animals give them away. Look for the Dog in Wu Xu and the Dragon in Wu Chen.",
+          "The Imperial Dragon might think about keeping a building safe for generations. The Volcano Dog remembers whose door it promised to watch tonight."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const wuXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Name the promise beneath the habit",
+        "title": "6. Finish yesterday’s conversation",
         "paragraphs": [
-          "Choose one routine you have defended because it matters to you. Complete two sentences: 'What I want to keep is…' and 'The form it currently takes is…' See whether the first sentence names a value or simply repeats the schedule.",
-          "If circumstances have changed, imagine one different form that could protect the same value. You need not adopt it immediately. The exercise gives loyalty a little room to breathe, so a promise can remain alive rather than becoming a monument that nobody can comfortably approach."
+          "Think of a favor you did after a disagreement. If you still owe someone an apology, try giving it without mentioning the favor.",
+          "“I was out of line yesterday when I said you always make things harder.” Give them a chance to answer."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. The day cannot decide what must never change",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Dog year does not determine Wu Xu. Use the full Gregorian birthday and keep unknown time unknown. A date-only portrait cannot supply the hour pillar, establish the full chart's strength or identify a fixed obligation to a person or place.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Wu Xu day, use the year, month and day of your birth in the Gregorian calendar. The Dog here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Volcano Dog scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const wuXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "戊戌日柱详解：火山神犬的守信、温度与变化",
-    "description": "戊戌为阳土坐戌土。火山神犬从厚重外表与内部温度的原创画面，讨论守信怎样继续有生命，而不只是维持旧形式。",
+    "title": "戊戌日柱详解：火山神犬",
+    "description": "戊戌日柱，阳土配戌（狗）。火山神犬答应的事往往记得很牢。但气头上不出声，最亲的人怎么知道你还在乎？",
     "topic": "火山神犬",
-    "introduction": "戊戌把阳土日主与本气同属土的狗支放在一起。重复的元素给火山神犬一个厚重、持续的艺术起点，火山又添上第二层：看起来不动的东西，内部也可能有温度。画像要问的是，表达方式改变以后，忠诚能不能仍被认出来？",
-    "takeaway": "这个意象可能的长处，是热闹过去以后仍然在场。它的张力，是把承诺的旧形式误当成承诺本身，或者把感情藏得太深，让别人始终感受不到。",
+    "introduction": "昨天吵完架，今天一早你照旧下楼，把对方那辆漏气的自行车送去修。回来见人还在生气，你也委屈。车修好了，昨天那句话还横在两个人中间。",
+    "takeaway": "火山神犬答应的事往往记得很牢。但气头上不出声，最亲的人怎么知道你还在乎？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 两项主要元素属土，还不能定整盘",
+        "title": "1. 戊戌的五行怎么看",
         "paragraphs": [
-          "戊戌是六十甲子的第三十五组。戊为阳土，戌为狗，本气属土。元素相同是起点事实，不证明整张命盘土过多，也不直接推出需要哪种补救。季节和其他构成仍然重要。",
-          "创意笔记把石犬放在火山山口，现行卡名为「火山神犬 / The Volcano Dog」。藏在内部的热属于原创风景，不预告戊戌日出生的人终有一天会爆发。"
+          "戊戌排在六十甲子的第35位。戊属阳土，叫作日主。戌对应狗，本气属土。两个字都跟土有关。",
+          "「火山神犬」是 DestinyPixel 给这张卡起的名字。火山看着安静，山腹里还留着热。卡名里的火来自这幅画，查五行时，两处看的都是土。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const wuXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 稳定，也可以有温度",
+        "title": "2. 认准了就很难挪步",
         "paragraphs": [
-          "在这幅画像里，人群散去以后，狗仍然留着。它可能的吸引力是可靠的在场：记得旧友，陪一件事经过不光鲜的季节，也把承诺看得比许诺时的心情更长。",
-          "但石头表面也可能让温度难以辨认。「你应该早就知道」，是在请别人解释所有没有说出来的感情。一个直接的小表达，不会让恒常变得不坚实，却能让坚实的东西有别人实际感受到的温度。"
+          "朋友半夜搬家，你开车过去，后备厢里连绑绳都备好了。事到跟前有人可以喊一声，挺让人踏实。",
+          "麻烦在于，别人说今天先搬一半，你偏想照原计划跑到天亮。你还记得自己答应过什么，忘了问人家累不累。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 留住承诺真正想留住的东西",
+        "title": "3. 感情 · 吵架时的沉默",
         "paragraphs": [
-          "在一个虚构情境里，伴侣一直每周日共同探望亲属。工作安排变化后，一方觉得往返十分疲惫，另一方却把调整例行安排听成了拒绝家人。",
-          "可以一起问，探望想保留的是什么：联系、帮忙做事，还是陪伴独居的人？缩短一次探望或换个日子，也许更能照顾现在的需要。火山神犬的忠诚，不必用习惯有多不动来衡量。"
+          "你憋着一口气，怕一开口话就重了。坐在对面的人等了半天，只觉得自己连个回应都不配有。",
+          "“刚才那句我听了挺难受。我出去走一圈，回来咱俩再说。”然后，记得回来。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 延续需要仍然活着的理由",
+        "title": "4. 工作 · 老办法管用了这么多年",
         "paragraphs": [
-          "意象可以照亮让东西长期可用的工作：维护场所、照料收藏，或练习有历史的手艺。这是解释主题，不是由日柱确定的职业。",
-          "设想照料一幅旧剧院帷幕。每个损坏的固定件都不换，短期似乎保留原貌，却会让它越来越难用。谨慎修补，反而能让帷幕继续属于活着的剧院。延续有一部分在用途继续，不只在每个细节都原封不动。"
+          "交班用的旧簿子翻得卷了边，哪台机器出过什么毛病，一查就着。换成电子记录，你最担心这些事没人记了。",
+          "拿上次的故障考考新办法。新人花了多久找出修过的零件？听完再决定那本簿子怎么留。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与戊辰比较：共同的土，不同的原创故事",
+        "title": "5. 戊戌和戊辰放在一起看",
         "paragraphs": [
-          "戊戌与戊辰都以阳土戊为日主，两个地支的本气也同属土。这不使辰与戌变成同一个地支，不消除它们在完整命盘中的差别，也不足以给两种人排高低。",
-          "皇陵金龙问，庞大而保护性的存在怎样不替别人决定。火山神犬问，稳定的存在怎样仍有温度、能够回应。这些区别来自原创的龙与火山石犬叙事，不声称仅凭两个土标签就证明了它们。"
+          "戊戌和戊辰都是阳土日主，日支的本气也都属土。看生肖就好分了，戌对应狗，辰对应龙。",
+          "皇陵金龙会想着把一座老建筑留给后来人，火山神犬认的是今晚答应过要守的门。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const wuXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 说出习惯下面的承诺",
+        "title": "6. 那句话说完了吗",
         "paragraphs": [
-          "选一个因为重要而一直捍卫的习惯，完成两句话：「我想保留的是……」「它现在采取的形式是……」看看第一句有没有说出价值，还是仅仅重复了时间表。",
-          "如果环境已经变化，想象另一种也能保护相同价值的形式，不必马上采用。练习为忠诚留一点呼吸，让承诺仍是活的，不变成谁都难以舒服靠近的纪念碑。"
+          "想起最近为对方做过的一件事。假如还欠着一句道歉，试试把那句话单独说出来，修车的事先不提。",
+          "“昨天我说你总是添乱，那句话过分了。”就停在这里，听听对方怎么说。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日柱不能决定什么永远不许变",
+        "title": "7. 怎样查自己是不是戊戌日柱",
         "paragraphs": [
-          "狗年不能确定戊戌日。查询用完整公历生日，未知时辰保留未知。日期画像不能补出时柱、确定整盘强弱，也不能认定你对某个人或地方有固定不变的义务。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为戊戌日。这里的狗对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「火山神犬」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

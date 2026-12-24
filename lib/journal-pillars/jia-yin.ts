@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Jia Yin Day Pillar (甲寅): The Forest Tiger",
-    "description": "Jia Yin brings Yang Wood together with the Tiger branch's principal Wood. The Forest Tiger explores a rooted direction, the pleasure of beginning and room for growth to change its shape.",
+    "description": "Jia Yin (甲寅) pairs Yang Wood with the Tiger branch. The Forest Tiger often picks the trail at a fork. What might the person out front discover by speaking last?",
     "topic": "The Forest Tiger",
-    "introduction": "Jia Yin pairs 甲, Yang Wood, with 寅, the Tiger branch whose principal element is Wood. Wood repeats at these two levels. The Forest Tiger imagines an upright presence within a living forest. Its strength is a clear impulse to grow; its tension is treating a change of direction as a loss of self.",
-    "takeaway": "A tree keeps its life by growing, not by preserving the exact shape of its first branches. The Forest Tiger asks which direction remains yours even when the route changes.",
+    "introduction": "You’ve led this walk so many times you know the turns without reading the signs. Today a seven-year-old at the fork wants to know where the other path goes.",
+    "takeaway": "The Forest Tiger often picks the trail at a fork. What might the person out front discover by speaking last?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Wood with Wood",
+        "title": "1. Jia Yin and the five elements",
         "paragraphs": [
-          "Jia Yin is the 51st pair in the sixty-part cycle. Jia is Yang Wood; Yin is Tiger with principal Wood. At this level the element repeats, rather than generating or controlling a different element.",
-          "This is not enough to label the complete chart strong or to declare a person a natural leader. The earlier Forest Sovereign card and current Forest Tiger both offer a forest setting. The tree and tiger give the writing its image; they do not make authority a birthright."
+          "Jia Yin is number 51 in the sixty-day cycle. 甲 is Yang Wood, the Day Master. 寅 is the Tiger branch. Its main element is Wood. Both characters belong to Wood, which inspired the forest in the picture.",
+          "The Forest Tiger is DestinyPixel’s illustrated card for Jia Yin. There’s room in a forest for a tiger and many well-worn trails."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A direction that feels like your own",
+        "title": "2. When you know the way",
         "paragraphs": [
-          "This portrait values the moment of choosing a direction without waiting for every voice to agree. Planting the first seed, beginning a long work or returning to a question you care about can carry a quiet sense of personal alignment.",
-          "The difficult turn is confusing that alignment with an unchangeable route. New information can alter a plan without erasing its purpose. If the image feels familiar, ask whether you are protecting what you want to grow or the first version of how it must happen."
+          "It’s a pleasure to travel with someone who remembers the route and keeps an eye on the weather. You’re used to people waiting for your call.",
+          "The minute you say left, though, a friend who wanted to see birds by the creek slips the binoculars back into her bag."
         ]
       },
       {
         "id": "love",
-        "title": "3. Two walks can share a destination",
+        "title": "3. Love · Back at home",
         "paragraphs": [
-          "Imagine taking someone along a trail that matters to you. You have pictured the whole day. They suggest a slower path by the water, and you feel that the journey you wanted is being taken away.",
-          "The shared destination may still remain: a day outdoors together, a view, an unhurried conversation. In the Forest Tiger reading, closeness can preserve an intention while changing its path. The other person's way of arriving can become part of the experience rather than an interruption of yours."
+          "You’ve measured the furniture and drawn up a floor plan. Your partner stops in the doorway. “Where does my easel go?”",
+          "One less cupboard frees up the window. How much light is enough? Give the painter the pencil."
         ]
       },
       {
         "id": "career",
-        "title": "4. Keep the living question, revise the first plan",
+        "title": "4. Work · Last to speak",
         "paragraphs": [
-          "A photographer begins a year-long series about one old tree. The first plan is to photograph it from the same angle each month. Then changes in light and the surrounding street suggest a more interesting sequence. Staying faithful to the subject may require revising the method.",
-          "The forest image can illuminate any sustained project, not only entrepreneurship or leadership. Its useful strength is returning to a living question. Consistency gains depth when it can notice what the work has taught since the first decision."
+          "As soon as you say “I’m leaning toward…” somebody starts writing down the decision. You’d actually like to hear the other ideas.",
+          "Ask whoever drives the route most often to go first. Your favorite shortcut may have gone one way yesterday."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Jia Yin and Jia Shen: a forest and a cliff",
+        "title": "5. Jia Yin and Jia Shen",
         "paragraphs": [
-          "Both have Yang Wood Jia. Yin's principal element is Wood, matching the Day Master; Shen's principal element is Metal, which controls Wood. The relation changes from shared element to a controlling relation directed toward Wood.",
-          "Our Ironwood Ape asks how growth responds to pressure and difficult edges. The Forest Tiger asks what growth does when it has a direction of its own to inhabit. The comparison is not a ranking of easy and hard lives; the images offer different questions about persistence."
+          "The Day Master stays the same, Yang Wood. Look at the animal to spot the change. The Tiger branch carries Wood and the Monkey carries Metal.",
+          "The Ironwood Ape searches a cliff for the next handhold. The Forest Tiger knows a path by the shape of the trees."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Separate your purpose from your first route",
+        "title": "6. Wait for the last answer",
         "paragraphs": [
-          "Choose one plan you care about. Write why it matters in a sentence that does not describe the method. Then imagine a different route that could still serve that sentence.",
-          "You may keep the original plan. The experiment simply lets identity rest in a living purpose rather than in every detail of the first design. A changed branch need not mean a different tree."
+          "Next time you plan a day out, hear everyone’s suggestions before offering yours. If a place is new to you, ask what drew them to it.",
+          "You might like to see the creek too."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A Tiger year is not a Jia Yin day",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "The animal of a birth year does not determine the day pillar. Use a complete date for discovery and leave an unknown time unknown. Other pillars, season and calculation conventions are needed for fuller context.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Jia Yin day, use the year, month and day of your birth in the Gregorian calendar. The Tiger here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Forest Tiger scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "甲寅日柱：丛林战虎",
-    "description": "甲寅由阳木与寅木相配，天干与地支本气同属木。丛林战虎讨论有根的方向、开始的力量，以及生长为何也需要改变形状。",
+    "title": "甲寅日柱详解：丛林战虎",
+    "description": "甲寅日柱，阳木配寅（虎）。丛林战虎习惯在岔路口替大家拿主意。有时候，走在前面的人最后开口，反而能发现一条新路。",
     "topic": "丛林战虎",
-    "introduction": "甲寅，是阳木的甲与本气属木的寅虎相配，木在这两个层面重复出现。丛林战虎把它写成活的森林中挺立的身影：长处是清楚的生长意愿，张力则是把方向的调整误认为失去自己。",
-    "takeaway": "树依靠生长延续生命，不靠永远保存第一批枝条的形状。丛林战虎问，路径改变之后，哪一个方向仍然属于你。",
+    "introduction": "你带大家爬过这座山好多次，在哪儿拐弯都不用看路牌。今天队里有个七岁的小孩，走到岔口，偏想知道另一条路通向哪里。",
+    "takeaway": "丛林战虎习惯在岔路口替大家拿主意。有时候，走在前面的人最后开口，反而能发现一条新路。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 木与木，在这里怎样理解",
+        "title": "1. 甲寅的五行怎么看",
         "paragraphs": [
-          "甲寅是六十甲子的第51位。甲为阳木，寅对应虎，本气属木。在这一层比较中，元素相同，不是生出或制约另一个不同元素。",
-          "仅凭这些还不能判定整盘强弱，也不能宣布谁天生就是领袖。早期丛林君主与当前丛林战虎都提供森林背景。树与虎为文章提供画面，不让权威变成出生带来的资格。"
+          "甲寅排在六十甲子的第51位。甲属阳木，叫作日主。寅对应虎，本气属木。两个字都属木，正好呼应了这张卡的树林。",
+          "「丛林战虎」是 DestinyPixel 给这张卡起的名字。树林里有虎，也有一条条踩出来的小径。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 一个确实属于自己的方向",
+        "title": "2. 熟门熟路的时候",
         "paragraphs": [
-          "这幅肖像珍惜不等所有声音都同意，就选择一个方向的时刻。种下第一颗种子，开始长久的作品，或重新回到在意的问题，都可能带来一种安静的自我认同。",
-          "较难的一面，是把认同与不可更改的路径混在一起。新信息可以改变计划，却不抹去它的目的。如果这个意象与你相近，可以问：此刻守的是想让什么生长，还是最初认定必须怎样生长？"
+          "身边有人愿意记路、看天色，出门确实省心。你也习惯了大家走着走着就等你发话。",
+          "可你一说走左边，刚才还想去溪边看鸟的人，悄悄把望远镜收回了包里。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 两种走法，也可以抵达同一天",
+        "title": "3. 感情 · 回了家谁做主",
         "paragraphs": [
-          "设想带亲近的人走一条对自己有意义的路线，你已经想好整个白天。对方建议换成水边更慢的小路，你忽然觉得，原先期待的旅程被拿走了。",
-          "共同目的也许仍然存在：一起待在户外，看一处景色，或不赶时间地说话。在丛林战虎的读法中，亲近可以保存心意，同时改变路径。对方的走法也能成为经验的一部分，不只是对你安排的打断。"
+          "你把家具尺寸量好，位置标在图上，回家就准备动手。爱人站在门口问：“那我的画架放哪儿？”",
+          "少买一个柜子，窗边就空出一块地方。可这件事得让拿画笔的人自己来比画。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 留住活的问题，修改第一版计划",
+        "title": "4. 工作 · 开会换个顺序",
         "paragraphs": [
-          "摄影者开始为一棵老树拍摄一年，最初计划每个月都用同一个角度。后来光线和周围街道的变化，提示了更有意思的顺序。忠于对象，有时恰恰需要修改方法。",
-          "森林意象可以照见许多持续的项目，不只对应创业或领导。它有用的力量，是愿意再次回到一个活的问题。当坚持也看得见开始以后学到的东西，持续才有更深的内容。"
+          "带熟了一个小组，你刚说“我倾向于”，有人已经在记结论了。你其实很想知道大家怎么想。",
+          "先请最常跑那段路的人讲讲近况。或许你熟悉的那个路口，昨天刚改了单行线。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 甲寅与甲申：森林，与绝壁",
+        "title": "5. 甲寅和甲申放在一起看",
         "paragraphs": [
-          "两者都以阳木甲为日主。寅支本气属木，与日主相同；申支本气属金，金克木。主要关系从同一元素，变成指向木的制约。",
-          "绝壁神猿问，生长怎样回应压力与难走的边缘；丛林战虎问，当已有自己的方向，生长会怎样继续。比较不把人生分成容易和困难两类，而是提供关于坚持的不同问题。"
+          "两边的日主都是阳木。差别在后一个字，寅对应虎，本气属木，申对应猴，本气属金。",
+          "绝壁神猿在峭壁间找下一个着手处，丛林战虎走惯林间小径，更容易凭记忆认路。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 把目的与第一条路径分开",
+        "title": "6. 把选择留到最后",
         "paragraphs": [
-          "选一个在意的计划，用一句不描述具体方法的话，写为什么它重要。再想象另一条路径，是否仍能服务这句话。",
-          "最后可以保留原计划。练习只是让自我认同落在仍有生命的目的上，不必依附第一版设计的每一个细节。枝条改变，不一定意味着整棵树变了。"
+          "下次家里商量周末去哪儿，等每个人都说过一遍再提你的去处。听见一个陌生的地名时，先问他为什么想去。",
+          "说不准你也很想去看看那条溪。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 虎年不等于甲寅日",
+        "title": "7. 怎样查自己是不是甲寅日柱",
         "paragraphs": [
-          "出生年份的生肖不能直接决定日柱。查询使用完整日期，未知时刻保留未知。完整背景还需要其他三柱、季节和计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为甲寅日。这里的虎对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「丛林战虎」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

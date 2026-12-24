@@ -13,7 +13,7 @@ test("all 240 editions match the visible FAQ, cited birthdays and full five-elem
       const article = getJournalArticle(pillarArticleSlug(pillar))!;
       const data = pillarContext(pillar, locale);
       const [schema, , faq] = journalArticleSchema(article, locale);
-      assert.equal(schema.dateModified, "2026-12-21");
+      assert.equal(schema.dateModified, (locale === "ru" ? "2026-12-21" : "2026-12-24"));
       assert.equal(faq?.["@type"], "FAQPage");
       assert.deepEqual(faq?.mainEntity.map(item => [item.name, item.acceptedAnswer.text]), data.questions.map(item => [item.title, item.body]));
       assert.ok(data.questions[2].body.includes("2027") && data.questions[2].body.includes("09:46"));

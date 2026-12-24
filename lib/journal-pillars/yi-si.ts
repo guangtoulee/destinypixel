@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Yi Si Day Pillar (乙巳): The Blooming Serpent",
-    "description": "Yi Si is Yin Wood over Snake Fire. Explore the Blooming Serpent's expressive bloom, responsiveness to an audience and the private roots that let a bright presence remain its own.",
+    "description": "Yi Si (乙巳) pairs Yin Wood with the Snake branch. The Blooming Serpent loves to see a face light up. When everyone goes home, which part of the show would you still want to rehearse?",
     "topic": "The Blooming Serpent",
-    "introduction": "Yi Si pairs a Yin Wood Day Master with the Snake branch's principal Fire. Wood generates Fire in the traditional framework. The Blooming Serpent turns that outward relation into a vine coming into flower: a living form finding color and visibility. Its possible strength is engaging expression; its tension is letting the response of an audience decide whether the bloom has value.",
-    "takeaway": "This original portrait enjoys being seen without making attention the whole source of life. A performance, a romantic gesture or a lively conversation can belong to you before anyone applauds it.",
+    "introduction": "The party has barely started and everyone’s on their phone. You pick up an orange and do an impression of the fruit seller at the market. Even the next table turns to listen.",
+    "takeaway": "The Blooming Serpent loves to see a face light up. When everyone goes home, which part of the show would you still want to rehearse?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Wood generates Fire; the flowering is a metaphor",
+        "title": "1. Yi Si and the five elements",
         "paragraphs": [
-          "Yi Si is forty-second in the sexagenary cycle. Yi is Yin Wood; Si is the Snake with principal Fire. The Day Master remains Wood. The generating relation does not measure beauty, stage presence or the length of someone's enthusiasm, and it does not replace a full chart.",
-          "The early notes use The Flowering Vine, a plant blooming under bright sunlight. The current name is The Blooming Serpent, or 花间灵蛇. The vine connects the two images. It is an artistic use of flowering, not a botanical claim that all wisteria has the same conditions as the imagined scene."
+          "Yi Si is number 42 in the sixty-day cycle. 乙 is Yin Wood, the Day Master. 巳 is the Snake branch. Its main element is Fire. Wood feeds Fire, like twigs kindling a flame.",
+          "The Blooming Serpent is DestinyPixel’s illustrated card for Yi Si. A slight movement among the flowers draws your eye to the snake."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Expression can be a form of contact",
+        "title": "2. A good audience",
         "paragraphs": [
-          "The flowering vine suggests a person who enjoys giving something an appealing form: telling a story with timing, choosing a playful detail, turning an ordinary greeting into a memorable encounter. In this reading, expression is not automatically vanity. It can be a way of inviting others into an experience.",
-          "The difficult edge appears when every quiet response feels like disappearance. An audience may be tired, distracted or simply different from the one you imagined. The value of the expression need not vanish with a modest reaction; the vine also has roots that cannot be seen from the stage."
+          "Someone laughs so hard they slap the table. You work the gesture right into the story. Half the fun is finding out what the audience gives you back.",
+          "In a quieter room it’s tempting to abandon the story after two lines. Someone might still be waiting to hear who bought the oranges."
         ]
       },
       {
         "id": "love",
-        "title": "3. Let a gesture meet the particular person",
+        "title": "3. Love · A quiet seat beside you",
         "paragraphs": [
-          "In an invented scene, you arrange a dramatic birthday surprise for a partner who dislikes being the center of a crowd. You wanted to show delight in them; they feel watched. The gesture is expressive, but the expression has not quite met its recipient.",
-          "A private version of the same idea may carry more affection: a song at home, a note hidden in a familiar book, a celebration with two trusted friends. The Blooming Serpent's charm becomes intimate when it can change its form without treating the change as a rejection of its brightness."
+          "On a long bus ride your favorite listener puts on headphones. Suddenly you’ve got a head full of stories and nowhere to put them.",
+          "At the next stop he hands you an earbud. “There’s a song I want you to hear.” Your turn to listen."
         ]
       },
       {
         "id": "career",
-        "title": "4. Keep a part of the work that is not applause",
+        "title": "4. Work · The second rehearsal",
         "paragraphs": [
-          "This image can inspire reflection on performance, presentation, storytelling or visual invention. These are possibilities within the portrait, not a claim that Yi Si people should earn through appearance or youth.",
-          "Imagine rehearsing a short scene before showing it to anyone. Find the movement or line that gives you pleasure even without an audience. Later feedback can help shape the performance, but that private connection gives you something to return to when the room is quiet. Visibility is one stage of the work, not its entire existence."
+          "The first run of a talk goes down beautifully. The second time it’s just you and a kitchen timer. Halfway through you want to start over.",
+          "Go back to the question someone asked. What example would you use if you were giving the whole talk just for that person?"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Yi Si with Yi Hai",
+        "title": "5. Yi Si and Yi Hai",
         "paragraphs": [
-          "Both have the Yin Wood stem Yi. Hai's principal Water generates Wood; Yi's Wood generates Si's principal Fire. One simplified relation brings nourishment toward the Day Master, while the other carries generation outward from it.",
-          "The Driftwood Boar image asks how a private idea or pause finds a return and a first form. The Blooming Serpent asks what happens when that form becomes visible and receives a response. The movement from inward possibility to outward bloom needs both roots and exposure, without making either a fixed human type."
+          "The Day Master stays the same, Yin Wood. Look at the animal to spot the change. The Snake branch carries Fire and the Pig carries Water.",
+          "The Driftwood Boar lets a story grow in private. The Blooming Serpent likes to try it out while there’s company."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Make a small bloom for its own sake",
+        "title": "6. What still makes you smile?",
         "paragraphs": [
-          "Choose a modest expressive act: a few lines, a photograph, a melody or a playful arrangement of something familiar. Before sharing it, write down what you enjoy about making it. Be specific enough that the reason is not simply 'people will like it.'",
-          "You may then share it, keep it or revise it. Notice which part remains yours regardless of the response. This exercise does not ask you to stop enjoying attention; it gives the flowering vine another source of nourishment besides the room looking back."
+          "Find a recording you once enjoyed making and then left alone. Hide the comments and listen from the beginning. Where do you still smile?",
+          "Try another few lines from there, just for your own amusement."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A day-only portrait cannot predict applause or affection",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Snake year does not establish Yi Si. Use the complete Gregorian birthday and preserve unknown time. The day cannot supply an hour pillar, settle full-chart balance or identify who will be attracted to you.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Yi Si day, use the year, month and day of your birth in the Gregorian calendar. The Snake here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Blooming Serpent scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "乙巳日柱详解：花间灵蛇的绽放、表达与自己的根",
-    "description": "乙巳为阴木坐巳火，传统关系是木生火。花间灵蛇讨论鲜明表达怎样成为相遇，也让花开不完全依赖别人的掌声。",
+    "title": "乙巳日柱详解：花间灵蛇",
+    "description": "乙巳日柱，阴木配巳（蛇）。花间灵蛇喜欢看见别人眼睛一亮。掌声停了，还有哪一点值得留下来慢慢做？",
     "topic": "花间灵蛇",
-    "introduction": "乙巳把阴木日主与本气属火的蛇支放在一起，传统关系为木生火。花间灵蛇把向外生成画成开花的藤：活的形态找到颜色，也进入视野。可能的长处是富于吸引力的表达，张力则是让观众的反应决定这次花开有没有价值。",
-    "takeaway": "这幅原创画像享受被看见，也不把注意力当成全部生命来源。一场表演、一次浪漫心意或一段活泼谈话，在掌声出现以前，也可以先属于你。",
+    "introduction": "聚会刚开始，大家还低头看手机。你拿起桌上的橘子，学起菜场大叔挑橘子的口气，连隔壁桌的人都转过头来听。",
+    "takeaway": "花间灵蛇喜欢看见别人眼睛一亮。掌声停了，还有哪一点值得留下来慢慢做？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 木生火，开花是比喻",
+        "title": "1. 乙巳的五行怎么看",
         "paragraphs": [
-          "乙巳是六十甲子的第四十二组。乙为阴木，巳为蛇，本气属火，日主仍为木。相生关系不测量容貌、舞台感或热情长短，也不能代替完整命盘。",
-          "早期笔记采用「沐光艳卉 / The Flowering Vine」，让植物在明亮阳光下开花。现行名称为「花间灵蛇 / The Blooming Serpent」。藤蔓连接两种画面，这是开花的艺术用法，不是关于所有紫藤生长条件的植物学结论。"
+          "乙巳排在六十甲子的第42位。乙属阴木，叫作日主。巳对应蛇，本气属火。木生火，像干枝引燃的一点火光。",
+          "「花间灵蛇」是 DestinyPixel 给这张卡起的名字。花丛里有点动静，人的目光就跟着那条蛇走。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 表达，也可以是一种接触",
+        "title": "2. 有人回应，越说越有趣",
         "paragraphs": [
-          "开花的藤让人想到乐于给东西一个好看形状的人：讲故事时有节奏，挑一个轻巧细节，把普通招呼变成难忘相遇。在这种读法里，表达不自动等于虚荣，也可以是邀请别人进入经验的方式。",
-          "困难出现在每次安静回应都像自己消失了。观众可能疲倦、分心，也可能只是与你想象的不同。反应平淡，不必让表达的价值跟着消失；藤也有舞台上看不见的根。"
+          "讲到一半，有个人笑得直拍桌子，你连他拍桌子的动作都学进去了。你很享受这种你来我往。",
+          "换到安静的场合，刚讲两句没人接话，你就想换个故事。说不定有人还在等着听橘子后来卖给了谁。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 让心意遇见具体的人",
+        "title": "3. 感情 · 沉默也坐得住",
         "paragraphs": [
-          "在一个虚构情境里，你为伴侣准备隆重的生日惊喜，对方却不喜欢成为人群中心。你想表达喜欢，对方感到被观看。动作很有表现力，表达却没有完全遇见接收者。",
-          "同一个想法换成私人版本，也许更能抵达：在家唱一首歌，在常读的书里留字条，或和两位信任的朋友庆祝。花间灵蛇的吸引力，如果能改变形式，又不把改变听成否定明亮，就会更亲密。"
+          "一起坐长途车，平常最爱听你说话的人戴上了耳机。你突然觉得一路上那些有趣的事都没处讲了。",
+          "到了站，他把一边耳机递给你：“这首歌我想让你听听。”这回换你来听。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 为作品留一部分不属于掌声的生命",
+        "title": "4. 工作 · 第二次排练",
         "paragraphs": [
-          "意象可以启发表演、呈现、讲故事或视觉创作。这是画像里的可能，不是说乙巳应该靠容貌或青春谋生。",
-          "设想在给别人看以前，先排练一个短场景。找到没有观众也令自己愉快的动作或台词。之后的回应能帮助打磨，但私人联系会让你在房间安静时仍有地方返回。被看见是作品的一段经历，不是它全部的存在。"
+          "第一次试讲满屋叫好，第二次只剩自己对着计时器，讲到一半就想另起炉灶。",
+          "把听众追问过的那一段单独拎出来。要是只给当时举手的那个人再讲一遍，你会举个什么例子？"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与乙亥比较：滋养到来与向外绽放",
+        "title": "5. 乙巳和乙亥放在一起看",
         "paragraphs": [
-          "乙巳与乙亥的天干同为阴木乙。亥支本气属水，关系为水生木；巳支本气属火，关系为木生火。简要比较中，一组让滋养来到日主，一组由日主向外生成。",
-          "深海灵猪问，私人的想法或暂停怎样返回，并得到第一种形状。花间灵蛇问，形状被看见、得到回应以后，会发生什么。从内在可能走向外在花开，需要根，也需要显现，不必因此把人固定成两种类型。"
+          "两边的日主都是阴木。差别在后一个字，巳对应蛇，本气属火，亥对应猪，本气属水。",
+          "深海灵猪把故事留在心里，多养些日子。花间灵蛇喜欢趁着座上有人，讲出来听听回声。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 为开花本身做一件小事",
+        "title": "6. 挑一处自己还喜欢的",
         "paragraphs": [
-          "选一个不大的表达动作：几行文字、一张照片、一段旋律，或对熟悉物件的有趣布置。分享以前，写下制作时喜欢什么，具体到不只是「别人会喜欢」。",
-          "然后可以分享、保留或修改。留意不论回应如何，哪部分仍然属于自己。练习不要求停止享受关注，而是让开花的藤，除了被注视以外还有别的滋养。"
+          "翻出一段你曾经很喜欢、后来搁在一旁的录音。关掉评论，自己从头听听，在哪儿你又忍不住笑了？",
+          "要是愿意，就从那里续上一小段，先讲给自己听。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日柱不能预告掌声与喜欢",
+        "title": "7. 怎样查自己是不是乙巳日柱",
         "paragraphs": [
-          "蛇年不能确定乙巳日。查询使用完整公历生日，未知时辰保留未知。日柱不能补出时柱、确定整盘平衡，也不能认定谁会被你吸引。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为乙巳日。这里的蛇对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「花间灵蛇」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

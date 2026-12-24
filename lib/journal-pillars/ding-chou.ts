@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ding Chou Day Pillar (丁丑): The Starry Ox",
-    "description": "Ding Chou pairs Yin Fire 丁 with 丑, Ox, whose principal element is Earth. Fire generates Earth.",
+    "description": "Ding Chou Day Pillar · The Starry Ox. Some kinds of affection show up in the things around the house that quietly work better.",
     "topic": "The Starry Ox",
-    "introduction": "Ding Chou pairs Yin Fire 丁 with 丑, Ox, whose principal element is Earth. Fire generates Earth. The Starry Ox imagines a small light leaving a reflection in an ordinary place. Its strength is patient attention; its tension is becoming so unobtrusive that its contribution is never encountered.",
-    "takeaway": "Small light can become visible without becoming a spotlight. The Starry Ox asks what trace allows a quiet contribution to be known.",
+    "introduction": "The drawer stopped rattling years ago. Only on moving day do you notice the squares of felt tucked into every corner. The Starry Ox has a way of leaving a room quieter than it found it.",
+    "takeaway": "Some kinds of affection show up in the things around the house that quietly work better.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A small light does not mean a small contribution",
+        "title": "1. Stars underfoot",
         "paragraphs": [
-          "Ding Chou is the fourteenth pair of the cycle. Ding is Yin Fire; Chou is the Ox branch, with principal Earth. At this introductory level Fire generates Earth. The image of a wetland must not be substituted for the branch's full internal composition, and these two main elements cannot settle the strength or needs of a whole chart.",
-          "The card is The Starry Ox, or 湿地星牛. In the bilingual notes, an ox stands near water reflecting stars. We use the reflected light to ask what remains unseen in ordinary collaboration. Being quiet does not automatically make someone more capable or profound than the person speaking beside them."
+          "Ding Chou (丁丑) is number 14 in the sixty-day cycle. The Day Master is Yin Fire (丁). The Ox branch (丑) has Earth as its main element. Fire gives rise to Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "On a still night in the marsh you can see a sky full of stars by looking down. An ox takes one step and ripples break the spell."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Let care become information",
+        "title": "2. A little smoother each night",
         "paragraphs": [
-          "In this portrait, attention is expressed through remembering: the missing cable, the food someone avoids, the step that makes tomorrow easier. That can be thoughtful. It becomes difficult when you assume the detail should also communicate an unstated request for recognition, rest or reciprocity.",
-          "You can describe a contribution without turning it into a boast. 'I checked the versions and corrected the missing figures; please review the final table' makes the work usable. It also gives others a chance to notice the effort while there is still time to share the next task."
+          "The scratch in a wooden table barely fades on the first evening. By the third you can run a finger over it and feel nothing.",
+          "“That was quick!” You smile. Part of you would love to show them the photo from the first night."
         ]
       },
       {
         "id": "love",
-        "title": "3. A useful deed does not say every sentence for you",
+        "title": "3. The door works again",
         "paragraphs": [
-          "Imagine a fictional partner who handles a difficult household errand after a tiring week. They hope the other person will arrange a quiet evening in return, but say nothing. When another invitation is accepted, they withdraw. The errand was real care; the hoped-for evening was still a request that had not been made.",
-          "Try saying both parts: 'I was glad to get that done, and I need us to keep tomorrow evening free.' The other person may have a different need or an existing commitment, so leave room for a reply. Clear speech does not make the earlier gesture less generous. It keeps affection from becoming an examination in reading minds."
+          "After last night’s argument you get up early and oil the bedroom door. Your partner tests the silent hinge, then looks at you.",
+          "There may be something else to mend. “I walked out halfway through what you were saying yesterday. Would you like to finish?”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Leave a trace of patient work",
+        "title": "4. A record of the repair",
         "paragraphs": [
-          "A restorer cleans one small corner of an old painting. The difference is subtle until the two areas are seen together. Showing the change helps another person encounter the care inside it.",
-          "This image values patient craft and observation. Visibility does not have to become self-advertisement; sometimes a clear example is enough to let the work speak."
+          "A beautifully repaired book can look almost untouched. Years later the next binder will want to know what thread is holding it together.",
+          "Take a photograph at each stage and jot down why you chose that repair. Those notes double as a record of your craft."
         ]
       },
       {
         "id": "conversation",
-        "title": "5. A pause needs a return, silence needs an explanation",
+        "title": "5. How long is a little quiet?",
         "paragraphs": [
-          "You may need time to form an answer. A pause can be considerate when a quick reply would be inaccurate or harsh. It becomes confusing when the other person cannot tell whether you are thinking, refusing or expecting them to guess what went wrong.",
-          "Name a reasonable return point and come back with one concrete issue. For example: 'I need to check the details; I will answer after lunch.' If the time must change, say so. This is not a guarantee that every disagreement will resolve, and it does not label quiet people as manipulative. It makes a necessary pause easier to trust."
+          "You go out to clear your head. You know you’ll only be gone a few minutes. The person at home has no way of knowing.",
+          "“I’m walking as far as the bridge and back.” Now they know when to put the kettle on."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Ding Chou and Yi Chou share an Ox, not a Day Master",
+        "title": "6. What two oxen wait for",
         "paragraphs": [
-          "Yi Chou has Yin Wood as its stem; Ding Chou has Yin Fire. Both use the Chou branch with principal Earth, but Wood regulating Earth and Fire generating Earth are different introductory relationships. A shared animal is not enough to make the charts or the people alike.",
-          "The existing Yi Chou portrait explores its own pattern of patience and boundaries. The Starry Ox focuses on making background contribution and unspoken needs legible. Compare the actual scenes rather than assuming all Ox days communicate the same way or should choose the same partner."
+          "Ding Chou and Yi Chou share the Ox branch. The Lotus Ox waits for a leaf to break the surface.",
+          "The Starry Ox waits for the water to settle so the stars come back into view."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Show one quiet change",
+        "title": "7. Find the old picture",
         "paragraphs": [
-          "Choose a small thing you have improved or cared for recently. Describe what was there before and what is there now, using one concrete detail rather than a general claim about effort.",
-          "Share the observation if you wish. Let it be a trace of attention, not a test of whether another person notices without help."
+          "Show someone at home what a recent repair looked like when you started. Were you missing a part? Show them where you found something else that would do the job.",
+          "Tell them about the trickiest part. They might like to learn."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. The portrait is not a hidden diagnosis",
+        "title": "8. How to check a Ding Chou birthday",
         "paragraphs": [
-          "An Ox year does not establish a Ding Chou day. Check the Gregorian birth date and avoid guessing an unknown birth hour. Around the day boundary, use real time and place to compare fuller calculation methods.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "An Ox year alone can’t tell you whether you were born on a Ding Chou day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Starry Ox and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "丁丑日柱：湿地星牛",
-    "description": "丁丑，是阴火的丁与本气属土的丑牛相配，五行关系为火生土。湿地星牛把它写成小光在普通地方留下倒影。",
+    "description": "丁丑日柱 · 湿地星牛。一种很安静的喜欢，藏在家里那些悄悄变好用的东西里。",
     "topic": "湿地星牛",
-    "introduction": "丁丑，是阴火的丁与本气属土的丑牛相配，五行关系为火生土。湿地星牛把它写成小光在普通地方留下倒影。长处是耐心的注意，张力则是太不显眼，连做出的贡献也始终没有被遇见。",
-    "takeaway": "小光可以被看见，不必成为聚光灯。湿地星牛问，怎样的痕迹能让安静贡献被认识。",
+    "introduction": "抽屉不响了，直到搬家那天你才发现，有人在每个拐角都贴了一小块毛毡。湿地星牛做的事常常这样，少了一声响，就过去了好几年。",
+    "takeaway": "一种很安静的喜欢，藏在家里那些悄悄变好用的东西里。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 光不刺眼，贡献也未必小",
+        "title": "1. 低头看星星",
         "paragraphs": [
-          "丁丑是六十甲子的第十四组。丁为阴火，丑为牛，本气属土，主要关系为火生土。湿地画面不能代替地支完整内部结构，两项主要元素也不能决定整盘强弱与需求。",
-          "卡名为「湿地星牛 / The Starry Ox」。双语笔记描绘水边站着的牛与水里倒映的星光。本文借反光讨论普通合作中没被看见的部分，不把安静自动等同于比旁边发言的人更能干或深刻。"
+          "丁丑在六十甲子中排第14。丁属阴火，是这一日的日主。丑对应牛，本气属土。单看这两项，火生土。传统八字还会结合季节和其余三柱来读。",
+          "夜里经过湿地，低头也能看见满天星星。牛往前挪了一步，水纹散开，才看出刚才它在这里站了多久。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 让体贴，也成为别人能理解的信息",
+        "title": "2. 一点一点磨出来",
         "paragraphs": [
-          "这幅画像用记得来表达关注：缺的连接线、对方不吃的食物、让明天更省事的一步。它可以很体贴。难处是以为这些细节同时表达了没说出口的请求：希望被认可、休息，或得到下一次分担。",
-          "说明贡献不一定是夸耀。「我核对了版本，补齐了数字，请你看一下最后那张表」让成果可用，也让别人有机会在下一项任务仍可分担时看见投入。"
+          "你喜欢做些能看着它慢慢变好的事。木桌上那道刮痕，第一晚只能磨浅一点，第三晚摸上去已经平了。",
+          "有人问「这么快就弄好了？」你笑一笑。其实很想拉着他看看第一晚拍的照片。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 做一件好事，不能替你说完所有话",
+        "title": "3. 门修好了，话还没说完",
         "paragraphs": [
-          "设想一个原创场景：忙了一周的人，又替家里办完一件麻烦事。他希望伴侣安排一个安静的晚上作为回应，却没有说出来。对方答应另一场邀约后，他开始不说话。办事是真实关心，期待的晚上却仍是一项未提出的请求。",
-          "把两部分都说出来：「那件事处理好我也很高兴，明晚我需要我们留一点一起休息的时间。」对方可能另有需要或既定安排，要留出回答空间。说清楚不会让先前的付出变得不慷慨，而是避免感情变成猜心考试。"
+          "昨晚拌了嘴，今天你一早把卧室门修好，开合再也不吱呀响了。对方走过来摸摸门，又看看你。",
+          "他也许还在等你提起昨天的事。「我后来想了想，你说到一半我就走了。还想跟我说吗？」"
         ]
       },
       {
         "id": "career",
-        "title": "4. 给耐心工作留下一点痕迹",
+        "title": "4. 给修复留个记录",
         "paragraphs": [
-          "修复者清理旧画的一角，差别很小，两片区域放在一起才容易看见。呈现变化，让另一个人遇见其中的用心。",
-          "意象珍惜耐心手艺和观察。可见不必成为自我宣传，有时一个清楚例子就够让作品说话。"
+          "修一本旧书，最后看起来像什么也没动过，手艺就到家了。可要是封皮下面换了线，几年后再拆的人会想知道。",
+          "随手拍下每一步，写清当时为什么这样做。给后来人留个线索，也给自己留份作品。"
         ]
       },
       {
         "id": "conversation",
-        "title": "5. 暂停要有回来，沉默要有说明",
+        "title": "5. 安静多久",
         "paragraphs": [
-          "有时确实需要时间组织答案，仓促回应反而不准确或伤人。暂停可以体贴；问题是对方不知道你正在思考、拒绝，还是等他们猜哪里不对。",
-          "说明合理的返回时间，再带着一个具体问题回来。例如「我要核对一下细节，午饭后答复」。时间需要改变，也说一声。这不保证争执都能解决，更不把安静的人贴成操控者，只是让必要暂停更可信。"
+          "你说想先静静，去楼下走了一圈。你知道自己很快就会回来，留在家里的人却没底。",
+          "出门时加一句「我走到桥头就回来」，他也好把茶泡上。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 丁丑与乙丑，同为牛支却不是同一日主",
+        "title": "6. 两头牛等的东西",
         "paragraphs": [
-          "乙丑的天干是阴木乙，丁丑则是阴火丁；两者都用本气属土的丑支，但木克土与火生土是不同主要关系。同一个动物，不足以让完整命局或现实中的人变得一样。",
-          "原有乙丑文章有自己的耐心与边界主题，湿地星牛则集中讨论怎样说明幕后贡献和未表达的需要。比较具体场景，不假定所有牛日都用同一种方式沟通，或应该选择同一种伴侣。"
+          "丁丑和乙丑都配牛。泥沼清莲牛在水下扎根，等着第一片新叶冒头。",
+          "湿地星牛等水面静下来，好看清星星原来的位置。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 呈现一个安静的变化",
+        "title": "7. 翻出一张旧照",
         "paragraphs": [
-          "选最近改善或照料过的小东西，用一个具体细节说明原来怎样、现在怎样，不以笼统的辛苦程度代替实际变化。",
-          "愿意的话分享观察，让它成为注意的痕迹，不测试别人能否毫无线索就发现。"
+          "找一件最近被你修好的东西，给家里人看一眼它原来的样子。说说当时家里缺了什么零件，你又是去哪里找到能替上的那一个。",
+          "顺便讲讲最费劲的那一步。有人也许正想学。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 画像，不是隐藏的诊断",
+        "title": "8. 怎样查自己是不是丁丑日",
         "paragraphs": [
-          "牛年出生不能确定丁丑日。核对公历生日，不补造未知时辰。日界附近，完整计算应使用真实时间地点比较方法。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "牛年出生的人，日柱未必是丁丑。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「湿地星牛」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

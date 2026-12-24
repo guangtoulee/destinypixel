@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Yi Mao Day Pillar (乙卯): The Ivy Rabbit",
-    "description": "Yi Mao pairs Yin Wood with the Rabbit branch's principal Wood. The Ivy Rabbit explores living connection, flexible growth and a personal shape within a shared garden.",
+    "description": "Yi Mao (乙卯) pairs Yin Wood with the Rabbit branch. The Ivy Rabbit has a gift for introducing people. How do you turn down a favor when everybody knows everybody else?",
     "topic": "The Ivy Rabbit",
-    "introduction": "Yi Mao joins 乙, Yin Wood, with 卯, the Rabbit branch whose principal element is Wood. Wood repeats at these two levels. The Ivy Rabbit imagines life spreading through a garden in many small directions. Its strength is finding connection without requiring a grand entrance; its tension is growing around every surrounding shape until its own becomes hard to recognise.",
-    "takeaway": "A garden can be shared without every flower becoming the same. The Ivy Rabbit asks what remains distinctly yours when connection comes easily.",
+    "introduction": "You bring a new neighbor to lunch. She leaves with a Thursday swim date and a dog-walking partner. Back home she realizes she never got your number.",
+    "takeaway": "The Ivy Rabbit has a gift for introducing people. How do you turn down a favor when everybody knows everybody else?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yin Wood with the Rabbit's principal Wood",
+        "title": "1. Yi Mao and the five elements",
         "paragraphs": [
-          "Yi Mao is the 52nd pair of the sixty-part cycle. Yi is Yin Wood, and Mao is Rabbit with principal Wood. The repetition is a simple structural fact, not sufficient evidence of strong Wood in a complete chart.",
-          "The Ivy Rabbit takes its name from the garden in the earlier notes. In the story, the garden opens onto a field of flowers. We retain the thread of flexible, interwoven growth. Botanical imagery here is a creative choice, not a classical equation between a birthday and a plant species."
+          "Yi Mao is number 52 in the sixty-day cycle. 乙 is Yin Wood, the Day Master. 卯 is the Rabbit branch. Its main element is Wood. Both places belong to Wood, pictured here as a twining vine and new leaves.",
+          "The Ivy Rabbit is DestinyPixel’s illustrated card for Yi Mao. A vine climbs a fence and adds a little green to the garden next door."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Small connections can make a world",
+        "title": "2. The one who made the introduction",
         "paragraphs": [
-          "This portrait notices the pleasure of becoming familiar: exchanging a few words at a local shop, finding a shared interest, or making a new room feel less strange through one friendly detail. Its softness is an active way of meeting the world.",
-          "The tension is adopting every surrounding preference before hearing your own. Flexibility can enrich a life, but it can also make even a simple choice feel as though it belongs to the room. If the image fits, notice which small tastes remain when no one else is present."
+          "You know someone who fixes cameras and a kid who wants to learn photography. Seeing them hit it off makes your day.",
+          "Three changes of plan later, both households are still asking you to pass messages. They live on the same street."
         ]
       },
       {
         "id": "love",
-        "title": "3. Choose a colour that you actually like",
+        "title": "3. Love · An evening for two",
         "paragraphs": [
-          "Imagine choosing flowers for a shared table. You quickly agree with every suggestion, then realise the arrangement contains nothing you would have chosen. Your partner may have thought the agreement was delight, not the absence of a preference.",
-          "Naming one colour you love can add to the shared picture rather than disturb it. In the Ivy Rabbit reading, closeness becomes more textured when affection includes visible particularity. Being easy to be with need not mean leaving no trace of your own taste."
+          "A friend asks to drop by. You say sure. Across the table your partner slips two tickets back into a pocket.",
+          "“I’ve got a date tonight. Would tomorrow work?” A date with the person you live with still counts."
         ]
       },
       {
         "id": "career",
-        "title": "4. A flexible line still has a signature",
+        "title": "4. Work · Where an introduction ends",
         "paragraphs": [
-          "An illustrator experiments with several styles for a small book. Learning from each one is useful, but the work becomes distinctive when a recurring line, rhythm or way of placing empty space begins to emerge.",
-          "The garden image can illuminate design, writing, collaboration or learning. It does not predict social success or require monetising friendships. Its creative question is how influences become a living vocabulary rather than an endless sequence of borrowed surfaces."
+          "Before introducing two colleagues, ask each if you can share their contact details. Say a little about why you think they’d enjoy meeting.",
+          "Get the conversation started and leave the next date to them. There’s one less chance of a message getting lost."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Yi Mao and Gui Mao: shared growth and a drop of nourishment",
+        "title": "5. Yi Mao and Gui Mao",
         "paragraphs": [
-          "Both have Mao, the Rabbit branch with principal Wood. Yi is Yin Wood, matching the branch's main element. Gui is Yin Water, which generates Wood. The shared Rabbit therefore participates in different elemental relationships.",
-          "The Dewy Rabbit asks how a small perception becomes an expression others can encounter. The Ivy Rabbit asks how a recognisable personal shape remains within many connections. Quiet noticing and flexible participation are different narrative emphases, not fixed categories of people."
+          "Both are Rabbit days. The branch keeps its Wood association. It’s the Day Master that changes from Yin Wood in Yi Mao to Yin Water in Gui Mao.",
+          "The Dewy Rabbit spots the plant that needs water. The Ivy Rabbit notices how close the gardens really are."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Keep one preference visible",
+        "title": "6. Sitting this one out",
         "paragraphs": [
-          "Choose a low-stakes shared activity: a playlist, a meal or a walk. Before hearing other suggestions, name one detail you would personally enjoy. Offer it as something to add, not as a demand that the whole occasion follow you.",
-          "Notice whether the shared result becomes more interesting when your preference is present. The practice is a small flower with its own colour, not a wall around the garden."
+          "Think of an invitation you started trying to get out of as soon as you accepted it. What would you like to say when it comes around again?",
+          "“I’m staying home Saturday for a rest. Have a lovely time.” That’s plenty."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A Rabbit image cannot establish social character",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Rabbit year does not determine Yi Mao. Day-pillar discovery uses the full date; an unknown hour stays unknown. A single pair does not establish seasonal strength, the entire chart or how a person behaves in relationships.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Yi Mao day, use the year, month and day of your birth in the Gregorian calendar. The Rabbit here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Ivy Rabbit scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "乙卯日柱：碧藤灵兔",
-    "description": "乙卯由阴木与卯木相配，天干和地支本气同属木。碧藤灵兔讨论柔韧的连接、共同生长，以及相处中仍能辨认的个人形状。",
+    "title": "乙卯日柱详解：碧藤灵兔",
+    "description": "乙卯日柱，阴木配卯（兔）。碧藤灵兔很会把生人变成熟人。交情多了，怎样婉拒一件不想做的事？",
     "topic": "碧藤灵兔",
-    "introduction": "乙卯，是阴木的乙与本气属木的卯兔相配，木在这两个层面重复出现。碧藤灵兔把它想象成花园里向许多小方向延伸的生命：长处是不必盛大登场，也能找到连接；张力则是顺着周围每一种形状生长，渐渐认不出自己的样子。",
-    "takeaway": "花园可以共有，不必让每朵花都长得一样。碧藤灵兔问，当连接很容易发生，什么仍然清楚地属于你。",
+    "introduction": "你带来一个刚搬到附近的邻居，散场时她已经约好了周四学游泳，还找着个能一起遛狗的人。回家她才发现，自己连你的电话号码都没留。",
+    "takeaway": "碧藤灵兔很会把生人变成熟人。交情多了，怎样婉拒一件不想做的事？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 阴木，与卯支本气的木",
+        "title": "1. 乙卯的五行怎么看",
         "paragraphs": [
-          "乙卯是六十甲子的第52位。乙为阴木，卯对应兔，本气属木。重复是简要的结构事实，还不足以证明完整命盘木旺。",
-          "碧藤灵兔取自早期笔记里常春藤缠绕的花园，文中把景色展开为花田。本文保留柔韧、交织的生长线索；植物画面是创作选择，不是把生日与某种植物画等号的古典规则。"
+          "乙卯排在六十甲子的第52位。乙属阴木，叫作日主。卯对应兔，本气属木。两处都属木，细藤和新叶都是画里用来写木的意象。",
+          "「碧藤灵兔」是 DestinyPixel 给这张卡起的名字。一根藤顺着栅栏爬过去，隔壁人家的院子也添了点绿。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 小小的连接，也能长成一个世界",
+        "title": "2. 谁把大家拉到了一起",
         "paragraphs": [
-          "这幅肖像注意到逐渐熟悉的乐趣：在附近店里多说几句话，发现共同兴趣，或用一个友善细节让陌生房间不再那么陌生。它的柔和，是主动接触世界的一种方式。",
-          "张力是，在听见自己的偏好以前，先接住了周围所有偏好。灵活可以丰富生活，也可能让简单选择都像属于房间里其他人。如果这个意象与你相近，可以观察，没有别人时，哪些小趣味仍然存在。"
+          "知道谁会修相机、谁家孩子想学拍照，你顺手就能帮人牵上线。看他们聊到一块儿，你挺高兴。",
+          "后来修相机的时间改了三回，两头还都找你传话。明明住在同一条街，谁也没想到直接联系。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 选一种自己真正喜欢的颜色",
+        "title": "3. 感情 · 留一个两个人的晚上",
         "paragraphs": [
-          "设想为共同的餐桌挑花。你很快赞同每项建议，最后才发现，花束里没有一样是自己原本会选的。伴侣也许一直把同意理解成喜欢，而不是没有表达偏好。",
-          "说出一种真正喜爱的颜色，可以给共同画面添东西，不必破坏它。在碧藤灵兔的读法中，亲近有了看得见的个人特点，反而更有层次。好相处，不必意味着一点自己的趣味都不留下。"
+          "吃饭时朋友问能不能过来坐坐，你顺口答应了。坐在对面的那个人却把刚拿出来的两张票又放回了口袋。",
+          "“我今晚有约了，明天见行吗？”和爱人的约会也值得提前留好时间。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 柔韧的线条，也会留下笔迹",
+        "title": "4. 工作 · 介绍到哪儿就好",
         "paragraphs": [
-          "插画者为一本小书试验几种风格，从每种风格中学习都有价值。作品渐渐有了自己的样子，却可能来自反复出现的一种线条、节奏，或安排留白的方式。",
-          "花园意象可以照见设计、写作、合作或学习，不预测社交成功，也不要求把友谊变成收入。创作的问题，是让影响成为活的表达语汇，而不是始终停在不断借来的表面。"
+          "帮两位同事牵线之前，分别问问能不能把联系方式给对方。都说行，再简单讲讲为什么觉得两人聊得来。",
+          "头一回见面你可以带个头。以后的约定，让他俩自己商量，省得你漏传一句。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 乙卯与癸卯：共同的生长，与一滴滋养",
+        "title": "5. 乙卯和癸卯放在一起看",
         "paragraphs": [
-          "两者都有卯支，生肖为兔，本气属木。乙为阴木，与地支本气相同；癸为阴水，水生木。同一个兔支，参与的元素关系不同。",
-          "雨露灵兔问，微小感知怎样成为别人可以接触的表达；碧藤灵兔问，连接很多时，怎样仍保有可辨认的个人形状。安静注视与柔韧参与，是叙事重点的区别，不把人固定成两种类别。"
+          "这两天的日支都是卯，生肖同为兔，本气属木。再看前一个字，乙属阴木，癸属阴水。",
+          "雨露灵兔看得出哪一株缺水，碧藤灵兔会发现两边的花园其实只隔一道矮墙。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const yiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 留下一点看得见的偏好",
+        "title": "6. 这次就不去了",
         "paragraphs": [
-          "选一件轻松的共同活动：歌单、吃饭或散步。听别人建议以前，先认出自己会享受的一个细节，再把它作为可以加入的东西提出来，不要求整场活动都围着自己转。",
-          "留意共同结果是否因为你的偏好出现，而变得更有意思。练习是在花园里留一朵有自己颜色的花，不是给整座花园筑墙。"
+          "想想最近哪次邀约，你从答应那一刻就开始琢磨怎么推掉。下次遇到类似的邀请，试试当场说出自己的打算。",
+          "“周六我想在家歇歇，你们玩得开心。”说到这里已经很周全。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 兔的意象不能确定社交性格",
+        "title": "7. 怎样查自己是不是乙卯日柱",
         "paragraphs": [
-          "兔年不能确定乙卯日。日柱查询使用完整日期，未知时辰保持未知。一个组合不能确定季节强弱、整张命盘，也不能确定一个人在关系中怎样行动。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为乙卯日。这里的兔对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「碧藤灵兔」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

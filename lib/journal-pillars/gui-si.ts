@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const guiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Gui Si Day Pillar (癸巳): The Mist Serpent",
-    "description": "Gui Si is Yin Water over Snake Fire. Explore the Mist Serpent's changing atmosphere, social sensitivity and the difference between mystery and an unreadable promise.",
+    "description": "Gui Si Day Pillar · The Mist Serpent. You make it easy for people to talk. Where could a friend start if they wanted to know you better?",
     "topic": "The Mist Serpent",
-    "introduction": "Gui Si brings a Yin Water Day Master together with the Snake branch's principal Fire. Water controls Fire in the traditional scheme. Our Mist Serpent turns the contrast into a shifting atmosphere: warmth appears through a veil, then recedes. Its interest lies in nuance and adaptability, with the risk that a clear intention gets lost in the changing light.",
-    "takeaway": "Read this image as a possible tension between receptivity and a vivid outward presence. Being responsive need not mean being unreliable; keeping something private need not leave another person uncertain about an agreement.",
+    "introduction": "By closing time the Mist Serpent knows who wants a new job, who dreams of the coast and why the café is closing early. Halfway home you realize you never told anyone you’re moving away.",
+    "takeaway": "You make it easy for people to talk. Where could a friend start if they wanted to know you better?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water above Fire is a relationship, not a contradiction to solve",
+        "title": "1. Mist on warm stone",
         "paragraphs": [
-          "Gui Si is thirtieth in the sexagenary cycle. Gui is Yin Water; Si is the Snake with principal Fire. The Day Master is Water, and the traditional controlling direction runs from Water to Fire. Neither element disappears because the other is present.",
-          "Mist is the creative bridge used in the bilingual notes, not a technical category inferred from two characters. The current name is The Mist Serpent, or 雾霭灵蛇. Actual mist and steam are physical phenomena; their appearance on the card offers imagery, not an explanation of a person's psychology."
+          "Gui Si (癸巳) is number 30 in the sixty-day cycle. The Day Master is Yin Water (癸). The Snake branch (巳) has Fire as its main element. Water checks Fire in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "After rain the stone still holds a little heat. Mist rises along a crack. As the serpent glides through the light you catch just half a pattern."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const guiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Sensitivity to atmosphere can have a center",
+        "title": "2. An opening for a story",
         "paragraphs": [
-          "The serpent partly hidden in colored mist suggests a person able to notice a room's mood and change their manner without announcing it. As a reading of the artwork, the strength is subtle responsiveness: knowing when to speak softly, when to bring energy and when to leave space.",
-          "The tension is losing track of your own preference while adapting to each audience. You can enjoy different company without promising to be a different person for everyone. A recognizable interest or value gives the shifting image a center; mystery does not require permanent ambiguity."
+          "Someone mentions moving. You ask whether they’ll miss the place they go for breakfast. Out comes the story of a whole neighborhood.",
+          "When they ask about you, “I’m moving soon too” gives them an opening of their own."
         ]
       },
       {
         "id": "love",
-        "title": "3. Leave room for mystery, not for guessing the agreement",
+        "title": "3. Something you’ll tell them later",
         "paragraphs": [
-          "In an invented scene, a warm evening ends with 'We should do this again.' One person hears a plan, the other a pleasant possibility. A week of playful messages does not settle the difference. Charm has kept the connection alive but left its meaning uncertain.",
-          "If you want another meeting, suggest one. If you are unsure, say so without turning uncertainty into a game. You can keep private thoughts private while being clear about what you are offering. In this portrait, an honest outline makes the mist inviting rather than exhausting."
+          "Your family wants to know where you’ll live. You’re still choosing and don’t feel like talking through every option yet.",
+          "“I’ll see the last place on Sunday. Want to look at the pictures together that night?” You get two quiet days. They have something to look forward to."
         ]
       },
       {
         "id": "career",
-        "title": "4. Atmosphere becomes craft when choices can be repeated",
+        "title": "4. Photographing a feeling",
         "paragraphs": [
-          "This image can be useful for thinking about work with tone: an exhibition, a piece of music, a conversation-led event or a short visual story. The point is not that Gui Si guarantees artistic or social talent, but that atmosphere can be a material someone deliberately shapes.",
-          "Imagine a small exhibition entrance. You want visitors to feel curious rather than hurried, so you try a quieter first room and a single visible object. Notice what the arrangement actually invites people to do. A concrete choice gives subtle taste a form beyond 'it has the right feeling.'"
+          "A teahouse owner wants a picture that makes people linger. After three visits you settle on four in the afternoon.",
+          "Sunlight catches an empty chair. Half a pot of tea waits on the table. “I’d like to sit there myself,” says the owner."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Compare Gui Si with Ren Wu",
+        "title": "5. Two kinds of vapor",
         "paragraphs": [
-          "Both pairs combine a Water stem with a branch whose principal element is Fire. Ren Wu uses Yang Water and the Horse; Gui Si uses Yin Water and the Snake. The same controlling relation does not make the branches, polarities or complete charts interchangeable.",
-          "The Steam Horse image emphasizes movement and urgency: how quickly an impulse becomes action. The Mist Serpent emphasizes atmosphere and legibility: whether the other person can tell what an interaction means. One asks about pace; the other about clarity within changing moods."
+          "Gui Si and Ren Wu both bring Water and Fire together. The Steam Horse hears the kettle boil and calls everyone to get moving.",
+          "The Mist Serpent waits for the window to clear enough to recognize the figure across the road."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const guiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Give one possibility an outline",
+        "title": "6. Your turn to go first",
         "paragraphs": [
-          "Choose something you have left pleasantly open: an invitation, a creative idea or a conversation you hope will continue. Write what you genuinely want next and what you are still unsure about. Offer the first part in plain language instead of hoping the atmosphere will deliver it.",
-          "Leave space for a different response. The aim is not to strip an encounter of delicacy, but to let someone meet a real intention. You can remain curious, playful and private while making one small promise understandable."
+          "Next time you sit down with a friend, share a little news while the tea is still hot. If you’ve just moved, start with the first bird you heard outside the window or the alley you still get lost in.",
+          "When they ask what happened next, take your time telling the rest."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. What cannot be read from this pair alone",
+        "title": "7. How to check a Gui Si birthday",
         "paragraphs": [
-          "A Snake year does not establish a Gui Si day. Use the full Gregorian birthday and retain unknown time. Date-only information cannot supply the hour pillar or settle the full chart's seasonal balance, and a card cannot tell whether someone will keep a promise.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Snake year alone can’t tell you whether you were born on a Gui Si day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Mist Serpent and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -122,17 +122,17 @@ export const guiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "癸巳日柱详解：雾霭灵蛇的灵动、气氛与真实心意",
-    "description": "癸巳为阴水坐巳火。雾霭灵蛇从水火对照里读出细腻与变化，也讨论神秘感和明确心意怎样共存。",
+    "description": "癸巳日柱 · 雾霭灵蛇。你让人愿意多说几句。倘若朋友也想多认识你一点，他能从哪里问起？",
     "topic": "雾霭灵蛇",
-    "introduction": "癸巳把阴水日主与本气属火的蛇支放在一起，传统关系为水克火。雾霭灵蛇把这种对照变成流动的气氛：温度透过薄雾显现，又轻轻退开。画像的吸引力是细腻和适应，张力则是光线不断变化时，真实心意也可能失去轮廓。",
-    "takeaway": "可以把这幅原创意象读成感受力与鲜明外在表现之间的拉扯。善于回应不必等于反复无常；保留私人空间，也不必让别人猜不透已经说好的事情。",
+    "introduction": "一桌人聊到很晚，雾霭灵蛇记得小林准备辞职，老周想去海边，连老板娘为什么提前关店都知道。走回家才想起来，自己要搬走的事，一晚上都没提。",
+    "takeaway": "你让人愿意多说几句。倘若朋友也想多认识你一点，他能从哪里问起？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水在火上，是关系，不是必须消灭的矛盾",
+        "title": "1. 雾从石头上升起",
         "paragraphs": [
-          "癸巳是六十甲子的第三十组。癸为阴水，巳为蛇，本气属火。日主属水，传统制约方向为水克火；两种元素并不会因为同时出现就互相消失。",
-          "雾是双语笔记使用的创意连接，不是从两个字直接算出的专业命理类别。现行卡名为「雾霭灵蛇 / The Mist Serpent」。现实里的雾与蒸汽属于物理现象，卡面借它提供画面，不拿它解释人的心理机制。"
+          "癸巳在六十甲子中排第30。癸属阴水，是这一日的日主。巳对应蛇，本气属火。单看这两项，水克火。传统八字还会结合季节和其余三柱来读。",
+          "雨后的石面还带着热气，薄雾沿着石缝升起来。灵蛇往前游了一小段，光里只看得清半道花纹。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const guiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 能感受气氛，也可以有自己的中心",
+        "title": "2. 把话递过去",
         "paragraphs": [
-          "彩雾中若隐若现的蛇，让人想到能够注意房间情绪、自然调整表达的人。作为画面的读法，长处是细微的回应：知道何时轻声、何时带来活力，也知道何时留白。",
-          "难处是在回应每个人时，渐渐忘了自己的偏好。可以享受不同的陪伴，不必答应为每群人变成另一个自己。一个能够辨认的兴趣或价值，会让流动的画面有中心；神秘不需要永远模糊。"
+          "遇到刚认识的人，你擅长从一句闲话里找到他有兴致的地方。说到搬家，你问他舍不舍得常去的早餐店，话匣子就打开了。",
+          "轮到他问你呢？一句「我也快搬了」，已经够他接着问下去。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 留一点神秘，不把约定留给猜测",
+        "title": "3. 有件事想晚点说",
         "paragraphs": [
-          "在一个虚构情境里，愉快的晚上以「下次再一起出来」结束。一方听成计划，另一方只是表达美好的可能。一周轻松暧昧的消息，也没有解决这个差别。吸引力维持了联系，却没说明联系意味着什么。",
-          "想再见面，就提出一次具体邀请；还不确定，也可以说清，不必把犹豫变成游戏。私人想法可以保留，同时讲明自己能给出的东西。在这幅画像里，诚实的轮廓会让雾有吸引力，而不是让人疲惫。"
+          "家里问新住处定在哪儿，你还在犹豫，不想现在就把几个选择摊开来讲。",
+          "可以先说「我周日看完最后一套，晚上咱们一起看看照片」。留给自己两天清静，对方也有了盼头。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 气氛能成为手艺，也需要具体选择",
+        "title": "4. 把气氛拍下来",
         "paragraphs": [
-          "这幅意象适合拿来思考与调性有关的工作：展览、音乐、以谈话为主的活动，或短小的视觉故事。重点不是癸巳保证艺术或社交天赋，而是气氛也可以成为有意识地塑造的材料。",
-          "设想一个小展览的入口，希望观众好奇，而不是匆忙走过。你安排较安静的第一个房间，先让一件物品进入视野，再观察这种布置实际邀请大家做什么。具体选择让细微品味有形状，不只剩下「感觉对了」。"
+          "给一家茶馆拍照，店主说想要那种「让人愿意多坐一会儿」的感觉。你去了三次，最后挑了下午四点。",
+          "那会儿阳光刚好落在空椅子上，桌边还有半壶茶。店主看了一眼说「我都想坐过去了」。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 与壬午比较：速度与可理解的气氛",
+        "title": "5. 两种水汽",
         "paragraphs": [
-          "癸巳与壬午都由水天干搭配本气属火的地支。壬午为阳水与马，癸巳为阴水与蛇。同样的制约关系，不表示阴阳、地支或完整命盘可以互换。",
-          "蒸汽战马强调运动和急切：一个念头多快变成行动。雾霭灵蛇强调气氛与轮廓：另一个人能否理解这次互动的意思。前者问节奏，后者问变化中的清楚。"
+          "癸巳与壬午都遇上水和火。蒸汽战马听见水开，立刻招呼大家动身。",
+          "雾霭灵蛇多坐一会儿，等窗上的雾慢慢散开，看清路那头是谁。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const guiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给一种可能画出轮廓",
+        "title": "6. 下回见面换你先讲",
         "paragraphs": [
-          "选一件被你愉快地留白的事：一次邀请、一个创意，或一段希望继续的谈话。写下真正想要的下一步，以及仍不确定的部分。用普通的话提出前一部分，不指望气氛替自己传达。",
-          "也为不同的回应留空间。练习不是除去交往里的细腻，而是让别人能够遇见真实心意。好奇、轻盈和私人空间，都可以与一个听得懂的小承诺并存。"
+          "挑一件最近想告诉朋友的小事，下回坐下来，趁茶还烫就说。如果刚搬了家，可以从新住处窗外的第一声鸟叫讲起，或是那条还认不熟的小巷。",
+          "等他说「后来呢」，给自己一点时间，慢慢讲完。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 仅凭这一组还读不出什么",
+        "title": "7. 怎样查自己是不是癸巳日",
         "paragraphs": [
-          "蛇年不能确定癸巳日。查询使用完整公历生日，保留未知时辰。日期资料不能补出时柱，不能确定整盘的季节平衡；卡片也不能判定一个人是否守约。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "蛇年出生的人，日柱未必是癸巳。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「雾霭灵蛇」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

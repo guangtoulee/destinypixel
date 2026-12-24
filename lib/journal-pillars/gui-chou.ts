@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Gui Chou Day Pillar (癸丑): The Iceberg Ox",
-    "description": "Gui Chou pairs Yin Water with the Ox branch's principal Earth. The Iceberg Ox explores contained feeling, long memory and the moment a quiet surface admits a ripple.",
+    "description": "Gui Chou (癸丑) pairs Yin Water with the Ox branch. The Iceberg Ox remembers a kind word for years, and a harsh one too. Where do you start after a long silence?",
     "topic": "The Iceberg Ox",
-    "introduction": "Gui Chou joins 癸, Yin Water, with 丑, the Ox branch whose principal element is Earth. Earth controls Water in the five-phase framework. The Iceberg Ox imagines water held within a shore: depth can remain without constant display. Its strength is giving experience time to settle; its tension is allowing a settled surface to stand in for everything beneath it.",
-    "takeaway": "Stillness can hold something precious without holding it forever out of reach. The Iceberg Ox asks what small ripple would let the present meet a long-kept feeling.",
+    "introduction": "Nobody’s touched the bowl of sweets. You chose orange because ten years ago someone told you those were the best part of long bus rides as a child.",
+    "takeaway": "The Iceberg Ox remembers a kind word for years, and a harsh one too. Where do you start after a long silence?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water held by an Earth relation",
+        "title": "1. Gui Chou and the five elements",
         "paragraphs": [
-          "Gui Chou is the 50th pair in the cycle. Gui is Yin Water, and Chou is Ox with principal Earth. The controlling direction is Earth toward Water; the Day Master remains Water. This brief structure does not establish the entire chart's balance.",
-          "The earlier card depicted an ice ox with a blue glow inside. The Iceberg Ox (冰川神牛) keeps the image of ice above deep water. We connect these images through a quiet surface holding depth. That connection is original art, not a classical claim about ice, weather or secrecy."
+          "Gui Chou is number 50 in the sixty-day cycle. 癸 is Yin Water, the Day Master. 丑 is the Ox branch. Its main element is Earth. Earth controls Water, like the banks that give a stream its course.",
+          "The Iceberg Ox is DestinyPixel’s illustrated card for Gui Chou. Blue light under the ice recalls a memory whose outline stays sharp."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A memory can remain alive without remaining unchanged",
+        "title": "2. A very good memory",
         "paragraphs": [
-          "This portrait values the time between an event and its meaning becoming clear. A letter kept for years or a sentence remembered after a conversation can gather a depth that was not available on the first day.",
-          "The difficult edge is preserving the first interpretation along with the memory. Something once painful may deserve a new reading as circumstances change. A still surface can be a place of attention; it need not become evidence that nothing underneath is allowed to move."
+          "Your friend has forgotten telling you about the sweets, but there’s a smile as the wrapper comes off. It’s lovely to be remembered.",
+          "A careless remark can last just as long. The speaker’s forgotten it. You remember the shirt you wore that day."
         ]
       },
       {
         "id": "love",
-        "title": "3. Tell the old story in the present tense",
+        "title": "3. Love · Which part still hurts?",
         "paragraphs": [
-          "Imagine finding a ticket from a journey you took together years ago. Your partner remembers the view; you remember a conversation left unfinished. Neither memory makes the other false, but the difference may never have been spoken.",
-          "You might say, 'I still think about what happened that evening, and I would like to hear how you remember it now.' The Iceberg Ox image gives the feeling time without making silence its permanent home. The aim is a present encounter, not an exact replay of the past."
+          "An argument over ten minutes brings back a day three years ago outside the hospital. Your partner thought you’d settled that long ago.",
+          "“Today wasn’t a long wait. I remembered standing there that day, unable to reach you.” Now you’re talking about the part that still hurts."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let patient attention become visible form",
+        "title": "4. Work · Put a date on that note",
         "paragraphs": [
-          "Someone is arranging a small collection of family photographs. They notice the same chair appearing across several decades and use it to tell a story about changing lives. Patient looking reveals a connection that a quick summary would miss.",
-          "This can inspire archival, research or creative work, without assigning a profession to Gui Chou. Its useful question is how to give accumulated attention a shareable form. Depth does not need to remain behind the scenes to retain its value."
+          "A supplier once delivered late. Checking the file, you realize it’s been five years and there’s a new manager.",
+          "Keep the old note. Ask how deliveries work now before deciding how much weight that delay still carries."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Gui Chou and Xin Chou: a held feeling and a sheltered value",
+        "title": "5. Gui Chou and Xin Chou",
         "paragraphs": [
-          "Both contain Chou, the Ox branch with principal Earth. Gui is Yin Water, so Earth controls Water. Xin is Yin Metal, so Earth generates Metal. Sharing the branch does not mean receiving the same elemental relation.",
-          "The Pearl Ox asks how a protected value becomes visible. The Iceberg Ox asks how a held experience can meet the present again. Both earlier cards suggest something hidden, but this comparison distinguishes shelter from containment without turning either into a diagnosis."
+          "Both are Ox days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Water in Gui Chou to Yin Metal in Xin Chou.",
+          "The Pearl Ox keeps a treasured object. The Iceberg Ox keeps the weather on the day it arrived as well."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Give one memory a new sentence",
+        "title": "6. What happened afterward?",
         "paragraphs": [
-          "Choose a small memory that returns often. Write what happened as concretely as you can, then add a separate sentence beginning, 'Today, I understand this as…' Leave room for an answer different from the one you first formed.",
-          "You may keep the writing private. The experiment is not compulsory disclosure; it is allowing the water beneath a familiar surface to move a little, so memory can remain part of living rather than only storage."
+          "Take a story you’ve told many times and start the day after it ends. What did the other person do next? Did anything similar happen again?",
+          "If nothing’s changed, what are you still waiting to hear?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A quiet portrait is not evidence of hidden motives",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "An Ox year does not establish a Gui Chou day. A full date identifies the day cycle; unknown birth time stays unknown. Other pillars and context are needed for a fuller interpretation, including any claim about seasonal strength.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Gui Chou day, use the year, month and day of your birth in the Gregorian calendar. The Ox here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Iceberg Ox scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "癸丑日柱：冰川神牛",
-    "description": "癸丑由阴水与丑土相配，传统关系为土克水。冰川神牛借安静水面与内藏光芒，讨论沉淀、记忆，以及感受如何重新遇见当下。",
+    "title": "癸丑日柱详解：冰川神牛",
+    "description": "癸丑日柱，阴水配丑（牛）。冰川神牛记得许多年前的一句好话，也记得一句重话。沉默了很久，还能从哪里谈起？",
     "topic": "冰川神牛",
-    "introduction": "癸丑，是阴水的癸与本气属土的丑牛相配，五行关系为土克水。冰川神牛把它想象成岸中安静的水：深度可以存在，不必时时展示。它的长处是让经验有时间沉淀；张力则是，用平静表面替代了水面以下尚未说出的全部。",
-    "takeaway": "安静可以保存珍贵之物，也不必永远让它无法触及。冰川神牛问，哪一点涟漪，能让当下遇见保存已久的感受。",
+    "introduction": "桌上那盘糖没人动。你特意挑了橘子味的，因为十年前有人说过，那是他小时候坐长途车最盼着吃的东西。",
+    "takeaway": "冰川神牛记得许多年前的一句好话，也记得一句重话。沉默了很久，还能从哪里谈起？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水日主，遇见土的制约",
+        "title": "1. 癸丑的五行怎么看",
         "paragraphs": [
-          "癸丑是六十甲子的第50位。癸为阴水，丑为牛，本气属土。相克方向由土指向水，日主仍是水；这段简要结构不能确定整张命盘的平衡。",
-          "早期卡片描绘内部透出蓝光的冰牛。「冰川神牛 / The Iceberg Ox」沿用了冰与深水的意象。本文用安静表面容纳深度，连接这些画面；这属于原创艺术，不是关于冰、天气或秘密的古典断言。"
+          "癸丑排在六十甲子的第50位。癸属阴水，叫作日主。丑对应牛，本气属土。土克水，可以借河岸拢住流水的景象来理解。",
+          "「冰川神牛」是 DestinyPixel 给这张卡起的名字。冰面下透着蓝光，像有些事放了很久，轮廓还在。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 记忆可以一直鲜活，不必一直不变",
+        "title": "2. 记得太清楚",
         "paragraphs": [
-          "这幅肖像珍惜事件发生与意义逐渐清楚之间的时间。一封保存多年的信，一次谈话后记得的句子，都可能积累第一天尚看不出的分量。",
-          "较难的一面，是连同记忆一起保存了最初的解释。曾经难过的事，随着处境变化，也许值得重新理解。平静水面可以是认真注视的地方，不必证明水面以下什么都不许动。"
+          "朋友自己都忘了提过这件事，剥开糖纸倒真笑了。有人记得自己随口说的话，很难不高兴。",
+          "那些当时听着刺耳的话，也可能在你心里放了这么久。只是说话的人早忘了，你连那天穿的衣服都记得。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 用现在的语气，说一件以前的事",
+        "title": "3. 感情 · 这回到底在气什么",
         "paragraphs": [
-          "设想找到多年前共同旅行的一张票。伴侣记得风景，你记得一段没有说完的谈话。两种记忆不必互相否定，但差别也许从未被讲出来。",
-          "可以说：「我还会想起那天晚上的事，也想听听你现在怎样记得它。」冰川神牛的意象给感受时间，不让沉默成为永久住处。这里想发生的是当下的相遇，不是把过去逐字重演。"
+          "两个人为一次迟到拌嘴，你忽然提起三年前在医院门口等他的事。对方愣住了，以为那天早就过去了。",
+          "“今天没等多久。我又想起那天，一个人站在那里，怎么也联系不上你。”这次终于说到了最难受的地方。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让耐心的注视得到可见形状",
+        "title": "4. 工作 · 旧记录也有日期",
         "paragraphs": [
-          "整理家庭照片的人，发现同一把椅子跨越几十年反复出现，便用它讲述生活怎样改变。慢慢看见的联系，是快速概括容易漏掉的东西。",
-          "这可以启发档案、研究或创作，不给癸丑分配职业。值得问的是，积累的注意怎样获得可分享的形状。深度不必永远留在幕后，才保有价值。"
+          "某家供货商曾经晚交一批货，你至今不愿再用。翻开记录，发现已经过了五年，经手人也换了。",
+          "留下当时的教训，再问问今天的交货办法。旧经验还有多少能用，得看看现在的情况。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 癸丑与辛丑：容纳感受，与保护价值",
+        "title": "5. 癸丑和辛丑放在一起看",
         "paragraphs": [
-          "两者都用丑支，生肖为牛，本气属土。癸为阴水，土克水；辛为阴金，土生金。地支相同，不意味着承接同一种元素关系。",
-          "怀珠神牛问，被保护的价值怎样显露；冰川神牛问，被容纳的经验怎样重新遇见现在。旧卡片都带有内藏的线索，但比较区分庇护与容纳，不把任何一方变成人格诊断。"
+          "这两天的日支都是丑，生肖同为牛，本气属土。再看前一个字，癸属阴水，辛属阴金。",
+          "怀珠神牛收藏的是一件珍爱的东西，冰川神牛连收到它那天的天气也一并保存了。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const guiChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给一段记忆添一句新的话",
+        "title": "6. 给旧事添上后来",
         "paragraphs": [
-          "选一段经常浮现的小记忆，尽量具体地写发生过什么，再另起一句：「今天，我把这件事理解为……」给不同于最初判断的答案留一点位置。",
-          "文字可以只留给自己。练习不要求必须公开，而是让熟悉水面下的水稍稍流动，使记忆仍然参与生活，不仅被保存。"
+          "想起一件总被翻出来的旧事，试着从那天往后讲。对方后来还做过什么，你们有没有再碰上相似的情形？",
+          "如果什么都没变，也值得讲清楚，你还在等哪一句回应。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 安静的画像不证明隐秘动机",
+        "title": "7. 怎样查自己是不是癸丑日柱",
         "paragraphs": [
-          "牛年不能确定癸丑日。完整日期对应日柱循环，未知出生时刻仍保留未知。更完整的解释，包括季节强弱，需要其他三柱及背景。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为癸丑日。这里的牛对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「冰川神牛」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

@@ -8,7 +8,10 @@ import { hexagramHref } from "./paths";
 import { hexagramCopy } from "./copy";
 import { editorialModifiedAt } from "@/lib/editorial-updates";
 export const hexagramUpdatedAt="2026-10-07";
-export const hexagramModifiedAt=(number:number|undefined,locale:ReportLocale)=>editorialModifiedAt(`hexagram-${String(number).padStart(2,"0")}`,locale,hexagramUpdatedAt);
+export function hexagramModifiedAt(number: number | undefined, locale: ReportLocale) {
+  const slug = number === undefined ? "hexagrams" : `hexagram-${String(number).padStart(2, "0")}`;
+  return editorialModifiedAt(slug, locale, hexagramUpdatedAt);
+}
 export const hexagramCatalog=(locale:ReportLocale)=>catalog[locale];
 export function hexagramAlternates(number?:number){return Object.fromEntries([...journalLocales.map(l=>[journalLanguageTags[l],absoluteUrl(hexagramHref(number,l)!)]),["x-default",absoluteUrl(hexagramHref(number,"en")!)]]);}
 export function hexagramMetadata(locale:ReportLocale,number?:number):Metadata {

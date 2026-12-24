@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Gui Wei Day Pillar (癸未): The Rain Sheep",
-    "description": "Gui Wei pairs Yin Water 癸 with 未, Goat/Sheep, whose principal element is Earth. Earth controls Water.",
+    "description": "Gui Wei Day Pillar · The Rain Sheep. After a long walk in the rain, it’s lovely to hear someone say “My turn to hold it.”",
     "topic": "The Rain Sheep",
-    "introduction": "Gui Wei pairs Yin Water 癸 with 未, Goat/Sheep, whose principal element is Earth. Earth controls Water. The Rain Sheep imagines a soft atmosphere meeting a place of shelter. Its strength is receptive presence; its tension is letting every passing weather become its own.",
-    "takeaway": "Shelter can admit the sound of rain without becoming the whole storm. The Rain Sheep asks how tenderness remains a place to stand.",
+    "introduction": "The Rain Sheep tilts the umbrella toward a friend all the way home. Only when you hang up your coat do you notice how dark the left shoulder has gone.",
+    "takeaway": "After a long walk in the rain, it’s lovely to hear someone say “My turn to hold it.”",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. The Sheep branch does not make the Day Master Earth",
+        "title": "1. Rain on a hillside",
         "paragraphs": [
-          "Gui Wei is twentieth in the sexagenary cycle. Gui is Yin Water; Wei is the Goat or Sheep branch with principal Earth. The Day Master is the stem, so it remains Water. Earth regulating Water is only the main-element relationship, not a conclusion that a person is constrained or that the whole chart needs more Water.",
-          "The card is The Rain Sheep, or 烟雨灵羊. The bilingual notes place a soft-looking sheep in mist and rain. The image can invite a question about tenderness and shelter. It cannot establish exceptional empathy, an attachment style, a health condition or a professional ability to help."
+          "Gui Wei (癸未) is number 20 in the sixty-day cycle. The Day Master is Yin Water (癸). The Goat branch (未) has Earth as its main element. Earth regulates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "The grass smells fresh almost as soon as the rain reaches the ground. The fleece sticks together in damp curls. It takes a spell of sunshine to fluff up again."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Attention can stay attentive without becoming ownership",
+        "title": "2. Who’s gone quiet?",
         "paragraphs": [
-          "This portrait values noticing when someone has not finished speaking. You may remember a difficult detail and ask about it later. Care becomes harder to sustain when remembering is treated as an obligation to monitor, solve or prevent every future difficulty.",
-          "Ask what kind of involvement the person wants. They may want to be heard, help thinking through options or one practical favor. Those are different requests. Agreeing to one does not quietly commit you to all three, and declining a particular task does not erase the attention already given."
+          "Everyone is talking about school friends. The newcomer has no way in, so you ask about his recent move and the conversation opens up.",
+          "Sometimes you have a story of your own still half told. Pick it up again when the laughter dies down."
         ]
       },
       {
         "id": "love",
-        "title": "3. Make reassurance a request that can receive an answer",
+        "title": "3. A little comfort",
         "paragraphs": [
-          "In an invented scene, a partner has a busy day and replies less often. You want reassurance, but instead send several unrelated questions hoping the frequency of replies will settle the feeling. They answer the logistics without realizing there is another conversation underneath.",
-          "Try a direct, bounded request: 'I miss you today. Could we speak for a few minutes this evening?' The answer may involve a different time. The useful agreement is one both can keep, not a permanent requirement to respond instantly. A day pillar cannot determine whether either person is securely or insecurely attached."
+          "You come home upset. Your partner looks exhausted, so you ask if they’ve eaten. Soon they’re full and asleep and you’re lying wide awake.",
+          "There’s a second sentence that could follow the first. “I had a hard day too. Could we sit together after dinner?”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Make an atmosphere someone can enter",
+        "title": "4. Designing for the reader",
         "paragraphs": [
-          "A sound artist records rain under a roof. Choosing what to leave quiet makes the listener feel both the weather and the shelter around it.",
-          "The rain image can illuminate listening, writing or making an inviting space. Receptivity becomes expressive through selection, not through taking in every available sound."
+          "For a booklet aimed at older readers you enlarge the type, give phone numbers their own line and choose a matte paper.",
+          "Only when someone tries to dial do you see their thumb covering the last digits. Even thoughtful design needs a reader in the room."
         ]
       },
       {
         "id": "reciprocity",
-        "title": "5. Let yourself ask without first becoming indispensable",
+        "title": "5. When help arrives",
         "paragraphs": [
-          "A fictional friend is always available to listen but cannot name their own need until they are exhausted. They hope past support will make the request obvious. Another person may value them deeply and still not know what would help.",
-          "Ask before reaching that point: a walk, help with a task or time to talk. Allow an honest answer and look for support from more than one appropriate relationship. This is an ordinary coordination suggestion, not a treatment plan. The Rain Sheep does not promise income from kindness or make being needed the measure of personal value."
+          "A friend offers to wash up. You’re halfway through explaining that guests never do dishes in your home.",
+          "If you’re tired tonight, point out the tea towel by the sink. You could use some company in the kitchen."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Gui Wei and Xin Wei share Earth below different stems",
+        "title": "6. Shelter for two",
         "paragraphs": [
-          "Xin Wei has Yin Metal as the Day Master; Gui Wei has Yin Water. Both use Wei with principal Earth. Earth generating Metal and Earth regulating Water are different main relationships, not evidence that one person is easier to love.",
-          "The Oasis Ram examines feedback, craft and protecting work boundaries. The Rain Sheep examines how care is requested, offered and handed back. Compare the actual boundary: is the issue a standard for the work, or responsibility for another person's next step?"
+          "Gui Wei and Xin Wei share the Sheep branch. The Rain Sheep moves closer to shelter a companion.",
+          "The Oasis Ram tests the ground behind a rock for a dry patch big enough for both."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Notice the shelter as well as the weather",
+        "title": "7. An offer you’d welcome",
         "paragraphs": [
-          "Choose a quiet moment in a familiar place. Describe what reaches you from outside, then what makes your own position distinct: a chair, a window, a familiar sound.",
-          "Keep both parts in the same picture. The practice lets sensitivity include a sense of place rather than dissolving into everything around it."
+          "What small job would make today easier if someone shared it with you? Maybe it’s carrying rice upstairs or picking up a bouquet that’s already wrapped at the florist on the way home.",
+          "Try telling a friend exactly what would help and asking when they’re free."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Keep the image separate from a claim about a person",
+        "title": "8. How to check a Gui Wei birthday",
         "paragraphs": [
-          "A Sheep year does not establish a Gui Wei day. Use the complete Gregorian birthday, preserving an unknown time. Near a day boundary, compare fuller methods with real time and place.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Goat year alone can’t tell you whether you were born on a Gui Wei day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Rain Sheep and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "癸未日柱：烟雨灵羊",
-    "description": "癸未，是阴水的癸与本气属土的未羊相配，五行关系为土克水。烟雨灵羊把它写成柔和天气遇见一处庇护。",
+    "description": "癸未日柱 · 烟雨灵羊。撑了一路伞的人，偶尔也想有人伸手接过去，说「这段我来」。",
     "topic": "烟雨灵羊",
-    "introduction": "癸未，是阴水的癸与本气属土的未羊相配，五行关系为土克水。烟雨灵羊把它写成柔和天气遇见一处庇护。长处是能够承接的在场，张力则是让每一阵经过的天气都变成自己的天气。",
-    "takeaway": "屋檐可以听见雨，不必成为整场风暴。烟雨灵羊问，温柔怎样仍然有一处立足点。",
+    "introduction": "雨下得很细，烟雨灵羊把伞朝朋友那边偏了一路。回家脱下外套才看见，自己左边的肩膀湿了一大片。",
+    "takeaway": "撑了一路伞的人，偶尔也想有人伸手接过去，说「这段我来」。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 未支属土，日主仍然是水",
+        "title": "1. 坡上的细雨",
         "paragraphs": [
-          "癸未是六十甲子的第二十组。癸为阴水，未为羊，本气属土。日主取天干，所以仍是水。土克水只是主要元素关系，不证明一个人受到压抑，也不说明整盘必须补水。",
-          "现行卡名为「烟雨灵羊 / The Rain Sheep」。双语笔记把温柔外形的羊放在雾雨里，画面可以打开关于照料与庇护的问题，却不能确定共情能力、依恋类型、健康状况或助人专业能力。"
+          "癸未在六十甲子中排第20。癸属阴水，是这一日的日主。未对应羊，本气属土。单看这两项，土克水。传统八字还会结合季节和其余三柱来读。",
+          "雨丝落进土里，草坡很快有了清新的味道。羊毛却一绺一绺贴在身上，要等出太阳才慢慢蓬松起来。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 注意到，不等于从此归自己负责",
+        "title": "2. 总能看出谁不自在",
         "paragraphs": [
-          "这幅画像重视留意别人还没说完的话，也可能记住某个难处，过后再问一句。如果记得被变成了监督、解决或预防一切后续困难的义务，关心就很难持续。",
-          "先问对方希望你怎样参与：只是听听、一起比较选择，还是帮一个具体忙？这是不同请求，答应其中一项不等于自动接受全部。拒绝某项任务，也不抹掉已经给予的注意。"
+          "一桌子人在聊旧同学，旁边新来的朋友插不上话。你问起他最近搬家的事，把他也带进了话题里。",
+          "偶尔你自己也有个讲到一半的故事。等这一阵笑声过去，接着讲吧。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 把想被安慰，说成能回答的请求",
+        "title": "3. 想被哄一会儿",
         "paragraphs": [
-          "设想原创场景：伴侣今天很忙，回复少。你想确认被在乎，却连续问几个无关的小问题，希望回复频率让自己安心。对方只回答安排，并不知道下面还有另一段对话。",
-          "可以直接而有限地说：「今天有些想你，晚上能聊几分钟吗？」对方可能提出另一个时间。有用的是双方都能兑现的约定，不是从此必须即时回应。日柱不能诊断谁属于哪种依恋类型。"
+          "你明明在生气，见对方满脸疲倦，又先问了他一句「吃了吗？」等他吃饱睡了，剩你一个人翻来覆去。",
+          "「我今天也有点难受，吃完陪我坐一会儿吧。」这一句可以跟在第一句后面。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 做一种别人可以进入的气氛",
+        "title": "4. 替读者想一步",
         "paragraphs": [
-          "声音创作者在屋檐下录雨，选择哪里保持安静，让听者同时感到天气与围住它的庇护。",
-          "雨的意象可以照见倾听、写作或宜人空间。承接通过选择成为表达，不靠收下全部声音。"
+          "排一本给老人看的小册子，你把字放大，电话单独列一行，又找了张不反光的纸。",
+          "拿着样本去请人试拨，才发现翻页时号码会被手指盖住。体贴到这一步，还得靠读者帮你看。"
         ]
       },
       {
         "id": "reciprocity",
-        "title": "5. 不必先变得不可替代，才有资格求助",
+        "title": "5. 有人愿意来帮忙",
         "paragraphs": [
-          "一个原创朋友角色总愿意倾听，却直到筋疲力尽才说自己的需要，希望过去的支持让请求不言自明。别人也许很重视他们，却仍不知道怎样帮忙。",
-          "在那之前提出请求：散步、帮一项任务，或留点说话时间。允许诚实回答，也让支持来自不止一种合适关系。这是日常协调建议，不是治疗方案；烟雨灵羊不保证温柔就能赚钱，也不把被需要当成人的价值尺度。"
+          "朋友要替你洗碗，你习惯说「不用，哪有让客人干活的道理」。",
+          "今天要是累了，告诉他抹布在水池右边。两个人边洗边聊，比你一个人留在厨房里有趣。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 癸未与辛未：同一土支，不同日主",
+        "title": "6. 一场雨里的两只羊",
         "paragraphs": [
-          "辛未是阴金日主，癸未是阴水日主，未支本气同为土。土生金与土克水，是不同主要关系，不证明谁更容易被爱。",
-          "荒漠金羊讨论反馈、手艺与作品边界，烟雨灵羊讨论关心怎样请求、提供、再交还。比较实际边界：问题是工作标准，还是谁负责对方下一步？"
+          "癸未与辛未都配羊。烟雨灵羊往同伴身边靠，想帮它遮一遮雨。",
+          "荒漠金羊在试岩石背后那小块地，摸摸还有哪儿是干的。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 同时注意天气与屋檐",
+        "title": "7. 今天想请谁帮忙",
         "paragraphs": [
-          "在熟悉地方选一个安静时刻，先描述外面有什么来到身边，再描述自己位置的特点：椅子、窗户或熟悉的声音。",
-          "把两部分留在同一画面。练习让细腻也包含地方感，不消散进周围所有东西。"
+          "想一件今天有人搭把手就会轻松许多的小事。比如捎一袋米上楼，或者下班路过花店时，代你取走那束已经包好的花。",
+          "把想请他做的那一句发出去，看看他什么时候方便。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 分开画面与对人的判断",
+        "title": "8. 怎样查自己是不是癸未日",
         "paragraphs": [
-          "羊年出生不等于癸未日。输入完整公历生日，时辰未知保持未知。日界附近，按真实时间地点比较完整方法。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "羊年出生的人，日柱未必是癸未。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「烟雨灵羊」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

@@ -2,18 +2,18 @@ import type { JournalTranslation } from "../journal";
 
 export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
-    "title": "Ding Wei (丁未) Day Pillar: The Candle Ram",
-    "description": "Ding Wei pairs Yin Fire with the Goat/Sheep branch and its principal Earth element. The Candle Ram explores warmth that becomes a place, a ritual and a lasting memory.",
+    "title": "Ding Wei Day Pillar (丁未): The Candle Ram",
+    "description": "Ding Wei (丁未) pairs Yin Fire with the Goat branch. The Candle Ram remembers everyone’s little comforts. How do you talk about the care that goes unnoticed?",
     "topic": "The Candle Ram",
-    "introduction": "Ding Wei combines 丁, Yin Fire, with 未, the Goat/Sheep branch whose principal element is Earth. Fire generates Earth in the five-phase framework. DestinyPixel's Candle Ram turns that relationship into the image of warmth that leaves something behind: a welcoming room, a remembered meal or a ritual worth returning to. Its strength is making the small feel significant; its tension is quietly hoping that what it gives will be noticed.",
-    "takeaway": "The Candle Ram is not only the one who keeps the fire going. It can also be someone who sits down beside it and lets warmth arrive from another direction.",
+    "introduction": "The screens are down, the melon’s chilling and the fan is going. Someone walks in and says, “Lovely and cool today.” You wish they knew how hot the room was an hour ago.",
+    "takeaway": "The Candle Ram remembers everyone’s little comforts. How do you talk about the care that goes unnoticed?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. From Fire to Earth",
+        "title": "1. Ding Wei and the five elements",
         "paragraphs": [
-          "Ding Wei is the 44th pair in the sixty-part cycle. 丁 is Yin Fire, while 未 corresponds to Goat/Sheep and has Earth as its principal element. The relation used here is Fire generating Earth. That is a traditional five-phase relation, not a claim that a particular person must supply care or labour to others.",
-          "The earlier creative card showed a candle still burning at dusk. The current Candle Ram carries that small, persistent warmth into a shared setting. The hearth is our artistic interpretation; it is not a literal translation of Ding Wei or a classical verdict about everyone born on that day."
+          "Ding Wei is number 44 in the sixty-day cycle. 丁 is Yin Fire, the Day Master. 未 is the Goat branch. Its main element is Earth. Fire generates Earth. One way to picture it is the ash left in a hearth.",
+          "The Candle Ram is DestinyPixel’s illustrated card for Ding Wei. One candle on a summer evening lights the face beside you."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. When a small thing becomes a place to return to",
+        "title": "2. Who looks after you?",
         "paragraphs": [
-          "Some memories gather around modest details: the cup that was always set out, the tune someone hummed while cooking, a lamp left on until you arrived. The Candle Ram portrait begins here. Its kind of significance comes from repetition and attention, rather than from making every occasion extraordinary.",
-          "The tension is that a meaningful gesture may feel ordinary to the person receiving it. If you recognise yourself in this image, that need not make the gesture worthless. It can be a reason to distinguish what you enjoy keeping alive from what you are doing mainly in the hope that someone will finally notice."
+          "People stay late at your place. There’s a blanket for a sleepy child and hot tea for anyone who feels the chill.",
+          "When the last guest leaves, the sink is full of cups. Tonight you wish somebody had stayed."
         ]
       },
       {
         "id": "love",
-        "title": "3. A remembered meal, with a seat for you too",
+        "title": "3. Love · When you say it’s fine",
         "paragraphs": [
-          "Imagine trying to recreate a meal from childhood for someone close to you. You find the right bowl, adjust the flavour and spend the afternoon cooking. At the table, they enjoy the food but do not know why that particular dish matters. The disappointment may be less about praise than about a story that has not yet been shared.",
-          "You could tell them whose kitchen you remember, and why you wanted them to taste a little of it. Then sit down and let the meal become something you experience together. In this reading, warmth deepens when it carries a personal meaning, rather than leaving one person permanently busy beside the stove."
+          "He offers to help. You tell him you’re fine. By the time he sits down to watch the game, the dishes are clattering.",
+          "“I’d love to catch the second half with you. Could you wash while I put away the leftovers?”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Craft that people can live with",
+        "title": "4. Work · Care in the details",
         "paragraphs": [
-          "A potter makes a cup that looks lovely on a shelf. The next question is how it feels in a hand, whether the rim is pleasant to drink from, and whether someone will reach for it on an ordinary morning. The Candle Ram offers a lens for this passage from a moment of making to an object that joins daily life.",
-          "The same interest can appear in writing, music, design or teaching: what remains with someone after the first encounter? These are possible creative questions, not a list of suitable occupations. The image values the afterlife of a contribution without requiring the maker to become invisible."
+          "On a shirt you’ll take time to see whether the label scratches the neck. The wearer may never guess it took three attempts.",
+          "Allow time for fittings and alterations on the next job. A comfortable collar takes as long as it takes."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ding Wei and Yi Wei: a hearth and a willow",
+        "title": "5. Ding Wei and Yi Wei",
         "paragraphs": [
-          "Yi Wei and Ding Wei share 未, the Goat/Sheep branch with principal Earth. Yi is Yin Wood and Ding is Yin Fire. In the five-phase framework, Wood controls Earth, while Fire generates Earth. These are different relationships even though both portraits can suggest gentleness.",
-          "Our Willow Ram explores flexible growth finding a foothold. The Candle Ram explores warmth becoming a place where something can remain. A person might recognise both images at different times. Their value is in posing different questions—how to keep growing here, and what makes this place worth returning to—not in assigning fixed temperaments."
+          "Both are Goat days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Fire in Ding Wei to Yin Wood in Yi Wei.",
+          "The Willow Ram watches a tree take root. The Candle Ram brings a chair for a friend who’s come to sit beneath it."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Share the story inside a familiar ritual",
+        "title": "6. Share one job",
         "paragraphs": [
-          "Choose one small ritual you care about: a particular meal, an evening song or a way of welcoming someone home. Ask yourself what it preserves. Is it a memory, a sense of continuity, or simply a pleasure you would like to share?",
-          "If you share it with someone, tell a little of that meaning and leave room for their addition. A different song or an imperfectly set table need not erase the warmth. The experiment is to let the ritual become a meeting place rather than a performance that only you know how to maintain."
+          "Pick a household job you usually do alone. Before you start, ask which half someone else would be willing to take on regularly.",
+          "Once they’ve chosen, cross that half off your list."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A day pair is an opening, not a complete chart",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Goat/Sheep year does not establish a Ding Wei day. The day pair is a separate position in the stem–branch calendar. DestinyPixel's discovery flow uses a date to introduce that cycle; an unknown birth time should remain unknown rather than be filled in to make a reading look complete.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ding Wei day, use the year, month and day of your birth in the Gregorian calendar. The Goat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Candle Ram scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "丁未日柱：夏夜神羊",
-    "description": "丁未由阴火与未羊相配，未的本气为土。从火生土的结构出发，读懂夏夜神羊如何把细小温度留成记忆、日常与可以回来的地方。",
+    "title": "丁未日柱详解：夏夜神羊",
+    "description": "丁未日柱，阴火配未（羊）。夏夜神羊记得家里每个人的小习惯。那些没人留意的辛苦，怎么说出来才好？",
     "topic": "夏夜神羊",
-    "introduction": "丁未，是阴火的丁与本气属土的未羊相配，五行关系为火生土。DestinyPixel 的「夏夜神羊」把这一结构写成一种能留下痕迹的温度：一间愿意让人停留的屋子、一顿记得的饭，或一个还想重复的日常仪式。它的长处，是让细小的事有分量；它的张力，是给予之后，也悄悄希望那份心意被看见。",
-    "takeaway": "夏夜神羊不必永远是添柴的人。它也可以坐到火边，让温暖从另一个方向来到自己身上。",
+    "introduction": "家里人一推门，纱窗关好了，西瓜切好放进冰箱，风扇也转着。有人随口说了句“今天可真舒服”，你突然很想让他知道，刚才屋里有多热。",
+    "takeaway": "夏夜神羊记得家里每个人的小习惯。那些没人留意的辛苦，怎么说出来才好？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 从火到土，读的是哪一层关系",
+        "title": "1. 丁未的五行怎么看",
         "paragraphs": [
-          "丁未是六十甲子的第44位。丁为阴火，未对应羊，地支本气为土。这里采用的是五行中火生土的关系，并不意味着某个人天生就应该向别人提供照顾或劳动。",
-          "早期创作卡画的是暮色里仍然亮着的一点烛光。当前的夏夜神羊把这份细小而持续的温度，放进一个可以共同停留的场景。火边聚拢的画面是本站的艺术解释，不是「丁未」的字面翻译，也不是古籍对所有丁未日出生者下的定论。"
+          "丁未排在六十甲子的第44位。丁属阴火，叫作日主。未对应羊，本气属土。火生土，想想烛台旁炭火燃尽留下的灰。",
+          "「夏夜神羊」是 DestinyPixel 给这张卡起的名字。夏夜里的一点烛火，正好照见身边的人。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 小事为什么会成为想回去的地方",
+        "title": "2. 谁替你想着",
         "paragraphs": [
-          "有些记忆围着很小的细节聚起来：总会摆好的杯子，做饭时轻轻哼的曲子，或等你到家才关的灯。夏夜神羊的肖像从这里开始。它让事情变得有意义的方式，是反复出现的用心，不必每次都制造非凡的场面。",
-          "其中的张力，是对自己很有分量的举动，在接受的人眼中可能只是日常。如果这个形象与你相近，不必因此认定心意没有价值。更有帮助的区分是：哪些事是你自己也愿意继续的，哪些事已经主要靠「总有一天会被注意到」的期待支撑。"
+          "大家爱在你家坐到深夜。小孩困了有薄毯，怕凉的人手里有热茶。",
+          "等最后一个客人走了，水池里全是杯子。今晚你挺希望有个人能留下。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 重做一顿记忆里的饭，也给自己留个座位",
+        "title": "3. 感情 · 两个人都说没关系",
         "paragraphs": [
-          "想象你为亲近的人重做一道童年的菜。找来合适的碗，反复调味，忙了一下午。对方吃得很开心，却不知道为什么偏偏是这一道菜。那一点失落，未必只是想听夸奖，也可能是饭已经上桌，藏在里面的故事还没有被听见。",
-          "你可以说说记忆里是谁的厨房，为什么想让对方也尝到一点。然后坐下来，让这顿饭成为一起经历的事。在这套读法中，温暖更深的时刻，是心意终于带着自己的故事抵达，而不是一个人始终忙在炉边。"
+          "他问要不要帮忙，你说不用。等他真去看球了，你把碗摞得叮当响。",
+          "“我还想跟你一起看下半场。你来洗碗，我把剩菜收起来，行吗？”"
         ]
       },
       {
         "id": "career",
-        "title": "4. 做出的东西，怎样进入别人的日常",
+        "title": "4. 工作 · 手艺里的体贴",
         "paragraphs": [
-          "制陶者做出一个摆着很好看的杯子。接下来的问题是，拿在手里是否舒服，杯口是否适合饮用，别人会不会在普通的早晨自然地拿起它。夏夜神羊提供的，是从制作的一刻看向日常使用的目光。",
-          "同一种兴趣也可能出现在写作、音乐、设计或教学里：第一次相遇之后，什么还会留下？这些是创作问题的例子，不是日柱划定的职业清单。这个意象看重作品如何继续陪伴别人，也不要求创作者因此变得没有自己的位置。"
+          "做一件贴身衣服，领后那块布标会不会扎，是你愿意多花时间试的事。穿的人未必知道那里来回改过三次。",
+          "下回排工期，把试穿和修改的时间也写上。细活儿得有人肯等。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丁未与乙未：火边和柳下",
+        "title": "5. 丁未和乙未放在一起看",
         "paragraphs": [
-          "乙未与丁未共用未支，生肖为羊，本气属土。乙为阴木，丁为阴火。五行框架中，木克土，火生土；虽然两幅肖像都可以显得温和，背后的元素关系并不相同。",
-          "沙柳灵羊侧重柔韧的生长怎样找到立足处；夏夜神羊侧重温度怎样成为可以停留的地方。一个人在不同时刻可能都能认出自己的影子。比较的用处，是提出不同的问题——怎样在这里继续生长，以及什么让这里值得回来——而不是把两种性情固定下来。"
+          "这两天的日支都是未，生肖同为羊，本气属土。再看前一个字，丁属阴火，乙属阴木。",
+          "沙柳灵羊惦记院里的树能不能扎稳根，夏夜神羊记得树下乘凉的人还缺把椅子。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 把一个日常仪式里的故事说出来",
+        "title": "6. 把一件事分开做",
         "paragraphs": [
-          "选一个你在意的小仪式：某道菜、晚上听的一首歌，或欢迎一个人回家的方式。问问自己，它留住了什么？是一段记忆，一种日子仍在继续的感觉，还是单纯想与人分享的愉快？",
-          "如果和别人一起做，讲一点其中的意义，也给对方的加入留位置。换一首歌，或餐桌摆得与习惯不同，并不一定会抹掉温暖。这个练习，是让仪式变成相聚的地方，而不是一场只有你知道如何维持的表演。"
+          "挑件平时一个人默默做完的家务。趁还没开始忙，问问家里人，哪一半他愿意接过去，以后也归他管？",
+          "等他选完，把那一半从自己的清单上划掉。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 日柱是一处入口，不是整张命盘",
+        "title": "7. 怎样查自己是不是丁未日柱",
         "paragraphs": [
-          "羊年不能直接确定丁未日；日柱是干支历法中的另一个位置。DestinyPixel 的查询以日期带你认识这一循环，出生时刻未知时，应保留未知，不必为了让解释显得完整而补出一个时辰。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为丁未日。这里的羊对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「夏夜神羊」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const bingXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Bing Xu Day Pillar (丙戌): The Sunset Hound",
-    "description": "Bing Xu pairs Yang Fire 丙 with 戌, Dog, whose principal element is Earth. Fire generates Earth.",
+    "description": "Bing Xu Day Pillar · The Sunset Hound. Your favorite part of a celebration may happen after the guests have left.",
     "topic": "The Sunset Hound",
-    "introduction": "Bing Xu pairs Yang Fire 丙 with 戌, Dog, whose principal element is Earth. Fire generates Earth. The Sunset Hound imagines warmth leaving a lasting colour on a familiar place. Its strength is carrying meaning forward; its tension is asking tomorrow to reproduce yesterday's exact light.",
-    "takeaway": "A sunset can leave warmth without remaining in the sky. The Sunset Hound asks what can travel with you when a familiar scene changes.",
+    "introduction": "The wedding photographer packs up after the last group shot. The Sunset Hound wants one more frame. The bride has taken off her heels. Her father crouches on the floor tying the straps together so he can carry them home.",
+    "takeaway": "Your favorite part of a celebration may happen after the guests have left.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Fire generates Earth within this limited comparison",
+        "title": "1. Warm stone",
         "paragraphs": [
-          "Bing Xu is twenty-third in the sexagenary cycle. Its Day Master is Yang Fire, not Earth. Xu's principal element is Earth; looking only at those two elements gives a generating relationship. The rest of the chart is needed before any fuller traditional interpretation.",
-          "The bilingual source notes call the picture The Sunset Guardian and describe an old temple in evening light. The current card names the dog in that scene The Sunset Hound, or 夕照神犬. The place and light inspire this article's questions about continuity; they are not archaeological or biographical evidence."
+          "Bing Xu (丙戌) is number 23 in the sixty-day cycle. The Day Master is Yang Fire (丙). The Dog branch (戌) has Earth as its main element. Fire gives rise to Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "The sun has slipped behind the wall. The steps are still warm under the dog at the gate. It waits until the last guest turns the corner before getting up."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const bingXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Remembering can open a door or close one",
+        "title": "2. Where everybody sat",
         "paragraphs": [
-          "This portrait values the person who remembers why a custom began. They can tell a new member which small gesture made people feel welcome, instead of merely insisting that things have always been done a certain way.",
-          "The difficulty comes when memory becomes an admission test: if you were not there, you cannot understand. A living tradition needs room for people who arrive later. Explain the meaning of a practice in words that do not require someone to share your entire history."
+          "Back in the old classroom you can name the child by the window and the one who kept a silkworm under the desk.",
+          "A friend who joined later remembers a bookcase by that window. Let him tell it and the room gains another year of history."
         ]
       },
       {
         "id": "love",
-        "title": "3. Let a ritual change with the people in it",
+        "title": "3. The anniversary table",
         "paragraphs": [
-          "In an invented scene, a couple has returned to the same restaurant every anniversary. It closes, and one person dismisses every alternative because none feels right. The other hears that a shared evening matters less than reproducing the old setting.",
-          "Name what you actually want to carry forward: unhurried time, a remembered story or taking turns choosing something new. You can miss the original place and still enjoy another evening. Asking a partner to honor a memory is different from asking them to recreate it perfectly."
+          "Every year you return to the restaurant where you first met. This year your partner suggests a change. You feel a small pang.",
+          "They want to cook the signature dish at home. It comes out slightly wrong. Over dinner you tell each other the story of that first evening again."
         ]
       },
       {
         "id": "career",
-        "title": "4. Let a record carry a lived moment",
+        "title": "4. The back of a photograph",
         "paragraphs": [
-          "A photographer assembles a small sequence of an old neighbourhood. Including an ordinary doorway beside the grand buildings gives the place a human scale.",
-          "The sunset image can illuminate memory work and storytelling. The aim is a record another person can enter, not the impossible preservation of every moment exactly as it was."
+          "The date and street are easy to supply. Finding the name of the man making sugar figures takes a few visits around the neighborhood.",
+          "One neighbor remembers him well enough to imitate his call. With permission, you record that too."
         ]
       },
       {
         "id": "continuity",
-        "title": "5. End a project without declaring it wasted",
+        "title": "5. After the last meeting",
         "paragraphs": [
-          "A fictional reading club decides to stop its weekly meetings because its members' schedules have changed. It can document what worked, thank the people involved and decide whether an occasional reunion would serve anyone. It does not have to call the closure a failure to take it seriously.",
-          "Nor must it promise to continue forever to prove that the friendships mattered. Some meanings survive in what participants learned or now do elsewhere. A clear ending can preserve that value better than a ritual sustained entirely by guilt."
+          "The book club can barely find a night when everyone’s free. You’re attached to the long table and tempted to book another month.",
+          "Several members would love to talk about books on a walk instead. The table goes. The reading continues."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Compare Bing Xu with Jia Xu",
+        "title": "6. By the fire and by the door",
         "paragraphs": [
-          "Both use Xu, the Dog branch with principal Earth. Bing is Yang Fire, which generates Earth; Jia is Yang Wood, which controls Earth. A shared branch does not erase the different relationships of the stems.",
-          "The Sacred Dog article asks which obligations you actually agreed to carry. The Sunset Hound asks which meaning is worth carrying when a form changes. One clarifies responsibility; the other clarifies continuity. Neither requires permanent sacrifice as proof of loyalty."
+          "Bing Xu and Jia Xu share the Dog branch. The Sacred Dog gets up at night to check the fire.",
+          "The Sunset Hound knows the sound of footsteps outside and who always comes a little late."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const bingXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Carry one meaning into another form",
+        "title": "7. Ask the photographer",
         "paragraphs": [
-          "Choose a familiar ritual or place that has changed. Name one experience it gave you, then imagine a small different form through which that experience could happen again.",
-          "You need not replace the original. The exercise lets memory offer a direction as well as an image of what is gone."
+          "Find a group picture everyone knows. Who held the camera? Where were they standing as everyone lined up? Did they pull a face to get the youngest child to smile?",
+          "Ask what they remember. Their favorite moment might have happened just outside the frame."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. Find the day, then decide what the image offers",
+        "title": "8. How to check a Bing Xu birthday",
         "paragraphs": [
-          "The Dog of a birth year does not determine a Bing Xu day. Use a complete Gregorian birthday and retain an unknown time as unknown; day-boundary questions may require actual time, place and a stated calculation convention.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Dog year alone can’t tell you whether you were born on a Bing Xu day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Sunset Hound and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const bingXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "丙戌日柱：夕照神犬",
-    "description": "丙戌，是阳火的丙与本气属土的戌犬相配，五行关系为火生土。夕照神犬把它写成温度在熟悉地方留下颜色。",
+    "description": "丙戌日柱 · 夕照神犬。热闹过后那几分钟，常常藏着你最想记住的事。",
     "topic": "夕照神犬",
-    "introduction": "丙戌，是阳火的丙与本气属土的戌犬相配，五行关系为火生土。夕照神犬把它写成温度在熟悉地方留下颜色。长处是让意义继续，张力则是要求明天复现昨天完全相同的光。",
-    "takeaway": "夕阳可以留下温度，不必永远停在天上。夕照神犬问，熟悉场景改变时，什么仍能一起带走。",
+    "introduction": "婚宴结束，摄影师拍完最后一张合影，夕照神犬还想再拍一张。新娘脱了高跟鞋，爸爸蹲在地上，一手一只，替她把鞋带系在一起。",
+    "takeaway": "热闹过后那几分钟，常常藏着你最想记住的事。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 火生土，只是这次比较的范围",
+        "title": "1. 石阶上的余温",
         "paragraphs": [
-          "丙戌是六十甲子的第二十三组。日主丙属阳火，并不因为坐戌而变成土。戌的本气属土，仅比较这两项时是火生土；若要作更完整的传统解释，还需要其他命盘信息。",
-          "双语原稿称画面为「古庙夕照 / The Sunset Guardian」，描写旧庙上的晚光。现行卡面把其中的狗命名为「夕照神犬 / The Sunset Hound」。地点与光线启发本文讨论延续，但不是历史考据或人物生平证据。"
+          "丙戌在六十甲子中排第23。丙属阳火，是这一日的日主。戌对应狗，本气属土。单看这两项，火生土。传统八字还会结合季节和其余三柱来读。",
+          "狗趴在院门口，太阳已经落到墙外，石阶还是热的。最后一位客人拐过巷口，它才慢悠悠地站起来。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const bingXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 记忆可以开门，也可以关门",
+        "title": "2. 记得谁坐在哪儿",
         "paragraphs": [
-          "这幅画像珍惜记得习惯为何开始的人。他能向新成员说明，哪个小动作曾让大家感到被欢迎，而不是仅仅说「我们一直都是这样做的」。记得缘由，才有机会分辨形式和目的。",
-          "困难在于把记忆变成入场考试：你当时不在，就不会懂。活着的传统需要后来者的位置。试着用不要求对方拥有你全部经历的话，说明一个做法为什么重要。"
+          "回到旧教室，你还能指得出当年谁坐窗边，谁在课桌底下养过一只蚕。朋友爱听你讲这些小事。",
+          "后来转学来的那个人却说，他记得窗边放的是书架。听他讲下去，教室里又多了一年的故事。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 让共同仪式跟着人一起变化",
+        "title": "3. 年年同一张桌子",
         "paragraphs": [
-          "在一个虚构情境里，伴侣每年纪念日都去同一家餐厅。餐厅关门后，一方否定所有替代方案，因为没有一家感觉对。另一方听到的却是：一起度过的晚上，不如复原旧场景重要。",
-          "说清楚真正想带走的部分：不赶时间的相处、再讲一次某段故事，或轮流为彼此选新体验。可以怀念原来的地方，也可以享受另一个晚上。邀请伴侣珍惜记忆，与要求对方完美复刻记忆，是两回事。"
+          "你们每年都回第一次约会的小店吃饭。今年对方说想换个地方，你心里忽然空了一下。",
+          "原来他想在家学做那道招牌菜。菜端上桌，味道差了一点，两个人倒又讲了一遍头回见面的事。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 让记录承载活过的一刻",
+        "title": "4. 照片背面写什么",
         "paragraphs": [
-          "摄影者整理老街的一小组照片，把普通门口与大建筑放在一起，地方就多出人的尺度。",
-          "夕照意象可以照见记忆工作与叙事。目的是让别人可以进入记录，不是不可能地保存每一刻原样。"
+          "整理街坊送来的老照片，年份和地点好填。照片里卖糖人的师傅叫什么名字，还得拿着照片一家家问。",
+          "有位老人想起来了，连他招呼孩子的吆喝都学得像。征得同意，你把这一声也录了下来。"
         ]
       },
       {
         "id": "continuity",
-        "title": "5. 结束一个项目，不等于否定它的价值",
+        "title": "5. 散场之后",
         "paragraphs": [
-          "一个虚构读书会因成员时间变化，决定结束每周聚会。大家可以记录有效的做法，感谢参与者，再讨论偶尔重聚是否仍有意义。不必把结束叫作失败，才算认真对待曾经的投入。",
-          "也不必承诺永远持续，才能证明友谊重要。有些意义留在参与者学到的东西和后来所做的事里。清楚地结束，有时比完全靠内疚维持的仪式更能保住这些价值。"
+          "办了好几年的读书会，大家渐渐凑不齐时间。你舍不得那张长桌，还是想再订一个月。",
+          "问了一圈，原来好几个人想改成散步时聊书。长桌可以退了，书还在往下读。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 与甲戌比较：责任与意义",
+        "title": "6. 守火和守门",
         "paragraphs": [
-          "丙戌和甲戌都有戌支，本气属土。丙是阳火，关系为火生土；甲是阳木，关系为木克土。同一个狗支，不会消除天干与它之间的关系差别。",
-          "圣火神犬一文问的是：哪些责任是你真正答应承担的？夕照神犬问的是：形式改变后，哪些意义值得继续带着走？前者厘清责任，后者厘清延续，都不要求用永久牺牲证明忠诚。"
+          "丙戌与甲戌都配狗。圣火神犬夜里起身看一眼，确认火还燃着。",
+          "夕照神犬认得门外的脚步，知道谁总会迟来一会儿。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const bingXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 把一个意义带进另一种形式",
+        "title": "7. 问问拍照的人",
         "paragraphs": [
-          "选一个已经变化的熟悉仪式或地方，说明它曾给予的一种经验，再想象一个小的不同形式，让那种经验有机会重新发生。",
-          "不必替换原物。练习让记忆也提供方向，而不只有已经失去的画面。"
+          "找一张大家都熟悉的合影，问问当时谁拿着相机。大家排队时他站在哪儿？为了让最小的孩子笑，他躲在相机后做了什么鬼脸？",
+          "他记得的那个画面，或许刚好在镜头外。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 先确认日柱，再决定意象有没有帮助",
+        "title": "8. 怎样查自己是不是丙戌日",
         "paragraphs": [
-          "年份属狗不能确定丙戌日。查询需用完整公历生日，未知时辰保留未知；接近日界时，可能需要实际时间、地点及明确的计算约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "狗年出生的人，日柱未必是丙戌。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「夕照神犬」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {

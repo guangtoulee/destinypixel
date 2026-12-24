@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const renXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ren Xu Day Pillar (壬戌): The Ocean Dog",
-    "description": "Yang Water meets the Dog branch's principal Earth. The Ocean Dog explores a held horizon, long attention and a harbour that remains open to return.",
+    "description": "Ren Xu (壬戌) pairs Yang Water with the Dog branch. The Ocean Dog plans several steps ahead for people they love. How much of that planning would the other person welcome?",
     "topic": "The Ocean Dog",
-    "introduction": "Ren Xu pairs 壬, Yang Water, with 戌, Dog, whose principal element is Earth. Earth controls Water. The Ocean Dog imagines a coast where a wide movement meets a lasting boundary. Its strength is holding room for what matters over time; its tension is preserving the harbour so completely that nothing can depart or return.",
-    "takeaway": "A harbour serves a journey as well as a stay. The Ocean Dog asks what a lasting place makes possible beyond keeping everything exactly where it was.",
+    "introduction": "Your son has bought his own ticket for his first solo trip. On your phone you’ve saved two later trains, a station map and the name of a small hotel nearby.",
+    "takeaway": "The Ocean Dog plans several steps ahead for people they love. How much of that planning would the other person welcome?",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Earth acting on Water",
+        "title": "1. Ren Xu and the five elements",
         "paragraphs": [
-          "Ren Xu is the 59th pair in the cycle. Ren is Yang Water and Xu is Dog with principal Earth. The controlling direction runs from Earth toward Water; the Water Day Master does not become Earth.",
-          "The earlier ocean guardian and current Ocean Dog share a coastal image. Holding water is a metaphor here, not evidence of accumulated wealth, hidden strategy or the complete elemental balance of a person."
+          "Ren Xu is number 59 in the sixty-day cycle. 壬 is Yang Water, the Day Master. 戌 is the Dog branch. Its main element is Earth. Earth controls Water, like a sea wall holding back the tide.",
+          "The Ocean Dog is DestinyPixel’s illustrated card for Ren Xu. From the shore you can watch the tide come in and a boat sail out."
         ],
         "table": {
           "headings": [
@@ -52,34 +52,34 @@ export const renXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. A long view can make room",
+        "title": "2. A long view",
         "paragraphs": [
-          "This portrait values remembering a purpose beyond the mood of one afternoon. Keeping a place for a returning friend or continuing a long correspondence can let time become part of care.",
-          "Its tension is keeping the original arrangement after the people in it have changed. A lasting place gains meaning through arrivals and departures. Preservation becomes less generous when it can recognise only the version of life that first made it necessary."
+          "Most travelers check today’s weather. You look up the return trip too. When the ferry gets canceled everyone’s grateful you checked.",
+          "Run through every possible mishap before the boat leaves, though, and even a calm crossing begins to sound alarming."
         ]
       },
       {
         "id": "love",
-        "title": "3. Keep the invitation, not the exact scene",
+        "title": "3. Love · What would you like to try?",
         "paragraphs": [
-          "Imagine a yearly visit that once meant everyone sleeping in the same house. Years later, one person wants a quieter place nearby. You feel that the shared tradition is breaking.",
-          "The gathering may still hold its meaning if breakfast, conversation and welcome remain. In this reading, the Ocean Dog can keep a harbour without requiring every boat to stay in the same berth. Continuity can be recognised by what people return for, not only by where they sleep."
+          "Your partner’s excited about a new job. You pull out three years of household expenses. Soon she feels like she’s asking permission.",
+          "“I’m worried we might be short for a while. Want to tell me about the job first, or look at the figures together?”"
         ]
       },
       {
         "id": "career",
-        "title": "4. An archive can receive a new voice",
+        "title": "4. Work · Leave the map within reach",
         "paragraphs": [
-          "Someone tends a local oral-history collection over many years. New residents bring stories that do not fit its original categories. Revising the arrangement may preserve the collection's purpose more faithfully than excluding those accounts.",
-          "This can illuminate archives, long projects or work with shared memory. It does not predict a career in assets or finance. The question is how an enduring structure continues to receive life instead of becoming a monument only to its first design."
+          "You give a new colleague a page of directions for a first work trip. Back home they tell you a new station exit cuts ten minutes off the walk.",
+          "Ask them to draw it in. The next traveler gets the benefit of both trips."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ren Xu and Ren Chen: harbour and depth",
+        "title": "5. Ren Xu and Ren Chen",
         "paragraphs": [
-          "Both have Yang Water Ren and branches with principal Earth, so both share Earth controlling Water at this level. Xu and Chen remain different branches; this brief account does not establish their full chart roles.",
-          "The Abyss Dragon explores the weight of a depth not immediately visible. The Ocean Dog explores the continuity of a place where movement can return. This distinction comes from original scenes, not a personality formula derived from the same two main elements."
+          "Both days have a Yang Water Day Master and an Earth branch. The animals give them away. Look for the Dog in Ren Xu and the Dragon in Ren Chen.",
+          "The Abyss Dragon sounds the depths. The Ocean Dog looks for someone on shore to greet the returning boat."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const renXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Name what should return",
+        "title": "6. An offer of help",
         "paragraphs": [
-          "Choose a tradition or long project you want to preserve. Name the experience people should still be able to return to, then identify one old arrangement that is not essential to that experience.",
-          "Imagine changing that arrangement while keeping the invitation. The practice tests whether the harbour's meaning can remain alive as the journeys around it change."
+          "When a relative sets out on a trip, try offering the information first. “I checked the later trains. Give me a call if you miss yours.” What else do they ask for?",
+          "If nothing comes to mind, the map can stay on your phone until it’s needed."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. A coast does not predict control or wealth",
+        "title": "7. How to check your Day Pillar",
         "paragraphs": [
-          "A Dog year does not establish Ren Xu. Use the full date and keep unknown time unknown. Other pillars, season and day-boundary conventions matter to fuller interpretation.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "To check for a Ren Xu day, use the year, month and day of your birth in the Gregorian calendar. The Dog here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
+          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Ocean Dog scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
         ],
         "sources": [
           {
@@ -121,18 +121,18 @@ export const renXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     }
   },
   "zh": {
-    "title": "壬戌日柱：沧海神犬",
-    "description": "壬戌为阳水配戌土，传统关系为土克水。沧海神犬讨论长久的容纳，以及港湾怎样保留归来而不是固定一切。",
+    "title": "壬戌日柱详解：沧海神犬",
+    "description": "壬戌日柱，阳水配戌（狗）。沧海神犬看得远，也容易替身边的人多想几步。怎样把好意留在对方用得上的地方？",
     "topic": "沧海神犬",
-    "introduction": "壬戌，是阳水的壬与本气属土的戌犬相配，五行关系为土克水。沧海神犬把它想象成宽广水势遇见长久岸线。长处是为在意的东西留出时间，张力则是港湾保存得太完整，离开与归来都没有余地。",
-    "takeaway": "港湾既服务于停留，也服务于旅程。沧海神犬问，一个长久的地方，除了把一切留在原位，还能让什么发生。",
+    "introduction": "孩子头一次独自出远门，车票是他自己买的。你却在手机里存好了两趟备用车、车站地图，还有附近能住一晚的小旅馆。",
+    "takeaway": "沧海神犬看得远，也容易替身边的人多想几步。怎样把好意留在对方用得上的地方？",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 土作用于水，方向要清楚",
+        "title": "1. 壬戌的五行怎么看",
         "paragraphs": [
-          "壬戌是六十甲子的第59位。壬为阳水，戌对应狗，本气属土。相克方向由土指向水，水日主不会因此变成土。",
-          "早期海边守护者与当前沧海神犬共用岸边画面。蓄水在本文是比喻，不证明积累财富、深藏策略或完整五行平衡。"
+          "壬戌排在六十甲子的第59位。壬属阳水，叫作日主。戌对应狗，本气属土。这里是土克水，像海堤拦住潮水。",
+          "「沧海神犬」是 DestinyPixel 给这张卡起的名字。站在岸边看得见潮水来去，也看得见船驶向远处。"
         ],
         "table": {
           "headings": [
@@ -171,34 +171,34 @@ export const renXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 长远的目光，可以留出位置",
+        "title": "2. 担心的事想得很远",
         "paragraphs": [
-          "这幅肖像珍惜跨过一时心情仍记得的目的。为归来的朋友保留位置，或持续多年的通信，都让时间参与照顾。",
-          "张力是其中的人已经改变，却仍只保存最初安排。长久地方的意义也来自抵达和离开；如果只认得最早让它存在的生活版本，保存便不再那么宽广。"
+          "别人出门只看今天的天气，你把回程那天也看了。真赶上大风停航，大家都庆幸你多看了那一眼。",
+          "船还没离岸就把所有可能的麻烦讲一遍，听的人心里倒先起了风浪。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 留住邀请，不必留住完全相同的场景",
+        "title": "3. 感情 · 听听他想自己试什么",
         "paragraphs": [
-          "设想每年相聚，以前大家都住在同一所房子。多年后，有人想住附近更安静的地方，你觉得共同传统正在破裂。",
-          "如果早餐、谈话与欢迎还在，相聚仍可以保有意义。在这套读法中，沧海神犬可以守住港湾，不要求每条船永远停同一泊位。延续也可以由人们为什么回来辨认，不只由睡在哪里辨认。"
+          "伴侣想换工作，你拿出两人三年的开销表。她想聊聊新工作有多吸引人，听着听着，却像在向你申请批准。",
+          "“我怕有一阵收入会少。你想先说说那份工作，还是一起看看家里的开销？”"
         ]
       },
       {
         "id": "career",
-        "title": "4. 档案也可以接住新的声音",
+        "title": "4. 工作 · 把经验留在手边",
         "paragraphs": [
-          "有人多年维护地方口述史，新住户带来的故事不适合原先分类。修改编排，也许比排除这些讲述更忠于收藏原本的目的。",
-          "它可以照见档案、长期项目或共同记忆，不预测资产金融职业。问题是，耐久结构怎样继续接住生活，而不只成为第一版设计的纪念物。"
+          "新人头一次出差，你把过去常走的路线写了满满一页。他回来告诉你，车站新开了个口，步行少了十分钟。",
+          "请他把那条近路也画进去。下一回这张图就有了两个人的经验。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 壬戌与壬辰：港湾，与深处",
+        "title": "5. 壬戌和壬辰放在一起看",
         "paragraphs": [
-          "两者都以阳水壬为日主，地支本气属土，这一层关系同为土克水。戌与辰仍是不同地支，简要说明不能确定整盘作用。",
-          "深渊黑龙探索不立即显露的深度与分量；沧海神犬探索流动可以返回的地方。区别来自原创场景，不是由相同两个主要元素算出的人格公式。"
+          "壬戌和壬辰都是阳水日主，日支的本气也都属土。看生肖就好分了，戌对应狗，辰对应龙。",
+          "深渊黑龙想摸清水下有多深，沧海神犬留心船回来时，岸上还有没有人等。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const renXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 说出什么值得回来",
+        "title": "6. 把地图留到他开口时",
         "paragraphs": [
-          "选一项想保存的传统或长期项目，说明人们仍应能回来经历什么，再找出一个并非必要的旧安排。",
-          "想象安排改变，邀请仍在。练习看看，周围旅程变化时，港湾的意义能不能继续鲜活。"
+          "下次亲友准备出远门，试试只告诉他：“我查过晚一点的车，万一赶不上，你随时问我。”看看他自己还想知道什么。",
+          "没问也没关系，地图在你手机里，真有需要再发。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 海岸不预测控制欲或财富",
+        "title": "7. 怎样查自己是不是壬戌日柱",
         "paragraphs": [
-          "狗年不能确定壬戌日。查询使用完整日期，未知时刻保留未知。完整解释还涉及其他三柱、季节及日界约定。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "用公历生日就能查当天是否为壬戌日。这里的狗对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
+          "历法和五行的参考资料在第一节。本站为「沧海神犬」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
         ],
         "sources": [
           {

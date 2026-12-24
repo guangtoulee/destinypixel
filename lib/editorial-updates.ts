@@ -31,6 +31,8 @@ import wheelRevision from "@/content/wheel-update-20261110/revisions.json";
 import hermitRevision from "@/content/hermit-update-20261111/revisions.json";
 import strengthRevision from "@/content/strength-update-20261112/revisions.json";
 import chariotRevision from "@/content/chariot-update-20261113/revisions.json";
+import { hexagramIds } from "./hexagram-learning/identity";
+import { trigramIds, trigramSlug } from "./trigram-learning/identity";
 import { dayPillarCycle, pillarArticleSlug } from "./day-pillar-library";
 import type { ReportLocale } from "@/lib/report-i18n";
 
@@ -45,7 +47,35 @@ const portraitRevision = {
   updatedAt: "2026-12-21",
   articles: Object.fromEntries(dayPillarCycle.map(pillar => [pillarArticleSlug(pillar), { notes: portraitNotes }])),
 };
-const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [drawRevision, portraitRevision, tarotReadingPracticeBatch4, tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
+// Only these three editions changed. Russian portraits keep their earlier revision.
+function readingNotes(slugs: string[], notes: Record<Exclude<ReportLocale, "ru">, string>) {
+  return Object.fromEntries(slugs.map(slug => [slug, { notes }]));
+}
+
+const readingRevision = {
+  updatedAt: "2026-12-24",
+  articles: {
+    ...readingNotes(dayPillarCycle.map(pillarArticleSlug), {
+      en: "Rewrote this Day Pillar portrait with examples from everyday conversations and relationships.",
+      zh: "重写了这篇日柱解读，用日常相处中的小事来谈性格和习惯。",
+      "zh-TW": "重新寫了這篇日柱解讀，從日常相處的小事談性格與習慣。",
+    }),
+    ...readingNotes(hexagramIds, {
+      en: "Rewrote the opening and added an everyday example and a closing reflection.",
+      zh: "重写了导读、生活里的例子和结尾，保留了卦辞和爻辞原文。",
+      "zh-TW": "重寫了導讀、生活中的例子和結尾，保留了卦辭和爻辭原文。",
+    }),
+    ...readingNotes(trigramIds.map(trigramSlug), {
+      en: "Added a new story and compared hexagrams that share this trigram.",
+      zh: "换了一个日常故事，也对照了这三爻在不同卦里的位置。",
+      "zh-TW": "換了一個生活故事，也對照了這三爻在不同卦裡的位置。",
+    }),
+    hexagrams: { notes: { en: "Updated the summaries of all 64 hexagrams.", zh: "更新了六十四卦的简介。", "zh-TW": "更新了六十四卦的簡介。" } },
+    trigrams: { notes: { en: "Updated all eight trigram summaries.", zh: "更新了八个三爻卦的简介。", "zh-TW": "更新了八個三爻卦的簡介。" } },
+  },
+};
+
+const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [readingRevision, drawRevision, portraitRevision, tarotReadingPracticeBatch4, tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
 
 /** A date applies only to the language actually edited in this revision. */
 export function editorialUpdate(slug: string, locale: ReportLocale) {

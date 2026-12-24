@@ -3,17 +3,17 @@ import type { JournalTranslation } from "../journal";
 export const renWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ren Wu Day Pillar (壬午): The Steam Horse",
-    "description": "Ren Wu pairs Yang Water 壬 with 午, Horse, whose principal element is Fire. Water controls Fire.",
+    "description": "Ren Wu Day Pillar · The Steam Horse. You love to get going. Your travel companion may love having a few months to look forward to the trip.",
     "topic": "The Steam Horse",
-    "introduction": "Ren Wu pairs Yang Water 壬 with 午, Horse, whose principal element is Fire. Water controls Fire. The Steam Horse turns this contrast into an image of sudden motion. Its strength is an initiating impulse; its tension is confusing the feeling of movement with an actual direction.",
-    "takeaway": "Steam makes movement visible, but a journey still needs a place to go. The Steam Horse asks what the first rush is carrying.",
+    "introduction": "A friend texts on Saturday morning about going to the coast. Five minutes later the Steam Horse sends two trains, the tide times and a picture of a noodle shop. “I meant this summer,” comes the sleepy reply.",
+    "takeaway": "You love to get going. Your travel companion may love having a few months to look forward to the trip.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Water and Fire do not diagnose a restless mind",
+        "title": "1. A sudden cloud",
         "paragraphs": [
-          "Ren Wu is the nineteenth pair in the cycle. Ren is Yang Water; Wu, written 午, is the Horse branch with principal Fire. The main relationship is Water regulating Fire. It is different from the Earth stem 戊, also often written Wu without tone marks. Check the characters rather than relying on romanization alone.",
-          "The current card is The Steam Horse, or 蒸汽战马. Its horse formed from vapor turns an element contrast into an image of momentum. The full chart still needs other information; the image cannot establish anxiety, attention difficulties, temperament or a need to pursue risky opportunities."
+          "Ren Wu (壬午) is number 19 in the sixty-day cycle. The Day Master is Yang Water (壬). The Horse branch (午) has Fire as its main element. Water checks Fire in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
+          "Water hits hot iron with a hiss. For a moment there’s a thick white cloud and the horse comes racing out of it."
         ],
         "table": {
           "headings": [
@@ -52,42 +52,42 @@ export const renWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. Name the deadline before obeying it",
+        "title": "2. A deadline does the trick",
         "paragraphs": [
-          "In this portrait, quick movement helps turn an idea into a first attempt. The important distinction is whether the urgency belongs to the task. A booking may truly close today; an uncomfortable uncertainty may only feel as if it needs an immediate answer.",
-          "Ask what changes if you wait an hour and what evidence supports that answer. A real deadline deserves planning. An invented one may be removable. Slowing down enough to identify the difference is part of making a quick decision well, not an admission that enthusiasm was wrong."
+          "A month to write and you spend a fortnight clearing the desk. An editor asks for Friday and the opening comes to you at once.",
+          "That last rush of concentration is thrilling. Reading back in daylight, you find three names you still need to check."
         ]
       },
       {
         "id": "love",
-        "title": "3. Shared plans need more than one person's pace",
+        "title": "3. Planning counts as a date",
         "paragraphs": [
-          "In an invented scene, you suggest a weekend trip, find tickets and ask for an answer within minutes. Your partner wants to check an existing obligation. You hear hesitation as lack of interest; they hear a cheerful invitation becoming pressure.",
-          "Tell them the real booking deadline and discuss an acceptable alternative. If the decision affects both people, the faster person does not automatically set the response time. A lively relationship can contain different rhythms. A calendar pair cannot determine whose tempo is correct."
+          "Looking at hotels together was part of the fun. By the time your partner pulls up a chair you’ve booked the room.",
+          "Leave the photo of the noodle shop on screen a little longer. “Remember which table we had last time?”"
         ]
       },
       {
         "id": "career",
-        "title": "4. Give the first motion a line to follow",
+        "title": "4. The first take",
         "paragraphs": [
-          "A dancer improvises a quick gesture, then repeats it slowly enough to discover its shape. The first impulse becomes a phrase another performer can learn.",
-          "This image can illuminate invention and performance. Speed supplies material, while a second encounter lets the material become more than the excitement of its arrival."
+          "You can shoot the opening of a short film on your phone the day someone suggests it. One look at the screen gives everyone a feel for the pace.",
+          "Leave the location, time of day and a note about the traffic noise for whoever takes over tomorrow."
         ]
       },
       {
         "id": "decisions",
-        "title": "5. Separate a reversible trial from a lasting commitment",
+        "title": "5. One screen apart",
         "paragraphs": [
-          "Drafting a message is different from sending it to a large audience. Trying a layout is different from promising a delivery date to a client. In a fictional project, write down which steps can be undone easily and which create expectations for other people.",
-          "Use the lighter step to learn before taking the heavier one. The original notes promise gains from fast-moving opportunities; this article does not recommend speculation or predict income. Its useful question is how to keep momentum while making consequences visible."
+          "Choosing seats and paying for them are one screen apart. You can swap seats a dozen times. Changing a booking may take all afternoon.",
+          "Just before the final click there’s time for “Do these two look good to you?”"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Ren Wu and Geng Wu meet the same Horse differently",
+        "title": "6. At the starting line",
         "paragraphs": [
-          "Ren is Yang Water and Geng is Yang Metal; both pairs use Wu with principal Fire. Water regulating Fire and Fire regulating Metal have different directions. Neither gives a full-chart verdict.",
-          "The Steam Horse asks whether urgency has been checked before action. The Blade Horse asks whether a rule protects a real need or only a preference. One examines the speed of the decision, the other its standard. Compare both when a team seems caught between rushing and overchecking."
+          "Ren Wu and Geng Wu share the Horse branch. The Steam Horse takes a lap to find the fastest stretch.",
+          "The Blade Horse is still adjusting the stirrups for a steadier ride."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const renWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Repeat the first impulse at another pace",
+        "title": "7. A half-hour trial",
         "paragraphs": [
-          "Choose a small creative impulse: a line drawn quickly, a sentence or a short rhythm. Repeat it more slowly and notice a feature the first rush concealed.",
-          "Keep what becomes clearer without assuming that slower is always better. The practice asks how movement gains a discernible direction."
+          "Spend half an hour on the idea you’re most excited about. Make a small piece you can show a friend. Try recording the opening of a show or laying out the first spread of a book.",
+          "When time is up, do you still want another half hour?"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. A Horse year is not a Ren Wu day",
+        "title": "8. How to check a Ren Wu birthday",
         "paragraphs": [
-          "Use the complete Gregorian birth date to identify the day pillar, preserving an unknown hour. Around a day boundary, compare fuller methods using real time and place instead of guessing.",
-          "The Hong Kong Observatory source supports the calendar framework; the philosophy reference explains traditional generating and controlling cycles. The animal portrait, everyday scenes and exercises are original interpretations developed from bilingual creative notes with AI-assisted editing and translation, not measured personality traits or predictions."
+          "A Horse year alone can’t tell you whether you were born on a Ren Wu day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
+          "DestinyPixel created The Steam Horse and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
         ],
         "sources": [
           {
@@ -130,17 +130,17 @@ export const renWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   },
   "zh": {
     "title": "壬午日柱：蒸汽战马",
-    "description": "壬午，是阳水的壬与本气属火的午马相配，五行关系为水克火。蒸汽战马把对照写成忽然出现的动势。",
+    "description": "壬午日柱 · 蒸汽战马。你一想到好玩的事就想动身。同行的人也许还在享受盼着出发的那几个月。",
     "topic": "蒸汽战马",
-    "introduction": "壬午，是阳水的壬与本气属火的午马相配，五行关系为水克火。蒸汽战马把对照写成忽然出现的动势。长处是发起的冲力，张力则是把正在移动的感觉误当成真正的方向。",
-    "takeaway": "蒸汽让移动可见，旅程仍需要去处。蒸汽战马问，第一阵冲劲正带着什么。",
+    "introduction": "周六一早，朋友说想去看海。蒸汽战马翻身坐起来，五分钟后发来两趟车次、退潮时间和一张面馆的照片。朋友揉揉眼睛「我说的是放暑假以后。」",
+    "takeaway": "你一想到好玩的事就想动身。同行的人也许还在享受盼着出发的那几个月。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水火，不用来诊断一颗停不下来的心",
+        "title": "1. 一下子冒出来的白雾",
         "paragraphs": [
-          "壬午是六十甲子的第十九组。壬为阳水，午为马，本气属火，主要关系为水克火。午不同于天干戊；英文无声调时都可能写Wu，应核对汉字，不能只认拼音。",
-          "现行卡名是「蒸汽战马 / The Steam Horse」。蒸汽组成的马把元素对照转成前进意象。完整命局仍需更多资料，画面不判断焦虑、注意力、脾气，也不要求追逐风险机会。"
+          "壬午在六十甲子中排第19。壬属阳水，是这一日的日主。午对应马，本气属火。单看这两项，水克火。传统八字还会结合季节和其余三柱来读。",
+          "水遇上烧热的铁板，嗤的一声，白汽腾起。画里的马就在这阵白雾里跑了出来。"
         ],
         "table": {
           "headings": [
@@ -179,42 +179,42 @@ export const renWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "personality",
-        "title": "2. 听从期限之前，先说出期限",
+        "title": "2. 有了期限才来劲",
         "paragraphs": [
-          "这幅画像的快速行动能把想法变成第一次尝试。关键是急迫是否真的来自任务：预订也许今天截止，一份让人不舒服的不确定，却可能只是感觉必须立刻解决。",
-          "问晚一个小时究竟会改变什么，依据是什么。真实期限需要安排，自己加上的期限可能可以取消。停一下分清这两种情况，是把快决定做好的一部分，不是否定热情。"
+          "空出整整一个月写稿，前两周你都在整理桌面。编辑一问周五能不能看，连开头怎么写都想好了。",
+          "临近交稿的专心让人过瘾。第二天翻回去读，有几处仓促写下的名字却得重新核实。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 两个人的计划，需要不止一种速度",
+        "title": "3. 一起盼一件事",
         "paragraphs": [
-          "设想原创场景：你提议周末旅行，找到票，几分钟内就要答复。伴侣想先确认已有安排。你把迟疑听成没兴趣，对方把开心邀请听成催促。",
-          "说明真正的预订期限，也讨论可以接受的替代方案。决定影响两个人时，反应快的一方不自动有权设置回答速度。活跃的关系容得下不同节奏，干支不能决定谁的速度才正确。"
+          "两个人坐在一起挑旅馆，本来就是约会的一部分。你手快，等对方凑过来看，房间都订完了。",
+          "把那张面馆照片留在屏幕上。问问他「你记得上回我们坐哪桌吗？」"
         ]
       },
       {
         "id": "career",
-        "title": "4. 给最初动作一条可以跟随的线",
+        "title": "4. 最先跑出来的那一段",
         "paragraphs": [
-          "舞者即兴做出一个快速手势，再慢慢重复，才发现它的形状。初始冲动成为另一个表演者也能学会的短句。",
-          "意象可以照见发明和表演。速度提供材料，第二次相遇让材料不只剩下到来时的兴奋。"
+          "要拍一支短片，你当天就能带着手机去试个开场。大家围着屏幕一看，知道了想要的节奏。",
+          "拍完第一段，把拍摄地点、时段和收音的麻烦一起告诉同事，明天换个人也能接着拍。"
         ]
       },
       {
         "id": "decisions",
-        "title": "5. 分开能撤回的试做与会留下责任的承诺",
+        "title": "5. 按下去之前",
         "paragraphs": [
-          "草拟消息与发给很多人不同，试一个版式与向客户承诺交付日期也不同。在一个假设项目里，列出哪些步骤容易撤回，哪些会让别人形成预期。",
-          "先用较轻的一步学习，再走较重的一步。原稿许诺快机会带来快收益，本篇不推荐投机或预测收入。实际问题是怎样保留行动力，又看见后果。"
+          "挑座位和付全款在手机上只隔一页。前一个动作可以反复试，后一个可能要费半天劲才能改。",
+          "快到不能反悔的那一步，问一句「这两个位置，你看行吗？」"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 壬午与庚午，遇见同一匹马的方式不同",
+        "title": "6. 两匹马的起跑线",
         "paragraphs": [
-          "壬为阳水，庚为阳金，两组同用本气属火的午支。水克火与火克金的方向不同，都不是整盘判词。",
-          "蒸汽战马问行动前有没有核对急迫，烈火战马问规则是在保护实际需要，还是仅仅个人偏好。一篇检查决定速度，一篇检查标准。当团队在赶工与过度检查之间摇摆时，可以对照两个问题。"
+          "壬午和庚午都配马。蒸汽战马先冲出去跑一圈，看看哪段路最痛快。",
+          "烈火战马还在起点调马镫，想让每一步都踩得更稳。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const renWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 换一种速度重复初始冲动",
+        "title": "7. 先试半小时",
         "paragraphs": [
-          "选一个小创作动作：快速画下的线、一句话或一段节奏。更慢地重复，注意最初冲劲遮住的一个特点。",
-          "保留变清楚的部分，不假定慢永远更好。练习询问移动怎样得到可辨认的方向。"
+          "给最近最想做的一件事留半小时，挑个做完能给朋友看的小片段。想办一场小演出，就录个开场。想做一本书，就把第一张跨页排出来。",
+          "半小时到了，你还想接着做吗？"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 马年，不等于壬午日",
+        "title": "8. 怎样查自己是不是壬午日",
         "paragraphs": [
-          "使用完整公历生日查询日柱，未知时辰保留未知。日界附近，比较完整方法应使用真实时间地点，不靠猜测。",
-          "香港天文台来源支持历法框架，哲学资料解释传统相生相克关系。动物画像、生活场景与练习由双语创作笔记经 AI 辅助编辑和翻译形成，是原创解释，不是经过测量的人格结论或预测。"
+          "马年出生的人，日柱未必是壬午。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
+          "「蒸汽战马」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
         ],
         "sources": [
           {
