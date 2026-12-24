@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { toTraditional } from "@/lib/journal-locales";
 import { getStickSign, stickTypeOrder, stickTypeTotals } from "./catalog";
 import { classicStickSeeds } from "./classic-source";
 
@@ -24,4 +25,68 @@ test("Russian fallback localization preserves the corresponding Chinese classic 
   assert.equal(russian.number, chinese.number);
   assert.equal(russian.total, chinese.total);
   assert.equal(russian.isSeeded, chinese.isSeeded);
+});
+
+test("Wong Tai Sin has 25 aligned four-line selections, including the formerly shadowed lot 33", () => {
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 18, 25, 33, 35, 43, 50, 60, 64, 75, 76, 81, 87, 96, 100];
+  assert.deepEqual(Object.keys(classicStickSeeds.huangdaxian ?? {}).map(Number), numbers);
+  for (const locale of ["zh", "zh-TW", "en", "ru"] as const) {
+    const signs = numbers.map((n) => getStickSign("huangdaxian", n, locale));
+    for (const field of ["poem", "plain", "advice"] as const) {
+      assert.equal(new Set(signs.map(s => s[field])).size, numbers.length, locale + " " + field);
+    }
+    for (const sign of signs) {
+      assert.ok(sign.isSeeded);
+      assert.ok(!sign.reflectionOnly);
+      assert.equal(sign.poem.split("\n").length, 4, locale + " " + sign.number);
+      assert.doesNotMatch(sign.sourceNote, /考据精修|啬色园|verified|official/i);
+      if (locale === "en") assert.doesNotMatch(sign.plain + sign.advice, /[\p{Script=Han}\p{Script=Cyrillic}]/u);
+    }
+    const missing = getStickSign("huangdaxian", 11, locale);
+    assert.equal(missing.isSeeded, false);
+    assert.equal(missing.reflectionOnly, true);
+    assert.match(missing.sourceNote, /尚未|not in our collection|пока нет/);
+  }
+  assert.match(getStickSign("huangdaxian", 33, "zh").poem, /^曹操虽有深谋计/);
+  assert.match(toTraditional(getStickSign("huangdaxian", 33, "zh-TW").poem), /^曹操雖有深謀計/);
+  assert.match(getStickSign("huangdaxian", 33, "en").plain, /Kongming.*east wind/);
+  assert.match(getStickSign("huangdaxian", 8, "en").title, /Magpie/);
+});
+
+test("localized classic grades come from the underlying lot, including Guandi 33", () => {
+  const grades: Record<string, [string, string]> = {
+    上上: ["Supreme Blessing", "Высшая удача"],
+    大吉: ["Great Blessing", "Большая удача"],
+    上吉: ["Auspicious", "Благоприятно"],
+    中吉: ["Favorable", "Добрый знак"],
+    中平: ["Balanced", "Ровно"],
+    中下: ["Challenging", "Препятствие"],
+    下下: ["Adverse", "Испытание"],
+  };
+  for (const type of ["guandi", "huangdaxian"] as const) {
+    for (const [key, source] of Object.entries(classicStickSeeds[type] ?? {})) {
+      const n = Number(key);
+      const [en, ru] = grades[source.level];
+      assert.equal(getStickSign(type, n, "zh").level, source.level);
+      assert.equal(getStickSign(type, n, "zh-TW").level, source.level);
+      assert.equal(getStickSign(type, n, "en").level, en);
+      assert.equal(getStickSign(type, n, "ru").level, ru);
+    }
+  }
+  assert.equal(getStickSign("guandi", 33, "zh").level, "中吉");
+  assert.equal(getStickSign("guandi", 33, "zh").poem, classicStickSeeds.guandi?.[33].poem);
+  assert.match(getStickSign("guandi", 33, "en").poem, /Yellow Court Scripture/);
+  assert.match(getStickSign("guandi", 1, "en").sourceNote, /general reflections/);
+});
+
+test("only general prompts in the Wong and Guandi collections use the reflection label", () => {
+  for (const type of stickTypeOrder) {
+    for (const locale of ["zh", "zh-TW", "en", "ru"] as const) {
+      for (let n = 1; n <= stickTypeTotals[type]; n++) {
+        const expected = (type === "guandi" && n !== 33 && (locale === "en" || locale === "ru"))
+          || (type === "huangdaxian" && !classicStickSeeds.huangdaxian?.[n]);
+        assert.equal(Boolean(getStickSign(type, n, locale).reflectionOnly), expected, type + " " + locale + " " + n);
+      }
+    }
+  }
 });

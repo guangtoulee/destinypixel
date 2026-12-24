@@ -56,5 +56,10 @@ export function eligible(n: number) {
 }
 // All complete readings are public. The search rollout has a separate review step.
 export const publishedGuanyin = ids.filter(eligible);
-const firstIndexBatch = new Set([1, 4, 8, 9, 11, 12, 13, 14, 16, 18, 20, 21, 29, 42, 43, 45, 47, 48, 51, 53]);
-export const indexableGuanyin = publishedGuanyin.filter(n => firstIndexBatch.has(n));
+const firstReadingBatch = new Set([1, 4, 8, 9, 11, 12, 13, 14, 16, 18, 20, 21, 29, 42, 43, 45, 47, 48, 51, 53]);
+export const indexableGuanyin = publishedGuanyin.filter(n => firstReadingBatch.has(n));
+
+export const guanyinPublishedAt = "2026-12-21";
+export function guanyinReadingModifiedAt(n: number) {
+  return firstReadingBatch.has(n) ? "2026-12-24" : guanyinPublishedAt;
+}

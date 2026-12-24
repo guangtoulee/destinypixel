@@ -4,12 +4,11 @@ import { notFound } from "next/navigation";
 import { SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { absoluteUrl } from "@/lib/seo";
 import { guanyinLots, guanyinPath, guanyinLookup, guanyinSign, validLot } from "@/lib/sticks/guanyin";
-import { indexableGuanyin, publishedGuanyin } from "@/lib/sticks/guanyin-publication";
+import { guanyinPublishedAt, guanyinReadingModifiedAt, indexableGuanyin, publishedGuanyin } from "@/lib/sticks/guanyin-publication";
 import { guanyinGuides } from "@/lib/sticks/guanyin-guides";
 import { ShareLink } from "./share-link";
 import s from "../collection.module.css";
 
-const date = "2026-12-21";
 type Props = { params: Promise<{number:string}> };
 
 function lot(value: string) {
@@ -35,13 +34,14 @@ export default async function Reading({params}: Props) {
   const crumbs = [
     ["Home","/"],["Fortune sticks","/sticks"],["Guanyin",guanyinPath],["No. " + n,url],
   ];
+  const modified = guanyinReadingModifiedAt(n);
   const schema = {
     "@context":"https://schema.org", "@graph":[
       {"@type":"BreadcrumbList", itemListElement:crumbs.map(([name, path],i) => ({
         "@type":"ListItem",position:i+1,name,item:absoluteUrl(path),
       }))},
       ...(guide ? [
-        {"@type":"Article",headline:title,description:row.meaning,datePublished:date,dateModified:date,
+        {"@type":"Article",headline:title,description:row.meaning,datePublished:guanyinPublishedAt,dateModified:modified,
           author:{"@type":"Organization",name:"DestinyPixel Editorial",url:absoluteUrl("/about")},
           mainEntityOfPage:url,inLanguage:"en",url,citation:row.url},
         {"@type":"FAQPage",inLanguage:"en",mainEntity:[{"@type":"Question", name:guide.faq[0], acceptedAnswer:{"@type":"Answer",text:guide.faq[1]}}]},
@@ -57,7 +57,7 @@ export default async function Reading({params}: Props) {
         i === crumbs.length-1 ? <span key={name}>{name}</span> : <a key={name} href={path}>{name}</a>)}</nav>
       <p className={s.kicker}>{grade} lot · <span lang="zh-Hant">{row.grade} · {row.story}</span></p>
       <h1>{title}</h1>
-      <p className={s.byline}>DestinyPixel Editorial · <time dateTime={date}>21 December 2026</time></p>
+      <p className={s.byline}>DestinyPixel Editorial · {modified !== guanyinPublishedAt && "Updated "}<time dateTime={modified}>{new Date(modified).toLocaleDateString("en-GB", { timeZone:"UTC", day:"numeric", month:"long", year:"numeric" })}</time></p>
       <div className={s.poem}>
         <blockquote lang="zh-Hant">{row.verse.map((line,i) => <span key={i}>{line}</span>)}</blockquote>
         <div><strong>English rendering</strong><p>{row.en}</p></div>

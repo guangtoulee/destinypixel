@@ -98,21 +98,25 @@ export default function SpiritualSticksExperience({
   const busy = isInterpreting || changingLanguage;
   const ui = {
     en: {
+      image: "Symbolic image", reflection: "Reflection",
       select: "Tradition", draw: "Draw a stick", find: "I have a number", optional: "Optional",
       edit: "Edit question", hint: "You can keep your question to yourself. Only an optional AI reading sends what you write.",
       read: "Read your sign", footnote: "A symbolic ritual and a moment to reflect.",
     },
     zh: {
+      image: "本站意象", reflection: "意象解读",
       select: "选择签堂", draw: "在线抽签", find: "已有签号", optional: "选填", edit: "修改问题",
       hint: "也可以在心里默念。只有点击 AI 解读时，才会发送写下的问题。",
       read: "查看这支签的解意", footnote: "签意是一种文化体验，也是一份自我思考的邀请。",
     },
     "zh-TW": {
+      image: "本站意象", reflection: "意象解讀",
       select: "選擇籤堂", draw: "線上抽籤", find: "已有籤號", optional: "選填", edit: "修改問題",
       hint: "也可以在心裡默念。只有點選 AI 解讀時，才會送出寫下的問題。",
       read: "查看這支籤的解意", footnote: "籤意是一種文化體驗，也是一份自我思考的邀請。",
     },
     ru: {
+      image: "Символический образ", reflection: "Размышление",
       select: "Традиция", draw: "Вытянуть жребий", find: "Знаю номер", optional: "Необязательно",
       edit: "Изменить вопрос", hint: "Вопрос можно оставить при себе. Текст отправляется только по запросу на разбор с ИИ.",
       read: "Прочитать толкование", footnote: "Символический ритуал и приглашение к размышлению.",
@@ -335,8 +339,8 @@ export default function SpiritualSticksExperience({
             <div><p>{selectedSystem.name} · {text.result} {reading.number} / {selectedSystem.count}</p><h2>{reading.title}</h2></div>
           </div>
           <div className={styles.readingColumns}>
-            <div className={styles.poem}><small>{text.poemLabel}</small><p>{reading.poem}</p></div>
-            <div className={styles.plain}><small>{text.plainLabel}</small><p>{reading.plain}</p></div>
+            <div className={styles.poem}><small>{reading.reflectionOnly ? ui.image : text.poemLabel}</small><p>{reading.poem}</p></div>
+            <div className={styles.plain}><small>{reading.reflectionOnly ? ui.reflection : text.plainLabel}</small><p>{reading.plain}</p></div>
           </div>
           <div className={styles.advice}><strong>{text.adviceLabel}</strong><span>{reading.advice}</span></div>
           <div className={styles.ai} id="interpret">

@@ -1,7 +1,7 @@
 import { contentLocale } from "@/lib/report-i18n";
 import type { ContentLocale, ReportLocale } from "@/lib/report-i18n";
 import { guanyinSign } from "./guanyin";
-import { classicStickSeeds } from "@/lib/sticks/classic-source";
+import { classicStickSeeds, wongRenderings } from "@/lib/sticks/classic-source";
 
 export type StickType = "guanyin" | "guandi" | "yuelao" | "wealth" | "huangdaxian";
 
@@ -16,6 +16,7 @@ export type StickSign = {
   advice: string;
   sourceNote: string;
   isSeeded: boolean;
+  reflectionOnly?: boolean;
 };
 
 export const stickTypeOrder: StickType[] = [
@@ -50,33 +51,33 @@ const seeds: Partial<Record<StickType, Record<number, LocalizedSeed>>> = {
   guandi: {
     33: {
       zh: {
-        level: "中平",
+        level: "中吉",
         title: "庄子慕道",
         poem:
           "不分南北与西东，眼底昏昏耳似聋。熟读黄庭经一卷，不论贵贱与穷通。",
         plain:
-          "这签不太鼓励立刻争胜。它更像提醒你：眼前局面混杂，判断力容易被名利、面子或急躁带偏。先回到原则，再谈推进。",
+          "庄子埋头读一卷《黄庭经》，外头谁得意、谁失意，暂且都听不见了。身边的人各有各的说法，安静下来，反而容易听清自己的主意。",
         advice:
-          "事业与合作上先把规则、责任、底线写清楚。若对方只给情绪或口头承诺，不要急着投入资源。",
+          "假如没有人会知道你的选择，你还会选眼前这条路吗？",
         sourceNote: "关帝灵签第 33 签“庄子慕道”传统签诗样本；庙本可能略有差异。",
       },
       en: {
-        level: "Steady",
+        level: "Favorable",
         title: "Zhuangzi Seeks The Way",
         poem:
-          "North, south, east, and west become unclear; the eyes are dim and the ears seem blocked. Return to the inner classic before judging rank, gain, or loss.",
+          "North and south, east and west run together.\nMy eyes grow dim, my ears fall silent.\nI read a scroll of the Yellow Court Scripture,\nUntroubled by rank or a turn in fortune.",
         plain:
-          "This sign is not about rushing to win. It warns that the field is noisy and judgment can be bent by status, pride, or impatience.",
+          "Zhuangzi is so absorbed in his book that all the talk of who’s up and who’s down fades away. In that quiet, it’s easier to hear your own thoughts.",
         advice:
-          "Clarify rules, responsibility, and bottom lines before moving resources. Do not trust only verbal enthusiasm.",
+          "If nobody would ever hear about your decision, would you still choose the same path?",
         sourceNote:
-          "Traditional Guandi Stick 33 theme; wording varies across temple editions.",
+          "Guandi lot 33. Free English rendering and reflection by DestinyPixel.",
       },
       ru: {
-        level: "Ровно",
+        level: "Добрый знак",
         title: "Чжуан-цзы ищет путь",
         poem:
-          "Север, юг, восток и запад смешались; глаза мутны, уши словно глухи. Вернись к внутреннему канону, прежде чем судить о выгоде.",
+          "Север, юг, восток и запад смешались; глаза мутны, уши словно глухи. Читая «Канон Жёлтого двора», забудь о званиях и удаче.",
         plain:
           "Знак не поддерживает спешную победу. Поле шумное, а суждение легко искажают статус, гордость или нетерпение.",
         advice:
@@ -122,46 +123,6 @@ const seeds: Partial<Record<StickType, Record<number, LocalizedSeed>>> = {
           "Смотрите на надежность и готовность брать ответственность. Одной химии недостаточно.",
         sourceNote:
           "Традиционная тема 33-го жребия Юэлао из классического изречения; толкования различаются.",
-      },
-    },
-  },
-  huangdaxian: {
-    33: {
-      zh: {
-        level: "中吉",
-        title: "孔明借东风",
-        poem:
-          "万事俱备欠东风，机缘未至勿强攻。若得天时相助力，转危成势一帆通。",
-        plain:
-          "这签讲的是条件快齐了，但还差一个关键时机。你不是完全没机会，而是现在硬推容易消耗，等到外部条件配合时会顺很多。",
-        advice:
-          "先补齐准备，不要急着宣布胜负。等关键人、关键消息或关键窗口出现，再果断行动。",
-        sourceNote:
-          "黄大仙签第 33 签常见题名为“孔明借东风”；此处为基于传统题名整理的签意样本，全文仍建议后续按庙本校对。",
-      },
-      en: {
-        level: "Good",
-        title: "Zhuge Liang Borrows The East Wind",
-        poem:
-          "Everything is ready except the east wind. Do not attack before the timing arrives; with the right wind, danger turns into momentum.",
-        plain:
-          "The sign says the opportunity is real, but one key condition is not yet in place. Forcing it too early wastes energy.",
-        advice:
-          "Prepare quietly. Wait for the key person, message, or timing window, then move decisively.",
-        sourceNote:
-          "Common Wong Tai Sin Stick 33 title; text here is an internally normalized interpretation and should be temple-edition checked later.",
-      },
-      ru: {
-        level: "Хорошо",
-        title: "Чжугэ Лян занимает восточный ветер",
-        poem:
-          "Все готово, не хватает восточного ветра. Не атакуйте до срока; с верным ветром опасность станет движением.",
-        plain:
-          "Возможность реальна, но ключевое условие еще не сложилось. Если давить раньше времени, силы уйдут впустую.",
-        advice:
-          "Готовьтесь спокойно. Ждите нужного человека, сообщения или окна времени, затем действуйте решительно.",
-        sourceNote:
-          "Распространенное название 33-го жребия Вонг Тай Сина; текст нормализован внутри и требует сверки с храмовой версией.",
       },
     },
   },
@@ -239,14 +200,14 @@ const generatedThemes: Record<
       { title: "过关得令", image: "关上得令，方可出兵", focus: "等授权和条件齐备", warning: "越权行动风险高", action: "确认许可后再推进" },
     ],
     en: [
-      { title: "Blade In The Sheath", image: "The blade rests; power is strongest before release.", focus: "Strength works only when restrained.", warning: "Proving yourself too early damages the field.", action: "Set rules before moving resources." },
-      { title: "Command At The Tent", image: "The command lamp is lit and roles line up.", focus: "Responsibility must be assigned clearly.", warning: "Vague promises are weak ground.", action: "Put duties and authority in writing." },
-      { title: "The Righteous Road", image: "The road of duty is a thin straight line.", focus: "Principle matters more than favor.", warning: "Personal debt clouds judgment.", action: "Filter cooperation through bottom lines." },
-      { title: "Stone Before The Horse", image: "The horse wants to move, but a stone blocks the hoof.", focus: "The obstacle is specific and solvable.", warning: "Small issues become large if ignored.", action: "Fix the smallest stuck point first." },
-      { title: "Closed Gate Review", image: "A candle checks the written order.", focus: "Information needs verification.", warning: "Rumor and verbal promise are not enough.", action: "Check contract, numbers, and identity." },
-      { title: "Rolled Banner", image: "The banner is rolled while morale steadies.", focus: "Defense is steadier than attack.", warning: "Face-saving can misread timing.", action: "Limit possible loss." },
-      { title: "Reading At Night", image: "The old text becomes a scale in the heart.", focus: "Judgment must return to fairness.", warning: "Emotional allegiance distorts facts.", action: "Use data or a third party." },
-      { title: "Order At The Pass", image: "Only with an order may the pass open.", focus: "Wait for authorization and conditions.", warning: "Acting beyond authority is risky.", action: "Confirm permission before moving." },
+      { title: "Blade In The Sheath", image: "The blade rests; power is strongest before release.", focus: "Strength works only when restrained.", warning: "Proving yourself too early damages the field.", action: "Decide in advance what would make you step in." },
+      { title: "Command At The Tent", image: "Officers gather around a lamp to hear their orders.", focus: "Responsibility must be assigned clearly.", warning: "Vague promises are weak ground.", action: "Put duties and authority in writing." },
+      { title: "The Righteous Road", image: "The road of duty is a thin straight line.", focus: "Principle matters more than favor.", warning: "A favor can cloud your judgment.", action: "Would you give the same answer to someone you barely know?" },
+      { title: "Stone Before The Horse", image: "A horse lifts its hoof over a stone.", focus: "The obstacle is specific and solvable.", warning: "Small issues become large if ignored.", action: "What small obstacle could you clear today?" },
+      { title: "Closed Gate Review", image: "A guard reads an order by candlelight.", focus: "Information needs verification.", warning: "Rumor and verbal promise are not enough.", action: "Check contract, numbers, and identity." },
+      { title: "Rolled Banner", image: "The banner is rolled while morale steadies.", focus: "The troops have a moment to catch their breath.", warning: "Face-saving can misread timing.", action: "What would you most like to protect?" },
+      { title: "Reading At Night", image: "A reader studies a worn book late at night.", focus: "Judgment must return to fairness.", warning: "Emotional allegiance distorts facts.", action: "Ask someone outside the dispute to hear both sides." },
+      { title: "Order At The Pass", image: "The guard waits for permission to open the pass.", focus: "Wait for authorization and conditions.", warning: "Acting beyond authority is risky.", action: "Confirm permission before moving." },
     ],
     ru: [
       { title: "Клинок в ножнах", image: "Клинок спит; сила держится до нужного часа.", focus: "Сила полезна, когда сдержана.", warning: "Раннее доказательство себя повредит делу.", action: "Сначала установите правила." },
@@ -401,29 +362,78 @@ function generatedSignText(type: OtherCollection, number: number, locale: Report
   };
 }
 
-function fallbackText(type: OtherCollection, number: number, locale: ReportLocale) {
-  return generatedSignText(type, number, locale);
+const classicLevels: Record<string, Record<"en" | "ru", string>> = {
+  上上: { en: "Supreme Blessing", ru: "Высшая удача" },
+  大吉: { en: "Great Blessing", ru: "Большая удача" },
+  上吉: { en: "Auspicious", ru: "Благоприятно" },
+  中吉: { en: "Favorable", ru: "Добрый знак" },
+  中平: { en: "Balanced", ru: "Ровно" },
+  中下: { en: "Challenging", ru: "Препятствие" },
+  下下: { en: "Adverse", ru: "Испытание" },
+};
+
+function classicText(type: OtherCollection, number: number, locale: ContentLocale) {
+  const classic = classicStickSeeds[type]?.[number];
+  if (!classic) return null;
+
+  // A handwritten title or reading (Guandi 33) can supplement the source
+  // but must never override the actual grade for that number.
+  const custom = seeds[type]?.[number]?.[locale];
+  if (locale === "zh") return custom ? { ...custom, poem: classic.poem, level: classic.level } : classic;
+  const level = classicLevels[classic.level][locale];
+  if (custom) return { ...custom, level };
+
+  if (type === "huangdaxian" && wongRenderings[number]) {
+    return {
+      ...wongRenderings[number][locale],
+      level,
+      sourceNote: locale === "ru"
+        ? "Традиционный жребий Вонг Тай Сина. Вольный перевод и толкование DestinyPixel. Названия в разных сборниках могут отличаться."
+        : "Traditional Wong Tai Sin lot. Story titles vary by edition. Free rendering and commentary by DestinyPixel.",
+    };
+  }
+
+  // Guandi has Chinese verses but only a small set of localized motifs.
+  // Keep those prompts separate from the original verse and its grade.
+  const themes = generatedThemes[type][locale];
+  const theme = themes[(number - 1) % themes.length];
+  return {
+    level,
+    title: locale === "ru" ? `Гуаньди · Жребий ${number}` : `Guandi · Lot ${number}`,
+    reflectionOnly: true,
+    poem: theme.image,
+    plain: theme.focus,
+    advice: theme.action,
+    sourceNote: locale === "ru"
+      ? "Номер и оценка взяты из китайского сборника. Образ и совет — общие подсказки DestinyPixel, а не перевод стихотворения. Оригинал доступен на китайском языке."
+      : "The number and grade follow the Chinese collection. The image and prompts are general reflections by DestinyPixel. Switch to Chinese to read the original verse.",
+  };
 }
 
-function classicText(type: OtherCollection, number: number, locale: ReportLocale) {
-  const classic = classicStickSeeds[type]?.[number];
-
-  if (!classic) {
-    return null;
-  }
-
-  if (contentLocale(locale) === "zh") {
-    return classic;
-  }
-
-  const generated = generatedSignText(type, number, locale);
-
+function fallbackText(type: OtherCollection, number: number, locale: ReportLocale) {
+  if (type !== "huangdaxian") return generatedSignText(type, number, locale);
+  // Outside the collected Wong lots, describe our own symbolic prompts
+  // without inventing a temple verse or implying that a grade was verified.
+  const lang = contentLocale(locale);
+  const themes = generatedThemes[type][lang];
+  const theme = themes[(number - 1) % themes.length];
+  const label = {
+    zh: "象意参考",
+    en: "Reflection",
+    ru: "Образ",
+  }[lang];
   return {
-    ...generated,
-    sourceNote:
-      locale === "ru"
-        ? "Для этого номера есть выверенный традиционный китайский текст; он показывается в китайской версии. Толкование здесь локализовано без китайских иероглифов."
-        : "A verified traditional Chinese verse exists for this number and is shown in the Chinese locale. This localized view keeps the interface free of Chinese characters.",
+    level: label,
+    title: theme.title,
+    reflectionOnly: true,
+    poem: theme.image,
+    plain: theme.focus,
+    advice: theme.action,
+    sourceNote: {
+      zh: "这支签的传统诗文和签等尚未收录。这里展示的是 DestinyPixel 的通用意象与提示。",
+      en: "The traditional verse and grade for this number are not in our collection yet. These are general reflections by DestinyPixel.",
+      ru: "Для этого номера пока нет текста и оценки из традиционного сборника. Здесь приведены общие образы и подсказки DestinyPixel.",
+    }[lang],
   };
 }
 
@@ -435,15 +445,15 @@ export function getStickSign(
   const total = stickTypeTotals[type];
   const safeNumber = Number.isFinite(number) ? Math.min(Math.max(Math.round(number), 1), total) : 1;
   if (type === "guanyin") return guanyinSign(safeNumber, locale);
-  const seeded = seeds[type]?.[safeNumber]?.[contentLocale(locale)];
-  const classic = classicText(type, safeNumber, locale);
-  const sign = seeded ?? classic ?? fallbackText(type, safeNumber, locale);
+  const lang = contentLocale(locale);
+  const known = classicText(type, safeNumber, lang) ?? seeds[type]?.[safeNumber]?.[lang];
+  const sign = known ?? fallbackText(type, safeNumber, locale);
 
   return {
     type,
     number: safeNumber,
     total,
     ...sign,
-    isSeeded: Boolean(seeded ?? classic),
+    isSeeded: Boolean(known),
   };
 }
