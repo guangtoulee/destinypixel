@@ -220,8 +220,7 @@
 }
 
 /* Leave the keyboard and active field unobstructed on mobile. */
-.editorial-home:has(.white-form-panel:focus-within) .white-mobile-dock,
-.editorial-home:has(.white-form-panel:focus-within) .telegram-contact { visibility: hidden; pointer-events: none; }
+.editorial-home:has(.white-form-panel:focus-within) .white-mobile-dock { visibility: hidden; pointer-events: none; }
 
 @media(max-width:760px) { .editorial-report .white-form-panel { order: -1; } }
 

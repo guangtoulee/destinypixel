@@ -3,18 +3,11 @@ import { absoluteUrl, siteName } from "./seo";
 import { journalLanguageTags, journalLocales, journalOgLocales, sectionHref, type JournalLocale } from "./locale-links";
 import { trustCopy } from "./trust-copy";
 import { trustPaths, type TrustPath } from "./trust-navigation";
+import { publicSupportEmail } from "./support-contact";
 
+export { brandMailbox, publicSupportEmail } from "./support-contact";
 export { trustPaths, type TrustPath };
 export const reviewedAt = "2026-12-21";
-
-// Publish only an explicitly configured first-party mailbox. Never guess an
-// address or leak the recovery reply-to as a substitute for a public channel.
-export function brandMailbox(input?: string) {
-  const value = input?.trim();
-  return value && value.length <= 80 && /^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@destinypixel\.com$/i.test(value)
-    ? value : undefined;
-}
-export const publicSupportEmail = brandMailbox(process.env.NEXT_PUBLIC_DESTINY_SUPPORT_EMAIL);
 
 function languageUrls(path: TrustPath) {
   return {

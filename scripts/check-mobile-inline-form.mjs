@@ -36,7 +36,8 @@ try {for(const width of [320,390,430])for(const locale of ['en','zh','zh-TW','ru
  await form.locator('[name=birthDate]').fill('1990-01-01');await form.locator('[name=birthTime]').fill('09:30');await form.locator('[name=birthPlace]').fill('NoSuchCityFixture');await form.locator('[name=birthPlace]').blur();await submit.click();await expect(form.locator('[name=birthPlace]')).toBeFocused();
  const fields=await form.locator('input:not([type=radio]):not([type=hidden])').evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,width:r.width,font:parseFloat(getComputedStyle(el).fontSize)};}));
  assert.ok(fields.every(f=>f.left>=0&&f.right<=width&&f.font>=16&&Math.abs(f.width-fields[0].width)<2));assert.equal(posts,0,'invalid fields prevented before network');
- await expect(page.locator('.telegram-contact')).toBeHidden();
+ await expect(page.locator('[data-contact-trigger]')).toHaveCount(1);
+ await expect(page.locator('[data-contact-trigger]')).toBeHidden();
  if(output&&width===390){await form.screenshot({path:`${output}/form-validation-${locale}.png`});}
  await form.locator('[name=birthPlace]').fill('上海');
  await expect(form.locator('[name=birthCityId]')).toHaveValue('shanghai-cn');

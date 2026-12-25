@@ -5,6 +5,7 @@ import { useSearchParams, useSelectedLayoutSegments } from "next/navigation";
 import { resolvedDocumentPath } from "@/lib/document-locale";
 import { journalLanguageTags, type JournalLocale } from "@/lib/locale-links";
 import { footerMode, footerLocale, trustLinks } from "@/lib/trust-navigation";
+import { ContactDock } from "./contact-dock";
 import styles from "./trust-footer.module.css";
 
 function Colophon({ path, locale }: { path: string; locale: JournalLocale }) {
@@ -20,16 +21,27 @@ function Colophon({ path, locale }: { path: string; locale: JournalLocale }) {
   );
 }
 
+function SiteInfo({ path, locale }: { path: string; locale: JournalLocale }) {
+  return (
+    <>
+      <Colophon path={path} locale={locale} />
+      {path !== "/contact" && <ContactDock key={path} locale={locale} />}
+    </>
+  );
+}
+
 function LocalizedColophon({ path }: { path: string }) {
-  return <Colophon path={path} locale={footerLocale(path, useSearchParams().getAll("locale"))} />;
+  return <SiteInfo path={path} locale={footerLocale(path, useSearchParams().getAll("locale"))} />;
 }
 
 export function TrustFooter() {
   const path = resolvedDocumentPath(useSelectedLayoutSegments());
   const mode = footerMode(path);
   if (!mode) return null;
-  const english = <Colophon path={path} locale="en" />;
-  return mode === "english" ? english : (
-    <Suspense fallback={english}><LocalizedColophon path={path} /></Suspense>
+  if (mode === "english") return <SiteInfo path={path} locale="en" />;
+  return (
+    <Suspense fallback={<Colophon path={path} locale="en" />}>
+      <LocalizedColophon path={path} />
+    </Suspense>
   );
 }

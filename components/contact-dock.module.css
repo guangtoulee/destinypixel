@@ -1,0 +1,189 @@
+.dock {
+  --edge: env(safe-area-inset-right, 0px);
+  --lift: max(17svh, calc(env(safe-area-inset-bottom, 0px) + 76px));
+  --rule: #87603c30;
+  --navy: #282641;
+  --bronze: #815420;
+  font: 500 14px/1.45 var(--font-sans);
+}
+
+.trigger {
+  position: fixed;
+  z-index: 30;
+  right: 0;
+  bottom: var(--lift);
+  padding: 15px var(--edge) 15px 0;
+  width: calc(46px + var(--edge));
+  min-height: 48px;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  color: #ffe2a9;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition-property: none;
+}
+.trigger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: transform .18s ease;
+  border: 1px solid #e3c392;
+  border-right: none;
+  border-radius: 18px 0 0 18px;
+  background: linear-gradient(140deg, #47415f, #26243f 75%);
+  box-shadow: inset 0 0 0 3px #2b2942, inset 0 0 0 4px #ffe0a92b, -3px 6px 20px #221b3d24;
+}
+.trigger span {
+  color: #fff8eb;
+  font-size: 13px;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+  letter-spacing: .1em;
+}
+.trigger:focus-visible { outline: 3px solid #976025; outline-offset: 2px; }
+
+/* Keep the right edge available for navigation, lightboxes and text entry. */
+:global(body:has([data-v2-header] details[open], [role="dialog"][aria-modal="true"], :fullscreen)) .trigger,
+:global(body:has(:is(input, textarea, select, [contenteditable="true"]):focus:not(dialog *))) .trigger {
+  visibility: hidden;
+  pointer-events: none;
+}
+/* A native modal already makes the background inert. Keep the opener
+   focusable so Escape can return keyboard focus immediately. */
+:global(body:has(dialog[open])) .trigger { opacity: 0; pointer-events: none; }
+:global(html):has(.panel[open]) { overflow: hidden; }
+:global(html):has(.panel[open][data-gutter]) { scrollbar-gutter: stable; }
+
+.panel {
+  position: fixed;
+  inset: auto 0 min(var(--lift), 12dvh) auto;
+  width: min(calc(340px + var(--edge)), 100% - 16px);
+  max-width: none;
+  max-height: calc(86dvh - env(safe-area-inset-top, 0px));
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #d5c3a9;
+  border-right: none;
+  border-radius: 24px 0 0 24px;
+  background: #fffdf8;
+  box-shadow: 0 18px 64px #17102b36;
+  color: var(--navy);
+}
+.panel[data-compose="true"] { width: min(calc(390px + var(--edge)), 100% - 16px); }
+.panel::backdrop { background: #1d183338; }
+.paper {
+  padding: 10px calc(20px + var(--edge)) 7px 20px;
+  background: radial-gradient(ellipse at 72% -45%, #e9e3f7, transparent 69%),
+    linear-gradient(128deg, #fbf0df, transparent 48%);
+}
+.header, .channel, .help {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.header { margin: 0 -10px 6px 0; }
+.header h2 {
+  flex: 1;
+  margin: 0;
+  outline: none;
+  font: 600 23px/1.3 var(--font-display);
+}
+.header h2 span { color: #b47b35; font-size: 17px; margin-right: 9px; }
+.header button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.header button:first-child { margin-left: -12px; }
+.channel {
+  width: 100%;
+  padding: 14px 0;
+  gap: 12px;
+  text-align: left;
+  font: 600 16px/1.4 var(--font-sans);
+  border-top: 1px solid var(--rule);
+  cursor: pointer;
+}
+.channel small { display: block; font-size: 13px; color: #655f70; font-weight: 400; margin-top: 3px; }
+.plane, .mail {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+}
+.plane { color: #236386; background: #e1eff7; }
+.mail { color: var(--bronze); background: #f6ead7; }
+.channel > svg { margin-left: auto; flex: none; color: #766c7d; }
+.help {
+  border-top: 1px solid var(--rule);
+  gap: 4px;
+  padding-top: 5px;
+  font-size: 13px;
+  color: var(--bronze);
+}
+.composer {
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+.composer a { color: #69497c; text-decoration: underline; text-underline-offset: 3px; }
+.composer form a { display: inline-block; }
+.composer form { margin-top: 0; gap: .8rem; }
+.composer form textarea { min-height: 80px; height: clamp(86px, 18dvh, 142px); }
+.composer form > div { font-size: 13px; }
+.composer form button { justify-self: stretch; background: var(--navy); }
+.panel :is(a, button):focus-visible { outline: 2px solid #604787; outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover::before { background: #3e365a; }
+  .header button:hover { background: #564a7410; }
+  .channel:hover, .help:hover { color: #764618; }
+  .help:hover { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width: 960px), (max-height: 540px) {
+  .trigger { padding-block: 0; width: calc(44px + var(--edge)); align-items: center; }
+  .trigger::before { border-radius: 16px 0 0 16px; }
+  .trigger span { display: none; }
+  .trigger svg { width: 22px; }
+  /* Move just the artwork. WebKit can intercept taps in its scrollbar strip,
+     so the full 44px button stays within the viewport even when tucked. */
+  .trigger[data-tucked]:not(:focus-visible)::before { transform: translateX(28px); }
+  .trigger[data-tucked]:not(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    left: 36px;
+    width: 2px;
+    height: 16px;
+    border-radius: 2px;
+    background: currentColor;
+  }
+  .trigger[data-tucked]:not(:focus-visible) svg { display: none; }
+  .panel[data-compose="true"] {
+    inset: max(10px, env(safe-area-inset-top, 0px)) 0 auto auto;
+    max-height: calc(100dvh - 22px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (max-height: 540px) {
+  .paper { padding-block: 3px; }
+  .header { margin-bottom: 0; }
+  .composer { padding-block: 6px; }
+  .composer form { gap: 6px; }
+  .composer form label { gap: 2px; }
+  .composer form :is(input[type="email"], textarea) { padding-block: 8px; }
+  .composer form textarea { min-height: 58px; height: 60px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel[open] { animation: slide .2s ease-out; }
+  @keyframes slide { from { transform: translateX(28px); opacity: 0; } }
+}
+@media (prefers-reduced-motion: reduce) { .trigger::before { transition: none; } }
+@media print { .dock { display: none; } }

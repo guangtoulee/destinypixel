@@ -973,16 +973,6 @@ export default function DestinyWhiteExperience({
           </span>
         </div>
       </footer>
-      <a
-        className="telegram-contact"
-        href={destinyTelegramHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={copyLocale === "zh" ? localText("在 Telegram 联系 DestinyPixel") : "Contact DestinyPixel on Telegram"}
-      >
-        <Send size={17} aria-hidden="true" />
-        <span>{copyLocale === "zh" ? localText("Telegram 咨询") : locale === "ru" ? "Telegram" : "Telegram chat"}</span>
-      </a>
     </main>
   );
 }
