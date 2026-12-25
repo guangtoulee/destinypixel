@@ -2,6 +2,7 @@ import tarotReadingPracticeBatch4 from "@/content/tarot-reading-practice-batch4-
 import tarotReadingPracticeBatch3 from "@/content/tarot-reading-practice-batch3-20261214/revisions.json";
 import tarotReadingPracticeBatch2 from "@/content/tarot-reading-practice-batch2-20261211/revisions.json";
 import tarotReadingPracticeRevision from "@/content/tarot-reading-practice-20261211/revisions.json";
+import guanyinEditionRevision from "@/content/guanyin-editions-20261225/revisions.json";
 import drawRevision from "@/content/tarot-draw-20261222/revisions.json";
 import spreadChoiceRevision from "@/content/tarot-spread-choice-20261204/revisions.json";
 import twoPentaclesPlayRevision from "@/content/two-pentacles-play-20261110/revisions.json";
@@ -75,7 +76,7 @@ const readingRevision = {
   },
 };
 
-const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [readingRevision, drawRevision, portraitRevision, tarotReadingPracticeBatch4, tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
+const registries: { updatedAt: string; articles: Record<string, Revision> }[] = [guanyinEditionRevision, readingRevision, drawRevision, portraitRevision, tarotReadingPracticeBatch4, tarotReadingPracticeBatch3, tarotReadingPracticeBatch2, tarotReadingPracticeRevision, spreadChoiceRevision, chariotRevision, strengthRevision, hermitRevision, twoPentaclesPlayRevision, wheelRevision, justiceRevision, hangedManPollackRevision, interpretationFitRevision, deathRevision, twoSwordsRevision, worldRevision, kingPentaclesRevision, temperanceRevision, devilRevision, towerRevision, sevenCupsRevision, sunRevision, moonRevision, judgementRevision, eightSwordsRevision, questionScopeRevision, starRevision, hangedManRevision, queenSwordsRevision, secondBatchRevisions, peopleRevisions, revisions];
 
 /** A date applies only to the language actually edited in this revision. */
 export function editorialUpdate(slug: string, locale: ReportLocale) {

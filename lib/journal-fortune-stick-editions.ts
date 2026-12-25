@@ -3,245 +3,224 @@ import type { JournalSourceArticle, JournalTranslation } from "./journal";
 const committee = "https://www.ctc.org.hk/chim-search/";
 const guanyinOne = "https://www.ctc.org.hk/chim/%E8%A7%80%E9%9F%B3%E7%B1%A4-%E7%AC%AC%E4%B8%80%E7%B1%A4/";
 const wongOne = "https://taonet.siksikyuen.org.hk/StickEnquiry/1/zh-TW";
+const guanyinTen = "https://www.ctc.org.hk/chim/觀音籤-第十籤/";
+const guanyinThirtyThree = "https://www.ctc.org.hk/chim/觀音籤-第三十三籤/";
 
-// Existing article, substantively revised from observed search questions on 2026-11-10.
-// Official pages identify the examples; the lookup method and explanations are our own.
 export const fortuneStickEditionsArticle: JournalSourceArticle = {
   slug: "fortune-stick-number-and-edition",
   relatedSlug: "how-to-ask-fortune-sticks",
   publishedAt: "2026-09-20",
+  // Last shared edition. The three revised translations are dated in editorial-updates.
   updatedAt: "2026-12-21",
-  zhTwReplacements: [["簽", "籤"], ["鐘離", "鍾離"]],
+  zhTwReplacements: [
+    ["簽", "籤"], ["鐘離", "鍾離"], ["在線抽籤", "線上抽籤"],
+    ["鏈接", "連結"], ["典故里", "典故裡"], ["“", "「"], ["”", "」"],
+    ["網上找到", "網路上找到"], ["當前籤系", "所選的籤系"], ["按頁面標出的範圍輸入整數", "依頁面標示的範圍輸入整數"],
+  ],
   translations: {
     en: {
-      title: "Guanyin Fortune Stick Versions: Find the Poem Behind Your Number",
-      description: "Match your Guanyin fortune-stick number to its poem and edition. Learn how a temple-text lookup differs from an online draw or a temple visit.",
-      topic: "Find your fortune-stick text",
-      introduction: "You bring home a fortune slip, search its number and find three different answers. One mentions an ancient scholar; another promises a reunion; a third gives a poem that is not on your paper. Before choosing the answer you like best, identify the text. The useful question is: which collection and edition does this number belong to? If you have not drawn a stick yet, start by choosing the experience you want. Looking up a temple slip, taking a new online draw and participating in a temple ritual call for different steps; section 6 helps you choose.",
-      takeaway: "A number is an address inside a collection, not a universal meaning. Match the source, collection, number and actual words before reading an explanation.",
+      title: "How to Match a Guanyin Fortune Stick Number to the Right Poem",
+      description: "Was it Guanyin 33 or 10? Compare the lamp and jade verses, then see which words come from the Chinese edition, the English retelling and the optional AI reading.",
+      topic: "Finding your fortune-stick poem",
+      introduction: "You wrote down “Guanyin 33” and remember someone carrying a lamp in search of fire. Now the poem on your screen is about jade. Did you copy the number wrong? Keep your note. In the Hong Kong Chinese Temples Committee edition, the two opening lines differ by a single character.",
+      takeaway: "In this edition the lamp appears in No. 10. No. 33 asks who will recognise the treasure. Compare the third lines before you change a number on a slip from another temple.",
       sections: [
         {
-          id: "step-1", title: "1. Keep four details from your temple slip",
-          paragraphs: ["A search for “fortune stick 33” leaves out the information most likely to identify your result. Record the following details while you still have the paper. A private note is enough; you do not need to publish a photograph or your personal question."],
+          id: "step-1", title: "1. What to keep from the paper slip",
+          paragraphs: ["You can jump straight to the two poems or check who wrote the reading. If you still have the slip, keep these four details. Your question can stay private."],
+          links: [{ text: "the two poems", href: "#step-5" }, { text: "who wrote the reading", href: "#step-6" }],
           table: { headings: ["Detail", "What to keep"], rows: [
-            ["Source", "Temple name, city, booklet or publisher printed on the slip."],
-            ["Collection", "The named tradition: for example Guanyin, Guandi or Wong Tai Sin."],
-            ["Number", "The number exactly as printed; keep any additional characters beside it."],
-            ["Text", "The opening line, followed by the full verse if available; also note its story title."],
+            ["Source", "The temple and town, or the booklet and publisher."],
+            ["Collection", "The name printed above the verse, such as Guanyin or Wong Tai Sin."],
+            ["Number", "Copy any characters beside the number too."],
+            ["Text", "The opening line, a distinctive phrase further down and the story title. Keep all four lines if you can."],
           ] },
         },
         {
-          id: "step-2", title: "2. Why are there different Guanyin fortune-stick versions?",
-          paragraphs: ["Hong Kong’s Chinese Temples Committee explicitly describes differences among circulating Guanyin texts. Its editorial introduction presents its revisions as a reference that supplements existing versions, rather than a replacement for every local edition.", "That distinction matters when searching for a reading of 100 Chinese fortune sticks: “100” tells you a collection’s size, not which text you hold. Even the same deity’s name does not establish an identical edition. Check the actual wording and named source. A spelling change, a different story heading and an entirely different poem are different kinds of mismatch; do not treat them all as either proof of fraud or harmless translation."],
-          sources: [{ label: "Chinese Temples Committee: editorial note on versions (Chinese)", href: committee }],
+          id: "step-2", title: "2. Why do Guanyin editions differ?",
+          paragraphs: [
+            "The Chinese Temples Committee in Hong Kong compared several circulating editions. Its editors found differences in the wording, the grades and even the people named in the stories. They published their choices as a reference and left room for local versions.",
+            "A booklet and a website can both offer 100 Guanyin fortune sticks and still put a verse under different numbers. If you want the exact poem from your visit, start with the booklet or archive of the temple that issued your slip.",
+          ],
+          sources: [{ label: "Chinese Temples Committee on how it edited the texts (Chinese)", href: committee }],
         },
         {
-          id: "step-3", title: "3. A real example: two collections, both numbered one",
-          paragraphs: ["Compare the official pages below. The Chinese Temples Committee’s Guanyin No. 1 names Zhongli’s attainment of the Dao; Sik Sik Yuen’s Wong Tai Sin No. 1 names Lord Jiang’s appointment. Their number matches, but their collection, story heading and verse do not. These are two collections, not two translations of a single poem.", "This comparison is an identification exercise, not a ranking of temples or an interpretation of your own draw. Open the source pages to compare the complete wording. If your slip says Guanyin, a search result for Wong Tai Sin No. 1 cannot establish its meaning merely because it has the same number."],
-          table: { headings: ["Published collection", "No. 1 story heading"], rows: [
+          id: "step-3", title: "3. Two collections, two different first sticks",
+          paragraphs: [
+            "Try looking up just “fortune stick 1”. A story about Zhongli and a story about Lord Jiang can both turn up. The collection name on your slip tells you which one to open.",
+            "The links below go to the two publishers. Compare the headings first, then the lines of the poems. The English glosses in this table are ours.",
+          ],
+          table: { headings: ["Collection", "Story on No. 1"], rows: [
             ["Chinese Temples Committee · Guanyin", "鍾離成道 · Zhongli attains the Dao"],
             ["Sik Sik Yuen · Wong Tai Sin", "姜公封相 · Lord Jiang is appointed"],
           ] },
-          sources: [{ label: "Official Guanyin No. 1 (Chinese)", href: guanyinOne }, { label: "Official Wong Tai Sin No. 1 (Chinese)", href: wongOne }],
+          sources: [{ label: "Guanyin No. 1 (Chinese)", href: guanyinOne }, { label: "Wong Tai Sin No. 1 (Chinese)", href: wongOne }],
         },
         {
-          id: "step-4", title: "4. What to do when the online poem does not match",
-          paragraphs: ["Search the temple or collection name together with the number and an exact phrase from your paper. If you cannot type Chinese, ask someone to transcribe a short line; keep the original image so a mistaken character can be checked. Image-to-text software may help with transcription, but its output still needs comparison with the paper."],
+          id: "step-4", title: "4. What if the words on the screen are different?",
+          paragraphs: ["Search for the collection name and a few consecutive characters from the slip in quotation marks. A photo can help you check a faint character. Crop out any private writing before asking anyone to read it."],
           steps: [
-            "Same verse, different explanation: you may have found different interpretations. Read the full text and compare how each explanation uses it.",
-            "Similar verse, a few changed characters: note the differences and check each edition’s source. Do not quietly merge them into a new original.",
-            "Different verse, same number: check the collection and edition again. Do not substitute one poem for the other.",
-            "Only the number survives: ask the issuing temple or consult its booklet if possible. Without more details, the original text remains unidentified.",
+            "Same poem, different advice? Put the explanations aside and compare the lines themselves.",
+            "One character differs? Mark it in your notes and keep both versions intact.",
+            "Different poem? Check the collection and try a phrase from the middle of the verse.",
+            "Only a number left? Ask the issuing temple for its list. A new draw gives you a new number and leaves the old one unresolved.",
           ],
         },
         {
-          id: "step-5", title: "5. Once it matches, how do you read the fortune-stick poem?",
-          paragraphs: ["Read the whole verse before jumping to its fortune grade or a modern headline. First describe what happens in its imagery. Then look for a change, a condition or an action: does the scene turn, does someone wait, does help arrive? Next read the accompanying story or commentary from that edition. A title can point to cultural context that a literal translation misses.", "Only then connect it with your question. For a job decision, for example, separate what the text actually says from what you need to check with an employer. Write three short notes: the image in the poem, your possible interpretation, and one fact still unknown. This is our reading exercise, not a temple’s prescribed ritual. An auspicious label is not a percentage chance of success, and a difficult image does not establish that something bad will happen."],
+          id: "step-5", title: "5. The lamp and the jade in Guanyin 10 and 33",
+          paragraphs: [
+            "Compare Guanyin No. 10 with Guanyin No. 33. Both carry the grade 中籤 (Middle). Look at the opening lines, 石藏無價寶和珍 and 內藏無價寶和珍. Only the first character changes, from 石 (stone) to 內 (within). The last six characters alone fit both poems.",
+            "Now read line three. In No. 10 someone carries a lamp to look for fire (宛如持燈更覓火). In No. 33 the speaker waits for someone with a discerning eye (不如等待高人識). An older DestinyPixel entry for 33 used the lamp image. That is why the source note now points to 10. Keep the number from your own temple alongside the match in this edition.",
+          ],
+          links: [
+            { text: "Guanyin No. 10", href: "/sticks?type=guanyin&number=10#oracle-reading" },
+            { text: "Guanyin No. 33", href: "/sticks?type=guanyin&number=33#oracle-reading" },
+          ],
+          sources: [{ label: "Committee text for No. 10", href: guanyinTen }, { label: "Committee text for No. 33", href: guanyinThirtyThree }],
         },
         {
-          "id": "step-6",
-          "title": "6. Is an online draw the same as a temple draw?",
-          "paragraphs": [
-            "An online lookup retrieves a text; an online draw selects a new result; a temple visit lets you participate in that place’s practice. The Chinese Temples Committee’s number-search archive, for example, lets you consult its published texts. Opening an archived poem does not perform a new draw. Decide which task you need before choosing a website or interpreting a number.",
-            "For a new draw on DestinyPixel, choose a collection and topic in the fortune-stick tool, then use the draw button. The browser randomly selects a number from that collection’s range and displays its existing entry. Your question is not used to choose the number, and AI does not draw it. The optional AI button comes afterward: it connects the displayed entry with the topic and question you supply. You can read the entry and source note without requesting AI. More context can make the explanation more relevant, but does not establish greater predictive accuracy.",
-            "If you already have a temple slip, keep it as your reference. Suppose it says Guanyin No. 33 and an online page shows different words. Drawing another online number will not identify the original poem. Use the text-matching checklist, then the number-lookup steps if you want to compare DestinyPixel’s entry. The first task is to establish which text you have, not to get a more reassuring answer. This is a hypothetical lookup example, not a quotation from a particular No. 33 or a report of a reader’s result.",
-            "For an in-person ritual, consult the chosen temple’s own visitor guidance or ask its staff about its procedure. This guide does not prescribe a universal sequence, confirmation method or number of repetitions. DestinyPixel is an independent symbolic experience, not that temple’s remote service or a complete temple edition. These practical distinctions do not decide what religious meaning someone gives to a draw; they tell you what each activity and source can actually establish."
+          id: "step-6", title: "6. Who wrote the words below the poem?",
+          paragraphs: [
+            "Read the English entry for No. 33 with the question box empty. Under “Practical advice” you’ll see “What do friends keep coming to you for help with?” That question is already part of the entry. It appears before you ask AI for anything.",
+            "The poem leaves the treasure unnamed. Our question invites you to think of a skill you take for granted. Perhaps friends always send you a draft when they can’t quite get the tone right. That’s one way to read the jade image.",
+            "Scroll to “Source note” at the bottom of the result. The words “Free English rendering” mean we’ve retold the poem in English. If you need to quote the verse, use the Chinese text in the linked edition.",
+            "Looking for a random modern poem? A Guanyin draw here picks one of 100 numbered lots. The conversational language comes from the commentary and the English retelling.",
           ],
-          "table": {
-            "headings": [
-              "What you want",
-              "Where to start"
-            ],
-            "rows": [
-              [
-                "Read a slip you already hold",
-                "Use the issuing temple’s archive or booklet. Match collection, number and wording; keep any mismatch unresolved until you can check the source."
-              ],
-              [
-                "Take a new online draw",
-                "Choose a tool that identifies its collection and text sources. On DestinyPixel, draw first, read the source note, then optionally request a contextual AI explanation."
-              ],
-              [
-                "Participate at a temple",
-                "Follow that temple’s current guidance. Keep the issued slip and source details if you later want to look up or discuss its text."
-              ]
-            ]
-          },
-          "links": [
-            {
-              "text": "fortune-stick tool",
-              "href": "/sticks"
-            },
-            {
-              "text": "text-matching checklist",
-              "href": "#step-4"
-            },
-            {
-              "text": "number-lookup steps",
-              "href": "#step-7"
-            }
-          ],
-          "sources": [
-            {
-              "label": "Chinese Temples Committee: published-text lookup (Chinese)",
-              "href": "https://www.ctc.org.hk/chim-search/"
-            }
-          ]
+          table: { headings: ["On Guanyin 33", "Where the words come from"], rows: [
+            ["Sign text", "The Chinese view gives the Committee’s verse. The English version begins “Priceless things lie inside.” That wording is ours."],
+            ["Plain reading and Practical advice", "Our commentary and question. The example about friends is a present-day reading of the image."],
+            ["AI interpretation", "The initial invitation is a prompt. Select “Interpret with my question” to request a reading about your topic."],
+          ] },
+          links: [{ text: "English entry for No. 33", href: "/sticks?type=guanyin&number=33#oracle-reading" }],
         },
         {
-          id: "step-7", title: "7. How to look up a number on DestinyPixel",
-          paragraphs: ["Open the fortune-stick tool. Its ranges are 1–100 for Guanyin, Guandi and Wong Tai Sin, and 1–60 for Yuelao and the Wealth Gods. These are product ranges, not a claim about every temple. For Guanyin, the 100 Chinese poems follow Hong Kong’s Chinese Temples Committee. The Guanyin index pairs each opening line with a source link. The other collections use different source material.", "Checking an existing number does not require a new draw or an AI request. A translated interface also does not guarantee a line-by-line translation: some language views use a modern adaptation where the Chinese view contains a traditional text. If an exact temple translation is your aim, compare the source before treating the language switch as one."],
+          id: "step-7", title: "7. How to look up a number without drawing again",
+          paragraphs: [
+            "Open the fortune-stick tool. Guanyin, Guandi and Wong Tai Sin each run from 1 to 100 here. Yuelao and the Wealth Gods run from 1 to 60. The Guanyin index also lists the opening lines and links to the Chinese sources.",
+            "For a new draw, the browser picks a number from the collection you choose. Your question plays no part in the selection. For a temple visit, follow the instructions at that temple. Opening its online archive simply lets you read the texts.",
+          ],
           links: [{ text: "fortune-stick tool", href: "/sticks" }, { text: "Guanyin index", href: "/sticks/guanyin" }],
           steps: [
-            "Choose the named collection before entering the number.",
-            "Choose “I have a number” and enter a whole number within the displayed range.",
-            "Select “Find this stick”, then read the entry and its “Source note”.",
-            "Compare the displayed text with your slip. A matching number retrieves our entry; it does not authenticate your paper.",
+            "Choose the collection printed on the paper.",
+            "Select “I have a number” and enter a whole number in the range shown.",
+            "Select “Find this stick”. You can leave the question blank.",
+            "Check the poem and the “Source note”. If you see “Symbolic image” instead of a verse, look in the named collection for the original wording.",
           ],
+          sources: [{ label: "Chinese Temples Committee lookup (Chinese)", href: committee }],
         },
         {
-          id: "step-8", title: "8. What can the optional AI explanation add?",
-          paragraphs: ["The AI button relates the displayed entry to the topic and question you supply. It does not retrieve an unseen temple booklet or inspect the slip in your hand. If the entry is a modern reflection, the explanation remains an interpretation of that reflection. When two texts differ, AI fluency cannot close the source gap.", "After identifying your text, keep a note of its source, the question and one thing to examine in real life. If you are preparing a fresh question, our question-writing guide offers examples. Product facts explains the scope of the tools. This guide’s checklist and reading method are original DestinyPixel editorial work with AI assistance; the official links support the named source examples, not an endorsement of this website."],
+          id: "step-8", title: "8. What can an AI reading add?",
+          paragraphs: [
+            "Suppose you’re wondering whether to offer to edit the next issue of a newsletter. You could ask, “How could I let the editor see a sample of my work?” The optional AI reading can connect that question to the person who recognises the treasure in No. 33. Only the editor can tell you whether they need help.",
+            "A request uses the selected entry, topic and any question you enter. If the AI service is unavailable, you may see a standard reading instead. Leave out names and private details. The tool cannot inspect your paper or identify its edition for you. See the question-writing guide for more examples and Product facts for how the tool works. DestinyPixel prepared this guide with AI assistance. The linked publishers provide the source texts.",
+          ],
           links: [{ text: "question-writing guide", href: "/journal/how-to-ask-fortune-sticks" }, { text: "Product facts", href: "/product-facts" }],
-          sources: [{ label: "DestinyPixel: collections and source notes", href: "/sticks" }, { label: "Guanyin tool overview and lookup limits", href: "/learn/guanyin-fortune-sticks" }],
+          sources: [{ label: "DestinyPixel collections and source notes", href: "/sticks" }, { label: "Guanyin lookup guide", href: "/learn/guanyin-fortune-sticks" }],
         },
       ],
-      action: { label: "Choose a collection and look up your number", href: "/sticks" },
+      action: { label: "Look up a fortune stick by number", href: "/sticks" },
     },
     zh: {
-      title: "观音灵签版本为什么不同？按签号查签前，先认准手里这首诗",
-      description: "同一个观音签号为什么有不同签诗？用官方实例核对签系与版本，再区分网上抽签、查寺庙签文和现场求签，选对下一步。",
-      topic: "找到手里这首签",
-      introduction: "带回一张签纸，按号码一搜，却找到三种答案：一页说古人求学，一页说感情重逢，另一页连诗句都和纸上不同。先别挑最顺耳的解释，先认准文字。真正需要问的是：这个号码属于哪个签系、哪个版本？ 如果还没抽签，可以先想清楚自己要做什么。查手里的寺庙签纸、在线新抽一支签、到寺庙参与仪式，所需步骤并不相同；第6节提供了选择路线。",
-      takeaway: "签号是某套签中的位置，不是通用答案。先核对来源、签系、号码和实际诗句，再读解释。",
+      title: "同一个观音签号，怎么查到的诗不一样？",
+      description: "明明记得有人提着灯找火，查观音第 33 签却读到了一块玉。对照第 10 签和第 33 签的第三句，再看签文来源，分清原诗、本站白话、英文意译和可选的 AI 解读。",
+      topic: "核对签号与签诗",
+      introduction: "假如你在纸上记了“观音三十三”，还记得诗里有个人提着灯找火。回家一查，怎么讲起了玉？先别急着改号码。翻开香港华人庙宇委员会的《观音签》，你会发现，这两首诗开头七个字，竟然有六个一样。",
+      takeaway: "在这本签书里，提灯找火的是第 10 签，等人识宝的是第 33 签。把两首诗读到第三句，就分得清了。手里的纸签若出自别处，原来的号码也留着。",
       sections: [
         {
-          id: "step-1", title: "1. 从签纸上留下四项信息",
-          paragraphs: ["只搜“第33签”，会漏掉最能辨认原签的信息。趁纸签还在手里，记下这四项。自己保留笔记就够了，不需要公开照片，也不用把私人问题发到网上。"],
-          table: { headings: ["信息", "应该保留什么"], rows: [
-            ["来源", "寺庙名称、所在城市，或签纸印着的书名、出版者。"],
-            ["签系", "例如观音、关帝、黄大仙；照原纸记录。"],
-            ["号码", "完整签号，以及旁边附带的其他文字。"],
-            ["原文", "至少留下开头原句；能保留全诗更好，也记下典故题名。"],
+          id: "step-1", title: "1. 纸签上，哪几样值得记下来？",
+          paragraphs: ["想找那盏灯，可以先看两首诗的对照。想知道白话是谁写的，直接看结果页的三个栏目。手里还有纸签，记下这四样就够了。问了什么，留给自己。"],
+          links: [{ text: "两首诗的对照", href: "#step-5" }, { text: "结果页的三个栏目", href: "#step-6" }],
+          table: { headings: ["看哪里", "记什么"], rows: [
+            ["出处", "庙名和所在地。若用的是签书，就记书名和编印者。"],
+            ["签系", "抄下诗上方的名称，比如观音、关帝或黄大仙。"],
+            ["号码", "数字旁边还有字，也一起抄下来。"],
+            ["诗句", "记下首句、后面最有印象的一句和典故名。能抄全诗更好。"],
           ] },
         },
         {
-          id: "step-2", title: "2. 为什么观音灵签会有不同版本？",
-          paragraphs: ["香港华人庙宇委员会在编订说明中明确提到，流传的观音签文字存在差异。其修订本是供参考、补充现有版本，并非用一个版本替代所有地方传本。", "因此，搜索“观音一百签”时，“一百”只是数量，不能独自证明是哪套文字。即使神明名称相同，也要比较诗句和标注来源。一个字的异文、典故题名不同、整首诗都不同，是三种不同的问题，不能一概认定是抄错，也不能都当成无关紧要的翻译差别。"],
-          sources: [{ label: "华人庙宇委员会：签文版本编订说明", href: committee }],
+          id: "step-2", title: "2. 都叫观音签，为什么会有好几个版本？",
+          paragraphs: [
+            "香港华人庙宇委员会整理签书时，对照了市面上的几个版本。编者发现，有的诗句用字不同，有的连签等和典故里的人物都有出入。委员会把自己的修订本留给大家参考，也尊重各地原有的讲法。",
+            "两本书封面都写着“观音一百签”，同一首诗也可能排在不同的位置。想找回当天那张纸上的原文，最好先查那座庙自己印的签书。",
+          ],
+          sources: [{ label: "华人庙宇委员会的签文编订说明", href: committee }],
         },
         {
-          id: "step-3", title: "3. 一个真实对照：都叫第一签，内容却不同",
-          paragraphs: ["下面两张官方页面可以直接对照：华人庙宇委员会的观音第一签题作“钟离成道”，啬色园的黄大仙第一签题作“姜公封相”。号码相同，但签系、典故题名和诗句都不同。这是两个签系，不是同一首诗的两种翻译。", "这个例子只示范如何辨认文字，不比较寺庙高下，也不是替你解读抽到的签。打开来源可以核对完整原文。如果纸上写的是观音签，不能因为搜索结果也是第一签，就用黄大仙那首诗来确定它的意思。"],
-          table: { headings: ["发布方与签系", "第一签的典故题名"], rows: [
+          id: "step-3", title: "3. 两支第一签，讲的是谁？",
+          paragraphs: [
+            "只记下“第一签”，一查可能读到钟离成道，也可能读到姜公封相。看看纸签抬头写的是观音还是黄大仙，就能先分出这两支。",
+            "下方两条链接分别通往华人庙宇委员会和啬色园。打开后，先看典故名，再读签诗。除了号码恰好相同，讲的故事和诗句都不一样。",
+          ],
+          table: { headings: ["出处与签系", "第一签的典故"], rows: [
             ["华人庙宇委员会 · 观音签", "钟离成道"],
             ["啬色园 · 黄大仙签", "姜公封相"],
           ] },
-          sources: [{ label: "官方观音第一签", href: guanyinOne }, { label: "官方黄大仙第一签", href: wongOne }],
+          sources: [{ label: "观音第一签", href: guanyinOne }, { label: "黄大仙第一签", href: wongOne }],
         },
         {
-          id: "step-4", title: "4. 网上找到的诗不一样，该怎么办？",
-          paragraphs: ["搜索时把寺庙或签系名称、号码和一小段准确原句放在一起。不方便输入原字时，可以请人帮忙转录，并保留原图核对。识图取字也可能认错字，转换出的文字仍要与纸签比较。"],
+          id: "step-4", title: "4. 网上找到的诗对不上，怎么查？",
+          paragraphs: ["从签纸上挑几个连在一起的字，加上引号，和签系名称一起搜。碰到看不清的字，可以放大照片比对。请人帮忙认字时，记得遮住自己的名字和问的事。"],
           steps: [
-            "诗句相同，解释不同：可能是不同人的解法。回到全诗，比较各自怎样从文字推到结论。",
-            "诗句相近，少数字不同：记下异文，核对各自底本；不要悄悄拼出一首新的“原文”。",
-            "号码相同，诗句完全不同：重新检查签系和版本，不要互相替代。",
-            "只剩号码，其他信息都没有：尽可能询问发签的寺庙或查其签本；补不齐信息，就保留“原文尚未确定”。",
+            "诗句一样，解法不同。先把诗读一遍，再看两种解法各自抓住了哪一句。",
+            "只有一两个字不同。圈出差异，分别记下出处，两份原文都留着。",
+            "整首诗都不同。再看一眼签系，换诗中间一句试试。",
+            "只剩一个号码。问问发签的庙里能否查到签本。重新抽一次，只会多一个待查的号码。",
           ],
         },
         {
-          id: "step-5", title: "5. 核对之后，签诗应该怎么读？",
-          paragraphs: ["先读完整诗句，再看吉凶等级和现代标题。第一步描述意象里发生了什么；第二步找变化、条件和动作：局面是否转折，有人等待，还是有人来帮忙？然后读这个版本附带的典故、解曰。题名可能指向文化背景，只做逐字翻译容易漏掉这一层。", "最后才把它与问题联系起来。例如问一份工作，就区分“诗里写了什么”和“还需要向雇主核实什么”。分别记下诗中意象、自己的可能理解、一个仍然未知的事实。这是本站提供的阅读练习，不是声称所有寺庙都规定这样解签。上签不代表成功概率，下签的困难意象也不能证明坏事一定发生。"],
+          id: "step-5", title: "5. 观音第 10 签和第 33 签，哪一首写了灯？",
+          paragraphs: [
+            "打开观音第 10 签，再看观音第 33 签。两支都是中签。第 10 签开头是「石藏無價寶和珍」，第 33 签是「內藏無價寶和珍」。一个“石”，一个“內”，后面六个字一模一样。",
+            "读到第三句，画面就分开了。第 10 签写「宛如持燈更覓火」，手里明明提着灯，还四处去找火。第 33 签写「不如等待高人識」，珍宝已经有了，等的是识货的人。本站旧版第 33 签也用过提灯找火的说法，所以现在这支签的来源说明里，特意请读者回看第 10 签。",
+          ],
+          links: [
+            { text: "观音第 10 签", href: "/sticks?locale=zh&type=guanyin&number=10#oracle-reading" },
+            { text: "观音第 33 签", href: "/sticks?locale=zh&type=guanyin&number=33#oracle-reading" },
+          ],
+          sources: [{ label: "华人庙宇委员会 · 第十签", href: guanyinTen }, { label: "华人庙宇委员会 · 第三十三签", href: guanyinThirtyThree }],
         },
         {
-          "id": "step-6",
-          "title": "6. 网上抽签和庙里求签，是一回事吗？",
-          "paragraphs": [
-            "按号查签是在找一段文字，在线抽签是在取得一个新结果，到庙里求签则是在参与当地的实践。例如，华人庙宇委员会的签号查询可以查阅其公布的签文；打开一篇签诗，并不等于重新抽了一支签。先分清自己想做哪件事，再选网站、读号码。",
-            "想在DestinyPixel新抽一支签，可以打开抽签工具，选择签系与主题，再点击抽签。浏览器会在该签系的号段中随机选出一个号码，显示已有的对应条目。问题内容不参与选号，也不是AI替你挑签。可选AI按钮在这之后才使用：把当前条目与你提供的主题、问题联系起来。不请求AI，也能读条目和“签文来源”。补充处境可以让解释更贴近问题，不等于提高预测的准确性。",
-            "如果已经拿到寺庙签纸，就把它留作核对依据。假设纸上写着观音第33签，但网上显示的文字不同，重新在网上抽一个号码，并不能帮你认出原诗。先看文字核对清单；想比较本站条目，再按查号步骤操作。此时要解决的是“我手里究竟是哪篇文字”，不用急着寻找更顺耳的答案。这是假设的查找情景，不引用某个版本第33签的内容，也不是用户应验故事。",
-            "想参与现场仪式，就查看所选寺庙自己的访客指引，或向工作人员询问流程。本指南不规定通用的求签顺序、确认方式或重抽次数。DestinyPixel提供独立的象征体验，不是该庙的远程服务，也不收录每座庙的完整签本。这些实际区别不替读者判断求签的宗教意义，而是帮助确认自己正在做什么、所用资料能说明什么。"
+          id: "step-6", title: "6. 签诗下面那句“朋友遇到什么难题”，是谁写的？",
+          paragraphs: [
+            "打开第 33 签的解意，问题留空，也能在“行动建议”里读到这句话。“朋友遇到什么难题，总爱来找你帮忙？”这是本站为这支签写好的提问。",
+            "诗里说有宝，却没说你有什么本事。比如，朋友写信婉拒别人的邀请，每次都请你帮忙看看语气。你觉得改两个字很平常，朋友偏偏看重这一点。这里就把那块玉读成了你习以为常的本事。",
+            "把结果翻到最下方，找“签文来源”。英文页同一处写着“Source note”。其中的“Free English rendering”说明英文按诗意来写。想引用签诗，可以点开上面的委员会原文，照原字抄。",
+            "这里能抽到现代诗吗？选观音签，抽到的是这本签书里的一个号码。读起来像朋友在跟你说话的那几句，是随签附上的白话。",
           ],
-          "table": {
-            "headings": [
-              "你想做什么",
-              "从哪里开始"
-            ],
-            "rows": [
-              [
-                "读懂手里已有的签纸",
-                "先找发签寺庙的资料库或签本，核对签系、号码和文字；有差异就保留疑问，继续查来源。"
-              ],
-              [
-                "在线新抽一支签",
-                "选择会说明签系与文字来源的工具。在本站先抽签、读来源说明，再按需请求结合问题的AI解释。"
-              ],
-              [
-                "到寺庙参与求签",
-                "按该庙当前指引操作。保留签纸与来源信息，方便之后查阅或请教原文。"
-              ]
-            ]
-          },
-          "links": [
-            {
-              "text": "抽签工具",
-              "href": "/sticks?locale=zh"
-            },
-            {
-              "text": "文字核对清单",
-              "href": "#step-4"
-            },
-            {
-              "text": "查号步骤",
-              "href": "#step-7"
-            }
-          ],
-          "sources": [
-            {
-              "label": "华人庙宇委员会：签文查询",
-              "href": "https://www.ctc.org.hk/chim-search/"
-            }
-          ]
+          table: { headings: ["第 33 签上的栏目", "文字从哪里来"], rows: [
+            ["本签签文", "中文保留委员会版本的诗句。英文栏叫“Sign text”，由本站意译。"],
+            ["白话签意、行动建议", "本站写的解说和提问。朋友来请你帮忙这件事，原诗里没有写。"],
+            ["AI 合参解读", "起初只有一段操作提示。点“结合问题解读”后，系统才会把你选的主题和这支签放在一起解读。"],
+          ] },
+          links: [{ text: "第 33 签的解意", href: "/sticks?locale=zh&type=guanyin&number=33#oracle-reading" }],
         },
         {
-          id: "step-7", title: "7. 在本站怎样按号码查签？",
-          paragraphs: ["打开抽签工具，观音、关帝、黄大仙可查1—100号，月老与财神可查1—60号。这些是本站产品的编号范围，不代表每座庙的安排。观音一百签的原诗采用香港华人庙宇委员会所载版本，可在观音签目录中按首句核对出处。其余签系各有来源。", "查已有号码不必重新抽签，也不用先请求AI。切换语言不必然得到逐句翻译：部分条目的中文版显示传统文字，其他语言显示现代改写。若需要原纸签的准确译文，先对来源，不要把切换语言自动等同于翻译原文。"],
+          id: "step-7", title: "7. 已有签号，怎么查原来那支？",
+          paragraphs: [
+            "打开抽签工具，观音、关帝、黄大仙可查 1 到 100 号，月老与财神可查 1 到 60 号。这是本站的范围。想按诗句找观音签，也可以翻观音签目录，逐支看首句和出处。",
+            "选“在线抽签”，浏览器会从当前签系中随机抽一个号码。写下的问题不参与选号。想去庙里求签，跟着当地的指引走。打开庙方的签文查询页，查到的是已刊出的文字。",
+          ],
           links: [{ text: "抽签工具", href: "/sticks?locale=zh" }, { text: "观音签目录", href: "/sticks/guanyin?locale=zh" }],
           steps: [
-            "先选签系，再输入号码。",
-            "点击“已有签号”，在页面显示的范围内输入整数。",
-            "点击“查这支签”，读结果和下方的“签文来源”。",
-            "将显示文字与手中签纸比较。号码相同只表示找到了本站条目，不能认证原纸签。",
+            "照签纸上的名称选签系。",
+            "点“已有签号”，按页面标出的范围输入整数。",
+            "点“查这支签”。问题可以空着。",
+            "对照诗句，再看“签文来源”。如果页面写着“本站意象”，要找原诗，还得回到对应的签本去查。",
           ],
+          sources: [{ label: "华人庙宇委员会签文查询", href: committee }],
         },
         {
-          id: "step-8", title: "8. 可选AI解读能补充什么？",
-          paragraphs: ["AI按钮将当前显示的条目与你提供的主题、问题联系起来。它不会检索你未提供的寺庙签本，也不会查看你手里的纸。如果条目是现代签意，得到的仍是对这段现代文字的解读。两份文字不一致时，回答再流畅也不能补上来源缺口。", "认准文字后，保留来源、问题，以及准备在现实中核实的一件事。要开始新提问，可以看抽签提问指南；工具的实际范围见产品事实页。本篇核对表与阅读方法为DestinyPixel借助AI编写并编辑的原创内容；官方链接用于核对所举实例，不代表相关机构为本站背书。"],
+          id: "step-8", title: "8. 什么时候用得上 AI 解读？",
+          paragraphs: [
+            "假如你想给一份刊物做文字编辑，读到「不如等待高人識」，也许会想问“怎么让主编看到我改稿的本事？”可以带着这个问题请 AI 解签。至于刊物眼下缺不缺人，得问主编才知道。",
+            "点解读时，系统会用到这支签、所选主题和你填的问题。省去姓名和私人细节就好。AI 服务暂时不可用时，页面可能显示预先写好的解说。它看不到你手里的纸签，没法替你鉴定版本。想换个问法，可以看抽签提问指南。工具能做什么，见产品事实页。本文由 DestinyPixel 借助 AI 编写，文中的核对方法和生活例子由本站提供。",
+          ],
           links: [{ text: "抽签提问指南", href: "/journal/how-to-ask-fortune-sticks?locale=zh" }, { text: "产品事实页", href: "/product-facts?locale=zh" }],
-          sources: [{ label: "本站签系与来源说明", href: "/sticks?locale=zh" }, { label: "观音工具与查签范围（英文）", href: "/learn/guanyin-fortune-sticks" }],
+          sources: [{ label: "本站签系与来源说明", href: "/sticks?locale=zh" }, { label: "观音查签指南（英文）", href: "/learn/guanyin-fortune-sticks" }],
         },
       ],
-      action: { label: "选择签系，查阅对应号码", href: "/sticks?locale=zh" },
+      action: { label: "选签系，按号码查签", href: "/sticks?locale=zh" },
     },
   },
 };
