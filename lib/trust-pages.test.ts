@@ -4,7 +4,7 @@ import { journalLanguageTags, journalLocales, sectionHref } from "./locale-links
 import { absoluteUrl } from "./seo";
 import { trustCopy } from "./trust-copy";
 import { footerLocale, footerMode, trustLinks } from "./trust-navigation";
-import { brandMailbox, reviewedAt, trustMetadata, trustPaths, trustSchema, trustSitemap } from "./trust-pages";
+import { brandMailbox, reviewDate, trustMetadata, trustPaths, trustSchema, trustSitemap } from "./trust-pages";
 
 test("all four trust pages have four reciprocal variants, matching canonicals and schema", () => {
   const sitemap = trustSitemap();
@@ -23,11 +23,11 @@ test("all four trust pages have four reciprocal variants, matching canonicals an
       const [page, breadcrumbs] = trustSchema(path, locale);
       assert.deepEqual(meta.alternates, { canonical: href, languages: expectedLinks });
       assert.deepEqual(entry?.alternates?.languages, expectedLinks);
-      assert.equal(entry?.lastModified, reviewedAt);
+      assert.equal(entry?.lastModified, reviewDate(path));
       assert.equal(meta.description, copy.description);
       assert.equal(page.url, absoluteUrl(href));
       assert.equal(page.name, copy.title);
-      assert.equal(page.dateModified, reviewedAt);
+      assert.equal(page.dateModified, reviewDate(path));
       assert.equal(page.inLanguage, journalLanguageTags[locale]);
       assert.equal(breadcrumbs["@type"], "BreadcrumbList");
       assert.equal(breadcrumbs.itemListElement?.[1].item, absoluteUrl(href));

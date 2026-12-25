@@ -10,6 +10,7 @@ import {
 } from "@/components/v2/home-hero-interactive";
 import { getPillarDisplay } from "@/lib/bazi-totems";
 import { getDayPillarCards } from "@/lib/day-pillar-cards";
+import { welcomeCopy, followUpPrice } from "@/lib/welcome-copy";
 import { homeOfferCopy, type HomeReportOffer } from "@/lib/home-offer";
 import { journalLanguageTags, toTraditional } from "@/lib/journal-locales";
 import type { ReportLocale } from "@/lib/report-i18n";
@@ -103,9 +104,10 @@ export default function HomeGateway({
         <div>
           <h2 id="fusion-report-heading">{c.report}</h2>
           <p>{c.method}</p>
+          {reportOffer.firstFree && <a className={styles.welcome} href={locale.startsWith("zh")?"/account?locale=zh&join=1":"/account?join=1"}>{welcomeCopy(locale).gift} <ArrowUpRight size={17} aria-hidden /></a>}
           <p className={styles.offer}>
             {reportOffer.available && reportOffer.amount
-              ? offer.note.replace("{price}", reportOffer.amount) : offer.unavailable}{" "}
+              ? reportOffer.firstFree ? followUpPrice(locale,reportOffer.amount) : offer.note.replace("{price}", reportOffer.amount) : offer.unavailable}{" "}
             <a href={sectionHref("/product-facts", locale)}>{offer.details}<ArrowUpRight size={14} aria-hidden /></a>
           </p>
         </div>

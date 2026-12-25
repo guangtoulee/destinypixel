@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 };
 
 export default async function AccountPage({ searchParams }: {
-  searchParams?: Promise<{ locale?: string; returnTo?: string; reset?: string }>;
+  searchParams?: Promise<{ locale?: string; join?: string; view?: string; returnTo?: string; reset?: string }>;
 }) {
   const params = await searchParams;
   const locale = params?.locale === "zh" ? "zh" : "en";
-  return <AccountExperience key={locale} locale={locale} returnTo={safeAccountReturnTo(params?.returnTo, locale)} initialResetToken={typeof params?.reset === "string" ? params.reset.slice(0, 512) : ""} />;
+  return <AccountExperience booking={params?.view==="appointments"} join={params?.join==="1"} key={locale} locale={locale} returnTo={safeAccountReturnTo(params?.returnTo, locale)} initialResetToken={typeof params?.reset === "string" ? params.reset.slice(0, 512) : ""} />;
 }

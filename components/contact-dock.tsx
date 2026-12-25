@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowUpRight, ChevronRight, Mail, Send, X } from "lucide-react";
+import { memberBenefitsEnabled } from "@/lib/member-benefits";
+import { CalendarDays, ArrowLeft, ArrowUpRight, ChevronRight, Mail, Send, X } from "lucide-react";
 import { journalLanguageTags, sectionHref, type JournalLocale } from "@/lib/locale-links";
 import { destinySupportHref, destinyTelegramHref, publicSupportEmail } from "@/lib/support-contact";
 import { ContactForm } from "./contact-form";
@@ -101,6 +102,11 @@ export function ContactDock({ locale }: { locale: JournalLocale }) {
             <button type="button" aria-label={t.close} onClick={() => dialog.current?.close()}><X size={20} /></button>
           </div>
           <div hidden={composing}>
+            {memberBenefitsEnabled && <a className={styles.channel} href={locale.startsWith("zh")?"/account?locale=zh&view=appointments#appointments":"/account?view=appointments#appointments"}>
+              <span className={styles.mail}><CalendarDays size={20} aria-hidden /></span>
+              <span>{{zh:"预约一对一解读","zh-TW":"預約一對一解讀",en:"Book a private reading",ru:"Личная встреча"}[locale]}<small>{{zh:"首次免费聊 10 分钟","zh-TW":"首次免費聊 10 分鐘",en:"First 10-minute chat free",ru:"Первые 10 минут бесплатно"}[locale]}</small></span>
+              <ChevronRight size={18} aria-hidden />
+            </a>}
             <a className={styles.channel} href={destinyTelegramHref} target="_blank" rel="noopener noreferrer">
               <span className={styles.plane}><Send size={20} aria-hidden /></span>
               <span>Telegram<small>{t.chat}</small></span>

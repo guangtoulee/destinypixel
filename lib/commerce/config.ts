@@ -1,4 +1,5 @@
 import "server-only";
+import { memberBenefitsEnabled } from "@/lib/member-benefits";
 import { databaseConfigured } from "./database";
 
 export function reportPriceCents(): number | null {
@@ -29,6 +30,7 @@ export function checkoutOffer(member: Parameters<typeof isAdminMember>[0] = null
   const sandboxAllowed = mode !== "sandbox" || process.env.VERCEL_ENV !== "production" || isAdminMember(member);
   return {
     available: Boolean((paidReportsEnabled() || adminSandbox) && paypalConfigured() && databaseConfigured() && process.env.DEEPSEEK_API_KEY && cents && sandboxAllowed),
+    firstFree: memberBenefitsEnabled && paidReportsEnabled() && Boolean(process.env.DEEPSEEK_API_KEY),
     price: cents === null ? null : (cents / 100).toFixed(2), currency: "USD" as const, mode,
   };
 }

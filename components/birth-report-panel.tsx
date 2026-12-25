@@ -9,6 +9,7 @@ import { mobileFlowCopy } from "@/lib/mobile-flow-copy";
 import { BirthCityInput } from "./birth-city-input";
 import type { PlaceValue } from "@/lib/geo/place-search";
 import type { birthPanelCopy } from "@/lib/birth-panel-copy";
+import { welcomeCopy, followUpPrice } from "@/lib/welcome-copy";
 import type { HomeReportOffer } from "@/lib/home-offer";
 import { contentLocale, type ReportLocale } from "@/lib/report-i18n";
 import { sectionHref } from "@/lib/locale-links";
@@ -260,7 +261,7 @@ export default function BirthReportPanel({
               <WhiteSubmitButton label={text.hero.submit} pendingLabel={text.hero.pending} />
             </form>
 
-            <p className="white-form-note" style={{ display: "block" }}>{reportOffer.available && reportOffer.amount ? offerText.note.replace("{price}", reportOffer.amount) : offerText.unavailable} <a href={locale === "en" ? "/product-facts" : `/product-facts?locale=${locale}`}>{offerText.details}</a></p>
+            <p className="white-form-note" style={{ display: "block" }}>{reportOffer.available && reportOffer.amount ? reportOffer.firstFree ? <><strong>{welcomeCopy(locale).gift}</strong> · {followUpPrice(locale,reportOffer.amount)}</> : offerText.note.replace("{price}", reportOffer.amount) : offerText.unavailable} <a href={locale === "en" ? "/product-facts" : `/product-facts?locale=${locale}`}>{offerText.details}</a></p>
             <p className="white-form-note">
               <ShieldCheck size={14} aria-hidden="true" />
               {text.hero.privacy} <a href={copyLocale === "zh" ? "/privacy?locale=zh" : "/privacy"}>{copyLocale === "zh" ? text.dataUse : "Data use"}</a> · <a href={copyLocale === "zh" ? "/service?locale=zh" : "/service"}>{copyLocale === "zh" ? text.guide : "Report guide"}</a>

@@ -68,3 +68,8 @@
 .saveBar { border-color: #e0e7f5; color: #65728b; }
 .saveButton { background: #f0f4ff; color: #536bc0; border-color: #dde5f8; }
 @media (max-width: 480px) { .unlock { padding: 25px 20px; } .unlock h2 { font-size: 26px; } .chapterPreview article { padding: 18px; } }
+.redeem { margin: 0 0 24px; }
+.redeem .primary { background: #242c49; border-radius: 26px; cursor: pointer; }
+.redeem .primary:hover { background: #483b62; }
+.redeem .note { font-size: 13px; color: #44506c; margin: 12px 0; }
+@media (max-width: 480px) { .redeem .primary { width: 100%; } }

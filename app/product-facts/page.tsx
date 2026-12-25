@@ -1,4 +1,5 @@
 import { absoluteUrl } from "@/lib/seo";
+import { welcomeCopy, followUpPrice } from "@/lib/welcome-copy";
 import type { Metadata } from "next";
 import { currentProductCatalog } from "@/lib/product-facts-server";
 import { productFactsCopy, productFactsHref, productFactsAlternates, productFactsLocales } from "@/lib/product-facts";
@@ -53,7 +54,7 @@ export default async function ProductFactsPage({ searchParams }: Props) {
               <p>{t.purpose}</p>
               {offer && (
                 <aside>
-                  {offer.available
+                  {offer.firstFree ? <><strong>{welcomeCopy(locale).gift}</strong><p>{welcomeCopy(locale).intro} {followUpPrice(locale,offer.amount)}</p></> : offer.available
                     ? <><strong>{c.offer} · {offer.amount} {offer.currency}</strong><p>{c.priceNote}</p></>
                     : c.unavailable}
                 </aside>

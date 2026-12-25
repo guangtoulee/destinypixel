@@ -3,6 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import type { ReportRecord } from "@/lib/db/repository";
 import { destinyMemberSessionCookie, getDestinyMemberByToken } from "@/lib/member-store";
+import { welcomeOffer } from "./welcome";
 import { checkoutOffer, paidReportsEnabled, paypalMode, isAdminMember } from "./config";
 import { databaseRequest } from "./database";
 
@@ -22,7 +23,7 @@ export function validGuestProof(row: AccessRow, token: string, now = Date.now())
 }
 export async function getReportAccess(id: string) {
   const member = await currentMember();
-  const base = { report: null as ReportRecord | null, member, canRead: false, isFull: false, claimable: false, offer: checkoutOffer(member), commerceEnabled: paidReportsEnabled() };
+  const base = { report: null as ReportRecord | null, member, welcome: false, canRead: false, isFull: false, claimable: false, offer: checkoutOffer(member), commerceEnabled: paidReportsEnabled() };
   if (!isReportId(id)) return base;
   const [row] = await databaseRequest<AccessRow[]>(`destiny_report_access?report_id=eq.${id}&limit=1`);
   if (!row) return base;
@@ -41,8 +42,10 @@ export async function getReportAccess(id: string) {
   birth_record.birth_time = birth_record.birth_time.slice(0, 5);
   const orders = member ? await databaseRequest<Array<{ mode: string }>>(`destiny_report_orders?report_id=eq.${id}&member_id=eq.${member.id}&status=eq.completed&select=mode`) : [];
   const purchased = orders.some(order => order.mode === "live" || (order.mode === "sandbox" && paypalMode() === "sandbox" && (process.env.VERCEL_ENV !== "production" || isAdminMember(member))));
+  const welcome = await welcomeOffer(member);
+  const gifted = ownsReport && welcome.reportId === id;
   const adminTestAccess = ownsReport && isAdminMember(member);
-  return { ...base, report: { ...raw, user, birth_record }, canRead: true, claimable, isFull: !paidReportsEnabled() || purchased || adminTestAccess };
+  return { ...base, report: { ...raw, user, birth_record }, canRead: true, claimable, welcome: welcome.available, isFull: !paidReportsEnabled() || gifted || purchased || adminTestAccess };
 }
 export async function claimReportForMember(id: string) {
   const access = await getReportAccess(id);

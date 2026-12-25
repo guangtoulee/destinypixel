@@ -103,6 +103,12 @@
   column-gap: 24px;
 }
 .more a { justify-content: flex-start; color: #37344d; }
+.report .welcome {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px;
+  padding: 8px 18px; color: #fffaf0; font-size: 15px; font-weight: 600;
+  background: #49405f; border-radius: 22px; text-decoration: none;
+}
+.report .welcome:hover { background: #352a4b; }
 .report { padding-block: 25px 10px; }
 .report > div:first-child { margin: 0 0 20px; }
 .report h2 { font-size: clamp(25px, 2.3vw, 33px); margin-bottom: 14px; }

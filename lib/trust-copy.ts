@@ -1,3 +1,4 @@
+import { memberBenefitsEnabled } from "./member-benefits";
 import type { JournalLocale } from "./locale-links";
 import type { TrustPath } from "./trust-navigation";
 
@@ -26,7 +27,7 @@ const en: Edition = {
     sections: [
       ["Using the tools", "Use information you have permission to share. Ask before entering another person’s birth details. Keep passwords and private report links to yourself. Review the inputs and limits of each tool before relying on its calculations."],
       ["Interpretation and AI", "Charts, cards and fortune sticks are cultural references for reflection. AI explanations may contain errors or overlook context. No result guarantees an event, a relationship outcome or a benefit from a gemstone. For medical, financial or legal questions, consult a qualified professional."],
-      ["Optional purchases", "The basic birth map is free. A complete report is a one-time purchase for that report, with no automatic renewal. When checkout is open, review the included sections and USD price before paying. Access starts after PayPal confirms payment. Pending or cancelled transactions do not unlock the report."],
+      ["Optional purchases", memberBenefitsEnabled ? "Your account includes one free full birth report of your choice. Reopening it is free. Additional reports are optional, individually priced and unlocked after PayPal confirms payment. A separate 10-minute introduction is free once per account. Book a longer reading separately. Check your account for confirmation. Cancel before the confirmed time to keep your free introduction. No automatic charges." : "The basic birth map is free. A complete report is a one-time purchase for that report, with no automatic renewal. When checkout is open, review the included sections and USD price before paying. Access starts after PayPal confirms payment. Pending or cancelled transactions do not unlock the report."],
       ["Delivery and refund requests", "If report generation fails, retry from the existing report and avoid paying again. For a duplicate charge, a report that cannot be delivered or another order issue, contact support for review. Have your account email and order number ready for private verification. A confirmed refund or payment reversal removes the full access granted by that order."],
     ],
   },
@@ -50,6 +51,7 @@ const en: Edition = {
       ["Accounts and cookies", "Account records include an email, optional nickname, salted password hash and sessions. Sign-in uses an HttpOnly cookie. Guest access to a report relies on a temporary credential in the same browser for seven days. Sign in and save the report to keep access through your account."],
       ["AI and service providers", "Vercel hosts the site and Supabase stores accounts and reports. DeepSeek may receive birth information and calculations for a personal report. For a separate natal chart it receives derived positions. For tarot it receives the cards, your question and any background you supply. Neither of these two tools adds your name or raw date of birth to AI prompts. Avoid identifying details in free text."],
       ["Payments and recovery", "When checkout is open, PayPal processes payments. We record the order identifier, amount, currency and status. We do not collect complete card details. Resend delivers password-reset emails when email recovery is configured."],
+      ...(memberBenefitsEnabled ? [["Bookings and free access", "We link your free report to your account and store your session type, proposed times, time zone, language and booking status in Supabase. The booking team sees your account email to coordinate the meeting. Booking does not require a chat transcript or birth details."] as [string,string]] : []),
       ["Analytics and security", "The main site uses Vercel Analytics and performance monitoring. Custom events exclude form values, report text and account emails. Analytics URLs are filtered to remove private report identifiers and birth, payment and reset parameters. Security rate limits use hashed identifiers."],
       ["Support messages", "The contact form sends your reply email and message through Resend to our Gmail inbox for support. Messages may remain in the mailbox. Supabase receives a hashed identifier derived from your IP address to limit abuse. We do not save the message to your account. If you choose Telegram, its privacy policy applies."],
       ["Access and deletion", "View reports and orders in your account, where you can also delete saved chart and tarot records. For account deletion or other historical data, contact us to begin verification through your account email. Identity and relevant orders need to be checked first. Never send a password or payment card details."],
@@ -74,7 +76,7 @@ const zh: Edition = {
     sections: [
       ["使用工具", "只填写你有权提供的信息。提交他人的出生资料前，请先征得对方同意。妥善保管密码和私人报告链接。使用计算结果前，先核实输入资料和工具采用的计算约定。"],
       ["解读与 AI", "星盘、塔罗与灵签用于文化体验和自我反思。AI 解读可能出错或遗漏背景。解读无法保证事情的发展、关系的结果或佩戴水晶的效果。医疗、财务和法律问题请咨询相应的专业人士。"],
-      ["可选的完整报告", "基础出生图谱免费。完整报告按份一次购买，不自动续订。开放购买时请先查看报告所含章节和美元价格，PayPal 确认收款后才会解锁。取消或待确认的交易不会解锁报告。"],
+      ["可选的完整报告", memberBenefitsEnabled ? "每个会员账号可免费解锁一份个人全案，重读不收费。之后按份选购，价格在付款前显示，PayPal 确认收款后解锁。另可免费预约一次 10 分钟初聊，详谈需单独预约。请到账号页查看确认结果。开始前取消可以保留免费初聊名额。不会自动扣费。" : "基础出生图谱免费。完整报告按份一次购买，不自动续订。开放购买时请先查看报告所含章节和美元价格，PayPal 确认收款后才会解锁。取消或待确认的交易不会解锁报告。"],
       ["交付与退款申请", "生成失败时请在原报告中重试，无需再次付款。遇到重复扣款、无法交付或其他订单问题，可联系支持人员核查。请准备好账号邮箱和订单号，等收到私下核验说明后再提供。退款或支付撤销一经确认，相应订单授予的完整报告访问权限会随之撤销。"],
     ],
   },
@@ -98,6 +100,7 @@ const zh: Edition = {
       ["账号与 Cookie", "账号保存邮箱、可选昵称、加盐密码哈希与会话记录。登录使用 HttpOnly Cookie。访客报告依靠当前浏览器中的临时凭据访问，有效期七天。需要保留访问入口，请登录并将报告保存到自己的账号。"],
       ["AI 与服务提供方", "网站由 Vercel 托管，账号与报告存储使用 Supabase。生成个人报告时，DeepSeek 可能接收出生资料与计算结果。单独使用星盘 AI 解读时会提交计算后的星体位置，塔罗解读会提交牌面、你的问题和补充背景。这两项工具不会自动把姓名、出生日期原值加入 AI 提示。请避免在自由输入框填写身份资料。"],
       ["支付和账号恢复", "开放购买时由 PayPal 处理付款。本站记录订单标识、金额、币种和状态，不收集完整银行卡信息。配置邮件恢复服务后，由 Resend 发送密码重置邮件。"],
+      ...(memberBenefitsEnabled ? [["预约和赠送记录", "我们在 Supabase 中将免费报告与账号关联，并记录预约类型、候选时间、时区、语言和预约状态。接待人员可查看账号邮箱以协调预约。预约时无需提交对话内容或出生资料。"] as [string,string]] : []),
       ["使用统计与安全", "主站使用 Vercel 使用统计和性能监测。自定义事件不包含表单值、报告正文或账号邮箱。上报前会过滤网址中的私人报告标识、出生资料、付款参数和重置凭据。安全限流使用经过哈希处理的识别键。"],
       ["联系表单", "回复邮箱和留言会通过 Resend 发送到客服使用的 Gmail 邮箱，用于处理请求，邮件可能保留在收件箱中。为限制滥用，系统将根据 IP 地址生成的哈希标识传给 Supabase。留言不会写入你的账号。选择 Telegram 时，适用该平台的隐私政策。"],
       ["查看与删除请求", "在账号中心可查看报告和订单，也能自行删除星盘和塔罗记录。申请删除账号或其他历史资料，请联系我们并通过账号邮箱配合核验身份和相关订单。请勿发送密码或银行卡信息。"],
@@ -122,7 +125,7 @@ const zhTW: Edition = {
     sections: [
       ["使用工具", "僅填寫你有權提供的資訊。輸入他人的出生資料前，請先徵得對方同意。妥善保管密碼和私人報告連結。使用結果前，請先核對輸入資料與工具採用的計算方式。"],
       ["解讀與 AI", "星盤、塔羅與靈籤供文化體驗和自我反思。AI 解讀可能出錯或忽略情境。解讀無法保證事情的發展、感情的結果或佩戴水晶的效果。醫療、財務及法律問題請洽相關專業人士。"],
-      ["選購完整報告", "基礎出生圖譜免費。完整報告按份單次購買，不會自動續訂。開放購買時，請先確認報告所含章節與美元價格，PayPal 確認收款後才會解鎖。已取消及待確認的交易均不會解鎖報告。"],
+      ["選購完整報告", memberBenefitsEnabled ? "每個會員帳號可免費解鎖一份個人全案，重讀不收費。之後按份選購，價格在付款前顯示，PayPal 確認收款後解鎖。另可免費預約一次 10 分鐘初聊，詳談需單獨預約。請到帳號頁查看確認結果。開始前取消可以保留免費初聊名額。不會自動扣款。" : "基礎出生圖譜免費。完整報告按份單次購買，不會自動續訂。開放購買時，請先確認報告所含章節與美元價格，PayPal 確認收款後才會解鎖。已取消及待確認的交易均不會解鎖報告。"],
       ["交付與退款申請", "若產生報告失敗，請直接在原報告重試，不必再次付款。遇到重複扣款、無法交付或其他訂單問題，可聯絡客服查核。請備妥帳號信箱和訂單編號，收到私下驗證指示後再提供。退款或付款撤銷經確認後，該訂單的完整報告存取權也會取消。"],
     ],
   },
@@ -146,6 +149,7 @@ const zhTW: Edition = {
       ["帳號與 Cookie", "帳號儲存電子郵件信箱、選填暱稱、加鹽密碼雜湊值與工作階段紀錄。登入使用 HttpOnly Cookie。訪客瀏覽報告需靠目前瀏覽器持有的臨時憑證，有效期七天。若要保留存取權，請登入並將報告儲存至自己的帳號。"],
       ["AI 與服務供應商", "網站由 Vercel 代管，帳號與報告儲存在 Supabase。產生個人報告時，DeepSeek 可能收到出生資料與計算結果。單獨使用星盤 AI 解讀會提供算出的星體位置，塔羅解讀會提供牌面、你的問題及補充背景。這兩項工具不會自動把姓名、出生日期原值加入 AI 提示。請避免在文字欄位填寫身分資料。"],
       ["付款與帳號復原", "開放購買時由 PayPal 處理付款。本站記錄訂單編號、金額、幣別及狀態，不收集完整信用卡資訊。設定郵件復原服務後，由 Resend 寄送密碼重設信。"],
+      ...(memberBenefitsEnabled ? [["預約和贈送紀錄", "我們在 Supabase 中將免費報告與帳號關聯，並記錄預約類型、候選時間、時區、語言和預約狀態。接待人員可查看帳號信箱以協調預約。預約時無須提交對話內容或出生資料。"] as [string,string]] : []),
       ["使用統計與安全", "主站使用 Vercel 使用統計和效能監測。自訂事件不含表單值、報告內文或帳號信箱。傳送前會過濾網址中的私人報告識別碼、出生資料、付款參數和重設憑證。安全流量限制採用雜湊處理的識別值。"],
       ["聯絡表單", "回覆信箱與留言會經由 Resend 寄到客服使用的 Gmail 信箱，以便處理請求，郵件可能留存在信箱內。為防止濫用，系統將根據 IP 位址產生的雜湊識別值傳給 Supabase。留言不會存入你的帳號。若使用 Telegram，適用該平台的隱私權政策。"],
       ["查閱與刪除申請", "在帳號中心可查閱報告和訂單，也能自行刪除星盤及塔羅紀錄。若需刪除帳號或其他歷史資料，請聯絡我們，並透過帳號信箱確認身分及相關訂單。請勿傳送密碼或信用卡資訊。"],
@@ -170,7 +174,7 @@ const ru: Edition = {
     sections: [
       ["Работа с инструментами", "Указывайте только те сведения, которыми вы вправе делиться. Прежде чем вводить данные о рождении другого человека, получите его согласие. Берегите пароли и ссылки на личные отчёты. Проверяйте исходные данные и правила расчёта каждого инструмента."],
       ["Толкования и ИИ", "Карты, жребии и гороскопы служат для знакомства с культурными традициями и размышления. ИИ может ошибиться или упустить контекст. Нет гарантий будущих событий, развития отношений или эффекта от ношения камней. По медицинским, финансовым и юридическим вопросам обратитесь к профильному специалисту."],
-      ["Покупка полного отчёта", "Базовая карта рождения бесплатна. Полный отчёт оплачивается один раз, без автоматического продления. Если оплата открыта, перед покупкой проверьте список разделов и цену в долларах США. Доступ открывается после подтверждения оплаты через PayPal. Отменённые и ожидающие подтверждения платежи доступа не дают."],
+      ["Покупка полного отчёта", memberBenefitsEnabled ? "На каждый аккаунт доступен один бесплатный полный отчёт на выбор. Его можно перечитывать бесплатно. Следующие отчёты оплачиваются отдельно по указанной цене и открываются после подтверждения PayPal. Первая беседа на 10 минут бесплатна один раз. Длительная встреча оформляется отдельно. Проверьте подтверждение в аккаунте. При отмене до начала встречи право на бесплатную беседу сохраняется. Автоматических списаний нет." : "Базовая карта рождения бесплатна. Полный отчёт оплачивается один раз, без автоматического продления. Если оплата открыта, перед покупкой проверьте список разделов и цену в долларах США. Доступ открывается после подтверждения оплаты через PayPal. Отменённые и ожидающие подтверждения платежи доступа не дают."],
       ["Получение отчёта и возврат средств", "Если отчёт не сформировался, повторите попытку в том же отчёте без новой оплаты. Если деньги списали дважды, отчёт недоступен или возникла другая проблема с заказом, обратитесь в поддержку для проверки. Подготовьте адрес почты аккаунта и номер заказа. Предоставьте их по инструкции в закрытом канале. После подтверждённого возврата или отмены платежа полный доступ по этому заказу прекращается."],
     ],
   },
@@ -194,6 +198,7 @@ const ru: Edition = {
       ["Аккаунт и файлы cookie", "Хранятся адрес почты, необязательный псевдоним, хеш пароля с солью и данные сеансов. Для входа используется файл cookie с атрибутом HttpOnly. Временный ключ для гостевого доступа к отчёту действует семь дней в том же браузере. Войдите и сохраните отчёт, чтобы открывать его из аккаунта."],
       ["ИИ и поставщики услуг", "Сайт работает на Vercel. Аккаунты и отчёты хранятся в Supabase. Для личного отчёта DeepSeek может получить данные рождения и расчёты. Для отдельной натальной карты передаются вычисленные положения планет, а для Таро — карты, вопрос и добавленные вами пояснения. Эти два инструмента не включают автоматически в запрос к ИИ имя и исходную дату рождения. Не указывайте личные сведения в свободном тексте."],
       ["Платежи и восстановление доступа", "Когда оплата доступна, её обрабатывает PayPal. Мы сохраняем номер заказа, сумму, валюту и статус без полных реквизитов карты. Если восстановление по электронной почте настроено, письма для сброса пароля отправляет Resend."],
+      ...(memberBenefitsEnabled ? [["Бронирование и бесплатный доступ", "В Supabase мы связываем бесплатный отчёт с аккаунтом и сохраняем тип встречи, предложенное время, часовой пояс, язык и статус заявки. Для согласования времени сотрудникам виден адрес аккаунта. Переписка и данные рождения для записи не нужны."] as [string,string]] : []),
       ["Аналитика и безопасность", "Основной сайт использует Vercel Analytics и мониторинг производительности. Пользовательские события не включают значения форм, текст отчётов или почту аккаунта. Перед отправкой из адресов удаляются идентификаторы личных отчётов, данные о рождении, параметры платежей и ключи сброса. Для ограничения частоты запросов используются хешированные идентификаторы."],
       ["Обращения в поддержку", "Адрес для ответа и текст обращения передаются через Resend в почтовый ящик поддержки Gmail. Письмо может остаться в ящике. Для ограничения запросов Supabase получает хеш на основе IP-адреса. В аккаунте текст не сохраняется. При обращении через Telegram действуют правила конфиденциальности этой платформы."],
       ["Доступ и удаление", "В аккаунте можно просмотреть отчёты и заказы, удалить натальные карты и записи Таро. Чтобы удалить аккаунт или другие данные, свяжитесь с нами для проверки личности и связанных заказов через почту аккаунта. Не отправляйте пароли и данные банковской карты."],

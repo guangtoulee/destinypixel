@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { memberBenefitsEnabled } from "@/lib/member-benefits";
+import { welcomeCopy } from "@/lib/welcome-copy";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { recordCopy, memberAccountHref } from "@/lib/celestial/record-copy";
 import styles from "./records.module.css";
@@ -22,6 +24,7 @@ export function RecordAuthDialog({locale, open, onClose, onAuthenticated, saving
   return <dialog className={styles.dialog} ref={ref} aria-labelledby={titleId} onCancel={e=>{if(busy)e.preventDefault();else onClose();}} onClose={onClose}>
     <button type="button" className={styles.close} onClick={onClose} disabled={busy} aria-label={c.close}>×</button>
     <span className={styles.mark} aria-hidden="true">✧</span><h2 id={titleId}>{c.authTitle}</h2><p>{saving?c.authNote:c.loginToView}</p>
+    {memberBenefitsEnabled && mode==="register" && <p><strong>{welcomeCopy(locale).gift}</strong></p>}
     <div className={styles.tabs}>{(["login","register"] as const).map(m=><button key={m} type="button" aria-pressed={mode===m} disabled={busy} onClick={()=>{setMode(m);setError("");}}>{c[m]}</button>)}</div>
     <form onSubmit={submit}>
       <label>{c.email}<input name="email" type="email" autoComplete="username" required maxLength={254} /></label>

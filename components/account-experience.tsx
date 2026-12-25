@@ -1,5 +1,8 @@
 "use client";
 
+import { memberBenefitsEnabled } from "@/lib/member-benefits";
+import { welcomeCopy, followUpPrice } from "@/lib/welcome-copy";
+import ConsultationCalendar from "./consultation-calendar";
 import Link from "next/link";
 import { CelestialRecordList } from "./celestial/record-list";
 import { trackToolEvent } from "@/lib/analytics";
@@ -13,6 +16,7 @@ type Locale = "en" | "zh";
 type AccountReport = { id: string; title: string; locale: string; createdAt: string; access: "basic" | "full"; status: string };
 type AccountOrder = { id: string; reportId: string; status: string; amount: string; currency: string; createdAt: string; mode?: "sandbox" | "live" };
 type AccountData = {
+  welcome?: { available:boolean; reportId:string|null };
   member: { id: string; email: string; name: string | null; plan: string; isAdmin: boolean } | null;
   reports: AccountReport[];
   orders: AccountOrder[];
@@ -80,12 +84,12 @@ function localizedAuthError(code: string | undefined, locale: Locale) {
   return code ? errors[code]?.[locale === "zh" ? 1 : 0] : undefined;
 }
 
-export default function AccountExperience({ locale: initialLocale, returnTo, initialResetToken }: { locale: Locale; returnTo: string; initialResetToken: string }) {
+export default function AccountExperience({ booking=false, join=false, locale: initialLocale, returnTo, initialResetToken }: { booking?:boolean; join?:boolean; locale: Locale; returnTo: string; initialResetToken: string }) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const text = copy[locale];
   const [data, setData] = useState<AccountData>(emptyData);
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
-  const [authMode, setAuthMode] = useState<AuthMode>(initialResetToken ? "reset" : "login");
+  const [authMode, setAuthMode] = useState<AuthMode>(initialResetToken ? "reset" : join ? "register" : "login");
   const [resetToken, setResetToken] = useState(initialResetToken);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -97,6 +101,10 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
   const home = locale === "zh" ? "/?locale=zh" : "/";
   const accountPath = locale === "zh" ? "/account?locale=zh" : "/account";
   const toolsPath = locale === "zh" ? "/tools?locale=zh" : "/tools";
+  const gift = welcomeCopy(locale);
+  const appointment = booking && memberBenefitsEnabled;
+  const title = appointment ? (locale==="zh"?"预约一对一解读":"Book a private reading") : data.welcome?.available ? (data.member ? gift.ready : gift.gift) : text.title;
+  const intro = appointment ? (locale==="zh"?"首次可以免费聊 10 分钟。想细聊，也能单独约 30 分钟，试行价 29 美元。":"Try a free 10-minute chat or book a 30-minute reading for US$29.") : data.welcome?.available ? gift.intro : text.intro;
   const returnReport = returnTo.startsWith("/report/");
   const loadAccount = useCallback(async () => {
     try { setData(await fetchAccount()); setLoadState("ready"); }
@@ -135,7 +143,7 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
       if (!body.member) throw new Error(text.authError);
       trackToolEvent(authMode === "register" ? "account_created" : "login_success", "member_account");
       setPassword(""); setConfirmPassword("");
-      if (returnReport) { window.location.assign(returnTo); return; }
+      if (returnReport) { window.location.assign(returnTo+(join && memberBenefitsEnabled?"#unlock-full-report":"")); return; }
       await loadAccount();
     } catch (error) { setMessage(error instanceof Error ? error.message : text.authError); setMessageError(true); }
     finally { setBusy(false); }
@@ -157,8 +165,11 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
       <nav className={styles.languages} aria-label={text.localeLabel}>{resetToken ? <><button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>EN</button><button type="button" lang="zh-Hans" aria-pressed={locale === "zh"} onClick={() => setLocale("zh")}>中文</button></> : <><Link href={`/account${returnReport ? `?returnTo=${encodeURIComponent(returnTo)}` : ""}`} lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</Link><Link href={`/account?locale=zh${returnReport ? `&returnTo=${encodeURIComponent(returnTo)}` : ""}`} lang="zh-Hans" aria-current={locale === "zh" ? "page" : undefined}>中文</Link></>}</nav>
     </header>
     <div className={styles.container}>
-      <section className={styles.hero}><p className={styles.eyebrow}><Sparkles size={15} aria-hidden="true" />{text.eyebrow}</p><h1>{text.title}</h1><p>{text.intro}</p>{returnReport && <Link className={styles.textLink} href={returnTo}><ChevronLeft size={15} aria-hidden="true" />{text.returnReport}</Link>}</section>
-      {!resetToken && <a href={`/collection?locale=${locale}`} className={styles.collectionLink}>
+      <section className={styles.hero}><p className={styles.eyebrow}><Sparkles size={15} aria-hidden="true" />{text.eyebrow}</p><h1>{resetToken ? text.resetTitle : title}</h1><p>{resetToken ? text.resetIntro : intro}</p>
+      {!resetToken && data.welcome?.available && !appointment && data.checkout.available && <p>{followUpPrice(locale,data.checkout.price)}</p>}
+      {!resetToken && data.member && data.welcome?.available && !appointment && <a className={styles.textLink} href={data.reports.length?"#my-reports":home+"#report"}>{locale==="zh"?"选一份报告，免费解锁":"Choose your free report"} <ArrowRight size={16}/></a>}
+      {memberBenefitsEnabled && !data.member && !appointment && !resetToken && <a className={styles.textLink} href={accountPath+(locale==="zh"?"&":"?")+"view=appointments"}>{locale==="zh"?"也可以预约 10 分钟免费初聊":"Book a free 10-minute introduction"} <ArrowRight size={16}/></a>}{returnReport && <Link className={styles.textLink} href={returnTo}><ChevronLeft size={15} aria-hidden="true" />{text.returnReport}</Link>}</section>
+      {!resetToken && !appointment && (!memberBenefitsEnabled || data.member) && <a href={`/collection?locale=${locale}`} className={styles.collectionLink}>
         <Bookmark size={19} aria-hidden="true" />
         <span><strong>{locale==="zh"?"本机收藏":"Your collection"}</strong>
           <small>{locale==="zh"?"日柱意象与星命仪壁纸，仅保存在此浏览器。":"Day Pillar portraits and Star Loom wallpapers saved in this browser only."}</small>
@@ -168,7 +179,7 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
       {loadState === "loading" ? <div className={styles.state} role="status"><Loader2 size={22} className={styles.spin} aria-hidden="true" /><p>{text.loading}</p></div> : loadState === "error" ? <div className={styles.state} role="alert"><p>{text.loadError}</p><button className={styles.secondaryButton} onClick={() => { setLoadState("loading"); void loadAccount(); }}>{text.retry}</button></div> : <div className={styles.accountLayout}>
         <div className={styles.mainColumn}>
           {!data.member || authMode === "reset" ? <section className={styles.authCard}>
-            <div className={styles.cardHeading}><span className={styles.iconTile}>{authMode === "reset" || authMode === "recovery" ? <KeyRound size={21} /> : <UserRound size={21} />}</span><div><h2>{authMode === "reset" ? text.resetTitle : authMode === "recovery" ? text.recovery : text.guestTitle}</h2><p>{authMode === "reset" ? text.resetIntro : authMode === "recovery" ? text.recoveryIntro : text.guestIntro}</p></div></div>
+            <div className={styles.cardHeading}><span className={styles.iconTile}>{authMode === "reset" || authMode === "recovery" ? <KeyRound size={21} /> : <UserRound size={21} />}</span><div><h2>{authMode === "reset" ? text.resetTitle : authMode === "recovery" ? text.recovery : appointment ? (locale==="zh"?"登录后选择预约时间":"Sign in to choose times") : data.welcome?.available ? (authMode==="login" ? text.signIn : text.register) : text.guestTitle}</h2><p>{authMode === "reset" ? text.resetIntro : authMode === "recovery" ? text.recoveryIntro : appointment ? (locale==="zh"?"提交后，回到这里查看确认结果。":"Return here to check your request.") : data.welcome?.available ? (locale==="zh"?"已有账号也能领取。用原来的邮箱登录就好。":"Already have an account? Sign in to use your offer.") : text.guestIntro}</p></div></div>
             {(authMode === "login" || authMode === "register") && <div className={styles.authTabs} role="group" aria-label={text.account}><button type="button" onClick={() => changeMode("login")} disabled={busy} data-active={authMode === "login"}>{text.signIn}</button><button type="button" onClick={() => changeMode("register")} disabled={busy} data-active={authMode === "register"}>{text.register}</button></div>}
             <form className={styles.form} onSubmit={submitAuth}>
               {authMode === "register" && <label>{text.name}<input name="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={100} /></label>}
@@ -184,18 +195,19 @@ export default function AccountExperience({ locale: initialLocale, returnTo, ini
           </section> : <>
             <section className={styles.identity}><div><span className={styles.eyebrow}>{text.signedIn}</span><strong>{data.member.name || data.member.email}</strong>{data.member.name && <span>{data.member.email}</span>}</div><button className={styles.linkButton} type="button" onClick={logout} disabled={busy}><LogOut size={15} aria-hidden="true" />{text.logout}</button></section>
             {data.member.isAdmin && <section className={styles.panel}><h2>{text.adminTesting}</h2><p>{text.adminTestingDetail}</p><Link href={locale === "zh" ? "/admin?locale=zh" : "/admin"} className={styles.textLink}>{text.admin}<ArrowRight size={15} aria-hidden="true" /></Link></section>}
+            {memberBenefitsEnabled && <ConsultationCalendar key={"booking-"+data.member.id} locale={locale} compact={!appointment}/>}
             <CelestialRecordList key={data.member.id} locale={locale} />
             <AdminSandboxCheckout locale={locale} isAdmin={data.member.isAdmin} offer={data.checkout} reports={data.reports} />
             {message && <p className={styles.message} data-error={messageError} role={messageError ? "alert" : "status"}>{message}</p>}
-            <section className={styles.section}><div className={styles.sectionHeading}><div><h2>{text.reports}</h2><p>{text.reportsIntro}</p></div><span className={styles.count}>{data.reports.length}</span></div>
-              {data.reports.length ? <div className={styles.reportList}>{data.reports.map((report) => <article key={report.id} className={styles.reportCard}><div className={styles.reportTop}><span className={styles.iconTile}><BookOpen size={19} aria-hidden="true" /></span><span className={styles.badge} data-full={report.access === "full"}>{report.access === "full" ? text.full : text.basic}</span></div><h3>{report.title}</h3><p className={styles.reportMeta}>{formatAccountDate(report.createdAt, locale)} · {report.locale.toUpperCase()}</p>{report.status && <p className={styles.reportMeta}>{accountStatus(report.status, locale)}</p>}<Link href={reportHref(report)} className={styles.textLink}>{text.open}<ArrowRight size={15} aria-hidden="true" /></Link></article>)}</div> : <div className={styles.empty}><BookOpen size={25} aria-hidden="true" /><h3>{text.noReports}</h3><p>{text.noReportsBody}</p><Link href={`${home}#report`} className={styles.primaryButton}>{text.createReport}<ArrowRight size={15} aria-hidden="true" /></Link></div>}
+            <section id="my-reports" className={styles.section}><div className={styles.sectionHeading}><div><h2>{text.reports}</h2><p>{text.reportsIntro}</p></div><span className={styles.count}>{data.reports.length}</span></div>
+              {data.reports.length ? <div className={styles.reportList}>{data.reports.map((report) => <article key={report.id} className={styles.reportCard}><div className={styles.reportTop}><span className={styles.iconTile}><BookOpen size={19} aria-hidden="true" /></span><span className={styles.badge} data-full={report.access === "full"}>{data.welcome?.reportId===report.id ? gift.label : report.access === "full" ? text.full : text.basic}</span></div><h3>{report.title}</h3><p className={styles.reportMeta}>{formatAccountDate(report.createdAt, locale)} · {report.locale.toUpperCase()}</p>{report.status && <p className={styles.reportMeta}>{accountStatus(report.status, locale)}</p>}<Link href={reportHref(report)} className={styles.textLink}>{text.open}<ArrowRight size={15} aria-hidden="true" /></Link></article>)}</div> : <div className={styles.empty}><BookOpen size={25} aria-hidden="true" /><h3>{text.noReports}</h3><p>{text.noReportsBody}</p><Link href={`${home}#report`} className={styles.primaryButton}>{text.createReport}<ArrowRight size={15} aria-hidden="true" /></Link></div>}
             </section>
-            <section className={styles.section}><div className={styles.sectionHeading}><h2>{text.orders}</h2><CreditCard size={19} aria-hidden="true" /></div>{data.orders.length ? <div className={styles.orderList}>{data.orders.map((order) => <article className={styles.order} key={order.id}><div><strong>{text.full}</strong>{order.mode === "sandbox" && <span className={styles.badge}>{locale === "zh" ? "沙盒测试订单" : "Sandbox order"}</span>}<span>{formatAccountDate(order.createdAt, locale)} · {text.orderId} {order.id.slice(0, 12)}</span>{order.reportId && <Link href={`/report/${encodeURIComponent(order.reportId)}?locale=${locale}`}>{text.open}<ArrowRight size={12} aria-hidden="true" /></Link>}</div><div><strong>{formatAccountMoney(order.amount, order.currency, locale)}</strong><span className={styles.badge} data-status={order.status}>{accountStatus(order.status, locale)}</span></div></article>)}</div> : <div className={styles.emptyCompact}><p>{text.noOrders}</p><span>{text.noOrdersBody}</span></div>}</section>
+            <section className={styles.section}><div className={styles.sectionHeading}><h2>{text.orders}</h2><CreditCard size={19} aria-hidden="true" /></div>{data.orders.length ? <div className={styles.orderList}>{data.orders.map((order) => <article className={styles.order} key={order.id}><div><strong>{text.full}</strong>{order.mode === "sandbox" && <span className={styles.badge}>{locale === "zh" ? "沙盒测试订单" : "Sandbox order"}</span>}<span>{formatAccountDate(order.createdAt, locale)} · {text.orderId} {order.id.slice(0, 12)}</span>{order.reportId && <Link href={`/report/${encodeURIComponent(order.reportId)}?locale=${locale}`}>{text.open}<ArrowRight size={12} aria-hidden="true" /></Link>}</div><div><strong>{formatAccountMoney(order.amount, order.currency, locale)}</strong><span className={styles.badge} data-status={order.status}>{accountStatus(order.status, locale)}</span></div></article>)}</div> : <div className={styles.emptyCompact}><p>{text.noOrders}</p><span>{data.welcome?.available || data.welcome?.reportId ? (locale==="zh"?"这里保留付费订单。免费解锁的全案在「我的报告」里。":"Paid orders appear here. Find your complimentary report under Your reports.") : text.noOrdersBody}</span></div>}</section>
           </>}
         </div>
-        <aside className={styles.sideColumn}><section className={styles.accessCard}><span className={styles.iconTile}><Sparkles size={22} aria-hidden="true" /></span><h2>{data.member?.isAdmin ? text.adminTesting : text.accessTitle}</h2>{data.member?.isAdmin ? <p>{text.adminTestingDetail}</p> : <><p><Check size={15} aria-hidden="true" />{text.basicDetail}</p><p><Check size={15} aria-hidden="true" />{text.fullDetail}</p>{data.checkout.available && data.checkout.price ? <div className={styles.price}><strong>{formatAccountMoney(data.checkout.price, data.checkout.currency, locale)}</strong><span>{text.perReport}</span><small>{text.noSubscription}</small></div> : <p className={styles.availability}>{text.checkoutOff}</p>}{data.checkout.available && data.checkout.mode === "sandbox" && <p className={styles.availability}>{text.sandbox}</p>}<p className={styles.smallNote}>{text.viewReportHint}</p></>}</section><a className={styles.support} href={destinySupportHref}><Mail size={16} aria-hidden="true" />{text.contact}<ArrowRight size={14} aria-hidden="true" /></a></aside>
+        <aside className={styles.sideColumn}><section className={styles.accessCard}><span className={styles.iconTile}><Sparkles size={22} aria-hidden="true" /></span><h2>{data.member?.isAdmin ? text.adminTesting : data.welcome?.available ? gift.label : text.accessTitle}</h2>{data.member?.isAdmin ? <p>{text.adminTestingDetail}</p> : <><p><Check size={15} aria-hidden="true" />{text.basicDetail}</p><p><Check size={15} aria-hidden="true" />{data.welcome?.available ? gift.gift : data.welcome?.reportId ? (locale==="zh"?"免费全案已领取，可以随时重读。":"You can reopen your free report anytime.") : text.fullDetail}</p>{data.checkout.available && data.checkout.price ? <div className={styles.price}><strong>{formatAccountMoney(data.checkout.price, data.checkout.currency, locale)}</strong><span>{data.welcome?.available || data.welcome?.reportId ? (locale==="zh"?"第二份起 · 按份购买":"Per additional report") : text.perReport}</span><small>{text.noSubscription}</small></div> : <p className={styles.availability}>{text.checkoutOff}</p>}{data.checkout.available && data.checkout.mode === "sandbox" && <p className={styles.availability}>{text.sandbox}</p>}<p className={styles.smallNote}>{text.viewReportHint}</p></>}</section><a className={styles.support} href={destinySupportHref}><Mail size={16} aria-hidden="true" />{text.contact}<ArrowRight size={14} aria-hidden="true" /></a></aside>
       </div>}
     </div>
-    <footer className={styles.footer}><span>DestinyPixel</span><Link href={home}>{text.home}</Link><Link href={locale === "zh" ? "/privacy?locale=zh" : "/privacy"}>{locale === "zh" ? "隐私说明" : "Privacy"}</Link><Link href={locale === "zh" ? "/service?locale=zh" : "/service"}>{locale === "zh" ? "服务说明" : "Service terms"}</Link><a href={destinySupportHref}>{text.contact}</a></footer>
+    <footer className={styles.footer}><span>DestinyPixel</span>{memberBenefitsEnabled && !data.member && !resetToken && <Link href={"/collection?locale="+locale}>{locale==="zh"?"本机收藏":"Your collection"}</Link>}<Link href={home}>{text.home}</Link><Link href={locale === "zh" ? "/privacy?locale=zh" : "/privacy"}>{locale === "zh" ? "隐私说明" : "Privacy"}</Link><Link href={locale === "zh" ? "/service?locale=zh" : "/service"}>{locale === "zh" ? "服务说明" : "Service terms"}</Link><a href={destinySupportHref}>{text.contact}</a></footer>
   </main>;
 }

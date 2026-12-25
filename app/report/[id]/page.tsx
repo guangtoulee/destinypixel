@@ -42,6 +42,7 @@ import {
 import { getReportAccess } from "@/lib/commerce/access";
 import { buildReportGenerationContext, calculateReportBazi } from "@/lib/commerce/report-context";
 import { elementStyle, getGemstonesForElement, targetElement } from "@/lib/energy-style";
+import { welcomeCopy } from "@/lib/welcome-copy";
 import ReportUnlock from "@/components/report-unlock";
 import unlockStyles from "@/components/report-unlock.module.css";
 import previewStyles from "@/components/report-preview.module.css";
@@ -450,9 +451,9 @@ export default async function ReportPage({
             <p className={unlockStyles.eyebrow}><Sparkles size={14} aria-hidden="true" />{basicText.kicker}</p>
             <p>{localText(basicText.summary)}</p>
             {publicInsight && <DayPillarReading insight={publicInsight} locale={locale} growth={copyLocale === "zh" ? localText(profile.growth.cn) : locale === "en" ? profile.growth.en : undefined}/>}
-            <a className={previewStyles.jump} href="#unlock-full-report">{locale === "ru" ? "Что добавит полная карта?" : copyLocale === "zh" ? localText("完整图谱还能告诉我什么？") : "What does my full map add?"}<ArrowRight size={16} aria-hidden="true"/></a>
+            <a className={previewStyles.jump} href="#unlock-full-report">{access.welcome ? access.member ? welcomeCopy(locale).open : welcomeCopy(locale).gift : locale === "ru" ? "Что добавит полная карта?" : copyLocale === "zh" ? localText("完整图谱还能告诉我什么？") : "What does my full map add?"}<ArrowRight size={16} aria-hidden="true"/></a>
           </section>
-          <ReportUnlock key={`${report.id}:${locale}`} reportId={report.id} locale={locale} isMember={Boolean(access.member)} claimable={access.claimable} offer={access.offer} />
+          <ReportUnlock welcome={access.welcome} key={`${report.id}:${locale}`} reportId={report.id} locale={locale} isMember={Boolean(access.member)} claimable={access.claimable} offer={access.offer} />
           <section className={unlockStyles.basic}>
             <h3>{localText(basicText.colors)}</h3><p>{localText(basicText.focus)}</p>
             <div className={unlockStyles.colors}>{colorGuide.colors[copyLocale].map((color, index) => <span key={color}><i style={{ background: colorGuide.swatches[index] }} />{color}</span>)}</div>

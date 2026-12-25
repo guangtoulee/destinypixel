@@ -1,0 +1,72 @@
+.entry {
+  display:flex; align-items:center; gap:14px; margin:18px 0; padding:18px 20px;
+  border:1px solid #a67b4652; border-radius:16px; background:linear-gradient(115deg,#fffdfa,#faf1df);
+  color:#312f45; text-decoration:none; font-size:16px;
+}
+.entry small { display:block; font-size:13px; color:#625a68; margin-top:4px; }
+.entry svg { color:#805b2d; flex:none; }
+.entry svg:last-child { margin-left:auto; }
+.entry:hover { border-color:#9a7445; }
+.telegram { white-space:nowrap; }
+.calendar {
+  margin: 20px 0 26px;
+  padding: clamp(16px, 3vw, 30px);
+  color: #1c223b;
+  background: linear-gradient(155deg,#faf3e7 0%,transparent 200px), #fffdfa;
+  border: 1px solid #a67b4652;
+  border-radius: 18px;
+  scroll-margin-block: 14px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.calendar h2, .line, .days, .time, .picks, .calendar button {
+  display: flex; align-items: center; gap: 8px;
+}
+.calendar h2 { margin: 0; font-size: clamp(20px,2.1vw,26px); line-height: 1.3; font-weight: 500; }
+.calendar h2 svg, .time svg { flex-shrink:0; color:#91612f; }
+.calendar p { margin: 8px 0 0; color:#534f5b; font-size:13px; line-height:1.7; }
+.calendar p[role=alert] { color:#9b332b; }
+.calendar a { color:#614385; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.calendar hr { margin: 20px 0; border:0; border-top:1px solid #e9ddce; }
+.calendar button {
+  min-width:0; justify-content:center; min-height:44px; color:inherit;
+  background:#fff; border:1px solid #e4d9c9; padding:7px; border-radius:10px;
+  font:inherit; font-size:14px; line-height:1.35;
+}
+.calendar button:not(:disabled):hover { border-color:#93704a; }
+.calendar button:disabled { opacity:.42; cursor:default; }
+.calendar button[aria-pressed=true], .calendar button.submit { color:#fffcf5; background:#20273f; border-color:#20273f; }
+.calendar button.refresh, .days > button, .calendar button.cancel { background:transparent; border:0; padding:0; color:#725583; }
+.calendar button.refresh { width:40px; }
+.line { justify-content:space-between; }
+.line > span { color:#78552e; font-size:13px; letter-spacing:.04em; }
+.plans, .bands, .times { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+.plans { grid-template-columns:1fr 1fr; margin:16px 0 12px; gap:10px; }
+.plans button { align-items:flex-start; flex-direction:column; padding:15px; text-align:left; border-radius:13px; }
+.plans strong { font-size:16px; }
+.plans span { font-size:13px; }
+.plans button[aria-pressed=true] span { color:#f6d7a7; }
+.days { margin:14px 0 10px; gap:3px; }
+.days > button { width:27px; flex:none; }
+.days > div { display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; padding:5px; margin:0 -4px; }
+.days > div > button { flex:1 0 52px; flex-direction:column; gap:4px; scroll-snap-align:start; min-height:60px; padding:7px 3px; }
+.bands { margin:0 0 9px; }
+.bands button, .picks button { border:0; background:#f4eee5; font-size:13px; padding:5px; }
+.bands button[aria-pressed=true] { color:#493362; background:#eae3f1; font-weight:600; }
+.picks { flex-wrap:wrap; margin-top:12px; }
+.picks button { padding-inline:10px; }
+.calendar button.submit { width:100%; border-radius:24px; margin:16px 0 10px; min-height:48px; font-weight:600; }
+.ticket { margin-top:14px; background:#fff; border:1px solid #ebdfd0; border-left:3px solid #b78851; border-radius:12px; padding:16px; }
+.ticket .time { margin-block:12px; }
+.ticket button.confirm { margin-top:8px; width:100%; background:#f7f3eb; }
+.ticket button.cancel { min-height:40px; margin-top:6px; font-size:13px; }
+.history { border-bottom:1px solid #e4d9c9; padding-block:10px; }
+.calendar .notice { overflow-wrap:anywhere; color:#22574a; background:#eaf3ec; padding:12px 14px; border-radius:10px; }
+@media (max-width:480px) {
+ .plans button { padding:12px 9px; }
+ .plans strong { font-size:14px; }
+ .bands, .times { gap:5px; }
+ .days > button { width:23px; }
+ .days > div > button { flex-basis:calc(25% - 5px); min-width:47px; }
+}

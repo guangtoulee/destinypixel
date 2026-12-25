@@ -1,6 +1,7 @@
 import type { Metadata, MetadataRoute } from "next";
 import { absoluteUrl, siteName } from "./seo";
 import { journalLanguageTags, journalLocales, journalOgLocales, sectionHref, type JournalLocale } from "./locale-links";
+import { memberBenefitsEnabled } from "./member-benefits";
 import { trustCopy } from "./trust-copy";
 import { trustPaths, type TrustPath } from "./trust-navigation";
 import { publicSupportEmail } from "./support-contact";
@@ -8,6 +9,7 @@ import { publicSupportEmail } from "./support-contact";
 export { brandMailbox, publicSupportEmail } from "./support-contact";
 export { trustPaths, type TrustPath };
 export const reviewedAt = "2026-12-21";
+export const reviewDate = (path: TrustPath) => memberBenefitsEnabled && (path === "/terms" || path === "/privacy") ? "2026-12-25" : reviewedAt;
 
 function languageUrls(path: TrustPath) {
   return {
@@ -44,7 +46,7 @@ export function trustSchema(path: TrustPath, locale: JournalLocale) {
     {
       "@context": "https://schema.org", "@type": type, "@id": url + "#webpage",
       url, inLanguage, name: copy.title, description: copy.description,
-      dateModified: reviewedAt, isPartOf: { "@id": root + "#website" }, publisher,
+      dateModified: reviewDate(path), isPartOf: { "@id": root + "#website" }, publisher,
       ...(path === "/about" ? { mainEntity: publisher } : {}),
       ...(path === "/contact" ? { mainEntity: {
         ...publisher,
@@ -67,7 +69,7 @@ export function trustSitemap(): MetadataRoute.Sitemap {
   return trustPaths.flatMap(path => {
     const languages = languageUrls(path);
     return journalLocales.map(locale => ({
-      url: absoluteUrl(sectionHref(path, locale)), lastModified: reviewedAt, alternates: { languages },
+      url: absoluteUrl(sectionHref(path, locale)), lastModified: reviewDate(path), alternates: { languages },
     }));
   });
 }

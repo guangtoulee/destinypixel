@@ -18,6 +18,7 @@ export async function POST(request:Request){
     const offer=checkoutOffer(access.member);
     const sandboxTest=body.sandboxTest===true && offer.mode==="sandbox" && isAdminMember(access.member);
     if(body.sandboxTest===true && !sandboxTest)return privateJson({error:"Sandbox testing requires an authorized administrator and sandbox mode."},403);
+    if(access.welcome && !sandboxTest && !access.isFull)return privateJson({error:"Use your free report before checkout.",welcome:true},409);
     if(!offer.available)return privateJson({error:"Paid reports are not available yet."},503);
     if(access.isFull && !sandboxTest)return privateJson({error:"This report is already unlocked.",alreadyUnlocked:true,reportId:body.reportId},409);
     await limitCommerceAction("checkout",access.member.id,20);

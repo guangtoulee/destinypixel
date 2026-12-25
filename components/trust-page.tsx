@@ -1,6 +1,6 @@
 import { SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { trustCopy } from "@/lib/trust-copy";
-import { publicSupportEmail, reviewedAt, trustSchema, type TrustPath } from "@/lib/trust-pages";
+import { publicSupportEmail, reviewDate, trustSchema, type TrustPath } from "@/lib/trust-pages";
 import { destinyTelegramHref } from "@/lib/support-contact";
 import { journalLanguageTags, sectionHref, type JournalLocale } from "@/lib/locale-links";
 import { trustLinks } from "@/lib/trust-navigation";
@@ -15,6 +15,7 @@ const labels = {
 };
 
 export function TrustPage({ path, locale }: { path: TrustPath; locale: JournalLocale }) {
+  const reviewedAt = reviewDate(path);
   const copy = trustCopy[locale][path];
   const text = labels[locale];
   const fallback = locale === "zh" || locale === "zh-TW" ? "zh" : "en";

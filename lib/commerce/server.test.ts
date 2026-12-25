@@ -14,7 +14,7 @@ test("commerce server routes authorize persisted reports and verified provider e
   const originalLoad = runtimeModule._load;
   const originalFetch = globalThis.fetch;
   const testEnv = {
-    NODE_ENV: "test", VERCEL: "", VERCEL_ENV: "preview",
+    NODE_ENV: "test", NEXT_PUBLIC_DESTINY_MEMBER_BENEFITS: "false", VERCEL: "", VERCEL_ENV: "preview",
     SUPABASE_URL: "https://database.example.test", NEXT_PUBLIC_SUPABASE_URL: "", SUPABASE_SERVICE_ROLE_KEY: "synthetic-service-key",
     DESTINY_MEMBER_LOCAL_STORE_ENABLED: "false", DESTINY_PAID_REPORTS_ENABLED: "true", DESTINY_REPORT_PRICE_USD: "1.99",
     PAYPAL_MODE: "sandbox", PAYPAL_CLIENT_ID: "synthetic-client", PAYPAL_CLIENT_SECRET: "synthetic-secret", PAYPAL_WEBHOOK_ID: "synthetic-webhook", PAYPAL_MERCHANT_ID: "MERCHANT123",

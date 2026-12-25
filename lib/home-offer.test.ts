@@ -22,3 +22,15 @@ test("disabled and sandbox checkout never produce a purchasable paid homepage of
     assert.deepEqual(homeOffers(pricing.completeReport, "en", "https://www.destinypixel.com/#report").map(o => o.price), ["0"]);
   }
 });
+
+test("the member gift supplements the preview and the one-time public offer", () => {
+  const catalog = productCatalog({available:true,price:"6.99",mode:"live",currency:"USD",firstFree:true});
+  const pricing = catalog.products.find(p=>p.id==="birth-map")!.pricing;
+  assert.ok("completeReport" in pricing);
+  assert.equal(pricing.completeReport.freeCompleteReportsPerAccount,1);
+  for(const locale of ["en","zh","zh-TW","ru"] as const) {
+    const offers=homeOffers(pricing.completeReport,locale,"https://www.destinypixel.com/#report");
+    assert.deepEqual(offers.map(o=>o.price),["0","0","6.99"]);
+    assert.equal(new Set(offers.map(o=>o.name)).size,3);
+  }
+});
