@@ -15,8 +15,12 @@ async function check(locale, name, width, height) {
   });
   const page = await ctx.newPage();
   const errors = [], messages = [];
+  // Reproduce a cold desktop load. The tab must not accept a click before
+  // the client bundle is ready. The footer still links to the contact page.
+  let release;
+  const scripts = new Promise(resolve => { release = resolve; });
   page.on("pageerror", error => errors.push(error.message));
-  await ctx.route("**/*", route => {
+  await ctx.route("**/*", async route => {
     const request = route.request();
     const url = new URL(request.url());
     if (url.origin !== origin) return route.abort();
@@ -27,12 +31,24 @@ async function check(locale, name, width, height) {
     }
     if (request.method() !== "GET" || /^\/(api|_vercel)\//.test(url.pathname) ||
         ["image", "media", "font"].includes(request.resourceType())) return route.abort();
+    if (!touch && request.resourceType() === "script") await scripts;
     return route.continue();
   });
   const visit = async path => assert.equal((await page.goto(origin + path, {waitUntil: "domcontentloaded"})).status(), 200);
   const activate = el => touch ? el.tap() : el.click();
-  await visit("/" + suffix);
   const trigger = page.locator("[data-contact-trigger]");
+  if (!touch) {
+    try {
+      assert.equal((await page.goto(origin + "/", { waitUntil: "commit" })).status(), 200);
+      await expect(trigger).toHaveCount(1);
+      await expect(page.locator('[data-trust-footer] a[href="/contact"]:visible')).toHaveCount(1);
+      await expect(trigger).toBeHidden();
+    } finally {
+      release();
+    }
+  } else {
+    await visit("/" + suffix);
+  }
   const panel = page.locator("dialog[data-compose]");
   await expect(trigger).toHaveCount(1);
   await expect(trigger).toHaveAccessibleName(name);

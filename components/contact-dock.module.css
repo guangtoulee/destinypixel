@@ -45,6 +45,7 @@
 .trigger:focus-visible { outline: 3px solid #976025; outline-offset: 2px; }
 
 /* Keep the right edge available for navigation, lightboxes and text entry. */
+.trigger:not([data-ready]),
 :global(body:has([data-v2-header] details[open], [role="dialog"][aria-modal="true"], :fullscreen)) .trigger,
 :global(body:has(:is(input, textarea, select, [contenteditable="true"]):focus:not(dialog *))) .trigger {
   visibility: hidden;

@@ -51,8 +51,14 @@ export function ContactDock({ locale }: { locale: JournalLocale }) {
       last = y;
     }
     onScroll();
+    // The server-rendered footer link works immediately. Only reveal the
+    // floating button once React can actually open its dialog on first tap.
+    tab.setAttribute("data-ready", "");
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      tab.removeAttribute("data-ready");
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   function openPanel() {
