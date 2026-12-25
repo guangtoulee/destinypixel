@@ -58,16 +58,7 @@ function glow(c: C, x: number, y: number, r: number, color: string, a: number, r
   c.drawImage(l, x - r, y - r * ratio, r * 2, r * 2 * ratio)
   c.globalAlpha = old
 }
-function seal(
-  c: C,
-  x: number,
-  y: number,
-  r: number,
-  color: string,
-  t: number,
-  flat: number,
-  alpha: number,
-) {
+function seal(c: C, x: number, y: number, r: number, color: string, t: number, flat: number, alpha: number) {
   c.save()
   c.translate(x, y)
   c.scale(1, flat)
@@ -192,15 +183,17 @@ export class Stage {
     domains.forEach((d, i) =>
       seal(c, p.x, p.y, 245 + i * 45, colors[d.el], (i ? -1 : 1) * t * 0.2, 0.69, 0.38),
     )
-    g.ai.draw(c, false)
     for (const f of g.effects)
       if (['ring', 'sigil', 'frost', 'lotus', 'blast'].includes(f.kind)) this.effect(f)
     this.loot(g, t)
     const visible = (e: Point) => Math.abs(p.x - e.x) < w / 2 + 125 && Math.abs(p.y - e.y) < h / 2 + 185
-    const actors: (Enemy | Player)[] = g.enemies.filter(visible)
-    actors.push(...g.echoes, p)
+    const actors = g.enemies.filter(visible)
+    for (const e of g.echoes) if (visible(e)) actors.push(e)
     actors.sort((a, b) => a.y - b.y)
-    for (const a of actors) this.actor(a, g, g.time)
+    for (const a of actors) if (!a.rank && !a.quest) this.actor(a, g, g.time)
+    // Dense formations must not hide attack tells, elite shields or the player's feet.
+    g.ai.draw(c, false)
+    for (const a of actors) if (a.rank || a.quest) this.actor(a, g, g.time)
     for (const s of g.arsenal.blades) this.blade(s.x, s.y - 12, s.angle, s.color, s.ult ? 1.3 : 0.94)
     for (const m of g.arsenal.missiles) {
       const { x, y, color, form } = m
@@ -233,6 +226,7 @@ export class Stage {
       }
     }
     for (const f of g.effects) if (['arc', 'vine', 'bolt'].includes(f.kind)) this.effect(f)
+    this.actor(p, g, g.time)
     g.ai.draw(c, true)
     for (const m of g.motes) {
       fx.globalAlpha = Math.min(1, m.life * 7)
@@ -241,7 +235,15 @@ export class Stage {
       glow(fx, m.x, m.y, 9, m.color, 0.55)
     }
     fx.globalAlpha = 1
+    // Suppress stacked additive flashes over the hero, keeping the outer bloom intact.
+    if (actors.length > 100 || g.motes.length > 180) {
+      fx.globalCompositeOperation = 'destination-out'
+      glow(fx, p.x, p.y - 29, 76, '#ffffff', 0.95, 1.3)
+      fx.globalCompositeOperation = 'lighter'
+    }
     for (const f of g.floats) {
+      if ((f.size === 14 || f.size === 23) && Math.abs(f.x - p.x) < 38 && Math.abs(f.y - p.y + 30) < 54)
+        continue
       c.globalAlpha = Math.min(1, f.life * 4)
       label(
         c,

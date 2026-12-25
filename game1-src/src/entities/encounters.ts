@@ -32,13 +32,14 @@ export function difficulty(level: number, time: number, danger = false) {
   const l = Math.max(0, level - 1),
     t = clamp(time / 600, 0, 1),
     // Give a new build time to come together before the late waves catch up with six weapons.
-    surge = clamp((time - 180) / 420, 0, 1) * clamp((level - 12) / 20, 0, 1)
+    surge = clamp((time - 180) / 420, 0, 1) * clamp((level - 12) / 20, 0, 1),
+    density = danger ? 1.3 : 1
   return {
     surge,
-    density: danger ? 1.3 : 1,
-    rate: (3.47 + 0.247 * l + 5.85 * t + 5.6 * surge) * (danger ? 1.3 : 1),
-    cap: Math.min(310, Math.round((68 + 4.7 * l + 95 * t) * (danger ? 1.3 : 1))),
-    hp: (1 + 0.086 * l + 2.22 * t + 0.104 * l * t + 0.93 * t * t) * (1 + 0.68 * surge) * (danger ? 1.4 : 1),
+    density,
+    rate: (12.5 + 0.89 * l + 21 * t + 20 * surge) * density,
+    cap: Math.min(960, Math.round((224 + 15.5 * l + 310 * t) * density)),
+    hp: (1.12 + 0.17 * l + 2.65 * t + 0.104 * l * t + 0.93 * t * t) * (1 + 1.2 * surge) * (danger ? 1.4 : 1),
   }
 }
 
@@ -184,7 +185,7 @@ const rushWidth: Partial<Record<Attack, number>> = {
 const isRush = (m: Attack) => !!rushWidth[m]
 // Heavy units can launch one delayed ground strike. Its destination is fixed at launch,
 // so moving away works even when the attacker has already fallen.
-const firstStrike = 255,
+const firstStrike = 18,
   impactRadius = 115,
   impactDelay = 1.18
 // The cropped 168 px boss sprites share the same ground anchor. Keep the pull
@@ -242,7 +243,7 @@ export class Encounters {
   private final = false
   private fresh = true
   private bank = 0
-  private nextWave = 12
+  private nextWave = 6
   private shots: Shot[] = []
   private minds = new WeakMap<Enemy, Mind>()
   private cells = new Map<number, Enemy[]>()
@@ -297,7 +298,7 @@ export class Encounters {
       id: this.nextId++,
       hp,
       maxHp: hp,
-      speed: speed * (rank ? 1 : (0.89 + rand() * 0.23) * (1 + 0.41 * t)),
+      speed: speed * (rank ? 1 : (0.89 + rand() * 0.23) * (1 + 0.57 * t)),
       index: rank && opposed ? (g.p.index + 6 + Math.floor(rand() * 5) * 12) % 60 : Math.floor(rand() * 60),
       shield,
       maxShield: shield,
@@ -314,8 +315,8 @@ export class Encounters {
     const ranged =
       (kind === 'warden' || kind === 'kappa') &&
       !this.final &&
-      g.level >= 12 &&
-      rand() < Math.min(0.34, (g.level - 11) * 0.023)
+      g.level >= 4 &&
+      rand() < Math.min(0.34, (g.level - 2) * 0.035)
     if (rank || ranged || kind === 'golem' || kind === 'wyrm' || kind === 'oni') {
       this.minds.set(e, {
         cooldown: rank ? 0.82 + rand() * 0.58 : ranged ? 0.5 + rand() * 0.8 : 1.2 + rand() * 2,
@@ -341,7 +342,7 @@ export class Encounters {
     const arena = (g.arena = { x: clamp(p.x, -X + r, X - r), y: clamp(p.y, -Y + r, Y - r), r })
     confine(p, arena, r * 0.43)
     // Keep any unfinished elite encounter. Expel only stragglers and a previous debug boss.
-    let remaining = 12
+    let remaining = 36
     for (let i = g.enemies.length - 1; i >= 0; i--) {
       const e = g.enemies[i]
       if (e.rank === 2 || (!e.rank && (distance(e, arena) > r || --remaining < 0))) g.enemies.splice(i, 1)
@@ -373,7 +374,7 @@ export class Encounters {
     if (!this.final) {
       if (this.fresh) {
         this.fresh = false
-        const n = Math.min(42, Math.floor(density * (22 + Math.floor((g.level - 1) / 2))))
+        const n = Math.min(168, Math.floor(density * (88 + 2 * (g.level - 1))))
         for (let i = 0; i < n; i++) {
           const pos = this.entry(true, (TAU * (i + rand() * 0.5)) / n)
           this.spawn(choose(small), pos.x, pos.y)
@@ -391,32 +392,39 @@ export class Encounters {
     }
     const t = Math.min(g.time / 600, 1),
       threat = Math.max(t, (g.level - 1) / 38)
-    const cap = this.final ? 16 + Math.min(15, Math.floor(g.level * 0.4)) : swarmCap
-    const mediumChance = threat >= 0.055 ? Math.min(0.36, 0.18 + threat * 0.18) : 0
+    // Keep room to dodge inside the much smaller boss arena.
+    const cap = this.final ? 48 + Math.min(45, Math.floor(g.level * 1.2)) : swarmCap
+    const mediumChance = threat >= 0.055 || g.time >= 6 ? Math.min(0.36, 0.21 + threat * 0.18) : 0
     const largeChance =
-      !this.final && threat >= 0.17 ? Math.min(0.145, 0.043 + threat * 0.1) + 0.07 * surge : 0
+      !this.final && (threat >= 0.15 || g.time >= 16)
+        ? Math.min(0.145, 0.043 + threat * 0.1) + 0.07 * surge
+        : 0
     const randomMob = () => {
       const roll = rand()
       return choose(roll < largeChance ? large : roll < largeChance + mediumChance ? medium : small)
     }
-    this.bank = Math.min(5, this.bank + dt * (this.final ? 0.86 + 0.025 * g.level : rate))
+    this.bank = Math.min(5, this.bank + dt * (this.final ? (2.58 + 0.075 * g.level) * density : rate))
     while (this.bank >= 1 && g.enemies.length < cap) {
       this.spawn(randomMob())
       this.bank--
     }
     if (!this.final && g.time >= this.nextWave) {
-      this.nextWave = g.time + Math.max(11, 15 - 0.12 * g.level)
+      this.nextWave = g.time + Math.max(8, 11 - 0.1 * g.level)
       const heading = rand() * TAU,
         n = Math.min(
-          Math.floor(density * (11 + 12 * t + 0.52 * g.level + Math.max(0, g.level - 12) * 0.54)),
+          Math.floor(density * (33 + 36 * t + 1.56 * g.level + Math.max(0, g.level - 12) * 1.62)),
           cap - g.enemies.length,
         )
       // Split the wave between up to three approaches. Keep gaps between packs for escape.
-      const groups = surge > 0.35 ? 3 : g.level >= 12 ? 2 : 1
+      const groups = threat >= 0.35 ? 3 : 2
       for (let i = 0; i < n; i++) {
         const flank = ((i % groups) * TAU) / groups
         const pos = this.entry(false, heading + flank + (i / n - 0.5) * 1.37, i < n * 0.55)
-        this.spawn(randomMob(), pos.x, pos.y)
+        const leader = i < groups && g.time >= 16
+        const mob = this.spawn(leader ? choose(large) : randomMob(), pos.x, pos.y)
+        // A fast front line breaks through before the rest of each flank arrives.
+        if (leader) mob.speed *= 1.65
+        else if (i < n * 0.25) mob.speed *= 1.35
       }
     }
     return false
@@ -425,18 +433,18 @@ export class Encounters {
   private groundStrike(dt: number) {
     const g = this.g,
       p = g.p
-    if (!this.final && g.time >= this.nextStrike && g.level >= 18) {
+    if (!this.final && g.time >= this.nextStrike) {
       const caster = g.enemies.find(
         (e) => tierOf(e.kind) === 2 && e.hp > 0 && e.stun <= 0 && distance(e, p) < 600,
       )
       if (caster) {
         if (this.nextStrike === firstStrike) g.message('重妖落雷 · 离开橙色预警圈')
-        this.nextStrike = g.time + Math.max(6, 12 - (g.time - firstStrike) / 56)
+        this.nextStrike = g.time + Math.max(6, 11 - (g.time - firstStrike) / 90)
         const marks: Point[] = [{ x: p.x, y: p.y }]
         const a = toward(p, caster)
         // The extra circles form a straight line. Leave the perpendicular escape routes open.
-        if (g.time >= 340) marks.push(offset(p, a, 190))
-        if (g.time >= 450) marks.push(offset(p, a + Math.PI, 190))
+        if (g.time >= 120) marks.push(offset(p, a, 190))
+        if (g.time >= 300) marks.push(offset(p, a + Math.PI, 190))
         this.strike = { marks, age: -impactDelay }
         g.ring(caster, '#ff853e', 64, 0.48)
       }
@@ -447,7 +455,7 @@ export class Encounters {
       s.age += dt
       if (warning && s.age >= 0) {
         const hit = s.marks.find((m) => distance(m, p) < impactRadius)
-        if (hit) g.hurt(19, hit, 160)
+        if (hit) g.hurt(19 + (s.marks.length - 1) * 5, hit, 160)
         for (const m of s.marks) {
           g.ring(m, '#ff853e', impactRadius, 0.38)
           g.particles(m, '#ff853e', 16)
@@ -762,11 +770,7 @@ export class Encounters {
         g.hurt(s.kind === 'crack' ? 18 : s.kind === 'tide' ? 9 : 12, s.last, 96)
         g.particles(s, shotColors[s.kind], 5)
       }
-      if (
-        hit ||
-        s.age > (s.kind === 'crack' ? 2.15 : 4.7) ||
-        (g.arena && distance(s, g.arena) > g.arena.r)
-      ) {
+      if (hit || s.age > (s.kind === 'crack' ? 2.15 : 4.7) || (g.arena && distance(s, g.arena) > g.arena.r)) {
         this.shots.splice(i, 1)
       }
     }
@@ -1032,14 +1036,7 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
 }
 
 // The claws cover two perpendicular lanes. Players can escape through any quadrant.
-function drawRake(
-  ctx: Canvas,
-  angle: number,
-  r: number,
-  active: boolean,
-  progress: number,
-  opacity: number,
-) {
+function drawRake(ctx: Canvas, angle: number, r: number, active: boolean, progress: number, opacity: number) {
   ctx.rotate(angle)
   for (let arm = 0; arm < 2; arm++) {
     ctx.globalAlpha = active ? 0.42 * (1 - progress) : 0.13

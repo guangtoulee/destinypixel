@@ -432,22 +432,22 @@ for (const danger of [false, true]) {
     g.time = frame / 30
     g.level = 1 + Math.floor(g.time / 20)
     g.ai.update(1 / 30)
-    if (frame === 1) assert.equal(g.enemies.length, danger ? 28 : 22)
+    if (frame === 1) assert.equal(g.enemies.length, danger ? 114 : 88)
     else if (!firstPack && g.enemies.length > 4) firstPack = g.time
     assert(g.enemies.every((e) => Math.hypot(e.x - g.p.x, e.y - g.p.y) > 190))
     count += g.enemies.length
     g.enemies.length = 0
   }
-  assert.equal(firstPack, 12)
-  assert(count >= (danger ? 400 : 305))
+  assert.equal(firstPack, 6)
+  // Compare against the previous release with the same level script and no cap pressure.
+  assert(count >= 3.5 * (danger ? 405 : 311))
   console.log(danger ? '险境' : '标准', '首分钟刷新', count, '首波集群', firstPack, '秒')
 }
-// A late strike locks its target during the warning. Compare standing still and sidestepping
+// The first strike locks its target during the warning. Compare standing still and sidestepping
 // with all other damage sources removed, including the casting monster.
 for (const sidestep of [false, true]) {
   const g = fresh()
-  g.level = 26
-  g.time = 490
+  g.time = 17.99
   g.ai.spawn('golem', g.p.x + 300, g.p.y)
   const hp = g.p.hp
   for (let frame = 0; frame < 48; frame++) {
@@ -458,6 +458,22 @@ for (const sidestep of [false, true]) {
     if (sidestep && frame === 12) g.p.y += 150
   }
   assert.equal(g.p.hp === hp, sidestep)
+}
+{
+  // Use the city map without Siren's extra combat illusions.
+  const g = fresh(33, 2)
+  g.level = 50
+  g.time = 590
+  g.p.invuln = 60
+  for (let frame = 0; frame < 240; frame++) {
+    g.time += 1 / 30
+    g.ai.update(1 / 30)
+    assert(g.enemies.length <= difficulty(g.level, g.time).cap)
+  }
+  assert.equal(g.enemies.length, 960)
+  g.ai.summon('medusa')
+  assert(g.enemies.filter((e) => !e.rank).length <= 36)
+  assert.equal(g.enemies.filter((e) => e.rank === 1).length, 5)
 }
 {
   const g = fresh()

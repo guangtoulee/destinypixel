@@ -33,7 +33,11 @@ interface Missile extends Point {
 }
 const pi = Math.PI,
   tau = pi * 2
-const d = (p: Point, q: Point) => Math.hypot(q.x - p.x, q.y - p.y)
+const distanceSq = (p: Point, q: Point) => (q.x - p.x) ** 2 + (q.y - p.y) ** 2
+function touches(p: Point, e: Enemy, r: number) {
+  const reach = r + e.r
+  return Math.abs(e.x - p.x) <= reach && distanceSq(p, e) <= reach * reach
+}
 const angle = (p: Point, q: Point) => Math.atan2(q.y - p.y, q.x - p.x)
 const at = (p: Point, a: number, r: number) => ({ x: p.x + Math.cos(a) * r, y: p.y + Math.sin(a) * r })
 const gap = (a: number, b: number) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b)))
@@ -70,15 +74,29 @@ export class Arsenal {
       this.g.freeze = 0.038
     }
   }
-  private targets(p: Point, r: number, skip?: Set<number>) {
+  private targets(p: Point, r: number) {
     return this.g.enemies
-      .filter((e) => e.hp > 0 && !skip?.has(e.id) && d(p, e) <= r + e.r)
-      .sort((a, b) => d(p, a) - d(p, b))
+      .filter((e) => e.hp > 0 && touches(p, e, r))
+      .sort((a, b) => distanceSq(p, a) - distanceSq(p, b))
+  }
+  private nearest(p: Point, r: number, skip: Set<number>) {
+    let best: Enemy | undefined
+    let bestSq = Infinity
+    for (const e of this.g.enemies) {
+      if (e.hp <= 0) continue
+      const d2 = distanceSq(p, e)
+      // 同距离保留先到者，与原本稳定排序取首项一致。
+      if (d2 >= bestSq || d2 > (r + e.r) ** 2 || skip.has(e.id)) continue
+      best = e
+      bestSq = d2
+    }
+    return best
   }
   private explode(pos: Point, r: number, damage: number, index: number, kind: 'lotus' | 'blast' | 'sigil') {
     const g = this.g
     this.fx(kind, pos, r, pillars[index].color, 0.35)
-    for (const e of this.targets(pos, r)) {
+    for (const e of g.enemies) {
+      if (e.hp <= 0 || !touches(pos, e, r)) continue
       if (kind === 'sigil') e.stun = Math.max(e.stun, e.rank ? 0.1 : 0.68)
       if (kind === 'blast') {
         e.burn = Math.max(e.burn, 1.5)
@@ -96,7 +114,7 @@ export class Arsenal {
       const loc = at(p, a, (w.ult ? 94 : 68) * this.range)
       this.blades.push({ ...loc, angle: a + pi / 2, color: pillars[w.index].color, ult: w.ult })
       for (const e of g.enemies) {
-        if (e.hp <= 0 || g.time < (this.lastTouch.get(e) ?? 0) || d(loc, e) > e.r + 18) continue
+        if (e.hp <= 0 || !touches(loc, e, 18) || g.time < (this.lastTouch.get(e) ?? 0)) continue
         this.lastTouch.set(e, g.time + 0.28)
         g.hit(e, power * 0.68, w.index, 114)
         if (w.ult) this.explode(e, 68, power * 0.42, w.index, 'blast')
@@ -125,7 +143,7 @@ export class Arsenal {
         const radius = (ul ? 304 : 152) * this.range
         this.fx('frost', p, radius, '#58dfff', 0.73)
         for (const e of targets) {
-          if (d(e, p) > radius + e.r) continue
+          if (!touches(p, e, radius)) continue
           e.slow = 1.24
           if (ul) e.stun = Math.max(e.stun, e.rank ? 0.11 : 0.69)
           g.hit(e, power * (ul ? 0.66 : 0.4), idx, 0)
@@ -175,7 +193,7 @@ export class Arsenal {
         for (let i = 0; i < arcs; i++)
           this.fx('arc', p, reach * (1 - 0.07 * i), color, 0.31, a + (i % 2 ? -0.14 : 0.14) * i)
         for (const e of targets) {
-          if (d(p, e) > reach + e.r || gap(a, angle(p, e)) > (ul ? 2.1 : 1.35) + 0.09 * arcs) continue
+          if (!touches(p, e, reach) || gap(a, angle(p, e)) > (ul ? 2.1 : 1.35) + 0.09 * arcs) continue
           const strong = counters(idx, e.index)
           g.hit(e, power * (1.45 + 0.33 * count), idx, 460, strong ? 5 : 2)
         }
@@ -206,8 +224,7 @@ export class Arsenal {
         const n = count + (form === 8 ? 2 : form === 7 ? 1 : ul ? 5 : 0)
         for (let i = 0; i < (ul && form === 8 ? n * 2 : n); i++) {
           const target = targets[i % targets.length]
-          const start =
-            form === 3 ? at(p, g.time * 3.9 + (tau * i) / n, 56 * this.range) : { x: p.x, y: p.y }
+          const start = form === 3 ? at(p, g.time * 3.9 + (tau * i) / n, 56 * this.range) : { x: p.x, y: p.y }
           const a =
             form === 8
               ? angle(start, targets[0]) + ((i % n) - (n - 1) / 2) * (ul ? 0.39 : 0.26) + (i >= n ? pi : 0)
@@ -244,20 +261,26 @@ export class Arsenal {
         m.vy = Math.sin(a) * speed
       }
       const dx = m.vx * dt,
-        dy = m.vy * dt
+        dy = m.vy * dt,
+        lengthSq = dx * dx + dy * dy || 1,
+        radius = m.form === 8 ? 27 : m.ult ? 16 : 9,
+        extentX = Math.abs(dx) + radius,
+        extentY = Math.abs(dy) + radius
       m.x += dx
       m.y += dy
       for (const e of g.enemies) {
-        if (e.hp <= 0 || m.past.has(e.id)) continue
-        const u = Math.min(1, Math.max(0, ((m.x - e.x) * dx + (m.y - e.y) * dy) / (dx * dx + dy * dy || 1)))
-        if (Math.hypot(m.x - e.x - u * dx, m.y - e.y - u * dy) > e.r + (m.form === 8 ? 27 : m.ult ? 16 : 9))
-          continue
+        // 粗筛必须包含整段飞行路径，避免高速穿透弹漏判。
+        const x = m.x - e.x,
+          y = m.y - e.y
+        if (Math.abs(x) > extentX + e.r || Math.abs(y) > extentY + e.r || e.hp <= 0) continue
+        const u = Math.min(1, Math.max(0, (x * dx + y * dy) / lengthSq))
+        if ((x - u * dx) ** 2 + (y - u * dy) ** 2 > (e.r + radius) ** 2 || m.past.has(e.id)) continue
         m.past.add(e.id)
         m.hits--
         g.hit(e, m.damage, m.index, m.form === 8 ? 305 : 75)
         if (m.form === 9) {
           this.explode(e, 59 * m.scale, m.damage * 0.58, m.index, 'lotus')
-          const next = this.targets(e, 245 * m.scale, m.past)[0]
+          const next = m.hits && this.nearest(e, 245 * m.scale, m.past)
           if (next) m.target = next
         }
         if (m.form === 2 || (m.ult && m.form === 3)) {
@@ -313,6 +336,7 @@ export class Arsenal {
     if (domains.length && (this.pulse -= dt) <= 0)
       for (const domain of domains) {
         this.pulse = 2
+        let healing = 0
         g.ring(g.p, colors[domain.el], Math.hypot(g.w, g.h) / 2, 1.1)
         for (const e of g.enemies)
           if (Math.abs(e.x - g.p.x) < g.w / 2 && Math.abs(e.y - g.p.y) < g.h / 2) {
@@ -321,9 +345,10 @@ export class Arsenal {
               e.burn = Math.max(e.burn, 1.5)
               e.burnSource = g.p.index
             }
-            if (domain.el === 0) g.heal(0.25)
+            if (domain.el === 0 && e.hp > 0) healing = Math.min(8, healing + 0.25)
             g.hit(e, (20 + g.main.lv * 8) * (1 + g.perks[3] * 0.25), g.p.index, 90, domain.el === 3 ? 4 : 1)
           }
+        if (healing) g.heal(healing)
       }
     this.moveShots(dt)
   }

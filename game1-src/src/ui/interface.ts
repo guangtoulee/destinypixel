@@ -129,7 +129,7 @@ export class Interface {
       <section class="mapbar">
         <div>${icon('pin', 16)}<b>选择地图</b><span>${maps[this.stage.mapId].quest}</span> <section class="modes" aria-label="选择难度">
         <button data-act="normal" aria-pressed="${!this.danger}" title="随角色等级和时间增强">标准</button>
-        <button data-act="danger" aria-pressed="${this.danger}" title="怪潮速度 +30%，常规怪血量 +40%，精英与首领血量 +22%">${icon('flame', 14)}险境</button>
+        <button data-act="danger" aria-pressed="${this.danger}" title="刷怪频率 +30%，常规怪血量 +40%，精英与首领血量 +22%，敌人伤害 +20%，首次升级后经验需求 +30%">${icon('flame', 14)}险境</button>
         </section>${icon('time', 14)}10:00</div>
         <nav>${maps.map((m, i) => btn('map' + i, m.name, i === this.stage.mapId ? 'chosen' : '', m.flavor)).join('')}</nav>
       </section>

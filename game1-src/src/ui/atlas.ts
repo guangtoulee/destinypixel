@@ -171,6 +171,6 @@ export class Atlas {
     return `<div class="bestiary">
       <div class="levels">${tiers.map((s, i) => button('tier-' + i, s + ' · ' + beasts[i].length, this.tier === i)).join('')}</div>
       <div class="beasts">${beasts[this.tier].map((key) => `<section><canvas data-pic="${key}"></canvas><div><b>${names[key]}</b><p>${tips[key] ?? '注意走位，避免被包围'}</p></div></section>`).join('')}</div>
-      <p>${this.tier === 2 ? '角色达到 18 级后，04:15 起大型怪可引发落雷。离开橙色预警圈。<br>' : ''}${maps[id].name}　${wavesByMap[id].map((k) => k.map((i) => names[i]).join('＋')).join(' → ')} → ${bossesByMap[id].map((i) => names[i]).join(' / ')}</p></div>`
+      <p>${this.tier === 2 ? '00:18 起大型怪可引发落雷。02:00 双圈，05:00 三圈，横向躲开橙圈。<br>' : ''}${maps[id].name}　${wavesByMap[id].map((k) => k.map((i) => names[i]).join('＋')).join(' → ')} → ${bossesByMap[id].map((i) => names[i]).join(' / ')}</p></div>`
   }
 }

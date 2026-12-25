@@ -146,7 +146,9 @@ export class Game implements World {
     return this.arena ? Math.min(5, 1 + Math.max(0, this.time - 660) * 0.05) : 1
   }
   get need() {
-    return Math.ceil(6 + this.level * 3 + this.level * this.level * 0.44)
+    // Keep the first upgrade quick. Larger waves should not force a card pick every few seconds.
+    const cost = 6 + this.level * 3 + 0.82 * this.level ** 2 + 1.25 * Math.max(0, this.level - 4) ** 2
+    return Math.ceil(cost * (this.danger && this.level > 1 ? 1.3 : 1))
   }
   get hero() {
     return pillars[this.p.index]
@@ -201,7 +203,10 @@ export class Game implements World {
     this.effects.push({ kind: 'ring', x, y, color, r, life: duration, ttl: duration })
   }
   text(p: Point, value: string, color: string, size = 16, ttl = 0.62) {
-    if (this.floats.length > 128) this.floats.shift()
+    // Leave room for player damage, shield breaks and important hits during a mass kill.
+    if (this.floats.length >= 38 && size === 14) return
+    if (this.floats.length >= 56 && size === 23) return
+    if (this.floats.length >= 64) this.floats.shift()
     this.floats.push({
       x: p.x + (Math.random() - 0.5) * 24,
       y: p.y - 26,
@@ -238,7 +243,7 @@ export class Game implements World {
       return
     }
     const armor = 2 * (this.gear.coins ?? 0) + (p.index % 12 === 1 ? 3 : p.index % 12 === 7 ? 4 : 0)
-    const n = Math.max(1, Math.round(damage * this.overload - armor))
+    const n = Math.max(1, Math.round(damage * (this.danger ? 1.2 : 1) * this.overload - armor))
     p.hp = Math.max(0, p.hp - n)
     p.invuln = 0.63
     p.flash = 0.06
@@ -343,8 +348,9 @@ export class Game implements World {
   drop(kind: DropKind, p: Point, value = 1) {
     // Merge crowded XP drops without losing value, even on long stationary runs.
     if (kind === 'xp' && this.drops.length > 180) {
+      const radius = Math.min(96, 24 + (this.drops.length - 180) * 0.24)
       const cluster = this.drops.find(
-        (o) => o.kind === 'xp' && !o.pull && Math.abs(o.x - p.x) < 24 && Math.abs(o.y - p.y) < 24,
+        (o) => o.kind === 'xp' && !o.pull && Math.abs(o.x - p.x) < radius && Math.abs(o.y - p.y) < radius,
       )
       if (cluster) {
         cluster.value += value
@@ -505,9 +511,7 @@ export class Game implements World {
   }
   private toolPool() {
     const n = Object.keys(this.gear).length
-    return tools
-      .filter((id) => (this.gear[id] ? this.gear[id]! < 5 : n < 4))
-      .map((id) => this.toolChoice(id))
+    return tools.filter((id) => (this.gear[id] ? this.gear[id]! < 5 : n < 4)).map((id) => this.toolChoice(id))
   }
   levelUp() {
     if (this.phase !== 'fight') return
