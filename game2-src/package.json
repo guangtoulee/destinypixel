@@ -1,0 +1,23 @@
+{
+  "name": "bagua-survivors",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1",
+    "postbuild": "node scripts/standalone.mjs",
+    "test": "node scripts/check-speed.mjs && node scripts/check.mjs",
+    "build:site": "tsc --noEmit && vite build --base=/game2/ --outDir ../public/game2 --emptyOutDir",
+    "assets": "node scripts/prepare_assets.mjs",
+    "predev": "node scripts/site-art.mjs",
+    "prebuild": "node scripts/site-art.mjs",
+    "prebuild:site": "node scripts/site-art.mjs"
+  },
+  "devDependencies": {
+    "sharp": "~0.34.5",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.1"
+  }
+}
