@@ -1,3 +1,4 @@
+import { replayPath, replayPaths } from "./replay/paths";
 import type { Metadata } from "next";
 import { normalizeReportLocale, type ReportLocale } from "@/lib/report-i18n";
 import { hasLocalizedSeo, localizedSeoCopy } from "@/lib/seo-locales";
@@ -307,6 +308,7 @@ export function absoluteUrl(path = "/") {
 const traditionalServerPaths = new Set(["/", "/sticks", "/sticks/guanyin", "/atelier", "/tools", "/2027", "/day-pillar"]);
 
 export function languageAlternates(path: string) {
+  if (path === "/2026") return replayPaths;
   if (!hasLocalizedSeo(path)) return undefined;
   const hasRussian = "ru" in localizedSeoCopy[path];
   return {
@@ -319,6 +321,7 @@ export function languageAlternates(path: string) {
 }
 
 export function canonicalPagePath(path: string, locale = "en") {
+  if (path === "/2026") return replayPath(locale === "zh" || locale === "zh-TW" ? locale : "en");
   if (!hasLocalizedSeo(path)) return path;
   const normalized = normalizeReportLocale(locale);
   return normalized !== "en" && normalized in localizedSeoCopy[path]

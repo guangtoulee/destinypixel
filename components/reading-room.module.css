@@ -1,0 +1,255 @@
+.panel {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(540px, 100%);
+  height: min(780px, 95dvh);
+  max-width: 100%;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 25px;
+  padding: 0;
+  color: #25243b;
+  background: #faf7f1;
+  box-shadow: 0 20px 90px #17182e40;
+  overscroll-behavior: contain;
+}
+.panel::backdrop {
+  background: #14142b88;
+  backdrop-filter: blur(5px);
+}
+.panel button,
+.panel select,
+.panel textarea {
+  font: inherit;
+  color: inherit;
+}
+.panel button {
+  min-height: 42px;
+  border: 0;
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.panel :focus-visible {
+  outline: 2px solid #a36a36;
+  outline-offset: 2px;
+}
+.panel button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  line-height: 1.6;
+  background: radial-gradient(80% 38% at 90% 0, #ece7f2, transparent);
+}
+.header,
+.bar,
+.send,
+.note,
+.bar span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.header {
+  padding: 18px 22px 14px;
+}
+.header h2,
+.lobby h3 {
+  font:
+    600 24px/1.4 Georgia,
+    serif;
+  margin: 3px 0;
+}
+.header small,
+.lobby > svg {
+  letter-spacing: 0.09em;
+  color: #855827;
+}
+.header button {
+  width: 42px;
+  border-radius: 50%;
+  background: #ffffffb0;
+}
+.bar {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 0 20px;
+  background: #22233e;
+  color: #fff;
+  min-height: 45px;
+}
+.bar i {
+  border-radius: 50%;
+  background: #cdb69a;
+  width: 8px;
+  height: 8px;
+}
+.bar i[data-online="true"] {
+  background: #80dfbb;
+}
+.bar span + span {
+  color: #f4d6a4;
+}
+.bar button {
+  min-width: 34px;
+}
+.lobby,
+.feed,
+.composer {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+}
+.lobby {
+  margin: auto;
+  max-width: 420px;
+}
+.lobby p,
+.wait {
+  color: #585366;
+  line-height: 1.76;
+  font-size: 14px;
+  margin: 15px 0;
+}
+.panel [role="alert"] {
+  color: #943722;
+  font-size: 14px;
+}
+.lobby label,
+.lobby select {
+  display: block;
+  width: 100%;
+}
+.lobby select,
+.composer textarea {
+  background: #fff;
+  border: 1px solid #d9ccbb;
+  border-radius: 13px;
+  padding: 12px 14px;
+  font-size: 16px;
+  margin: 6px 0;
+  width: 100%;
+  min-width: 0;
+  resize: none;
+}
+.panel .primary {
+  background: #262742;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 25px;
+  flex: none;
+  min-height: 46px;
+}
+.lobby .primary,
+.preview + .send .primary {
+  width: 100%;
+  margin-top: 10px;
+}
+.feed {
+  min-height: 58px;
+  flex: 1;
+  padding-top: 12px;
+}
+.note,
+.wait {
+  text-align: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #625773;
+}
+.bubble {
+  margin: 14px 0;
+  width: fit-content;
+  max-width: 89%;
+  background: #fff;
+  border: 1px solid #ebdfce;
+  border-radius: 5px 18px 18px 18px;
+  padding: 11px 15px;
+  overflow-wrap: anywhere;
+}
+.bubble[data-mine="true"] {
+  margin-left: auto;
+  background: #eeebf5;
+  border-color: #dbd3e6;
+  border-radius: 18px 5px 18px 18px;
+}
+.bubble small {
+  display: block;
+  color: #6b5f75;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+.bubble div,
+.bubble p,
+.preview p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble details,
+.preview p {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #655873;
+}
+.bubble summary {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.composer {
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: #fffaf3;
+  border-top: 1px solid #e8ddcd;
+  max-height: 58%;
+}
+.send textarea {
+  line-height: 1.4;
+  max-height: 114px;
+}
+.preview button {
+  padding: 7px 14px;
+  color: #614885;
+}
+@media (max-width: 580px) {
+  .panel {
+    border-radius: 0;
+    height: 100dvh;
+    width: 100vw;
+  }
+  .header {
+    padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+  }
+  .bar {
+    padding: 0 14px;
+  }
+  .feed {
+    padding-inline: 14px;
+  }
+}
+@media (max-height: 540px) {
+  .header {
+    padding: 5px 14px;
+  }
+  .header small {
+    display: none;
+  }
+  .header h2 {
+    font-size: 18px;
+  }
+  .composer {
+    padding: 5px 11px;
+  }
+  .bar {
+    min-height: 32px;
+  }
+}

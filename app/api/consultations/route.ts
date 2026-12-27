@@ -1,3 +1,5 @@
+import { after } from "next/server";
+import { notifyDesk } from "@/lib/reading/notify";
 import { currentMember, isReportId } from "@/lib/commerce/access";
 import { isAdminMember } from "@/lib/commerce/config";
 import { databaseRequest } from "@/lib/commerce/database";
@@ -48,6 +50,13 @@ export async function POST(request: Request) {
       await limitCommerceAction("book",member.id,8);
       result = await databaseRequest<string>("rpc/destiny_request_consultation", {
         method:"POST", body:{p_member:member.id,p_kind:kind,p_slots:slots,p_zone:zone,p_locale:locale},
+      });
+      if(result==="ok") after(async()=>{
+        try{
+          const [item]=await databaseRequest<Consultation[]>(
+            "destiny_consultations?member_id=eq."+member.id+"&status=eq.pending&select=id,slots,kind&limit=1");
+          if(item && !await notifyDesk(item)) console.error("booking_notification_not_accepted");
+        }catch{console.error("booking_notification_unavailable");}
       });
     } else {
       if (!isReportId(id) || (action !== "cancel" && action !== "confirm" && action !== "decline")

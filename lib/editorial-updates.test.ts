@@ -131,6 +131,8 @@ const laterSharedJournalDates: Record<string, { previous: string; current: strin
   "five-elements-relationship-compatibility": { previous: "2026-09-23", current: "2026-12-15" },
 };
 const laterPublicEntries = new Map([
+  ...["/2026", "/2026?locale=zh", "/2026?locale=zh-TW"]
+    .map(path => [absoluteUrl(path), "2026-12-27"] as const),
   ...["/tarot-studio", "/tarot-studio?locale=zh", "/tarot-studio?locale=zh-TW"]
     .map(path => [absoluteUrl(path), "2026-12-23"] as const),
   [absoluteUrl("/tools?locale=zh-TW"), null], [absoluteUrl("/tools?locale=ru"), null],

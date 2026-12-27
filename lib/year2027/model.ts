@@ -97,8 +97,8 @@ function termUtc(solar: EphemerisSolar): number {
 }
 
 /** Solar terms are global instants. Longitude and civil time zones never shift them. */
-export function year2027SolarTerms() {
-  const lunar = Solar.fromYmdHms(2027, 6, 15, 12, 0, 0).getLunar() as ReturnType<ReturnType<typeof Solar.fromYmdHms>["getLunar"]> & { getJieQiTable(): Record<string, EphemerisSolar> };
+export function year2027SolarTerms(year:2026|2027=2027) {
+  const lunar = Solar.fromYmdHms(year, 6, 15, 12, 0, 0).getLunar() as ReturnType<ReturnType<typeof Solar.fromYmdHms>["getLunar"]> & { getJieQiTable(): Record<string, EphemerisSolar> };
   const table = lunar.getJieQiTable();
   return jieNames.map(([name, nameEn]) => ({ name, nameEn, utc: new Date(termUtc(table[name])).toISOString() }));
 }
@@ -156,9 +156,13 @@ export const seasonalQuestions = [
 ] as const;
 
 export function year2027Calendar(): Year2027Month[] {
-  const terms = year2027SolarTerms();
+  return annualCalendar(2027).map((month,index)=>({...month,transits:[],reflection:{zh:seasonalQuestions[index][0],en:seasonalQuestions[index][1]}}));
+}
+
+export function annualCalendar(year:2026|2027) {
+  const terms = year2027SolarTerms(year);
   return Array.from({ length: 12 }, (_, index) => {
-    const start = Date.UTC(2027, index, 1), end = Date.UTC(2027, index + 1, 1);
+    const start = Date.UTC(year, index, 1), end = Date.UTC(year, index + 1, 1);
     const inside = terms.filter(term => +new Date(term.utc) > start && +new Date(term.utc) < end);
     const boundaries = [start, ...inside.map(term => +new Date(term.utc)), end];
     const baziSegments = boundaries.slice(0, -1).map((from, i): Year2027Segment => ({
@@ -168,8 +172,8 @@ export function year2027Calendar(): Year2027Month[] {
     }));
     return {
       month: index + 1, startUtc: new Date(start).toISOString(), endUtc: new Date(end).toISOString(),
-      snapshotUtc: new Date(Date.UTC(2027, index, 15, 12)).toISOString(),
-      baziSegments, transits: [], reflection: { zh: seasonalQuestions[index][0], en: seasonalQuestions[index][1] },
+      snapshotUtc: new Date(Date.UTC(year, index, 15, 12)).toISOString(),
+      baziSegments,
     };
   });
 }
@@ -264,7 +268,7 @@ export function year2027Snapshot(utc: string, sun: NonNullable<Year2027Result["b
   });
 }
 
-export function calculateYear2027(input: Year2027Input): Year2027Result {
+export function annualBirth(input: Year2027Input): Year2027Result["birth"] {
   validateLocation(input);
   let birth: Year2027Result["birth"];
   if (input.unknownTime) birth = unknownBirth(input);
@@ -279,6 +283,11 @@ export function calculateYear2027(input: Year2027Input): Year2027Result {
       utc: instant.utcIso,
     };
   }
+  return birth;
+}
+
+export function calculateYear2027(input: Year2027Input): Year2027Result {
+  const birth=annualBirth(input);
   const months = year2027Calendar().map(month => {
     const dayMaster = birth.dayMaster;
     const baziSegments = month.baziSegments.map(segment => ({ ...segment,

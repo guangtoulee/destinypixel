@@ -1,3 +1,4 @@
+import { replayPaths, replayLocales, replayPath } from "@/lib/replay/paths";
 import { guanyinReadingModifiedAt, indexableGuanyin } from "@/lib/sticks/guanyin-publication";
 import { trustSitemap } from "@/lib/trust-pages";
 import { hexagramSitemap } from "@/lib/hexagram-learning/metadata";
@@ -98,7 +99,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: "2026-12-23",
       alternates: { languages: Object.fromEntries(Object.entries(studioLanguages).map(([lang, href]) => [lang, absoluteUrl(href)])) },
     }));
-    return [...indexableGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: guanyinReadingModifiedAt(n) })), ...factsRoutes, ...celestialRoutes, ...studioRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
+    const reviewLanguages = Object.fromEntries(Object.entries(replayPaths).map(([lang, path]) => [lang, absoluteUrl(path)]));
+    const reviews: MetadataRoute.Sitemap = replayLocales.map(locale => ({
+      url: absoluteUrl(replayPath(locale)), lastModified: "2026-12-27", priority: 0.8, changeFrequency: "monthly",
+      alternates: { languages: reviewLanguages },
+    }));
+    return [...reviews, ...indexableGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: guanyinReadingModifiedAt(n) })), ...factsRoutes, ...celestialRoutes, ...studioRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
   } catch {
     // Never 500 the sitemap — fall back to homepage only
     return [

@@ -97,6 +97,12 @@ test("every advertised language variant has a reciprocal canonical sitemap entry
       assert.equal(absoluteUrl(String(canonical)), variant);
     }
   }
+  const reviewAlternates = {en: absoluteUrl("/2026"), "x-default": absoluteUrl("/2026"),
+    "zh-Hans": absoluteUrl("/2026?locale=zh"), "zh-Hant": absoluteUrl("/2026?locale=zh-TW")};
+  for (const url of new Set(Object.values(reviewAlternates))) {
+    assert.deepEqual(byUrl.get(url)?.alternates?.languages, reviewAlternates);
+  }
+  assert.ok(!byUrl.has(absoluteUrl("/2026?locale=ru")));
   const studioAlternates = {
     en: absoluteUrl("/tarot-studio"),
     "zh-Hans": absoluteUrl("/tarot-studio?locale=zh"),
@@ -113,7 +119,7 @@ test("every advertised language variant has a reciprocal canonical sitemap entry
   assert.ok(byUrl.has(absoluteUrl("/atelier")));
   const traditionalEntries = entries.filter((entry) => entry.url.includes("locale=zh-TW"));
   assert.ok(traditionalEntries.length > 0);
-  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/tarot-studio", "/iching", "/product-facts", "/2027", "/day-pillar", "/about", "/contact", "/privacy", "/terms", "/sticks/guanyin"].includes(new URL(entry.url).pathname))));
+  assert.ok(traditionalEntries.every((entry) => (new URL(entry.url).pathname.startsWith("/journal") || ["/", "/tools", "/discover", "/compatibility", "/sticks", "/atelier", "/astrology", "/tarot", "/tarot-studio", "/iching", "/product-facts", "/2026", "/2027", "/day-pillar", "/about", "/contact", "/privacy", "/terms", "/sticks/guanyin"].includes(new URL(entry.url).pathname))));
 });
 
 test("day pillar sitemap lists all four reciprocal language pages, never personal or shared-card variants", () => {

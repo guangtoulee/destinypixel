@@ -1,6 +1,6 @@
 import { homeCopy } from "./v2/home-copy";
 import OrbitEntry from "@/components/orbit/entry";
-import { ArrowUpRight, BookOpen, CircleDotDashed, Coins, GalleryHorizontalEnd, Waypoints } from "lucide-react";
+import { History, ArrowUpRight, BookOpen, CircleDotDashed, Coins, GalleryHorizontalEnd, Waypoints } from "lucide-react";
 import type { ReactNode } from "react";
 import ObservatoryPlate from "@/components/v2/observatory-plate";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
@@ -85,6 +85,9 @@ export default function HomeGateway({
           ))}
         </div>
         <nav className={styles.more} aria-label={c.more}>
+          {locale !== "ru" && <a href={sectionHref("/2026", locale)}><History size={17} strokeWidth={1.6} aria-hidden />
+            {locale === "en" ? "My 2026 in review" : "回看我的 2026"}
+          </a>}
           {([
             ["iching", Coins], ["discover", GalleryHorizontalEnd],
             ["atelier", Waypoints], ["journal", BookOpen], ["year", CircleDotDashed],

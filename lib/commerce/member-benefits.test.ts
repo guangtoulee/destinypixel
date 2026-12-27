@@ -19,7 +19,10 @@ test("benefits use authenticated ownership, never client-supplied identities or 
   let id:string=memberId, chosen:string|null=null;
   const writes: {resource:string;body:Record<string,unknown>}[]=[];
   const unexpected:string[]=[];
-  modules._load=(name,parent,main)=>name==="server-only"?{}:name==="next/headers"?{
+  const afterJobs:Array<()=>Promise<void>>=[];
+  modules._load=(name,parent,main)=>name==="server-only"?{}:name==="next/server"?{
+    ...load(name,parent,main) as object, after:(job:()=>Promise<void>)=>afterJobs.push(job),
+  }:name==="next/headers"?{
     cookies:async()=>({get:(key:string)=>key==="dp_member_session" && id?{value:"a".repeat(43)}:undefined})
   }:load(name,parent,main);
   globalThis.fetch=async (input,init)=>{
@@ -77,7 +80,10 @@ test("benefits use authenticated ownership, never client-supplied identities or 
       assert.equal((await book(post({...req,slots:[slot,slot]}))).status,400);
       assert.equal((await book(post({...req,zone:"Asia/Nowhere"}))).status,400);
       assert.equal((await book(post({...req,slots:[new Date().toISOString()]}))).status,400);
+      assert.equal(afterJobs.length,0);
       assert.equal((await book(post(req))).status,200);
+      assert.equal(afterJobs.length,1);
+      await afterJobs[0]();
       assert.deepEqual(writes.at(-1)?.body,{p_member:memberId,p_kind:"intro",p_slots:[slot],p_zone:req.zone,p_locale:"zh"});
       const admin=new Request("https://site.example.test/api/consultations?desk=admin");
       assert.equal((await list(admin)).status,403);
@@ -89,6 +95,7 @@ test("benefits use authenticated ownership, never client-supplied identities or 
       process.env.DESTINY_ADMIN_MEMBER_IDS=memberId;
       assert.equal((await book(post(decision))).status,200);
       assert.equal(writes.at(-1)?.body.p_owner,null);
+      assert.equal(afterJobs.length,1);
       assert.equal((await list(admin)).headers.get("Cache-Control"),"private, no-store");
     });
     assert.deepEqual(unexpected,[]);

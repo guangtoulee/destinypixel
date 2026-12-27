@@ -1,13 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Copy, RefreshCw, X } from "lucide-react";
 import { consultationPlans, halfHour, horizon, minLead, validSlots, type Consultation } from "@/lib/member-benefits";
-import { destinyTelegramHref, destinySupportHref } from "@/lib/support-contact";
+const ReadingRoom=dynamic(()=>import("./reading-room"),{ssr:false});
 import styles from "./consultation-calendar.module.css";
 
 type Locale = "zh" | "en";
-type Diary = { items: Consultation[]; used: boolean; now: number };
+type Diary = { offset:number; items: Consultation[]; used: boolean; now: number };
 type Kind = Consultation["kind"];
 const zoneName = "Asia/Shanghai";
 const bookingCode = (item:Consultation)=>item.id.slice(0,8).toUpperCase();
@@ -27,8 +28,8 @@ function pricing(kind: Kind, locale: Locale) {
 function confirmation(row: Consultation) {
   const date = formatTime(row.scheduled_at!,row.locale,row.zone)+" ("+row.zone+")";
   return row.locale==="zh"
-    ? `你的 DestinyPixel ${labels.zh[row.kind]}已确认，时间为 ${date}，${pricing(row.kind,row.locale)}。预约号 ${bookingCode(row)}。请到「我的账号」查看联系入口。https://www.destinypixel.com/account?locale=zh&view=appointments#appointments`
-    : `Your DestinyPixel session is confirmed for ${date}, ${pricing(row.kind,row.locale)}. Booking ${bookingCode(row)}. See https://www.destinypixel.com/account?view=appointments#appointments for contact details.`;
+    ? `你的 DestinyPixel ${labels.zh[row.kind]}已确认，时间为 ${date}，${pricing(row.kind,row.locale)}。预约号 ${bookingCode(row)}。请在预约时间登录「我的账号」，点击「进入解读室」。https://www.destinypixel.com/account?locale=zh&view=appointments#appointments`
+    : `Your DestinyPixel session is confirmed for ${date}, ${pricing(row.kind,row.locale)}. Booking ${bookingCode(row)}. At the scheduled time, sign in and choose “Enter reading room” at https://www.destinypixel.com/account?view=appointments#appointments.`;
 }
 
 function Picker({locale,now,selected,change}:{locale:Locale;now:number;selected:string[];change:(slots:string[])=>void}) {
@@ -85,6 +86,7 @@ export default function ConsultationCalendar({locale,admin=false,compact=false}:
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
   const [cancel,setCancel]=useState("");
+  const [room,openRoom]=useState<{booking:Consultation;now:number}|null>(null);
   const version=useRef(0);
   const endpoint="/api/consultations"+(admin?"?desk=admin":"");
   const load=useCallback(async()=>{
@@ -94,13 +96,13 @@ export default function ConsultationCalendar({locale,admin=false,compact=false}:
       if(!r.ok) throw new Error(r.status===401||r.status===403?"login":"network");
       const body:Diary=await r.json();
       if(id===version.current) {
-        setData(body); setError("");
+        setData({...body,offset:body.now-Date.now()}); setError("");
         if (body.items.some(row=>row.status==="confirmed")) setNotice("");
       }
     } catch(e) {
       if(id!==version.current) return;
       const denied=e instanceof Error && e.message==="login";
-      if(denied) setData(null);
+      if(denied){setData(null);openRoom(null);}
       setError(denied?(zh?"请重新登录。":"Please sign in again."):(zh?"未能更新预约，请刷新确认。":"Refresh to check the latest status."));
     }
   },[endpoint,zh]);
@@ -156,7 +158,7 @@ export default function ConsultationCalendar({locale,admin=false,compact=false}:
       <h2 id="booking-title"><CalendarDays size={21} aria-hidden/>{admin?(zh?"预约管理":"Bookings"):(zh?"预约一对一解读":"Book a private reading")}</h2>
       <button type="button" className={styles.refresh} onClick={()=>void load()} aria-label={zh?"刷新预约":"Refresh bookings"} disabled={busy}><RefreshCw size={16}/></button>
     </div>
-    {admin && <p>{zh?"按北京时间显示。确认后对方在账号页查看，也可以复制通知，手动发送。":"Times in Beijing. Confirmations appear in the member’s account. You can also copy a note to send manually."}</p>}
+    {admin && <p>{zh?"按北京时间显示。新预约会发邮件提醒你。确认后，双方到点从预约卡片进入解读室。":"Times in Beijing. New requests trigger an inbox alert. Join the room from the confirmed booking at the agreed time."}</p>}
     {error && <p role="alert">{error}</p>}
     {!data && !error && <p>{zh?"正在查看预约…":"Checking bookings…"}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
@@ -175,8 +177,13 @@ export default function ConsultationCalendar({locale,admin=false,compact=false}:
           <button className={styles.confirm} type="button" key={time} disabled={busy||Date.parse(time)<=data.now} onClick={()=>change("confirm",item.id,time)}>
             <Check size={15} aria-hidden/>{formatTime(time,locale,local)}</button>:
           <div className={styles.time} key={time}><Clock3 size={15} aria-hidden/>{formatTime(time,locale,local)}</div>)}
-        {confirmed && (admin?<button type="button" className={styles.confirm} onClick={()=>copyNotice(item)}><Copy size={15}/>{zh?"复制确认通知":"Copy confirmation"}</button>:
-          <p>{zh?"请提前联系，告知预约号并约好聊天方式。":"Contact us in advance with your booking code to arrange the chat."} <a className={styles.telegram} href={destinyTelegramHref} rel="noopener noreferrer" target="_blank">Telegram ↗</a> · <a href={zh?destinySupportHref+"?locale=zh":destinySupportHref}>{zh?"邮件留言":"Email us"}</a></p>)}
+        {confirmed && <>
+          <button type="button" className={styles.submit} onClick={()=>openRoom({booking:item,now:Date.now()+(data?.offset??0)})}>
+            {zh?"进入解读室":"Enter reading room"}<ChevronRight size={16}/>
+          </button>
+          <p>{zh?"到点即可聊天，跨语言消息由 DeepSeek 翻译。":"Chat opens at your scheduled time. DeepSeek translates messages between languages."}</p>
+          {admin && <button type="button" className={styles.confirm} onClick={()=>copyNotice(item)}><Copy size={15}/>{zh?"复制确认通知":"Copy confirmation"}</button>}
+        </>}
         {(pending||Date.parse(item.scheduled_at!)>data.now) && (cancel===item.id?
           <div className={styles.line}><button type="button" disabled={busy} onClick={()=>change(admin&&pending?"decline":"cancel",item.id)}>{admin&&pending?(zh?"确认退回":"Decline request"):(zh?"确认取消预约":"Yes, cancel")}</button>
           <button type="button" onClick={()=>setCancel("")}>{zh?"返回":"Keep"}</button></div>:
@@ -200,5 +207,7 @@ export default function ConsultationCalendar({locale,admin=false,compact=false}:
       <p>{zh?"提前 2 小时，可约未来 21 天。请回来查看确认结果，开始前可取消或重约。":"Book 2 hours to 21 days ahead. Check back for confirmation. Cancel or rebook before the session starts."}</p>
       <p>{zh?"预约会保存时段和时区。接待人员可查看你的账号邮箱。":"We save your times and time zone. The booking team can see your account email."}</p>
     </>}
+    {room&&<ReadingRoom booking={room.booking} serverNow={room.now} admin={admin} locale={locale}
+      close={()=>{openRoom(null);void load();}}/>}
   </section>;
 }
