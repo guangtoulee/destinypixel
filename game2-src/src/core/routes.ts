@@ -50,6 +50,29 @@ export class Journey {
   }
   private selected?: number
   private last?: number
+  earth = 0
+  private nextEarth = 0
+  private concealed = false
+  private lastHeading = new WeakMap<Point, number>()
+  get hidden() {
+    return this.concealed
+  }
+  set hidden(v: boolean) {
+    this.concealed = v
+    this.g.trace?.('navigation', { hidden: v })
+  }
+  // 当前位置与固定卦位都以本境中心为参照，不等同于前往目标的转向。
+  get position() {
+    const shrine = this.inside
+    if (shrine) return shrine.name + '阵内'
+    const dx = this.g.p.x - this.column * regionSize,
+      dy = this.g.p.y - this.row * regionSize
+    if (dx * dx + dy * dy < shrineRadius ** 2) return '境中心'
+    return '中心' + headings[(Math.round((Math.atan2(dy, dx) * 4) / Math.PI) + 8) % 8] + '侧'
+  }
+  get center(): Point {
+    return { x: this.column * regionSize, y: this.row * regionSize }
+  }
   boost = 0
   wind = 0
   charge = 0
@@ -101,7 +124,13 @@ export class Journey {
     const dx = s.x - this.g.p.x,
       dy = s.y - this.g.p.y
     if (dx * dx + dy * dy <= shrineRadius ** 2) return '阵内'
-    return headings[(Math.round((Math.atan2(dy, dx) * 4) / Math.PI) + 8) % 8]
+    const bearing = (Math.atan2(dy, dx) * 4) / Math.PI
+    const last = this.lastHeading.get(s)
+    // 八方分界附近保留约四度回差，避免追踪文本来回跳。
+    if (last !== undefined && Math.abs(((bearing - last + 12) % 8) - 4) < 0.59) return headings[last]
+    const next = (Math.round(bearing) + 8) % 8
+    this.lastHeading.set(s, next)
+    return headings[next]
   }
   get multiplier() {
     return this.boost > 0 ? 1.3 : 1
@@ -110,8 +139,26 @@ export class Journey {
     const i = this.selected ?? maps[this.g.mapId].order.find((i) => !this.seals.has(i))
     return i === undefined ? undefined : this.points[i]
   }
+  get suggestions() {
+    const g = this.g,
+      route = this.tracking
+    // 优先保留手选目的地。低血量时推荐兑，其他情况比较开路与增伤。
+    const order = [route?.index, g.p.hp < g.p.maxHp * 0.55 ? 1 : 3, 2, 5, 6, 4, 0, 7, 1, 3]
+    const result: Shrine[] = []
+    for (const i of order) {
+      if (i === undefined) continue
+      const s = this.points[i]
+      if (result.includes(s) || (s !== route && this.cooldown(s) > 0)) continue
+      result.push(s)
+      if (result.length === 2) break
+    }
+    return result
+  }
   track(i: number) {
+    if (!this.points[i] || this.g.arena) return
+    this.hidden = false
     this.selected = i
+    this.g.trace?.('track', { index: i, region: this.regionName })
   }
   cooldown(s: Shrine) {
     return Math.max(0, this.region.until[s.index] - this.g.time)
@@ -123,7 +170,8 @@ export class Journey {
   get hint() {
     if (this.g.mapId === 1)
       return this.charge > 0 ? '守灯 ' + this.charge.toFixed(1) + ' / 1.5 秒' : '入阵停留 1.5 秒'
-    if (this.g.mapId === 2) return '在阵内按爆发'
+    if (this.g.mapId === 2)
+      return this.g.burstCd > 0 ? '爆发还差 ' + Math.ceil(this.g.burstCd) + ' 秒' : '在阵内按爆发'
     return '踏入阵眼点亮卦位'
   }
   onBurst() {
@@ -132,6 +180,16 @@ export class Journey {
     if (s && this.g.mapId === 2 && !this.g.arena && !this.cooldown(s)) this.light(s)
   }
   update(dt: number) {
+    if (this.earth > 0) {
+      this.earth = Math.max(0, this.earth - dt)
+      this.nextEarth -= dt
+      if (this.nextEarth <= 0) {
+        this.nextEarth += 1
+        const hp = this.g.p.hp
+        this.g.heal(2)
+        if (hp < this.g.p.hp) this.g.text(this.g.p, '+' + Math.ceil(this.g.p.hp - hp), '#72efae')
+      }
+    }
     this.boost = Math.max(0, this.boost - dt)
     this.wind = Math.max(0, this.wind - dt)
     this.show = Math.max(0, this.show - dt)
@@ -159,7 +217,9 @@ export class Journey {
     this.seals.add(s.index)
     if (this.selected === s.index) this.selected = undefined
     this.charge = 0
-    this.caption = s.dir + ' · ' + s.name + '为' + s.nature + ' · ' + s.verse
+    if (first) g.study.see(s.index)
+    g.trace?.('shrine', { index: s.index, region: this.regionName, first, hidden: this.hidden })
+    this.caption = s.dir + ' · ' + s.name + '为' + s.nature + ' · ' + (first ? s.verse : blessings[s.index])
     this.show = 3
     g.ring(s, s.color, 260)
     g.particles(s, s.color, 26)
@@ -168,7 +228,14 @@ export class Journey {
     if (s.index === 1) g.heal(g.p.maxHp * 0.3)
     if (s.index === 2) this.boost = 30
     if (s.index === 4) this.wind = 30
-    if (s.index === 6 || s.index === 7) g.guard = true
+    if (s.index === 6) g.guard = true
+    if (s.index === 7) {
+      this.earth = 10
+      this.nextEarth = 0.5
+      for (const drop of g.drops) {
+        if (drop.kind === 'xp' && (drop.x - s.x) ** 2 + (drop.y - s.y) ** 2 < 620 ** 2) drop.pull = true
+      }
+    }
     if (s.index === 5 || s.index === 3)
       for (const e of g.enemies) {
         if (e.hp <= 0 || Math.hypot(e.x - s.x, e.y - s.y) > 520) continue
@@ -193,5 +260,5 @@ export const blessings = [
   '30 秒移速提高两成',
   '冻结附近怪群',
   '格挡下一次伤害',
-  '格挡下一次伤害',
+  '吸附附近灵气，10 秒回 20 生命',
 ]

@@ -1479,3 +1479,886 @@ button.slot:hover {
 .portrait .branches .pairname b {
   font-size: 20px;
 }
+
+/* 同一枚卦符从选人一路带到合卦。 */
+.still *,
+.still *::before,
+.still *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.bars {
+  vertical-align: middle;
+}
+.six i:nth-child(4) {
+  margin-top: 0.13em;
+}
+.card .bars {
+  width: 19px;
+  gap: 3px;
+  justify-self: end;
+  margin-right: 3px;
+}
+.card .bars i {
+  height: 3px;
+}
+.card b {
+  justify-self: start;
+}
+.who {
+  gap: 9px;
+}
+.who h2 {
+  color: var(--ink);
+  font-size: 36px;
+  white-space: nowrap;
+}
+.who strong {
+  color: #584e3d;
+  background: transparent;
+  padding: 0;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+.mark {
+  min-width: 106px;
+  padding-right: 12px;
+}
+.mark small {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.bio {
+  gap: 12px;
+  padding-inline: 0;
+}
+.bio p {
+  line-height: 1.5;
+  font-size: 17px;
+}
+.portrait .mark {
+  min-width: 146px;
+}
+.portrait .mark small {
+  font-size: 19px;
+}
+.portrait .who strong {
+  font-size: 21px;
+}
+.portrait .card .bars {
+  width: 26px;
+}
+.portrait .card .bars i {
+  height: 4px;
+}
+.portrait .card b {
+  font-size: 32px;
+}
+.portrait .goal {
+  padding-right: 0;
+}
+.portrait .mode button {
+  min-height: 50px;
+}
+
+.structure {
+  font-family: var(--body);
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  line-height: 1.65;
+  color: #30564f;
+}
+.structure span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.structure .bars,
+.choice small .bars,
+.branches .pairname b .bars,
+.builds b .bars,
+#vital .bars {
+  width: 20px;
+  gap: 2px;
+}
+.structure .bars i,
+.choice small .bars i,
+.builds b .bars i,
+#vital .bars i {
+  height: 3px;
+}
+.choice small .bars {
+  margin-right: 4px;
+}
+.builds > div > b {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.builds .structure {
+  font-size: 14px;
+  margin-block: 6px;
+}
+.descpage .structure {
+  display: grid;
+  gap: 3px;
+  margin: 8px 0;
+  padding: 8px 13px;
+  background: #3655550c;
+  border-left: 3px solid #52767080;
+}
+.descpage .structure .bars {
+  margin-inline: 7px;
+}
+.descpage .linked {
+  color: #2e6359;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+}
+.descpage .linked:hover {
+  text-decoration: underline;
+}
+.pairname h2,
+.pickhead h2 {
+  font-size: 34px;
+}
+.choice .structure {
+  font-size: 15px;
+}
+.choices {
+  margin: 13px auto;
+}
+.pickwrap .choice {
+  gap: 8px;
+  padding: 15px 18px;
+  min-height: 338px;
+}
+.pickhead {
+  margin: 2px 0;
+}
+.pickhead .bars {
+  width: 36px;
+}
+.pickhead .six {
+  gap: 3px;
+}
+.pickhead .six i {
+  height: 4px;
+}
+.choice p {
+  font-size: 17px;
+}
+.choice .stat {
+  font-size: 15px;
+  padding-top: 7px;
+}
+.changePath {
+  min-height: 44px;
+  bottom: 3px;
+}
+.chooser {
+  padding: 20px 25px;
+}
+.chooser > p {
+  margin: 0;
+}
+.branches .pairname b {
+  display: flex;
+  gap: 7px;
+  margin-left: auto;
+  align-items: center;
+}
+.join .bars {
+  animation-duration: 0.45s;
+}
+.evolution .structure {
+  justify-content: center;
+  gap: 26px;
+  font-size: 20px;
+  margin: 12px 0;
+}
+.evolution strong {
+  font-size: 20px;
+}
+.pause-options {
+  position: absolute;
+  right: 28px;
+  top: 30px;
+}
+
+/* 金色仅表示目标，脚下的移动方向和玩家位置使用青色。 */
+.north {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 10px;
+}
+.north span,
+#vital .bars {
+  color: #13685e;
+}
+.grid9 {
+  position: relative;
+  grid-auto-rows: 102px;
+}
+.grid9 .bars {
+  width: 33px;
+  gap: 3px;
+  margin-bottom: 1px;
+}
+.grid9 .bars i {
+  height: 5px;
+}
+.grid9 .following {
+  box-shadow: inset 0 0 0 3px #b37a20;
+}
+.my-location {
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid #fffdf0;
+  box-shadow: 0 0 0 3px #15857355;
+  position: absolute;
+  background: #138674;
+  pointer-events: none;
+}
+.compass-page .from-here {
+  color: #785110;
+  font-size: 20px;
+  font-weight: 600;
+}
+.route-choices {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-top: 12px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.route-choices > span {
+  color: var(--tea);
+  font-size: 15px;
+}
+.route-choices button {
+  gap: 12px;
+  border-radius: 5px;
+  text-align: left;
+  padding: 7px 13px;
+  flex: 1;
+  background: #fffbee8a;
+  border: 1px solid var(--border);
+  color: #354743;
+}
+.route-choices button[aria-pressed='true'] {
+  border-color: #ba842f;
+  background: #faebc8;
+  color: #704508;
+}
+.route-choices button:hover,
+.linked:hover,
+.journal button:hover {
+  background: #fffaf0;
+}
+.route-choices .length {
+  font-size: 14px;
+  margin-left: auto;
+  text-align: right;
+}
+.route-choices b {
+  font-size: 16px;
+}
+.route-choices button small {
+  margin: 3px 0 0;
+  color: inherit;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.route-choices .bars {
+  width: 24px;
+  gap: 3px;
+}
+.route-choices .bars i {
+  height: 4px;
+}
+.journal {
+  text-align: center;
+}
+.invite,
+.thought > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+}
+.invite,
+.thought {
+  padding: 5px 0 0;
+}
+.journal button {
+  min-height: 44px;
+  padding: 5px 14px;
+  color: #216256;
+  font-weight: 600;
+}
+.journal button span,
+.journal [data-act='pass'] {
+  color: var(--tea);
+  font-size: 0.9em;
+  font-weight: 400;
+}
+.thought {
+  background: #ececd9;
+  padding: 12px 9px 6px;
+  border-radius: 6px;
+  margin-top: 11px;
+}
+.thought > span {
+  display: block;
+  margin-top: 8px;
+}
+.thought b {
+  display: block;
+  margin-bottom: 8px;
+  color: #315e54;
+}
+.thought .bars {
+  width: 32px;
+  gap: 3px;
+}
+.thought .bars i {
+  height: 5px;
+}
+.recap {
+  padding: 7px 12px;
+  border-left: 3px solid #38675d;
+  background: #1b505009;
+  margin-block: 10px;
+}
+.recap p {
+  margin: 0;
+  color: #26564f;
+}
+
+/* 每项设置即时应用，保留视觉提示与命中的同一步进。 */
+.preferences > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+.preferences > button {
+  min-height: 54px;
+}
+.preferences > button i {
+  display: block;
+  height: 26px;
+  width: 46px;
+  border-radius: 26px;
+  background: #b8b19d;
+  padding: 4px;
+}
+.preferences > button[aria-checked='true'] i {
+  background: #245c52;
+}
+.preferences i:after {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fffbf2;
+}
+.preferences [aria-checked='true'] i:after {
+  margin-left: auto;
+}
+.erase {
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  padding-top: 10px;
+  font-size: 0.93em;
+  color: var(--tea);
+}
+.erase button {
+  min-height: 44px;
+}
+.erase button:hover {
+  color: var(--red);
+}
+
+/* 战场仪表 */
+#vital,
+#mission #law {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.life {
+  width: 305px;
+}
+#mission #law {
+  color: #744b0b;
+}
+#mission .bars {
+  width: 22px;
+  gap: 2px;
+}
+#mission .bars i {
+  height: 4px;
+}
+#mission #hint {
+  color: #184e48;
+  font-weight: 600;
+  font-size: 17px;
+}
+#showRoute {
+  position: absolute;
+  left: 16px;
+  top: 286px;
+  z-index: 1;
+  min-height: 44px;
+  padding: 0 17px;
+  font-size: 16px;
+  border-radius: 5px;
+  background: #245c52;
+  color: var(--paper);
+}
+.slots {
+  grid-template-columns: 18px repeat(4, 94px);
+}
+.slot {
+  height: 44px;
+}
+.slot .bars {
+  width: 18px;
+}
+.slot.done .bars {
+  gap: 2px;
+}
+.signs {
+  min-height: 44px;
+  margin-top: 1px;
+}
+#mission {
+  top: 180px;
+}
+#showRoute {
+  top: 303px;
+}
+#speed {
+  min-height: 44px;
+}
+#debug button {
+  min-height: 44px;
+}
+#news,
+#boss {
+  max-width: 50%;
+  white-space: normal;
+  text-align: center;
+}
+#boss {
+  font-size: 16px;
+}
+#news {
+  top: 182px;
+}
+#kit .short {
+  display: none;
+}
+@media (min-aspect-ratio: 94/100) {
+  #kit .slot.done .bars {
+    margin-right: 1px;
+  }
+  #kit .slot.done small {
+    font-size: 13px;
+  }
+}
+.portrait .hud .util {
+  top: 15px;
+  right: 15px;
+  gap: 7px;
+}
+.portrait .util button {
+  min-height: 76px;
+  min-width: 76px;
+}
+.portrait .util .round svg {
+  width: 32px;
+  height: 32px;
+}
+.portrait #kit {
+  inset: 136px 15px auto;
+  padding: 4px;
+}
+.portrait .slots {
+  gap: 3px;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.portrait .slots > span {
+  display: none;
+}
+.portrait .slot {
+  height: 76px;
+  flex-direction: column;
+  gap: 5px;
+}
+.portrait .slot .bars {
+  width: 32px;
+  gap: 3px;
+}
+.portrait .slot .bars i {
+  height: 5px;
+}
+.portrait .slot .six {
+  width: 30px;
+  gap: 2px;
+}
+.portrait .slot .six i {
+  height: 3px;
+}
+.portrait .slot small {
+  font-size: 21px;
+  line-height: 1.1;
+}
+.portrait #kit .short {
+  display: inline;
+}
+.portrait #kit .long {
+  display: none;
+}
+.portrait #kit sup {
+  font-size: 15px;
+}
+.portrait .signs {
+  position: absolute;
+  right: 0;
+  top: 94px;
+  width: 49%;
+  min-height: 64px;
+  background: #faf6e6e8;
+  box-shadow: 0 2px 9px #23312622;
+  border-radius: 6px;
+  padding: 6px;
+  gap: 3px;
+}
+.portrait .signs > span:first-child {
+  font-size: 15px;
+}
+.portrait .sign {
+  font-size: 21px;
+  padding: 5px 0;
+}
+.portrait #mission {
+  top: 230px;
+  gap: 6px;
+  width: 318px;
+}
+.portrait #mission #law,
+.portrait #mission #hint {
+  font-size: 24px;
+}
+.portrait #mission .bars,
+.portrait #vital .bars {
+  width: 32px;
+  gap: 3px;
+}
+.portrait #mission .bars i,
+.portrait #vital .bars i {
+  height: 5px;
+}
+.portrait #mission small {
+  font-size: 20px;
+}
+.portrait #showRoute {
+  top: 395px;
+  min-height: 76px;
+  font-size: 24px;
+}
+.portrait .watch {
+  gap: 1px;
+  width: 245px;
+  padding: 5px 6px 10px;
+  top: 15px;
+}
+.portrait #pressure {
+  display: none;
+}
+.portrait #speed {
+  min-height: 76px;
+}
+.portrait #kills,
+.portrait #xpHint {
+  font-size: 20px;
+}
+.portrait #boss,
+.portrait #news {
+  font-size: 22px;
+  width: 304px;
+  max-width: 45%;
+  padding: 9px;
+}
+.portrait #boss {
+  top: 310px;
+}
+.portrait #news {
+  top: auto;
+  left: 50%;
+  right: auto;
+  bottom: 192px;
+  translate: -50% 0;
+  width: max-content;
+  max-width: 91%;
+  line-height: 1.35;
+  pointer-events: none;
+  padding: 8px 15px;
+}
+.portrait #tips {
+  bottom: 205px;
+  font-size: 22px;
+}
+.portrait .life {
+  width: 425px;
+}
+.portrait .life > div {
+  font-size: 24px;
+}
+.portrait .burst small {
+  font-size: 20px;
+}
+
+.portrait .panel {
+  font-size: 24px;
+}
+.portrait .panel p {
+  font-size: 23px;
+}
+.portrait .panel small {
+  font-size: 21px;
+}
+.portrait .panel .thin,
+.portrait .panel .light,
+.portrait .panel .red,
+.portrait .panel .round,
+.portrait .panel .linked,
+.portrait .preferences > button,
+.portrait .panel .tabs button,
+.portrait .panel .erase button,
+.portrait .journal button,
+.portrait .actions button {
+  min-height: 76px;
+  padding: 8px 16px;
+  font-size: 23px;
+}
+.portrait .panel > .round {
+  width: 76px;
+  top: 24px;
+  right: 20px;
+}
+.portrait .panel > .round svg {
+  width: 32px;
+  height: 32px;
+}
+.portrait .tabs {
+  font-size: 22px;
+}
+.portrait .grid9 {
+  grid-auto-rows: 118px;
+}
+.portrait .grid9 small {
+  margin: 0;
+}
+.portrait .compass-page .descpage .red {
+  display: inline-flex;
+  width: auto;
+  padding-inline: 26px;
+}
+.portrait .descpage .structure {
+  display: flex;
+  flex-wrap: wrap;
+}
+.portrait .route-choices {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.portrait .route-choices > span {
+  width: 100%;
+  font-size: 21px;
+  text-align: center;
+}
+.portrait .route-choices button {
+  padding: 10px 7px;
+  gap: 7px;
+  min-height: 94px;
+}
+.portrait .route-choices b {
+  font-size: 21px;
+  white-space: nowrap;
+}
+.portrait .route-choices button small {
+  font-size: 19px;
+  margin: 0;
+}
+.portrait .route-choices .length {
+  font-size: 18px;
+  flex: none;
+}
+.portrait .panel .structure {
+  font-size: 21px;
+}
+.portrait .structure .bars,
+.portrait .choice small .bars,
+.portrait .branches .pairname b .bars,
+.portrait .builds b .bars {
+  width: 30px;
+  gap: 3px;
+}
+.portrait .structure .bars i,
+.portrait .choice small .bars i,
+.portrait .branches .pairname b .bars i,
+.portrait .builds b .bars i {
+  height: 4px;
+}
+.portrait .pickwrap .choice {
+  padding: 16px 22px;
+  gap: 6px;
+}
+.portrait .pickwrap .choice p {
+  font-size: 24px;
+}
+.portrait .changePath {
+  min-height: 68px;
+  padding: 8px 15px;
+  top: 40px;
+  font-size: 22px;
+}
+.portrait .pickgo {
+  top: 12px;
+  font-size: 21px;
+}
+.portrait .choice .stat {
+  font-size: 20px;
+  white-space: normal;
+}
+.portrait .pause-options {
+  top: 15px;
+}
+.portrait .panel h2 {
+  font-size: 40px;
+}
+.portrait .panel .pickhead h2 {
+  font-size: 36px;
+}
+.portrait .builds {
+  max-height: 450px;
+}
+.portrait .panel .recap p {
+  margin: 0;
+}
+.portrait .matrix {
+  grid-auto-rows: 65px;
+}
+.origin {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+#news .bars,
+.recap .bars {
+  width: 24px;
+  gap: 3px;
+}
+#news .bars i,
+.recap .bars i {
+  height: 4px;
+}
+.results .builds {
+  max-height: 200px;
+}
+.portrait .results .builds {
+  max-height: 405px;
+}
+.evolution {
+  cursor: pointer;
+}
+#view > .util {
+  top: 7px;
+}
+.portrait #view > .util {
+  top: 12px;
+  left: 18px;
+}
+.portrait #view > .util .light {
+  margin-right: auto;
+}
+.portrait #view > .util .round {
+  min-width: 68px;
+  min-height: 68px;
+}
+.portrait #view > .util .round:first-of-type {
+  margin-left: auto;
+}
+.portrait .atlas {
+  padding: 23px;
+}
+.portrait .atlas .fine {
+  margin: 9px 0 0;
+  font-size: 19px;
+}
+.portrait .atlas .pages {
+  gap: 13px;
+  margin-top: 14px;
+}
+.portrait .descpage .structure {
+  margin: 3px 0;
+}
+.portrait .descpage .pairname {
+  margin-bottom: 3px;
+}
+.portrait .choice .stat {
+  white-space: pre-line;
+}
+.portrait .choice .ctop {
+  line-height: 1.3;
+}
+.portrait .choice small {
+  font-size: 21px;
+}
+#shieldState {
+  display: block;
+}
+#shieldState:not(:empty) {
+  margin-top: 2px;
+}
+#ui:not(.portrait) #boss {
+  top: 78px;
+  left: auto;
+  right: 18px;
+  translate: none;
+  max-width: 230px;
+  padding: 9px 13px;
+  line-height: 1.45;
+}
+#ui:not(.portrait) #news {
+  top: auto;
+  bottom: 25px;
+  max-width: 39%;
+  pointer-events: none;
+}
+.portrait #boss {
+  font-size: 21px;
+  line-height: 1.2;
+  padding-block: 5px;
+}

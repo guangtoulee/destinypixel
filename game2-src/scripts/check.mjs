@@ -99,6 +99,7 @@ function evolve(h) {
     const i = g.choices.findIndex((c) => c.upper === h.upper)
     assert(i >= 0)
     const choice = g.choices[i]
+    if (lv < 3) assert.equal(choice.title, gua[h.upper].name + '为' + gua[h.upper].nature)
     if (lv >= 3) {
       assert.equal(choice.title, h.name)
       assert.equal(choice.desc, describe(h.upper, h.lower))
@@ -268,8 +269,9 @@ function checkRewards() {
     tick(g)
     assert.equal(g.phase, 'chest')
     g.choose(g.choices.findIndex((c) => c.upper === a.index))
-    assert.equal(g.phase, 'evolve')
-    g.choose()
+    assert.equal(g.phase, 'fight', '已收录的合卦应跳过重复确认')
+    assert.equal(g.found, false)
+    assert.equal(g.evolved.name, hex(a.index, 5).name)
   }
   assert.equal(g.weapons.length, 8)
   assert(g.weapons.every((w, i) => w.ult && w.lv === 3 && w.lower === 5 && w.slot === i))

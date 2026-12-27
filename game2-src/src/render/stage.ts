@@ -1,7 +1,9 @@
 import { Art } from './art'
 import { Zones } from './zones'
-import { counter, gua, hex } from '../core/gua'
-import type { Enemy, Point, Player } from '../core/model'
+import { gua, hex } from '../core/gua'
+import { options } from '../core/settings'
+import { Gesture } from './gesture'
+import type { Enemy, Point } from '../core/model'
 import type { Game } from '../core/game'
 import { names } from '../entities/bestiary'
 import type { Effect } from '../weapons/arsenal'
@@ -13,14 +15,16 @@ const round = Math.round
 const ink = '#172e2e',
   gold = '#d6a451',
   rice = '#fff5d3',
-  cinnabar = '#b83420'
+  cinnabar = '#b83420',
+  jade = '#00615e'
 const lettering = '"STKaiti", "Kaiti SC","KaiTi","Songti SC",serif'
 const signs = gua.flatMap((a) => gua.map((b) => hex(a.index, b.index))).sort((a, b) => a.no - b.no)
 function yao(c: C, lines: string, x: number, y: number, width: number, color: string) {
   c.fillStyle = color
   const step = width * 0.24
   for (let j = 0; j < lines.length; j++) {
-    const b = y + (j - (lines.length - 1) / 2) * step
+    const gap = lines.length === 6 ? (j < 3 ? -0.16 : 0.16) : 0
+    const b = y + (j - (lines.length - 1) / 2 + gap) * step
     if (lines[j] === '1') c.fillRect(x - width * 0.5, b - step * 0.3, width, step * 0.6)
     else
       for (const k of [-1, 1])
@@ -81,21 +85,12 @@ function glow(c: C, x: number, y: number, r: number, color: string, a: number, r
   c.drawImage(l, x - r, y - r * ratio, r * 2, r * 2 * ratio)
   c.globalAlpha = old
 }
-function seal(
-  c: C,
-  x: number,
-  y: number,
-  r: number,
-  color: string,
-  t: number,
-  flat: number,
-  alpha: number,
-) {
+function seal(c: C, x: number, y: number, r: number, color: string, t: number, flat: number, alpha: number) {
   c.save()
   c.translate(x, y)
   c.scale(1, flat)
   c.rotate(t)
-  c.globalAlpha = alpha
+  c.globalAlpha *= alpha
   c.strokeStyle = color
   c.fillStyle = color
   for (const k of [0.66, 0.85, 0.95, 1]) {
@@ -121,6 +116,12 @@ export class Stage {
   private c = this.layers[1].getContext('2d')!
   private fx = this.layers[2].getContext('2d')!
   private zones = new Zones()
+  private hero = new Gesture()
+  private minimal = false
+  private intensity = 1
+  private get uiScale() {
+    return Math.max(1, 1 / this.scale)
+  }
   mapId = 0
   private white = new Map<string, HTMLCanvasElement>()
   private actors = new Map<string, HTMLCanvasElement>()
@@ -157,13 +158,18 @@ export class Stage {
     c.clearRect(0, 0, w, h)
     fx.clearRect(0, 0, w, h)
     if (!g) {
-      this.menu(t)
+      this.menu(options.reduced ? 0 : t)
       return
     }
-    const p = g.p
-    const cx = round(p.x + g.shakePower * Math.sin(t * 180)),
-      cy = round(p.y + g.shakePower * Math.cos(t * 241))
-    this.zones.draw(this.bg, w, h, cx, cy, t, g.mapId)
+    const p = g.p,
+      prefs = g.options
+    this.minimal = prefs.reduced || prefs.fx === 'minimal'
+    this.intensity = this.minimal ? 0.35 : prefs.fx === 'clear' ? 0.67 : 1
+    const shake = prefs.shake && !prefs.reduced ? g.shakePower : 0
+    const cx = round(p.x + shake * Math.sin(t * 180)),
+      cy = round(p.y + shake * Math.cos(t * 241))
+    t = prefs.reduced ? 0 : g.time
+    this.zones.draw(this.bg, w, h, cx, cy, t, g.mapId, this.intensity)
     for (const ctx of [c, fx]) {
       ctx.save()
       ctx.translate(round(w / 2 - cx), round(h / 2 - cy))
@@ -175,12 +181,12 @@ export class Stage {
       c.rect(p.x - w / 2 - 20, p.y - h / 2 - 20, w + 40, h + 40)
       c.arc(x, y, r, 0, TAU, true)
       c.fill('evenodd')
-      seal(c, x, y, r, gold, t * 0.08, 1, 0.48)
+      if (!this.minimal) seal(c, x, y, r, gold, t * 0.08, 1, 0.43 * this.intensity)
       c.lineWidth = 4
       c.strokeStyle = rice
       circle(c, x, y, r)
       c.stroke()
-      for (let i = 0; i < 80; i++) {
+      for (let i = 0; i < 80 && !this.minimal; i += prefs.fx === 'full' ? 1 : 2) {
         const xx = x + Math.cos((i * TAU) / 80) * r,
           yy = y + Math.sin((i * TAU) / 80) * r
         glow(fx, xx, yy, 32, '#d96719', 0.45)
@@ -197,7 +203,7 @@ export class Stage {
         stamps.push(f)
         // A full floor seal has 64 ticks. Merge concurrent washes but keep
         // each weapon's six-line stamp visible outside the combat dial.
-        if (stamps.length > 1) continue
+        if (stamps.length > 1 || this.minimal) continue
       }
       if (
         f.kind !== 'arc' &&
@@ -213,62 +219,71 @@ export class Stage {
     for (const e of g.echoes) if (visible(e)) actors.push(e)
     actors.sort((a, b) => a.y - b.y)
     for (const a of actors) if (!a.rank && !a.quest) this.actor(a, g, g.time)
-    // Dense formations must not hide attack tells, elite shields or the player's feet.
-    g.ai.draw(c, false)
     for (const a of actors) if (a.rank || a.quest) this.actor(a, g, g.time)
-    if (crowded) c.globalAlpha = 0.8
+    c.globalAlpha = this.minimal ? 0.55 : crowded ? 0.65 : prefs.fx === 'full' ? 1 : 0.89
     for (const m of g.arsenal.missiles) if (visible(m)) this.projectile(m)
     c.globalAlpha = 1
     for (const f of g.effects)
       if (f.kind === 'arc' || f.kind === 'vine' || f.kind === 'bolt') this.effect(f, crowded)
+    // Decorative stamps, floating numbers, and the compass are below all attack tells.
+    // Retain only the main technique stamp in clear mode. All eight remain in the HUD.
+    if (!this.minimal)
+      for (const f of stamps) {
+        if (prefs.fx === 'full' || signs[f.sig! - 1].upper === p.index)
+          this.signature(g, f, stamps.length > 3)
+      }
+    this.numbers(g, visible)
     this.compass(g)
-    if (crowded) glow(c, p.x, p.y - 32, 58, rice, 0.96, 1.18)
-    this.actor(p, g, g.time)
+    g.ai.draw(c, false)
     g.ai.draw(c, true)
+    for (const a of actors) if ((a.rank || a.quest) && a.hp > 0) this.bars(a, g)
+    this.player(g)
     for (const m of g.motes) {
       if (!visible(m)) continue
-      fx.globalAlpha = Math.min(1, m.life * 7)
+      fx.globalAlpha = this.intensity * Math.min(1, m.life * 7)
       drop(fx, m.x, m.y, m.size * 0.77, m.size * 0.52, m.color, m.size)
-      if (m.size > 3.2) glow(fx, m.x, m.y, 7, gold, 0.46)
+      if (!this.minimal && m.size > 3.2) glow(fx, m.x, m.y, 7, gold, 0.46)
     }
     fx.globalAlpha = 1
     // Suppress stacked additive flashes over the hero, keeping the outer bloom intact.
-    if (actors.length > 100 || g.motes.length > 180) {
+    if (prefs.fx !== 'full' || actors.length > 100 || g.motes.length > 180) {
       fx.globalCompositeOperation = 'destination-out'
       glow(fx, p.x, p.y - 29, 76, '#ffffff', 0.95, 1.3)
       fx.globalCompositeOperation = 'source-over'
     }
-    for (const f of g.floats) {
-      if (!visible(f)) continue
-      if ((f.size === 14 || f.size === 23) && Math.abs(f.x - p.x) < 38 && Math.abs(f.y - p.y + 30) < 54)
-        continue
-      c.globalAlpha = Math.min(1, f.life * 4)
-      label(
-        c,
-        f.value,
-        round(f.x),
-        round(f.y),
-        f.color,
-        round(f.size * (1 + 0.33 * Math.max(0, 1 - (f.ttl - f.life) * 7))),
-      )
-    }
-    for (const f of stamps) this.signature(g, f, stamps.length > 3)
     c.restore()
     fx.restore()
     if (!g.arena) this.direction(g, t)
-    if (g.red > 0 || g.p.stone > 0) {
+    if ((g.red > 0 && prefs.flash && !prefs.reduced) || g.p.stone > 0) {
       const v = fx.createRadialGradient(w / 2, h / 2, h * 0.25, w / 2, h / 2, Math.hypot(w, h) * 0.51)
       v.addColorStop(0, '#00000000')
-      v.addColorStop(1, g.red > 0 ? '#ff1336' : '#68b73b')
-      fx.globalAlpha = g.red > 0 ? g.red * 2 : g.p.stone * 0.5
+      v.addColorStop(1, g.red > 0 && prefs.flash && !prefs.reduced ? '#ff1336' : '#68b73b')
+      fx.globalAlpha = g.red > 0 && prefs.flash && !prefs.reduced ? g.red * 1.5 : g.p.stone * 0.5
       fx.fillStyle = v
       fx.fillRect(0, 0, w, h)
       fx.globalAlpha = 1
     }
-    if (g.white > 0) {
-      fx.fillStyle = 'rgba(255,255,255,' + g.white * 3.65 + ')'
+    if (g.white > 0 && prefs.flash && !this.minimal) {
+      fx.fillStyle = 'rgba(255,255,255,' + g.white * (prefs.fx === 'full' ? 2.8 : 1.25) + ')'
       fx.fillRect(0, 0, w, h)
     }
+  }
+
+  private numbers(g: Game, visible: (p: Point) => boolean) {
+    if (g.options.numbers === 'off') return
+    const { c } = this,
+      { p } = g
+    for (const f of g.floats) {
+      if (!visible(f)) continue
+      const hero = f.key?.startsWith('player') || f.value.startsWith('−') || f.value.startsWith('+')
+      if (g.options.numbers === 'key' && !hero && f.size < 18) continue
+      if (!hero && Math.abs(f.x - p.x) < 64 && Math.abs(f.y - p.y + 30) < 61) continue
+      c.globalAlpha = Math.min(1, f.life * 4)
+      const pop = g.options.reduced ? 1 : 1 + 0.26 * Math.max(0, 1 - (f.ttl - f.life) * 7)
+      const size = hero ? Math.max(f.size, 15 * this.uiScale) : f.size
+      label(c, f.value, round(f.x + (hero ? 62 : 0)), round(f.y), f.color, round(size * pop))
+    }
+    c.globalAlpha = 1
   }
 
   private menu(t: number) {
@@ -283,7 +298,7 @@ export class Stage {
     const area = vertical ? Math.min(h * 0.321, 516, y - 73) : Math.min(h * 0.701, w * 0.52)
     const height = Math.min(area, (w * (vertical ? 0.77 : 0.471) * im.height) / im.width),
       width = (im.width * height) / im.height
-    const shift = Math.min(1, Math.max(0, 1 - (t - this.changed) * 4))
+    const shift = options.reduced ? 0 : Math.min(1, Math.max(0, 1 - (t - this.changed) * 4))
     const radius = Math.min(area * 0.55, w * (vertical ? 0.416 : 0.227))
     glow(c, x, y - height * 0.5, radius * 1.45, rice, 0.85)
     c.save()
@@ -322,7 +337,7 @@ export class Stage {
     c.imageSmoothingQuality = 'high'
     c.drawImage(im, -width * 0.5, -height + lift, width, height - lift)
     c.restore()
-    for (let i = 0; i < 55; i++) {
+    for (let i = 0; i < 55 && !options.reduced; i++) {
       const f = (i * 0.619 + t * (0.1 + (i % 5) * 0.021)) % 1
       const a = x + radius * Math.sin(i * 721 + f * 0.85) * 1.1,
         b = y - height * f
@@ -331,47 +346,51 @@ export class Stage {
       if (i % 3 === 0) glow(c, a, b, 9, gold, 0.75)
     }
   }
-  /** Directions on the dial are absolute. Only the pointer follows the player's heading. */
+  /** Fixed Later Heaven dial. The teal notch appears only when the player is moving.
+   * It is never the tracked destination, which uses the gold hollow pointer. */
   private compass(g: Game) {
-    const { c } = this
-    const r = 99,
-      sector = (round((g.heading * 4) / PI) * PI) / 4
+    const { c, uiScale: k } = this
+    const narrow = this.h / k < 650 && this.w < this.h * 0.94
+    const r = Math.max(106, (narrow ? 64 : 74) * k)
+    const sector = (round((g.heading * 4) / PI) * PI) / 4
     c.save()
-    c.translate(g.p.x, g.p.y)
+    c.translate(round(g.p.x), round(g.p.y))
     circle(c, 0, 0, r)
-    stroke(c, ink + 'a7', 1.5)
-    circle(c, 0, 0, r + 3)
-    stroke(c, rice + 'ba', 1.8)
-    circle(c, 0, 0, r - 19)
-    stroke(c, ink + '72', 1)
+    stroke(c, rice + 'c5', 3 * k)
+    stroke(c, ink + '8d', k)
     c.textAlign = 'center'
-    c.font = 'bold 15px ' + lettering
     for (const q of gua) {
       const a = Math.atan2(q.y, q.x)
-      const active = Math.cos(sector - a) > 0.99
-      const px = r * Math.cos(a),
-        py = r * Math.sin(a)
-      if (active) {
+      const fade = Math.cos(sector - a) > 0.99 ? g.headingFade : 0
+      const px = round(r * Math.cos(a)),
+        py = round(r * Math.sin(a))
+      const radius = (10.2 + 4.2 * fade) * k
+      if (fade > 0) {
+        c.save()
+        c.globalAlpha = fade
         c.beginPath()
-        c.arc(0, 0, r + 5, a - 0.36, a + 0.36)
-        stroke(c, cinnabar, 3.8)
-        c.beginPath()
-        c.arc(0, 0, r + 7, a - 0.36, a + 0.36)
-        stroke(c, rice, 1)
+        c.arc(0, 0, r, a - 0.33, a + 0.33)
+        stroke(c, jade, 3.2 * k)
         const text = q.dir + ' · ' + q.name + '为' + q.nature
-        const by = py + (Math.sin(a) > 0.3 ? 38 : -35)
-        c.fillStyle = ink + 'e6'
-        c.beginPath()
-        c.roundRect(px - 49, by - 11, 98, 23, 11.5)
-        c.fill()
-        c.fillStyle = rice
-        c.fillText(text, px, by + 5)
+        const above = Math.sin(a) < -0.3
+        const crowded = above && (narrow || g.noticeTime > 0 || g.journey.show > 0)
+        const by = py + (Math.sin(a) > 0.3 ? 32 : -32) * k
+        const bx = px
+        if (!crowded) {
+          c.fillStyle = ink + 'ec'
+          c.beginPath()
+          c.roundRect(bx - 48 * k, by - 11 * k, 96 * k, 22 * k, 6 * k)
+          c.fill()
+          c.font = 'bold ' + round(14 * k) + 'px ' + lettering
+          c.fillStyle = '#c9ffed'
+          c.fillText(text, bx, by + 5 * k)
+        }
+        c.restore()
       }
-      const radius = active ? 16.5 : 11.6
-      drop(c, px, py, radius, radius, active ? cinnabar : ink + 'b7')
+      drop(c, px, py, radius, radius, fade > 0.4 ? jade : '#fcf7e5cb')
       circle(c, px, py, radius + 0.6)
-      stroke(c, active ? gold : rice + 'ba', 1.5)
-      yao(c, q.lines, px, py, radius * 1.27, active ? rice : '#fffbeb')
+      stroke(c, fade > 0.4 ? rice : ink + '52', k)
+      yao(c, q.lines, px, py, (14 + 4 * fade) * k, fade > 0.4 ? rice : ink + 'd4')
     }
     c.restore()
   }
@@ -381,14 +400,17 @@ export class Stage {
     for (const s of q.points) {
       const { x, y, radius: r, color: col } = s
       if (Math.abs(g.p.x - x) > w * 0.5 + 140 || Math.abs(g.p.y - y) > h * 0.5 + 140) continue
-      const active = q.tracking === s,
+      const active = !q.hidden && q.tracking === s,
         cool = q.cooldown(s)
       c.save()
       c.translate(x, y)
       if (cool) c.globalAlpha = 0.62
       drop(c, 0, 0, r, r, col + '43')
       drop(c, 0, 0, r * 0.76, r * 0.76, rice + 'eb')
-      seal(c, 0, 0, r, col, t * 0.21, 1, cool ? 0.31 : 0.85)
+      if (this.minimal) {
+        circle(c, 0, 0, r)
+        stroke(c, col, 3)
+      } else seal(c, 0, 0, r, col, t * 0.15, 1, 0.72)
       if (active) {
         circle(c, 0, 0, r + 4 + 4 * Math.sin(t * 3))
         stroke(c, gold, 3)
@@ -396,61 +418,85 @@ export class Stage {
       if (q.charge && q.inside === s) {
         c.beginPath()
         c.arc(0, 0, r + 7, -PI * 0.5, TAU * Math.min(1, q.charge / 1.5) - PI * 0.5)
-        stroke(c, cinnabar, 9)
+        stroke(c, jade, 9)
       }
       yao(c, s.lines, 0, -26, 46, col)
       c.fillStyle = ink
       c.textAlign = 'center'
-      c.font = 'bold 22px ' + lettering
+      c.font = 'bold ' + Math.max(22, round(14 * this.uiScale)) + 'px ' + lettering
       c.fillText(s.name + '为' + s.nature, 0, 17)
-      c.font = 'bold 16px ' + lettering
+      c.font = 'bold ' + Math.max(16, round(13 * this.uiScale)) + 'px ' + lettering
       c.fillStyle = col
       c.fillText(
         cool
           ? '再等 ' + Math.ceil(cool) + ' 秒'
-          : ['蓄力', '回血', '增伤', '落雷', '疾行', '冻结', '护盾', '护盾'][s.index],
+          : ['蓄力', '回血', '增伤', '落雷', '疾行', '冻结', '护盾', '聚灵回血'][s.index],
         0,
         40,
       )
-      label(c, s.dir + ' · ' + s.verse, 0, -r - 11, rice, 17)
+      label(c, s.dir + ' · ' + s.verse, 0, -r - 11, rice, Math.max(17, round(14 * this.uiScale)))
       c.restore()
     }
   }
   private direction(g: Game, t: number) {
-    const s = g.journey.tracking
-    if (!s) return
+    const q = g.journey,
+      s = q.tracking
+    if (!s || q.hidden || q.inside === s) return
     const dx = s.x - g.p.x,
       dy = s.y - g.p.y,
       d = Math.hypot(dx, dy)
-    const horizontal = Math.abs(dx) > Math.abs(dy) * 0.64
-    if (d < s.radius + (horizontal ? 174 : 112)) return
+    // Once the destination is plainly visible, the gold shrine rim takes over.
+    if (d < s.radius + 149) return
     const a = Math.atan2(dy, dx)
-    const throughCorner = Math.abs(Math.sin(2 * a)) > 0.57
-    const r = Math.min(
-      Math.max(horizontal ? 264 : 190, d - 41),
-      Math.min(this.w, this.h) * (throughCorner ? 0.416 : horizontal ? 0.395 : 0.286) + Math.sin(t * 4) * 5,
-    )
+    const k = this.uiScale
+    const portrait = this.w < this.h * 0.94
+    const rx = this.w / 2 - 22 * k
+    // Keep out of the HUD bands. On an unusually short phone the marker is
+    // compacted to just a chevron while the full route stays on the map button.
+    const margin = portrait
+      ? dy < 0
+        ? g.noticeTime > 0 || q.show > 0
+          ? 496
+          : 401
+        : 282
+      : dy < 0
+        ? g.noticeTime > 0 || q.show > 0
+          ? 224
+          : 139
+        : 134
+    const ry = Math.max((this.h / k < 650 ? 92 : 103) * k, this.h / 2 - margin - 18 * k)
+    const r =
+      Math.min(Math.abs(rx / Math.cos(a)), Math.abs(ry / Math.sin(a)), d - 68, portrait ? 184 * k : 388) -
+      2 * Math.sin(t * 4)
     const c = this.fx
     c.save()
     c.translate(this.w * 0.5 + Math.cos(a) * r, this.h * 0.5 + Math.sin(a) * r)
+    c.scale(k, k)
     c.rotate(a)
-    c.fillStyle = cinnabar
     c.beginPath()
-    c.moveTo(18, 0)
-    c.lineTo(-11, 11)
+    c.moveTo(13, 0)
+    c.lineTo(-9, 9)
     c.lineTo(-5, 0)
-    c.lineTo(-11, -11)
+    c.lineTo(-9, -9)
     c.closePath()
-    c.fill()
-    stroke(c, rice, 2.4)
+    c.lineJoin = 'round'
+    stroke(c, '#4b351b', 4.6)
+    stroke(c, '#ffda76', 2.5)
     c.rotate(-a)
-    const off = Math.sin(a) > 0.18 ? -28 : 28
-    c.fillStyle = ink + 'ea'
-    c.beginPath()
-    c.roundRect(-47, off - 13, 94, 26, 13)
-    c.fill()
-    stroke(c, gold, 1)
-    label(c, s.name + ' · ' + Math.round(d / 10) + '米', 0, off + 5, rice, 15)
+    // Keep the target label away from the teal heading callout when following it.
+    const off = Math.sin(a) > 0.18 ? -24 : 24
+    if (r / k > 152 && Math.abs((dx / d) * r) < this.w / 2 - 51 * k) {
+      c.fillStyle = ink + 'ef'
+      c.beginPath()
+      c.roundRect(-46, off - 12, 92, 24, 6)
+      c.fill()
+      stroke(c, gold, 1)
+      yao(c, s.lines, -30, off, 18, '#ffdb80')
+      c.textAlign = 'center'
+      c.font = 'bold 14px "PingFang SC",sans-serif'
+      c.fillStyle = rice
+      c.fillText(s.name + ' ' + Math.round(d / 10) + '米', 11, off + 5, 62)
+    }
     c.restore()
   }
   private loot(g: Game, t: number) {
@@ -509,97 +555,141 @@ export class Stage {
     }
     return stamp
   }
-  private actor(a: Player | Enemy, g: Game, t: number) {
-    const { c, fx } = this,
-      enemy = 'kind' in a ? a : null,
-      p = g.p
-    const key = enemy?.kind ?? g.hero.art,
+  private actor(a: Enemy, g: Game, t: number) {
+    const { c, fx } = this
+    const { kind: key, rank } = a,
       x = round(a.x),
       y = round(a.y)
     const pace = a.moving ? 13 : 3.4,
-      angle = t * pace + (enemy?.id ?? 0)
-    const bob = Math.sin(angle) * (a.moving ? 1 : 0.25),
-      rank = enemy?.rank
-    const h = enemy ? (rank === 2 ? 168 : rank === 1 ? 106 : round(2.7 * a.r + 6)) : 86
+      angle = t * pace + a.id
+    const bob = Math.sin(angle) * (a.moving ? 1 : 0.25) * (g.options.reduced ? 0.3 : 1)
+    const h = rank === 2 ? 168 : rank === 1 ? 106 : round(2.7 * a.r + 6)
     const im = this.thumbnail(key, h)
-    const w = round((h * im.width) / im.height),
-      color = enemy ? gua[enemy.index].color : g.hero.color
-    const base = y + (rank === 2 ? 12 : 8)
-    c.fillStyle = '#192e2f52'
-    c.beginPath()
-    c.ellipse(x, y + 6, 0.38 * w, h * 0.115, 0, 0, TAU)
-    c.fill()
-    if (!enemy || rank) {
-      glow(fx, x, y, h * 0.95, color, 0.29, 0.44)
-      seal(c, x, y + 3, h * 0.59, rank ? cinnabar : color, t * 0.8, 0.34, 0.84)
-      if (rank === 2) {
-        glow(c, x, y, 99, ink, 1, 0.33)
-        seal(c, x, y + 4, 92, cinnabar, -t, 0.34, 1)
-      }
+    const w = round((h * im.width) / im.height)
+    drop(c, x, y + 6, 0.38 * w, h * 0.115, '#192e2f52')
+    if (rank && !this.minimal) {
+      glow(fx, x, y, h * 0.95, gua[a.index].color, 0.18, 0.44)
+      seal(c, x, y + 3, h * 0.59, cinnabar, t * 0.8, 0.34, 0.7)
     }
     c.save()
-    c.translate(x, base - Math.abs(bob) * 3)
+    c.translate(x, y + (rank === 2 ? 12 : 8) - Math.abs(bob) * 3)
     c.rotate(bob * 0.067)
     c.scale(a.face * (1 - 0.05 * bob), 1 + 0.056 * bob)
-    if (enemy?.phantom) c.globalAlpha = 0.54
+    if (a.phantom) c.globalAlpha = 0.54
     if (a.hp <= 0) c.globalAlpha *= a.flash / 0.06
-    if (!enemy && p.invuln > 0.1) c.globalAlpha = 0.83 + 0.17 * Math.cos(t * 30)
     c.drawImage(im, -w / 2, -h, w, h)
-    if (a.flash > 0) {
+    if (a.flash > 0 && g.options.flash && !g.options.reduced) {
       if (!this.white.has(key)) {
         const stamp = document.createElement('canvas')
         stamp.width = w
         stamp.height = h
         const sc = stamp.getContext('2d')!
-        sc.imageSmoothingEnabled = true
         sc.drawImage(im, 0, 0, w, h)
         sc.globalCompositeOperation = 'source-in'
         sc.fillStyle = '#fff'
         sc.fillRect(0, 0, w, h)
         this.white.set(key, stamp)
       }
-      c.globalAlpha = (rank ? 0.65 : 0.95) * Math.sqrt(a.flash / 0.06)
+      c.globalAlpha = this.intensity * (rank ? 0.6 : 0.8) * Math.sqrt(a.flash / 0.06)
       c.drawImage(this.white.get(key)!, -w / 2, -h, w, h)
     }
     c.restore()
-    if (a.hp <= 0) return
-    if (!enemy) {
-      glow(fx, x, y - h * 0.58, 12, g.hero.color, 0.57)
-      if (g.guard) {
-        c.strokeStyle = '#ffdd79'
-        c.lineWidth = 2
-        circle(c, x, y - 27, 50)
-        c.stroke()
-      }
-      bar(c, x, y + 17, 54, p.hp / p.maxHp, '#66f7ac')
-      if (p.stone > 0) bar(c, x, y + 24, 54, p.stone, '#96f245')
-      if (p.root > 0 || p.slow > 0) label(c, p.root > 0 ? '石化' : '迟缓', x, y - h - 3, '#a2ffba', 15)
-    } else {
-      if (enemy.quest) {
-        label(c, '守将', x, y - h - 12, '#ffbb77', 15)
-        bar(c, x, y - h - 5, 86, enemy.hp / enemy.maxHp, '#ff8157')
-      }
-      if (enemy.burn > 0) glow(fx, x, y - 15, 39, '#ff5927', 0.58)
-      if (enemy.slow > 0) glow(fx, x, y - 5, 27, '#39eeff', 0.5)
-      if (rank) {
-        const b = y - h - 3
-        const match = g.weapons.some((w) => counter(w.index, enemy.index))
-        const mark =
-          enemy.stun > 0
-            ? '瘫痪'
-            : enemy.shield > 0
-              ? gua[enemy.index].name + (match ? ' · 可冲破' : ' · 护盾')
-              : names[enemy.kind]
-        label(c, mark, x, b - 15, match || enemy.stun ? '#ffd67b' : '#9eefff', 15)
-        bar(c, x, b - 5, 92, enemy.hp / enemy.maxHp, '#fc465b')
-        if (enemy.shield > 0) bar(c, x, b + 1, 92, enemy.shield / enemy.maxShield, '#85ecff')
-      }
+    if (a.hp <= 0 || this.minimal) return
+    if (a.burn > 0) glow(fx, x, y - 15, 32, '#ff5927', 0.35 * this.intensity)
+    if (a.slow > 0) glow(fx, x, y - 5, 23, '#39eeff', 0.35 * this.intensity)
+  }
+
+  private bars(enemy: Enemy, g: Game) {
+    const { c } = this,
+      { x, y, rank } = enemy
+    const h = rank === 2 ? 168 : rank === 1 ? 106 : round(2.7 * enemy.r + 6)
+    const k = this.uiScale
+    if (enemy.quest) {
+      label(c, '守将', x, y - h - 12, '#ffbb77', 14 * k)
+      bar(c, x, y - h - 5, 86, enemy.hp / enemy.maxHp, '#ff8157')
     }
+    if (!rank) return
+    const b = y - h - 3
+    const shield = enemy.shield > 0
+    const top = b - g.p.y + this.h / 2
+    const nearHud = top < (this.w < this.h * 0.94 ? 425 : 175) + 30 * k
+    // The status strip still carries a complete hint for enemies behind the HUD.
+    if (nearHud) return
+    if (shield) {
+      const hint = g.shieldHint(enemy)
+      const ready = g.inBurst(enemy) && !!g.breaker(enemy) && g.burstCd <= 0
+      const text = ready ? hint : gua[enemy.index].name + '盾 · ' + hint
+      c.save()
+      c.translate(x, b - 19 * k)
+      c.scale(k, k)
+      c.font = 'bold 14px "PingFang SC",sans-serif'
+      const width = c.measureText(text).width + 40
+      c.fillStyle = '#112c34eb'
+      c.beginPath()
+      c.roundRect(-width / 2, -12, width, 24, 6)
+      c.fill()
+      const col = ready ? '#ffe085' : '#bfeaff'
+      yao(c, gua[enemy.index].lines, -width / 2 + 16, 0, 18, col)
+      c.fillStyle = col
+      c.textAlign = 'center'
+      c.fillText(text, 12, 5)
+      c.restore()
+    } else label(c, enemy.stun > 0 ? '瘫痪' : names[enemy.kind], x, b - 12, '#ffd67b', round(14 * k))
+    bar(c, x, b - 5, 92, enemy.hp / enemy.maxHp, '#fc465b')
+    if (shield) bar(c, x, b + 1, 92, enemy.shield / enemy.maxShield, '#85ecff')
+  }
+
+  private player(g: Game) {
+    const { c } = this,
+      p = g.p
+    const x = round(p.x),
+      y = round(p.y)
+    drop(c, x, y + 4, 34, 9, '#132a30a8')
+    drop(c, x, y + 4, 31, 7, g.journey.earth > 0 ? '#edbc6c' : '#8ecfc3')
+    drop(c, x, y + 4, 27, 5, '#163536')
+    this.hero.draw(c, this.art, g, 94)
+    if (g.breakTime > 1.05) {
+      // Fractured sign left over the feet only for a successful shield break.
+      const r = g.options.reduced ? 45 : 39 + 100 * (1.25 - g.breakTime)
+      c.save()
+      c.globalAlpha = Math.min(1, (g.breakTime - 1.05) * 6)
+      for (let i = 0; i < 5; i++) {
+        const a = (TAU * i) / 5
+        c.beginPath()
+        c.arc(x, y - 29, r, a + 0.09, a + 0.84)
+        stroke(c, ink, 4)
+        stroke(c, '#ffe388', 2)
+      }
+      c.restore()
+    }
+    if (g.guard || g.blockElapsed < 0.3) {
+      c.save()
+      const hit = g.blockElapsed < 0.3
+      const r = hit && !g.options.reduced ? 50 + g.blockElapsed * 47 : 50
+      c.globalAlpha = hit ? 1 - g.blockElapsed / 0.3 : 0.86
+      circle(c, x, y - 33, r)
+      stroke(c, '#604825', 4)
+      stroke(c, '#ffdd79', 2.5)
+      if (hit) {
+        c.beginPath()
+        c.arc(x, y - 33, r - 4, -2.7, -0.4)
+        stroke(c, '#ffdd79', 6)
+      }
+      c.restore()
+    }
+    bar(c, x, y + 17, 54, p.hp / p.maxHp, '#66f7ac')
+    if (p.stone > 0) bar(c, x, y + 24, 54, p.stone, '#96f245')
+    if (p.root > 0 || p.slow > 0)
+      label(c, p.root > 0 ? '石化' : '迟缓', x, y + 51, '#a2ffba', round(14 * this.uiScale))
   }
   private projectile(m: Game['arsenal']['missiles'][number]) {
     const { c } = this,
       { x, y, vx, vy, color, form, ult } = m
     const a = Math.atan2(vy, vx)
+    if (this.minimal) {
+      drop(c, x, y - 8, ult ? 12 : 9, 4, color, a)
+      return
+    }
     c.save()
     c.translate(x, y - 8)
     c.rotate(a)
@@ -700,7 +790,18 @@ export class Stage {
     c.translate(x, y)
     c.lineJoin = 'round'
     c.lineCap = 'round'
-    c.globalAlpha = Math.min(1, (1 - u) * 1.58) * (crowded && !f.sig ? 0.61 : 1)
+    c.globalAlpha = this.intensity * Math.min(1, (1 - u) * 1.58) * (crowded && !f.sig ? 0.61 : 1)
+    if (this.minimal) {
+      if (end) line(c, 0, 0, end.x - x, end.y - y, color, 2.4)
+      else {
+        c.beginPath()
+        const a = f.angle ?? 0
+        c.arc(0, 0, radius, kind === 'arc' ? a - 1.45 : 0, kind === 'arc' ? a + 1.45 : TAU)
+        stroke(c, color, 3)
+      }
+      c.restore()
+      return
+    }
     if (end) {
       const dx = end.x - x,
         dy = end.y - y

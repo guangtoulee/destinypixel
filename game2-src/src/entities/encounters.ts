@@ -1,3 +1,6 @@
+import type { Options } from '../core/settings'
+import { gua } from '../core/gua'
+import { hasExit, pace, type Forecast } from './pressure'
 import type { Enemy, Kind, Point, World } from '../core/model'
 import { bossesByMap, names, tierOf, wavesByMap, type Boss } from './bestiary'
 
@@ -89,20 +92,22 @@ const patterns = {
   // Duration of tell / duration of attack / recovery / attack reach / activation distance
   // Regular enemies share a budget for telegraphed moves to keep the floor readable.
   dart: [0.8, 0.26, 4.5, 560, 550],
-  stomp: [0.92, 0.32, 3.2, 108, 105],
-  lunge: [0.8, 0.43, 3.5, 230, 201],
+  rock: [1.25, 1.25, 3.2, 150, 240],
+  fault: [1.25, 0.7, 3.5, 220, 300],
+  current: [1.2, 1.1, 4.5, 465, 435],
+  gust: [1.1, 0.68, 4, 430, 420],
   spout: [0.88, 0.3, 3.8, 320, 310],
-  thunder: [1.05, 0.45, 2.0, 68, 465],
+  thunder: [1.2, 1.02, 2.0, 85, 465],
   web: [1.02, 2.13, 1.45, 95, 415],
   trample: [0.95, 0.64, 2.0, 516, 418],
   needles: [0.97, 1.1, 1.8, 530, 490],
   breath: [1.18, 1.75, 1.33, 615, 562],
   mire: [1.25, 2.76, 1.12, 80, 590],
-  rake: [1.17, 0.38, 1.35, 530, 504],
+  rake: [1.17, 0.64, 1.35, 530, 504],
   hunt: [1.01, 0.61, 1.43, 526, 494],
-  dive: [0.82, 0.48, 2.4, 510, 425],
+  dive: [1.1, 0.48, 2.4, 510, 425],
   slam: [1.08, 0.36, 2.1, 244, 192],
-  echo: [0.95, 1.65, 3.0, 610, 450],
+  echo: [1.3, 1.65, 3.0, 610, 450],
   pounce: [0.65, 0.42, 1.9, 358, 300],
   embers: [0.86, 0.35, 1.9, 445, 405],
   gaze: [1.1, 2.36, 1.1, 715, 675],
@@ -114,12 +119,15 @@ type Attack = keyof typeof patterns
 function pattern(kind: Kind, cycle: number): Attack {
   switch (kind) {
     case 'warden':
-    case 'kappa':
       return 'dart'
+    case 'kappa':
+      return 'current'
+    case 'harpy':
+      return 'gust'
     case 'golem':
-      return 'stomp'
+      return 'rock'
     case 'oni':
-      return 'lunge'
+      return 'fault'
     case 'wyrm':
       return 'spout'
     case 'thunder':
@@ -159,7 +167,9 @@ type Cast = {
   fired: number
   marks: Point[]
 }
-type Mind = { cooldown: number; cycle: number; cast?: Cast }
+type Mind = { cooldown: number; cycle: number; cast?: Cast; ready?: number; follow?: number }
+type Reservation = Forecast & { owner?: Enemy; heavy: boolean; name: string }
+type Burn = Point & { age: number; angle: number; hit: boolean }
 type Shot = Point & {
   kind: 'snake' | 'crack' | 'ember' | 'tide' | 'needle' | 'shard'
   angle: number
@@ -173,7 +183,7 @@ const rushWidth: Partial<Record<Attack, number>> = {
   charge: 55,
   pounce: 36,
   trample: 40,
-  lunge: 27,
+
   hunt: 55,
 }
 const isRush = (m: Attack) => !!rushWidth[m]
@@ -181,11 +191,16 @@ const isRush = (m: Attack) => !!rushWidth[m]
 // so moving away works even when the attacker has already fallen.
 const firstStrike = 18,
   impactRadius = 115,
-  impactDelay = 1.18
+  impactDelay = 1.2,
+  sequence = 0.35,
+  gap = 0.43,
+  trailDelay = 1.1,
+  trailLength = 252,
+  trailWidth = 43
 
 // 阵前盾卫放出锁路斩。落点、角度和宽度均在预警开始时确定，允许从空隙穿过。
-type Lane = Point & { angle: number; width: number }
-const laneTell = 1.08,
+type Lane = Point & { angle: number; width: number; delay: number }
+const laneTell = 1.1,
   laneReach = 520
 // The boss paintings share the same ground anchor. Keep the pull
 // point and overlaid core at the mouth even when the sprite is mirrored.
@@ -203,6 +218,56 @@ const halfAngle = (m: Attack) =>
           : m === 'needles'
             ? 0.69
             : 0.77
+const ink = '#a72721'
+const marker = '#ffeac9'
+// Keep the normal source point for knockback while identifying area hits in local replays.
+const traceSource = (at: Point, kind: string) => ({ x: at.x, y: at.y, kind })
+const protectedPath = '#0b7062'
+const ember = '#d74323'
+const impact = (age: number) => Math.abs(age) <= 0.055
+const fires = (before: number, after: number, start = 0) => before < start && after >= start
+const inside = (p: Point, o: Point, a: number, length: number, width: number) => {
+  const dx = p.x - o.x,
+    dy = p.y - o.y
+  const c = Math.cos(a),
+    s = Math.sin(a)
+  return Math.abs(dx * c + dy * s) <= length && Math.abs(dy * c - dx * s) <= width
+}
+const blocksRay = (r: Lane, p: Point, age: number, radius: number) =>
+  impact(age - r.delay) && inside(p, r, r.angle, laneReach + radius, r.width + radius)
+const tell: Partial<Record<Attack | 'fire', [number, string]>> = {
+  dive: [0, '线定后横移 · 落地反击'],
+  echo: [1, '迎着双边缺口穿环'],
+  fire: [2, '横切火痕 · 暂勿折返'],
+  thunder: [3, '侧移避雷 · 等第一印熄灭'],
+  gust: [4, '横风侧推 · 可借力移位'],
+  current: [5, '穿过水流中缝'],
+  rock: [6, '绕背击碎岩心'],
+  fault: [7, '停在两道裂缝之间'],
+}
+const bossHint: Partial<Record<Attack, string>> = {
+  gaze: '凝视 · 走出扇面以消退石化',
+  vortex: '吞噬 · 先远离，再横移躲冲撞',
+  mire: '毒池 · 数字小的先散',
+  rake: '爪痕 · 两道错时结算',
+  needles: '针雨 · 从扇面留白穿过',
+}
+const poolLife = (i: number) => 1.55 + i * 0.24
+const banks = (move: 'fault' | 'current', p: Point, origin: Point, angle: number, age: number, r: number) => {
+  const dx = p.x - origin.x,
+    dy = p.y - origin.y
+  const localX = dx * Math.cos(angle) + dy * Math.sin(angle)
+  const side = dy * Math.cos(angle) - dx * Math.sin(angle)
+  if (move === 'current')
+    return (
+      Math.abs(localX) < patterns.current[3] / 2 + r && Math.abs(side) < 155 + r && Math.abs(side) > 64 - r
+    )
+  return (
+    Math.abs(localX) < patterns.fault[3] + r &&
+    ((impact(age) && side > 64 - r && side < 224 + r) ||
+      (impact(age - sequence) && side < r - 64 && side > -224 - r))
+  )
+}
 const tint = (m: Attack) => {
   switch (m) {
     case 'mire':
@@ -218,7 +283,7 @@ const tint = (m: Attack) => {
     case 'spout':
     case 'thunder':
       return '#78dfff'
-    case 'stomp':
+    case 'rock':
     case 'trample':
       return '#ff7456'
     case 'gaze':
@@ -257,8 +322,95 @@ export class Encounters {
   private strike?: { marks: Point[]; age: number }
   private lanes?: { rays: Lane[]; age: number }
   private laneWaves = 0
+  private trail?: Burn
+  private nextTrail = 36
+  private sentThunder = false
+  private sentFire = false
+  private retryLane = 60
+  private lastElite = -10
+  private firstBoss = false
+  private reservations: Reservation[] = []
+  private seen = new Set<string>()
+  assistSeconds = 0
+  lastTell = ''
+  get threatCount() {
+    return this.reservations.length
+  }
 
-  constructor(private g: World) {}
+  rockGuard(e: Enemy) {
+    const c = this.minds.get(e)?.cast
+    return c?.move === 'rock' && e.stun <= 0 && Math.cos(toward(e, this.g.p) - c.angle) >= 0
+  }
+
+  private announce(name: string, seconds: number, description?: string) {
+    if (this.seen.has(name)) return
+    this.seen.add(name)
+    this.assistSeconds = Math.max(this.assistSeconds, seconds)
+    const lesson = tell[name as Attack]
+    if (lesson) {
+      const a = gua[lesson[0]]
+      this.lastTell = a.name + '为' + a.nature + ' · ' + lesson[1]
+      this.g.message(this.lastTell)
+    } else if (description) this.g.message(description)
+  }
+
+  private openSlot(heavy: boolean, owner?: Enemy) {
+    const t = this.g.time
+    if (this.firstBoss && owner?.rank !== 2) return false
+    if (owner?.kind === 'harpy' && this.shots.some((s) => distance(s, this.g.p) < 255)) return false
+    // Give a newly arrived elite first refusal, including the first 90 s wave.
+    if (!owner?.rank && !this.final && milestones.some((mark) => t > mark - 2.6 && t < mark + 1.6))
+      return false
+    if (t < 90 && !this.final && this.reservations.length) return false
+    let slots = 2
+    for (const z of this.reservations) {
+      if (heavy && z.heavy && --slots === 0) return false
+      if ((!heavy && z.name === 'fire') || z.name === 'gust') return false
+      if (
+        owner?.kind === 'harpy' ||
+        (owner?.rank &&
+          z.owner?.rank &&
+          Math.abs(patterns[pattern(owner.kind, this.minds.get(owner)!.cycle)][0] + z.clock.age) <
+            (this.g.danger ? 0.58 : 0.78))
+      )
+        return false
+    }
+    return true
+  }
+
+  private reserve(zone: Reservation, advice?: string) {
+    const g = this.g,
+      windup = -zone.clock.age
+    if (zone.owner?.rank && g.time + windup - this.lastElite < (g.danger ? 0.58 : 0.78)) return false
+    if (zone.heavy && !hasExit(g, this.reservations, zone)) return false
+    this.reservations.push(zone)
+    g.trace?.('tell', {
+      move: zone.name,
+      kind: zone.owner?.kind ?? 'floor',
+      windup,
+      groups: this.threatCount,
+    })
+    if (zone.owner?.rank || !zone.owner)
+      g.trace?.('lock', { move: zone.name, due: g.time + windup, x: g.p.x, y: g.p.y })
+    this.announce(zone.name, windup, advice)
+    return true
+  }
+
+  private refreshThreats() {
+    for (let i = this.reservations.length - 1; i >= 0; i--) {
+      const { owner, clock, name } = this.reservations[i]
+      if (
+        owner
+          ? owner.hp > 0 && this.minds.get(owner)?.cast === clock
+          : clock === this.trail || clock === this.lanes || clock === this.strike
+      )
+        continue
+      if (owner && clock.age < 0) this.g.trace?.('interrupt', { move: name, kind: owner.kind })
+      this.reservations.splice(i, 1)
+    }
+  }
+
+  constructor(private g: World & { options?: Options }) {}
 
   // 根据过去约 0.2 秒的实际位移预判直行路线，传送、击退与停步不产生虚假提前量。
   private track(dt: number) {
@@ -337,9 +489,10 @@ export class Encounters {
       !this.final &&
       (g.level >= 4 || g.time >= 36) &&
       rand() < Math.min(0.58, 0.09 + (g.level - 1) * 0.022 + t * 0.5)
-    if (rank || ranged || kind === 'golem' || kind === 'wyrm' || kind === 'oni') {
+    const airborne = kind === 'harpy' && !this.final && g.time > 46 && e.id % 4 === 0
+    if (rank || ranged || airborne || kind === 'golem' || kind === 'wyrm' || kind === 'oni') {
       this.minds.set(e, {
-        cooldown: rank ? 0.82 + rand() * 0.58 : ranged ? 0.22 + rand() * 0.61 : 1.2 + rand() * 2,
+        cooldown: rank ? 0 : ranged || airborne ? 0.22 + rand() * 0.61 : 0.35 + rand() * 1.1,
         cycle: 0,
       })
     }
@@ -353,7 +506,11 @@ export class Encounters {
   summon(kind: Boss) {
     const g = this.g,
       p = g.p
-    this.final = true
+    this.final = this.firstBoss = true
+    this.reservations.length = 0
+    this.assistSeconds = 0
+    this.trail = undefined
+    this.lastElite = -10
     this.shots.length = 0
     this.strike = undefined
     this.lanes = undefined
@@ -433,7 +590,15 @@ export class Encounters {
     }
     this.bank = Math.min(5, this.bank + dt * (this.final ? (2.58 + 0.075 * g.level) * density : rate))
     while (this.bank >= 1 && g.enemies.length < cap) {
-      this.spawn(randomMob())
+      // 按原有刷怪配额保留第一次示范的施法者，不额外加怪。
+      const firstThunder = !this.sentThunder && g.time >= firstStrike
+      const firstFire = !this.sentFire && g.time >= this.nextTrail
+      if (!this.final && (firstThunder || firstFire)) {
+        const pos = this.entry(true, this.heading ?? rand() * TAU)
+        this.spawn(firstThunder ? choose(large) : 'wisp', pos.x, pos.y)
+        if (firstThunder) this.sentThunder = true
+        else this.sentFire = true
+      } else this.spawn(randomMob())
       this.bank--
     }
     if (!this.final && g.time >= this.nextWave) {
@@ -454,9 +619,9 @@ export class Encounters {
         // A fast front line breaks through before the rest of each flank arrives.
         if (leader) {
           mob.speed *= 1.65
-          if (g.time >= 72) {
+          if (g.time >= 60) {
             mob.shield = mob.maxShield = Math.ceil(mob.hp * (1.3 + 1.7 * t))
-            if (!i) this.lockLanes(mob)
+            if (!i && g.time >= this.retryLane) this.lockLanes(mob)
           }
         } else if (i < n * 0.25) mob.speed *= 1.35 + 0.6 * t
       }
@@ -467,77 +632,163 @@ export class Encounters {
   private lockLanes(leader: Enemy) {
     const g = this.g,
       p = g.p
-    // 与橙圈错开，避免预警彼此遮盖。
-    if (this.strike) return
+    if (
+      this.strike ||
+      this.lanes ||
+      this.trail ||
+      !this.openSlot(true) ||
+      this.reservations.some((z) => z.owner?.rank)
+    )
+      return
     const angle = this.heading ?? toward(leader, p)
     const width = g.time < 240 ? 52 : 62
-    const rays: Lane[] = [{ x: p.x, y: p.y, angle, width }]
+    const rays: Lane[] = [{ x: p.x, y: p.y, angle, width, delay: 0 }]
     if (g.time >= 180 || g.danger) {
       const center = offset(p, angle, this.heading === undefined ? 0 : 204)
-      rays.push({ ...center, angle: angle + Math.PI / 2, width })
+      rays.push({ ...center, angle: angle + Math.PI / 2, width, delay: g.danger ? 0.45 : 0.6 })
     }
-    this.lanes = { rays, age: -laneTell }
-    if (!this.laneWaves++) g.message('盾卫锁路 · 侧身避开红线')
+    const lane = { rays, age: -laneTell }
+    if (
+      !this.reserve(
+        {
+          clock: lane,
+          heavy: true,
+          name: rays.length > 1 ? 'cross' : 'lane',
+          blocks: (at, t, r) => rays.some((ray) => blocksRay(ray, at, t, r)),
+        },
+        rays.length > 1 ? '交错锁路 · 先闪横线再回切' : '盾卫锁路 · 侧身避开红线',
+      )
+    )
+      return
+    this.lanes = lane
+    this.laneWaves++
+    this.retryLane = g.time + (g.time < 90 ? 14 : 6.5)
   }
 
   private cut(dt: number) {
     const lane = this.lanes
     if (!lane) return
     const { p } = this.g
-    const warning = lane.age < 0
+    const before = lane.age
     lane.age += dt
-    if (warning && lane.age >= 0) {
-      for (const r of lane.rays) {
-        const x = p.x - r.x,
-          y = p.y - r.y,
-          dx = Math.cos(r.angle),
-          dy = Math.sin(r.angle)
-        if (Math.abs(x * dy - y * dx) < r.width && Math.abs(x * dx + y * dy) < laneReach) {
-          this.g.hurt(28, r, 165)
-          break
-        }
+    for (const r of lane.rays) {
+      if (!fires(before, lane.age, r.delay)) continue
+      this.g.trace?.('cast', { kind: 'floor', move: 'lane', delay: r.delay })
+      if (blocksRay(r, p, r.delay, p.r)) {
+        this.g.hurt(28, traceSource(r, 'lane'), 165)
       }
     }
-    if (lane.age > 0.22) this.lanes = undefined
+    if (lane.age > lane.rays[lane.rays.length - 1].delay + 0.22) this.lanes = undefined
+  }
+
+  private marks(angle: number) {
+    const g = this.g,
+      p = g.p
+    const lead = this.heading === undefined ? 172 : clamp(pace(g) * (impactDelay + sequence), 180, 315)
+    const front = offset(p, angle, lead)
+    const turn = (this.laneWaves + Math.floor(g.time / 10)) % 2 ? -1 : 1
+    return [
+      { x: p.x, y: p.y },
+      front,
+      g.danger ? offset(front, angle + (turn * Math.PI) / 2, 170) : offset(p, angle, lead * 0.5),
+    ]
+  }
+
+  private thunderHits(before: number, age: number, marks: Point[], reach: number, damage: number) {
+    const g = this.g
+    for (let i = 0; i < marks.length; i++) {
+      if (!fires(before, age, i * sequence)) continue
+      g.trace?.('strike', { move: 'thunder', order: i + 1 })
+      const mark = marks[i]
+      if (distance(mark, g.p) < reach + g.p.r) g.hurt(damage, traceSource(mark, 'thunder'), 160)
+      g.ring(mark, ember, reach, 0.23)
+      g.particles(mark, ember, 10)
+    }
   }
 
   private groundStrike(dt: number) {
     const g = this.g,
       p = g.p
-    if (!this.final && !this.lanes && g.time >= this.nextStrike) {
-      const caster = g.enemies.find(
-        (e) => tierOf(e.kind) === 2 && e.hp > 0 && e.stun <= 0 && distance(e, p) < 600,
-      )
-      if (caster) {
-        if (this.nextStrike === firstStrike) g.message('重妖落雷 · 离开橙色预警圈')
-        this.nextStrike = g.time + Math.max(5.2, 10 - (g.time - firstStrike) / 83)
-        const marks: Point[] = [{ x: p.x, y: p.y }]
-        const a = this.heading ?? toward(p, caster)
-        // 锁定落雷时的直行路线。圆心在 1.18 秒的预警期间不再移动，可侧闪。
-        if (g.time >= 90) marks.push(offset(p, a, 205))
-        if (g.time >= 270) marks.push(offset(p, a, this.heading === undefined ? -205 : 395))
-        this.strike = { marks, age: -impactDelay }
-        g.ring(caster, '#ff853e', 64, 0.48)
+    if (!this.final && !this.lanes && !this.strike && !this.trail && this.openSlot(true)) {
+      if (!this.laneWaves && g.time >= this.retryLane) {
+        const guard = g.enemies.find(
+          (e) => e.hp > 0 && !e.rank && tierOf(e.kind) === 2 && distance(e, p) < 600,
+        )
+        if (guard) {
+          guard.shield = guard.maxShield = guard.hp
+          this.lockLanes(guard)
+        }
+      } else if (g.time >= this.nextTrail && g.time < 590) {
+        const wisp = g.enemies.find(
+          (e) => e.kind === 'wisp' && e.hp > 0 && e.stun <= 0 && distance(e, p) < 550,
+        )
+        if (wisp) {
+          const angle = this.heading ?? toward(wisp, p)
+          const fire = { ...offset(p, angle, -60), angle, age: -trailDelay, hit: false }
+          if (
+            this.reserve({
+              name: 'fire',
+              heavy: true,
+              clock: fire,
+              blocks: (at, age, r) =>
+                age >= 0 && inside(at, fire, angle, trailLength / 2 + r, trailWidth + r),
+            })
+          ) {
+            this.trail = fire
+            this.nextTrail = g.time + 34
+            g.ring(wisp, ember, 46, 0.45)
+          }
+        }
+      } else if (g.time >= this.nextStrike) {
+        const caster = g.enemies.find(
+          (e) => tierOf(e.kind) === 2 && e.hp > 0 && e.stun <= 0 && distance(e, p) < 600,
+        )
+        if (caster) {
+          const marks = this.marks(this.heading ?? toward(p, caster))
+          const strike = { marks, age: -impactDelay }
+          if (
+            this.reserve({
+              name: 'thunder',
+              heavy: true,
+              clock: strike,
+              blocks: (at, age, r) =>
+                marks.some((m, i) => impact(age - i * sequence) && distance(m, at) < impactRadius + r),
+            })
+          ) {
+            this.strike = strike
+            this.nextStrike = g.time + Math.max(5.2, 10 - (g.time - firstStrike) / 83)
+            g.ring(caster, ember, 64, 0.48)
+          }
+        }
       }
     }
     if (this.strike) {
       const s = this.strike
-      const warning = s.age < 0
+      const before = s.age
       s.age += dt
-      if (warning && s.age >= 0) {
-        const hit = s.marks.find((m) => distance(m, p) < impactRadius)
-        if (hit) g.hurt(19 + (s.marks.length - 1) * 5, hit, 160)
-        for (const m of s.marks) {
-          g.ring(m, '#ff853e', impactRadius, 0.38)
-          g.particles(m, '#ff853e', 16)
-        }
+      this.thunderHits(before, s.age, s.marks, impactRadius, g.time < 90 ? 19 : 27)
+      if (s.age >= 2 * sequence + 0.32) this.strike = undefined
+    }
+    if (this.trail) {
+      const fire = this.trail
+      if (fires(fire.age, fire.age + dt)) g.trace?.('cast', { kind: 'wisp', move: 'fire' })
+      fire.age += dt
+      if (
+        fire.age >= 0 &&
+        !fire.hit &&
+        inside(p, fire, fire.angle, trailLength / 2 + p.r, trailWidth + p.r)
+      ) {
+        fire.hit = true
+        g.hurt(15, traceSource(fire, 'fire'), 100)
       }
-      if (s.age >= 0.32) this.strike = undefined
+      if (fire.age > 1.7) this.trail = undefined
     }
   }
 
   update(dt: number) {
     if (dt <= 0) return
+    this.assistSeconds = Math.max(0, this.assistSeconds - dt)
+    this.refreshThreats()
     this.track(dt)
     if (this.wave(dt)) return
     const g = this.g,
@@ -561,6 +812,8 @@ export class Encounters {
         // 盾破前可顶着控制推进，破盾后沿用常规的硬直和击退。
         e.stun = e.slow = e.kx = e.ky = 0
       }
+      // A locked attack cannot drift away from its warning because of knockback.
+      if (this.minds.get(e)?.cast) e.kx = e.ky = 0
       if (e.kind === 'minotaur') e.kx = e.ky = 0
       if (e.kind === 'golem') {
         const friction = Math.exp(-28 * dt)
@@ -592,13 +845,15 @@ export class Encounters {
         if (e.rank) g.ring(e, '#ff5638', e.r * 2.6, 0.64)
         continue
       }
-      if (e.stun > 0) {
-        // Chip stuns pause a cast. A broken shield cancels the cast entirely.
+      if (this.firstBoss && e.rank === 1) continue
+      if (e.stun > 0 && (!mind?.cast || e.stun > 0.35)) {
+        // Cosmetic flinches never change the locked impact time. A long stun interrupts the cast.
         if (mind?.cast && e.stun > 0.35) {
           mind.cast = undefined
+          if (e.rank === 2) this.firstBoss = false
           mind.cooldown = 0.68
         }
-      } else {
+      } else if (!mind?.ready || g.time >= mind.ready) {
         const a = toward(e, p)
         if (Math.abs(p.x - e.x) > 4 && !mind?.cast) e.face = p.x > e.x ? 1 : -1
         if (!(mind && this.attack(e, mind, d, a, dt)) && d > e.r + p.r - 4) {
@@ -635,7 +890,7 @@ export class Encounters {
             g.hurt(table[e.kind][4] * (e.rank ? 1 : contactScale), e, 130)
         }
       }
-      if (!e.rank) this.separate(e, dt)
+      if (!e.rank && !mind?.cast) this.separate(e, dt)
     }
     // 后加入网格的怪物也会挤动前面的怪物，等所有推挤和吞噬牵引结算后再检查结界。
     if (g.arena) for (const e of g.enemies) confine(e, g.arena, e.r)
@@ -672,6 +927,35 @@ export class Encounters {
     else this.cells.set(key, [e])
   }
 
+  private predict(e: Enemy, c: Cast, at: Point, age: number, r: number) {
+    const { move, angle, marks } = c
+    const [, duration, , reach] = patterns[move]
+    if (age < -0.055 || age > duration + 0.05) return false
+    if (move === 'thunder')
+      return marks.some((m, i) => impact(age - i * sequence) && distance(m, at) < reach + r)
+    if (move === 'rake')
+      return [0, 1].some(
+        (i) =>
+          impact(age - i * sequence) && inside(at, marks[0], angle + (i * Math.PI) / 2, reach + r, 48 + r),
+      )
+    if (move === 'web' || move === 'mire')
+      return marks.some((m, i) => (move !== 'mire' || age < poolLife(i)) && distance(m, at) < reach + r)
+    if (move === 'current' || move === 'fault') return banks(move, at, marks[0], angle, age, r)
+    if (move === 'vortex') return distance(at, maw(e)) < 48 + r
+    const d = distance(at, e),
+      angleDiff = toward(e, at) - angle
+    if (move === 'echo')
+      return Math.abs(d - (reach * age) / duration) < r + 22 && Math.cos(angleDiff) < Math.cos(gap)
+    if (move === 'rock') return impact(age) && d < reach + r && Math.cos(angleDiff) >= 0
+    if (isRush(move)) {
+      const step = (reach * (Math.max(age, 0) - Math.max(0, c.age))) / duration
+      return distance(at, offset(e, angle, step)) < size(move) + r + 22
+    }
+    if (move === 'slam' || move === 'gaze' || move === 'breath')
+      return d < reach + r && Math.cos(angleDiff) > Math.cos(halfAngle(move))
+    return false
+  }
+
   private attack(e: Enemy, m: Mind, d: number, a: number, dt: number) {
     const g = this.g,
       p = g.p
@@ -679,29 +963,41 @@ export class Encounters {
       m.cooldown -= dt
       const move = pattern(e.kind, m.cycle)
       if (m.cooldown > 0 || d > patterns[move][4]) return false
-      if (!e.rank) {
-        if (this.activeCasts >= (g.time >= 180 && !this.final ? 5 : 3)) return false
-        this.activeCasts++
-      }
-      // 射手和突进精英开招时预判一小段位移，随后锁死方向，实弹沿预警线飞行。
+      const heavy = e.rank > 0 || (move !== 'dart' && move !== 'spout')
+      if (!e.rank && (g.time < 32 || this.activeCasts >= (g.time >= 180 && !this.final ? 5 : 3))) return false
+      if (!this.openSlot(heavy, e)) return false
       if (!this.final && this.heading !== undefined && (move === 'dart' || isRush(move))) {
         const lead = Math.min(d / 300, 1) * (move === 'dart' ? 0.87 : 0.64)
         a = Math.atan2(p.y + this.velocity.y * lead - e.y, p.x + this.velocity.x * lead - e.x)
       }
-      // Lock the marks at the start of the tell. The warning area's center must
-      // not follow the player, even if the caster gets knocked sideways.
       const marks: Point[] = []
-      if (move === 'stomp') marks.push({ x: e.x, y: e.y })
-      if (move === 'rake' || move === 'web' || move === 'mire' || move === 'thunder')
+      if (move === 'rake' || move === 'web' || move === 'mire' || move === 'fault')
         marks.push({ x: p.x, y: p.y })
-      if (move === 'thunder' || move === 'web') {
-        for (const sign of [-1, 1])
-          marks.push(offset(p, a + (sign * Math.PI) / 2, move === 'web' ? 179 : 142))
+      if (move === 'thunder') marks.push(...this.marks(this.heading ?? a))
+      if (move === 'web') for (const sign of [-1, 1]) marks.push(offset(p, a + (sign * Math.PI) / 2, 179))
+      if (move === 'mire') for (let i = 0; i < 5; i++) marks.push(offset(p, a + (i * TAU) / 5, 185))
+      if (move === 'current' || move === 'gust') marks.push(offset(e, a, patterns[move][3] / 2))
+      if (move === 'fault') a = this.heading ?? a
+      if (move === 'echo') a += (m.cycle % 2 ? -1 : 1) * 0.56
+      if (move === 'charge' && m.follow !== undefined) a = m.follow
+      const cast = { move, angle: a, age: -patterns[move][0], hit: false, fired: 0, marks }
+      if (
+        !this.reserve(
+          {
+            clock: cast,
+            owner: e,
+            heavy,
+            name: move,
+            blocks: (at, age, r) => this.predict(e, cast, at, age, r),
+          },
+          bossHint[move],
+        )
+      ) {
+        m.cooldown = 0.16
+        return false
       }
-      if (move === 'mire') {
-        for (let i = 0; i < 5; i++) marks.push(offset(p, a + (i * TAU) / 5, 185))
-      }
-      m.cast = { move, angle: a, age: -patterns[move][0], hit: false, fired: 0, marks }
+      if (!e.rank) this.activeCasts++
+      m.cast = cast
       e.kx = e.ky = 0
     }
     const c = m.cast,
@@ -709,7 +1005,24 @@ export class Encounters {
     const [, duration, recovery, reach] = patterns[move]
     const before = c.age
     c.age += dt
+    if (move === 'dive' && g.danger && m.cycle > 0 && fires(before, c.age, -0.8)) {
+      c.angle = a
+      g.trace?.('lock', { move, angle: c.angle, due: g.time - c.age })
+    }
+    if (move === 'rock' && !this.rockGuard(e) && d < reach + 30) {
+      m.cast = undefined
+      e.shield = 0
+      e.stun = 1.6
+      m.cooldown = 1.0
+      g.ring(e, protectedPath, 135, 0.42)
+      g.message('绕背破岩 · 巨像失衡')
+      return true
+    }
     if (c.age < 0) return true
+    if (before < 0) {
+      if (e.rank) this.lastElite = g.time
+      g.trace?.('cast', { kind: e.kind, move, cycle: m.cycle })
+    }
     const step = Math.min(duration, c.age) - Math.max(0, before)
     const inCone = d < reach + p.r && Math.cos(a - c.angle) > Math.cos(halfAngle(move))
 
@@ -721,7 +1034,7 @@ export class Encounters {
       confine(e, g.arena, e.r)
       if (!c.hit && distance(e, p) < size(move) + p.r) {
         c.hit = true
-        g.hurt(move === 'charge' || move === 'hunt' ? 26 : move === 'lunge' ? 13 : 18, e, 355)
+        g.hurt(move === 'charge' || move === 'hunt' ? 26 : 18, e, 355)
         g.shake(6)
       }
       if (c.age * 24 >= c.fired) {
@@ -741,19 +1054,30 @@ export class Encounters {
         g.ring(e, '#ffb758', 148, 0.42)
         for (let i = 0; i < 14; i++) this.shoot(e, 'crack', c.angle + (i * TAU) / 14, 198)
       }
-    } else if (move === 'stomp' || move === 'thunder') {
-      if (before < 0) {
-        if (c.marks.some((mark) => distance(mark, p) < reach + p.r * 0.4))
-          g.hurt(move === 'stomp' ? 17 : 21, e, 180)
-        for (const mark of c.marks) {
-          g.ring(mark, tint(move), reach, 0.35)
-          g.particles(mark, tint(move), 12)
-        }
-        g.shake(move === 'stomp' ? 3 : 6)
+    } else if (move === 'thunder') {
+      this.thunderHits(before, c.age, c.marks, reach, 21)
+    } else if (move === 'rock' && before < 0 && d < reach + p.r && Math.cos(a - c.angle) >= 0) {
+      g.hurt(17, e, 220)
+    } else if (move === 'current' || move === 'fault') {
+      // The ±55ms tolerance is only for route sampling. Damage is edge-triggered.
+      if (
+        !c.hit &&
+        (move === 'current' || fires(before, c.age) || fires(before, c.age, sequence)) &&
+        banks(move, p, c.marks[0], c.angle, c.age, p.r)
+      ) {
+        c.hit = true
+        if (move === 'current') p.slow = Math.max(p.slow, 0.65)
+        g.hurt(move === 'current' ? 11 : 17, e, 88)
       }
+    } else if (move === 'gust' && inside(p, c.marks[0], c.angle, reach / 2 + p.r, 68 + p.r)) {
+      const dir = c.angle + ((e.id % 2 ? 1 : -1) * Math.PI) / 2
+      p.x += step * 168 * Math.cos(dir)
+      p.y += step * 168 * Math.sin(dir)
     } else if (move === 'web' || move === 'mire') {
       // Crossing the edge is survivable; remaining inside the venom causes periodic damage.
-      if (c.marks.some((mark) => distance(mark, p) < reach)) {
+      if (
+        c.marks.some((mark, i) => distance(mark, p) < reach + p.r && (move !== 'mire' || c.age < poolLife(i)))
+      ) {
         if (move === 'web') {
           p.slow = Math.max(p.slow, 0.48)
           if (!c.hit) {
@@ -765,23 +1089,24 @@ export class Encounters {
           g.hurt(16, e, 0)
         }
       }
-    } else if (move === 'rake' && before < 0) {
-      const { x, y } = c.marks[0],
-        alpha = toward(c.marks[0], p) - c.angle,
-        d0 = Math.hypot(p.x - x, p.y - y)
-      if (Math.min(Math.abs(Math.cos(alpha) * d0), Math.abs(Math.sin(alpha) * d0)) < 48 && d0 < reach)
-        g.hurt(28, e, 310)
-      g.shake(6)
-      g.particles(c.marks[0], tint(move), 28)
+    } else if (move === 'rake') {
+      for (let i = 0; i < 2; i++)
+        if (fires(before, c.age, i * sequence)) {
+          if (inside(p, c.marks[0], c.angle + (i * Math.PI) / 2, reach + p.r, 48 + p.r)) g.hurt(28, e, 310)
+          g.shake(5)
+          g.particles(c.marks[0], tint(move), 12)
+        }
     } else if (move === 'dart' && before < 0) {
-      this.shoot(e, e.kind === 'kappa' ? 'tide' : 'shard', c.angle, 252 + Math.min(110, g.time * 0.3))
+      this.shoot(e, 'shard', c.angle, 252 + Math.min(110, g.time * 0.3))
     } else if (move === 'spout' && before < 0) {
       for (let i = -1; i <= 1; i++) this.shoot(e, 'tide', c.angle + i * 0.19, 197)
     } else if (move === 'needles') {
       while (c.fired < 3 && c.age >= c.fired * 0.38) {
         const odd = c.fired % 2
-        for (let i = -3 + odd * 0.5; i <= 3; i++)
+        for (let i = -3 + odd * 0.5; i <= 3; i++) {
+          if (Math.abs(i - (m.cycle % 2 ? 1 : -1)) <= 0.5) continue
           this.shoot(e, 'needle', c.angle + i * 0.22, 208 + 12 * c.fired)
+        }
         c.fired++
       }
     } else if (move === 'breath') {
@@ -805,26 +1130,35 @@ export class Encounters {
         }
       }
     } else if (move === 'vortex') {
+      if (fires(before, c.age, duration - 0.72)) {
+        m.follow = c.angle = a
+        g.trace?.('lock', { move: 'charge', angle: a })
+      }
       const gravity = maw(e)
       const suction = 1 - 0.58 * Math.min(1, distance(p, gravity) / reach)
       if (d < reach) pull(p, gravity, 212 * suction * step)
       for (const mob of g.enemies) {
         if (mob.rank === 0 && mob.hp > 0 && distance(mob, gravity) < reach) pull(mob, gravity, 322 * step)
       }
-      if (distance(p, gravity) < 48) g.hurt(21, gravity, 145)
+      if (distance(p, gravity) < 48) g.hurt(21, traceSource(gravity, 'vortex'), 145)
     } else if (move === 'echo') {
       if (before < 0) {
         const count = Math.min(5, 10 - g.enemies.filter((other) => other.phantom && other.hp > 0).length)
         for (let i = 0; i < count; i++) {
           const pos = offset(e, (i * TAU) / 5 + c.angle, 89)
           const copy = this.spawn('harpy', pos.x, pos.y)
+          this.minds.delete(copy)
           copy.kind = 'siren'
           copy.phantom = true
           copy.speed = 166
           copy.r = 21
         }
       }
-      if (!c.hit && Math.abs(d - (reach * c.age) / duration) < p.r + 13) {
+      if (
+        !c.hit &&
+        Math.abs(d - (reach * c.age) / duration) < p.r + 13 &&
+        Math.cos(a - c.angle) < Math.cos(gap)
+      ) {
         c.hit = true
         p.slow = Math.max(p.slow, 2.25)
         g.hurt(10, e, 65)
@@ -843,7 +1177,10 @@ export class Encounters {
     }
     if (c.age >= duration) {
       m.cycle++
-      m.cooldown = recovery * (1 - Math.min(0.24, g.time / 2500))
+      if (e.rank === 2) this.firstBoss = false
+      if (move === 'dive') m.ready = g.time + (g.danger ? 0.78 : 1.0)
+      m.cooldown =
+        move === 'vortex' ? 0 : recovery * (1 - Math.min(0.24, g.time / 2500)) * (g.danger ? 0.9 : 1)
       m.cast = undefined
     }
     return true
@@ -867,14 +1204,10 @@ export class Encounters {
       const hit = distance(s, g.p) < g.p.r + (s.kind === 'crack' ? 11 : 6)
       if (hit) {
         if (s.kind === 'tide' && g.p.invuln <= 0 && !g.arena) g.p.slow = Math.max(g.p.slow, 0.5)
-        g.hurt(s.kind === 'crack' ? 18 : s.kind === 'tide' ? 11 : 14, s.last, 96)
+        g.hurt(s.kind === 'crack' ? 18 : s.kind === 'tide' ? 11 : 14, traceSource(s.last, s.kind), 96)
         g.particles(s, shotColors[s.kind], 5)
       }
-      if (
-        hit ||
-        s.age > (s.kind === 'crack' ? 2.15 : 4.7) ||
-        (g.arena && distance(s, g.arena) > g.arena.r)
-      ) {
+      if (hit || s.age > (s.kind === 'crack' ? 2.15 : 4.7) || (g.arena && distance(s, g.arena) > g.arena.r)) {
         this.shots.splice(i, 1)
       }
     }
@@ -882,39 +1215,24 @@ export class Encounters {
 
   draw(ctx: CanvasRenderingContext2D, over: boolean) {
     ctx.save()
+    const simple = this.g.options?.fx === 'minimal' || this.g.options?.reduced === true
     if (over) {
       for (const e of this.g.enemies) {
         if (!e.rank && e.shield > 0 && e.hp > 0) drawGuard(ctx, e)
         if (e.rank !== 2 || e.hp <= 0 || e.stun > 0.35) continue
         const cast = this.minds.get(e)?.cast
-        if (cast?.move === 'vortex') drawMaw(ctx, e, cast.age)
+        if (!simple && cast?.move === 'vortex') drawMaw(ctx, e, cast.age)
         if (cast?.move === 'gaze') drawEyes(ctx, e, cast)
       }
-      if (this.lanes) for (const r of this.lanes.rays) drawLane(ctx, r, this.lanes.age)
+      if (this.lanes) for (const r of this.lanes.rays) drawLane(ctx, r, this.lanes.age - r.delay)
+      if (this.strike) drawThunder(ctx, this.strike.marks, this.strike.age, impactRadius, simple)
+      if (this.trail) drawTrail(ctx, this.trail)
       for (const s of this.shots) drawShot(ctx, s)
-      if (this.strike) {
-        const s = this.strike
-        for (const mark of s.marks) {
-          ctx.save()
-          ctx.translate(mark.x, mark.y)
-          ctx.strokeStyle = ctx.fillStyle = '#ff853e'
-          drawMark(
-            ctx,
-            'thunder',
-            impactRadius,
-            s.age >= 0,
-            s.age < 0 ? 1 + s.age / impactDelay : s.age / 0.32,
-            1,
-            s.age,
-          )
-          ctx.restore()
-        }
-      }
     } else {
       for (const e of this.g.enemies) {
         if (e.hp <= 0 || e.stun > 0.35) continue
-        const cast = this.minds.get(e)?.cast
-        if (cast) drawCast(ctx, e, cast)
+        const m = this.minds.get(e)
+        if (m?.cast) drawCast(ctx, e, m.cast, m.cycle, this.g.danger, simple)
       }
     }
     ctx.restore()
@@ -922,6 +1240,150 @@ export class Encounters {
 }
 
 type Canvas = CanvasRenderingContext2D
+function stamp(c: Canvas, at: Point, id: number) {
+  const lines = gua[id].lines
+  c.save()
+  c.translate(at.x, at.y)
+  c.fillStyle = ink
+  c.fillRect(-21, -17, 42, 34)
+  c.strokeStyle = c.fillStyle = marker
+  c.lineWidth = 1.5
+  c.strokeRect(-20, -16, 40, 32)
+  for (let i = 0; i < 3; i++) {
+    const y = i * 8 - 10
+    if (lines[i] === '1') c.fillRect(-15, y, 30, 5)
+    else for (const x of [-15, 4]) c.fillRect(x, y, 11, 5)
+  }
+  c.restore()
+}
+
+function numberTag(c: Canvas, x: number, y: number, n: number) {
+  c.save()
+  c.translate(x, y)
+  c.globalAlpha = 1
+  c.fillStyle = ink
+  c.fillRect(-10, -12, 20, 24)
+  c.fillStyle = marker
+  c.font = 'bold 19px sans-serif'
+  c.textAlign = 'center'
+  c.textBaseline = 'middle'
+  c.fillText(String(n), 0, 0)
+  c.restore()
+}
+
+function drawThunder(c: Canvas, marks: Point[], age: number, r: number, simple: boolean) {
+  marks.forEach((mark, i) => {
+    const t = age - i * sequence
+    if (t > 0.32) return
+    c.save()
+    c.translate(mark.x, mark.y)
+    c.fillStyle = c.strokeStyle = t < 0 ? ink : ember
+    c.lineWidth = 3
+    if (simple && t >= 0) {
+      c.lineWidth = 5
+      circle(c, r)
+      c.stroke()
+    } else drawMark(c, 'thunder', r, t >= 0, t < 0 ? 1 + t / (impactDelay + i * sequence) : t / 0.32, 1, t)
+    if (t < 0) numberTag(c, 0, -r * 0.62, i + 1)
+    c.restore()
+  })
+  if (age < 0) stamp(c, offset(marks[0], -Math.PI / 2, r + 18), 3)
+}
+
+/** Select the same collision rectangle for the ink hatching, locking stroke
+ * and lingering mark. Insets show which phase of a multi-hit attack is live. */
+function band(c: Canvas, x: number, y: number, w: number, h: number, t: number, delay: number) {
+  c.save()
+  c.translate(x, y)
+  c.fillStyle = c.strokeStyle = t < 0 ? ink : ember
+  c.globalAlpha = t < 0 ? 0.16 : 0.36
+  c.fillRect(-w, -h, w * 2, h * 2)
+  c.globalAlpha = 0.9
+  c.lineWidth = 3
+  c.strokeRect(-w, -h, w * 2, h * 2)
+  c.beginPath()
+  c.rect(-w, -h, w * 2, h * 2)
+  c.clip()
+  c.globalAlpha = 0.48
+  c.lineWidth = 1.5
+  c.beginPath()
+  for (let dx = -w - h; dx < w + h; dx += 23) {
+    c.moveTo(dx - h, -h)
+    c.lineTo(dx + h, h)
+  }
+  c.stroke()
+  c.globalAlpha = 0.96
+  const lead = w * clamp(1 + t / delay, 0, 1)
+  c.fillRect(-lead, -2, lead * 2, 4)
+  c.restore()
+}
+
+function drawTrail(c: Canvas, fire: Burn) {
+  c.save()
+  c.translate(fire.x, fire.y)
+  c.rotate(fire.angle)
+  band(c, 0, 0, trailLength / 2, trailWidth, fire.age, trailDelay)
+  if (fire.age >= 0) {
+    c.strokeStyle = marker
+    c.lineWidth = 4
+    c.beginPath()
+    for (let i = 0; i <= 32; i++)
+      c.lineTo((i / 32 - 0.5) * trailLength, Math.sin(i * 2.13 + fire.age * 9) * 16)
+    c.stroke()
+  }
+  c.restore()
+  if (fire.age < 0) stamp(c, offset(fire, fire.angle + Math.PI, trailLength / 2), 2)
+}
+
+function drawBanks(c: Canvas, e: Enemy, cast: Cast) {
+  const { move, age, angle, marks } = cast
+  const [delay, , , length] = patterns[move]
+  c.save()
+  c.translate(marks[0].x, marks[0].y)
+  c.rotate(angle)
+  if (move === 'gust') {
+    const sign = e.id % 2 ? 1 : -1
+    band(c, 0, 0, length / 2, 68, age, delay)
+    c.lineWidth = 4
+    c.strokeStyle = ink
+    for (let x = -180; x <= 180; x += 54) {
+      const y = sign * (((age * 100 + 200) % 80) - 40)
+      c.beginPath()
+      c.moveTo(x - 13, y - 8 * sign)
+      c.lineTo(x, y + 8 * sign)
+      c.lineTo(x + 13, y - 8 * sign)
+      c.stroke()
+    }
+  } else {
+    const river = move === 'current'
+    const half = river ? length / 2 : length
+    for (const sign of [-1, 1]) {
+      const lag = river || sign === 1 ? 0 : sequence
+      if (river || age - lag < 0.25) {
+        band(c, 0, sign * (river ? 109.5 : 144), half, river ? 45.5 : 80, age - lag, delay + lag)
+        if (river) {
+          c.strokeStyle = age < 0 ? ink : marker
+          c.lineWidth = 3
+          c.beginPath()
+          for (let x = -half; x <= half; x += 4) c.lineTo(x, sign * 112 + Math.sin(x * 0.036 - age * 5) * 15)
+          c.stroke()
+        }
+      }
+      c.save()
+      c.lineWidth = 4
+      c.strokeStyle = protectedPath
+      c.setLineDash([9, 8])
+      c.lineDashOffset = -age * 34
+      c.beginPath()
+      c.moveTo(-half, sign * 55)
+      c.lineTo(half, sign * 55)
+      c.stroke()
+      c.restore()
+    }
+  }
+  c.restore()
+}
+
 function drawGuard(c: Canvas, e: Enemy) {
   c.save()
   c.translate(e.x, e.y - e.r)
@@ -937,8 +1399,9 @@ function drawGuard(c: Canvas, e: Enemy) {
   c.restore()
 }
 function drawLane(c: Canvas, r: Lane, age: number) {
+  if (age > 0.22) return
   const active = age >= 0
-  const progress = active ? 1 - age / 0.22 : 1 + age / laneTell
+  const progress = active ? 1 - age / 0.22 : 1 + age / (laneTell + r.delay)
   c.save()
   c.translate(r.x, r.y)
   c.rotate(r.angle)
@@ -986,7 +1449,7 @@ function drawShot(ctx: Canvas, s: Shot) {
     const wave = Math.cos(s.age * 13) * 10
     ctx.bezierCurveTo(-10, wave, -20, -wave, -31, 0)
   } else ctx.lineTo(-19, 0)
-  ctx.strokeStyle = color + '42'
+  ctx.strokeStyle = '#6f171cba'
   ctx.lineWidth = 12
   ctx.stroke()
   ctx.strokeStyle = color
@@ -1005,37 +1468,67 @@ function drawShot(ctx: Canvas, s: Shot) {
   ctx.restore()
 }
 
-function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
+function drawCast(ctx: Canvas, e: Enemy, cast: Cast, cycle: number, danger: boolean, simple: boolean) {
   const { move, age, angle } = cast
   const [wind, duration, , r] = patterns[move]
   const active = age >= 0,
     progress = active ? Math.min(age / duration, 1) : 1 + age / wind
-  const color = tint(move)
+  const color = active ? tint(move) : ink
+  const lesson = tell[move]
+  if (lesson && !e.rank && !active) stamp(ctx, { x: e.x, y: e.y - e.r * 3.2 }, lesson[0])
+  if (move === 'thunder') return drawThunder(ctx, cast.marks, age, r, simple)
+  if (move === 'gust' || move === 'current' || move === 'fault') return drawBanks(ctx, e, cast)
   ctx.save()
   ctx.translate(e.x, e.y)
   ctx.rotate(angle)
   ctx.strokeStyle = color
   ctx.fillStyle = color
-  ctx.lineWidth = 2
-  const pulse = 0.5 + 0.5 * Math.sin(age * 21)
+  ctx.lineWidth = 3
+  const pulse = simple ? 0.5 : 0.5 + 0.5 * Math.sin(age * 21)
   const opacity = active ? 1 : 0.34 + progress * 0.43 + pulse * 0.19
 
   if (cast.marks.length) {
     // Draw from immutable world points. These same coordinates drive collision.
     ctx.rotate(-angle)
-    for (const mark of cast.marks) {
+    cast.marks.forEach((mark, i) => {
+      if (move === 'mire' && age >= poolLife(i)) return
       ctx.save()
       ctx.translate(mark.x - e.x, mark.y - e.y)
-      if (move === 'rake') drawRake(ctx, angle, r, active, progress, opacity)
-      else drawMark(ctx, move, r, active, progress, opacity, age)
+      if (move === 'rake') drawRake(ctx, angle, r, age, opacity)
+      else {
+        drawMark(ctx, move, r, active, move === 'mire' && active ? age / poolLife(i) : progress, opacity, age)
+        if (move === 'mire') numberTag(ctx, 0, -r * 0.55, i + 1)
+      }
       ctx.restore()
-    }
+    })
+  } else if (move === 'rock') {
+    ctx.lineWidth = 4
+    ctx.strokeStyle = ink
+    ctx.globalAlpha = active ? 0.4 : 0.2
+    ctx.beginPath()
+    ctx.arc(0, 0, r, -Math.PI / 2, Math.PI / 2)
+    ctx.closePath()
+    ctx.fill()
+    ctx.globalAlpha = 1
+    ctx.stroke()
+    ctx.strokeStyle = '#6b4835'
+    ctx.lineWidth = 13
+    ctx.setLineDash([18, 4])
+    ctx.beginPath()
+    ctx.arc(0, 0, 55, -1.45, 1.45)
+    ctx.stroke()
+    ctx.fillStyle = protectedPath
+    ctx.translate(-48, 0)
+    ctx.rotate(Math.PI / 4)
+    ctx.fillRect(-12, -12, 24, 24)
+    ctx.fillStyle = marker
+    ctx.fillRect(-6, -6, 12, 12)
   } else if (move === 'dart') {
     ctx.globalAlpha = active ? 1 - progress : opacity
-    ctx.strokeStyle = e.kind === 'kappa' ? '#64eaff' : '#ffef9c'
-    ctx.lineWidth = active ? 3 : 2
+    ctx.strokeStyle = ink
+    ctx.lineWidth = active ? 3 : 3.5
     ctx.setLineDash([8, 6])
-    ctx.lineDashOffset = -age * 175
+    ctx.lineDashOffset = simple ? 0 : -age * 175
     ctx.beginPath()
     ctx.moveTo(0, 0)
     ctx.lineTo(r, 0)
@@ -1056,13 +1549,15 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
     ctx.fillRect(0, -width, len, width * 2)
     ctx.globalAlpha = opacity
     ctx.fillRect(0, -1, len, 2)
-    ctx.setLineDash([14, 7])
+    const locked = !danger || !cycle || move !== 'dive' || age >= -0.8
+    ctx.lineWidth = locked ? 4 : 2
+    if (!locked) ctx.setLineDash([14, 7])
     ctx.lineDashOffset = -age * 180
     ctx.strokeRect(0, -width, len, width * 2)
     ctx.setLineDash([])
     ctx.lineWidth = 4
     for (let x = 0; x < len; x += 64) {
-      const x1 = x + (((age + 4) * 182) % 64)
+      const x1 = x + (simple ? 7 : ((age + 4) * 182) % 64)
       if (x1 > len - 18) break
       ctx.beginPath()
       ctx.moveTo(x1, -11)
@@ -1079,6 +1574,19 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
     move === 'needles'
   ) {
     const span = halfAngle(move)
+    if (move === 'gaze' || move === 'breath' || move === 'needles') {
+      ctx.save()
+      ctx.lineWidth = 5
+      ctx.strokeStyle = protectedPath
+      const safe = move === 'needles' ? [(cycle % 2 ? 1 : -1) * 0.22] : [span + 0.06, -span - 0.06]
+      for (const a of safe) {
+        ctx.beginPath()
+        ctx.moveTo(38 * Math.cos(a), 38 * Math.sin(a))
+        ctx.lineTo(r * Math.cos(a), r * Math.sin(a))
+        ctx.stroke()
+      }
+      ctx.restore()
+    }
     ctx.globalAlpha = active
       ? move === 'gaze' || move === 'breath'
         ? 0.31 + pulse * 0.12
@@ -1105,7 +1613,7 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
     ctx.globalAlpha = 0.89
     circle(ctx, r * progress)
     ctx.stroke()
-    if (active && move === 'breath') {
+    if (!simple && active && move === 'breath') {
       ctx.globalAlpha = 0.67
       for (let j = -4; j <= 4; j++) {
         const a = j * 0.141 + 0.037 * Math.sin(4 * age + j)
@@ -1122,7 +1630,7 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
         ctx.restore()
       }
     }
-    if (active && move === 'gaze') {
+    if (!simple && active && move === 'gaze') {
       ctx.globalAlpha = 0.36
       ctx.strokeStyle = '#d1ffcc'
       ctx.lineWidth = 2
@@ -1134,28 +1642,38 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
         ctx.stroke()
       }
     }
-  } else if (move === 'echo' && active) {
-    const radius = r * progress
-    for (let i = 0; i < 3; i++) {
-      circle(ctx, Math.max(1, radius - 14 * i))
-      ctx.globalAlpha = 1 - i * 0.31
-      ctx.lineWidth = 4 - i
+  } else if (move === 'echo') {
+    const radius = active ? r * progress : 105 + progress * 75
+    ctx.strokeStyle = ink
+    ctx.globalAlpha = active ? 1 : 0.78
+    ctx.lineWidth = 4
+    if (!active) ctx.setLineDash([9, 7])
+    for (let i = 0; i < (active ? 3 : 1); i++) {
+      ctx.beginPath()
+      ctx.arc(0, 0, Math.max(1, radius - 10 * i), gap, TAU - gap)
       ctx.stroke()
     }
-    ctx.lineWidth = 1
-    ctx.beginPath()
-    for (let i = 0; i <= 256; i++) {
-      const a = (i / 256) * TAU,
-        wave = radius + Math.sin(a * 36 + age * 13) * 10
-      ctx.lineTo(Math.cos(a) * wave, Math.sin(a) * wave)
+    ctx.setLineDash([])
+    for (const sign of [-1, 1]) {
+      ctx.save()
+      ctx.rotate(gap * sign)
+      ctx.lineWidth = 6
+      ctx.strokeStyle = protectedPath
+      ctx.beginPath()
+      ctx.moveTo(active ? Math.max(0, radius - 41) : 48, 0)
+      ctx.lineTo(active ? radius + 19 : 335, 0)
+      ctx.stroke()
+      ctx.lineWidth = 2
+      ctx.strokeStyle = marker
+      ctx.stroke()
+      ctx.restore()
     }
-    ctx.stroke()
   } else {
     ctx.rotate(-angle)
     if (move === 'vortex') ctx.translate(0, -57)
     const radius = move === 'vortex' ? 215 : 118
     ctx.globalAlpha = opacity
-    ctx.rotate(age * 1.44)
+    if (!simple) ctx.rotate(age * 1.44)
     ctx.setLineDash([7, 10])
     circle(ctx, radius)
     ctx.stroke()
@@ -1168,22 +1686,46 @@ function drawCast(ctx: Canvas, e: Enemy, cast: Cast) {
       ctx.rotate(TAU / 12)
       ctx.fillRect(radius - 2, -2, 12, 4)
     }
-    if (move === 'vortex') drawVortex(ctx, age, active)
+    if (move === 'vortex') {
+      if (!simple) drawVortex(ctx, age, active)
+      else {
+        ctx.fillStyle = ink
+        circle(ctx, 48)
+        ctx.fill()
+        for (let i = 0; i < 8; i++) {
+          ctx.rotate(Math.PI / 4)
+          ctx.beginPath()
+          ctx.moveTo(95, -10)
+          ctx.lineTo(78, 0)
+          ctx.lineTo(95, 10)
+          ctx.stroke()
+        }
+      }
+    }
   }
   ctx.restore()
+  if (move === 'vortex' && age >= duration - 0.72) {
+    ctx.save()
+    ctx.translate(e.x, e.y)
+    ctx.rotate(angle)
+    band(ctx, patterns.charge[3] / 2, 0, patterns.charge[3] / 2, size('charge'), age - duration, 0.72)
+    ctx.restore()
+  }
 }
 
 // The claws cover two perpendicular lanes. Players can escape through any quadrant.
-function drawRake(
-  ctx: Canvas,
-  angle: number,
-  r: number,
-  active: boolean,
-  progress: number,
-  opacity: number,
-) {
+function drawRake(ctx: Canvas, angle: number, r: number, age: number, opacity: number) {
   ctx.rotate(angle)
   for (let arm = 0; arm < 2; arm++) {
+    const t = age - arm * sequence
+    const active = t >= 0,
+      progress = active ? t / 0.25 : 1 + t / (patterns.rake[0] + arm * sequence)
+    if (t > 0.25) {
+      ctx.rotate(Math.PI / 2)
+      continue
+    }
+    ctx.strokeStyle = ctx.fillStyle = active ? ember : ink
+    ctx.lineWidth = arm === 0 || age >= 0 ? 4 : 2
     ctx.globalAlpha = active ? 0.42 * (1 - progress) : 0.13
     ctx.fillRect(-r, -48, r * 2, 96)
     ctx.globalAlpha = opacity
@@ -1208,6 +1750,7 @@ function drawRake(
         ctx.stroke()
       }
     }
+    if (!active) numberTag(ctx, 172, 0, arm + 1)
     ctx.rotate(Math.PI / 2)
   }
 }
@@ -1258,6 +1801,15 @@ function drawMark(
       ctx.stroke()
     }
   } else if (move === 'mire') {
+    if (active) {
+      ctx.save()
+      ctx.strokeStyle = ink
+      ctx.lineWidth = 5
+      ctx.beginPath()
+      ctx.arc(0, 0, r - 2, -Math.PI / 2, TAU * remain - Math.PI / 2)
+      ctx.stroke()
+      ctx.restore()
+    }
     ctx.globalAlpha = active ? 0.78 : 0.37
     ctx.lineWidth = 2
     for (let i = 0; i < 10; i++) {
@@ -1300,11 +1852,6 @@ function drawMark(
       ctx.lineWidth = 3
       ctx.strokeStyle = '#fbffff'
       ctx.stroke(path)
-    }
-  } else if (move === 'stomp') {
-    for (let i = 0; i < 8; i++) {
-      ctx.rotate(TAU / 8)
-      ctx.fillRect(r * 0.72, -3, r * 0.23, 6)
     }
   }
 }

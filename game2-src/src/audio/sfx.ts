@@ -1,3 +1,5 @@
+import { decorativeRandom } from '../core/settings'
+const noise = decorativeRandom(82401)
 type Wave = OscillatorType | 'noise'
 export class Sfx {
   private ctx?: AudioContext
@@ -19,7 +21,7 @@ export class Sfx {
       limiter.connect(c.destination)
       this.buffer = c.createBuffer(1, c.sampleRate, c.sampleRate)
       const samples = this.buffer.getChannelData(0)
-      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1
+      for (let i = 0; i < samples.length; i++) samples[i] = noise() * 2 - 1
     }
     if (this.ctx.state === 'suspended') void this.ctx.resume()
   }
@@ -82,8 +84,8 @@ export class Sfx {
       tone('noise', kind === 'hurt' ? 670 : 4000, 220, big ? 0.58 : 0.11, 0.38)
       if (kind === 'crit' || kind === 'break') {
         for (let i = 0; i < (big ? 18 : 4); i++) {
-          const f = 1450 + Math.random() * 5300
-          tone('sine', f, f * 0.89, 0.08 + Math.random() * 0.22, 0.11 * Math.pow(0.94, i), i * 0.012)
+          const f = 1450 + noise() * 5300
+          tone('sine', f, f * 0.89, 0.08 + noise() * 0.22, 0.11 * Math.pow(0.94, i), i * 0.012)
           if (i % 3 === 0) tone('noise', f, 1200, 0.15, 0.17, i * 0.014)
         }
       }

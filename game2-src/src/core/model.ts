@@ -58,6 +58,7 @@ export interface Player extends Actor {
   root: number
 }
 export interface World {
+  trace?(event: string, info?: Record<string, number | string | boolean>): void
   p: Player
   level: number
   mapId: number

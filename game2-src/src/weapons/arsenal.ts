@@ -644,6 +644,10 @@ export class Arsenal {
       const cd = base.cd * (1 - 0.05 * haste) * g.bonus.haste
       const near = targets[0]
       const mark = lower === SKY || upper === SKY ? (targets.find((e) => e.rank > 0) ?? near) : near
+      if (w === g.main) {
+        g.attackElapsed = 0
+        g.attackAngle = angle(g.p, mark)
+      }
       this.cast({ upper, lower, ult, pure, power: damage, count, cd, reach, range, mark, state }, targets)
       w.cd = cd
     }

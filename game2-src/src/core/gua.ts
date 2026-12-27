@@ -26,32 +26,8 @@ const rows = [
     '#8a4979',
     '兑上缺',
   ],
-  [
-    '离',
-    '火',
-    'lí',
-    '正南',
-    '101',
-    'li',
-    '朱雀舞姬',
-    '火羽',
-    '向前扇形齐射，命中爆炸',
-    '#c23b23',
-    '离中虚',
-  ],
-  [
-    '震',
-    '雷',
-    'zhèn',
-    '正东',
-    '001',
-    'zhen',
-    '逐电侠客',
-    '雷鞭',
-    '闪电沿敌群连续跳跃',
-    '#a46a0f',
-    '震仰盂',
-  ],
+  ['离', '火', 'lí', '正南', '101', 'li', '朱雀舞姬', '火羽', '向前扇形齐射，命中爆炸', '#c23b23', '离中虚'],
+  ['震', '雷', 'zhèn', '正东', '001', 'zhen', '逐电侠客', '雷鞭', '闪电沿敌群连续跳跃', '#a46a0f', '震仰盂'],
   [
     '巽',
     '风',
@@ -91,19 +67,7 @@ const rows = [
     '#965235',
     '艮覆碗',
   ],
-  [
-    '坤',
-    '地',
-    'kūn',
-    '西南',
-    '000',
-    'kun',
-    '地脉守卫',
-    '地震',
-    '在脚下震晕成片的敌人',
-    '#75642a',
-    '坤六断',
-  ],
+  ['坤', '地', 'kūn', '西南', '000', 'kun', '地脉守卫', '地震', '在脚下震晕成片的敌人', '#75642a', '坤六断'],
 ]
 const points = [
   [-1, -1],
@@ -227,8 +191,14 @@ export function hex(upper: number, lower: number) {
     upper,
     lower,
     title: titles[no - 1],
-    name: upper === lower ? a.name + '为' + a.nature : a.nature + b.nature + titles[no - 1],
+    name: upper === lower ? baseLabel(upper) : a.nature + b.nature + titles[no - 1],
     lines: a.lines + b.lines,
     meaning: images[no - 1],
   }
+}
+
+/** 基础卦和八纯卦共用全名，界面用三爻／六爻及阶位区分。 */
+export function baseLabel(i: number) {
+  const a = gua[i]
+  return a.name + '为' + a.nature
 }

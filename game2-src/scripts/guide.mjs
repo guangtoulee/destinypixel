@@ -17,20 +17,18 @@ const lines = [
   '',
   '## 三条起手路线',
   '',
-  '- **守住脚下**　坤的地震配乾，得到地天泰。牵引怪群后用火羽处理聚在一起的敌人。辅助优先丙扩域、戊铁衣。',
-  '- **贴身破盾**　艮的重拳配坎，得到山水蒙。靠冰泉控制前排，配合手动爆发破盾。辅助优先丁速攻、己健体。',
-  '- **追击强敌**　乾的飞剑配坎，得到天水讼。沿怪群外侧绕行，让双剑在强敌身上交锋。辅助优先甲强攻、乙疾行。',
+  '- **守住脚下**　☷ 坤为地配 ☰ 乾为天，得到地天泰。牵引怪群后用火羽处理聚在一起的敌人。辅助优先丙扩域、戊铁衣。',
+  '- **贴身破盾**　☶ 艮为山配 ☵ 坎为水，得到山水蒙。靠冰泉控制前排，配合手动爆发破盾。辅助优先丁速攻、己健体。',
+  '- **追击强敌**　☰ 乾为天配 ☵ 坎为水，得到天水讼。沿怪群外侧绕行，让双剑在强敌身上交锋。辅助优先甲强攻、乙疾行。',
   '',
   '## 八种上卦与八种下卦',
   '',
-  '| 上卦 ＼ 下卦 | ' + gua.map((g) => g.name + g.nature).join(' | ') + ' |',
+  '| 上卦 ＼ 下卦 | ' + gua.map((g) => g.glyph + ' ' + g.name + '为' + g.nature).join(' | ') + ' |',
   '|---|' + gua.map(() => '---|').join(''),
   ...gua.map(
     (u) =>
       '| ' +
-      u.name +
-      ' · ' +
-      u.weapon +
+      u.glyph + ' ' + u.name + '为' + u.nature +
       ' | ' +
       gua.map((l) => hex(u.index, l.index).title).join(' | ') +
       ' |',
@@ -39,7 +37,7 @@ const lines = [
 for (const u of gua) {
   lines.push(
     '',
-    '## ' + u.name + '为' + u.nature + ' · ' + u.weapon,
+    '## ' + u.glyph + ' ' + u.name + '为' + u.nature,
     '',
     u.dir + '，' + u.verse + '。' + u.desc + '。',
     '',
@@ -51,9 +49,9 @@ for (const u of gua) {
     lines.push(
       '| ' +
         [
-          l.name + ' · ' + l.nature,
+          l.glyph + ' ' + l.name + '为' + l.nature,
           h.no,
-          h.name,
+          String.fromCodePoint(0x4dc0 + h.no - 1) + ' ' + h.name,
           specialty(u.index, l.index),
           describe(u.index, l.index),
         ].join(' | ') +

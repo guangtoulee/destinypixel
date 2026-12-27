@@ -1,7 +1,11 @@
+import { decorativeRandom, options } from './settings'
+import { Study } from './study'
+import { testTrace } from './trace'
 import { BattleClock } from './clock'
-import { gua, counter, hex } from './gua'
+import { gua, baseLabel, counter, hex } from './gua'
 import { names, elites } from '../entities/bestiary'
 import { bonuses, supports, supportLimit, supportRanks, valueOfSupport, type Support } from './support'
+import { pace } from '../entities/pressure'
 import { Journey } from './routes'
 import type { Player, Enemy, Point, World } from './model'
 import type { Progress } from './save'
@@ -28,6 +32,9 @@ interface FloatText extends Point {
   size: number
   life: number
   ttl: number
+  key?: string
+  amount?: number
+  at?: number
 }
 export interface Choice {
   title: string
@@ -59,6 +66,18 @@ export class Game implements World {
   echoes: Enemy[] = []
   readonly clock = new BattleClock()
   time = 0
+  readonly options = options
+  readonly trace = testTrace(() => this.time)
+  readonly study: Study
+  private paintRandom = decorativeRandom(97531)
+  attackElapsed = 10
+  attackAngle = 0
+  burstElapsed = 10
+  blockElapsed = 10
+  headingFade = 0
+  private nextSample = 0
+  private lastNumbers = options.numbers
+  private lastFx = options.fx
   w = 1280
   h = 720
   arena: World['arena'] = null
@@ -131,6 +150,14 @@ export class Game implements World {
     }
     this.perks = save.get(index).slice()
     this.weapons.push({ index, lower: this.targets[index], lv: 1, cd: 0, ult: false, slot: 0 })
+    this.trace?.('start', {
+      hero: index,
+      map: mapId,
+      danger,
+      growth: this.perks.join('/'),
+      mode: this.options.fx,
+    })
+    this.study = new Study(this)
     this.journey = new Journey(this)
     this.ai = new Encounters(this)
     this.arsenal = new Arsenal(this)
@@ -152,6 +179,13 @@ export class Game implements World {
     return this.weapons[0]
   }
   setPhase(phase: Phase) {
+    this.trace?.('phase', {
+      phase,
+      level: this.level,
+      hp: this.p.hp,
+      kills: this.kills,
+      speed: this.clock.rate,
+    })
     this.phase = phase
     this.elapsed = 0
     this.revision++
@@ -161,20 +195,23 @@ export class Game implements World {
     this.noticeTime = 2.25
   }
   shake(power: number) {
-    this.shakePower = Math.max(this.shakePower, power)
+    if (this.options.shake && !this.options.reduced) this.shakePower = Math.max(this.shakePower, power)
   }
   particles({ x, y }: Point, color: string, n: number) {
-    for (let i = 0; i < n && this.motes.length < 550; i++) {
-      const a = Math.random() * 6.283,
-        v = 45 + Math.random() * 220
+    const fx = this.options.reduced ? 'minimal' : this.options.fx
+    const limit = fx === 'full' ? 550 : fx === 'clear' ? 220 : 70
+    n = Math.ceil(n * (fx === 'full' ? 1 : fx === 'clear' ? 0.46 : 0.15))
+    for (let i = 0; i < n && this.motes.length < limit; i++) {
+      const a = this.paintRandom() * 6.283,
+        v = 45 + this.paintRandom() * 220
       this.motes.push({
         x,
         y: y - 10,
         vx: Math.cos(a) * v,
         vy: Math.sin(a) * v - 60,
         color,
-        size: 1.5 + Math.random() * 3,
-        life: 0.15 + Math.random() * 0.25,
+        size: 1.5 + this.paintRandom() * 3,
+        life: 0.15 + this.paintRandom() * 0.25,
       })
     }
   }
@@ -182,12 +219,43 @@ export class Game implements World {
     this.effects.push({ kind: 'ring', x, y, color, r, life: duration, ttl: duration })
   }
   text(p: Point, value: string, color: string, size = 16, ttl = 0.62) {
-    // Leave room for player damage, shield breaks and important hits during a mass kill.
-    if (this.floats.length >= 38 && size === 14) return
-    if (this.floats.length >= 56 && size === 23) return
-    if (this.floats.length >= 64) this.floats.shift()
+    const { numbers } = this.options
+    const enemy = p as Enemy
+    if (numbers === 'off') return
+    let key: string | undefined
+    let amount: number | undefined
+    if (numbers === 'key') {
+      const hero = p === this.p
+      if (!hero && !enemy.rank) return
+      if (!hero && size < 18) return
+      if (/^[+−]?\d+$/.test(value)) {
+        const prefix = hero ? value[0] : ''
+        key = hero ? 'player' + prefix : 'heavy' + enemy.id
+        amount = Number(value.replace(/^[+−]/, ''))
+        const existing = this.floats.find((f) => f.key === key && this.time - (f.at ?? 0) < 0.25)
+        if (existing) {
+          existing.amount = (existing.amount ?? 0) + amount
+          existing.value = prefix + existing.amount
+          existing.life = ttl
+          return
+        }
+      }
+      const cap = this.w < this.h ? 6 : 10
+      if (this.floats.length >= cap) {
+        const discard = this.floats.findIndex((f) => !f.key?.startsWith('player') && f.size < 42)
+        if (discard < 0 && !hero && size < 42) return
+        this.floats.splice(Math.max(0, discard), 1)
+      }
+    } else {
+      if (this.floats.length >= 38 && size === 14) return
+      if (this.floats.length >= 56 && size === 23) return
+      if (this.floats.length >= 64) this.floats.shift()
+    }
     this.floats.push({
-      x: p.x + (Math.random() - 0.5) * 24,
+      key,
+      amount,
+      at: this.time,
+      x: p.x + (this.paintRandom() - 0.5) * 24,
       y: p.y - 26,
       value,
       color,
@@ -209,13 +277,17 @@ export class Game implements World {
     this.p.invuln = 1.6
   }
   heal(n: number) {
+    const before = this.p.hp
     this.p.hp = Math.min(this.p.maxHp, this.p.hp + n)
+    if (this.p.hp > before) this.trace?.('heal', { amount: this.p.hp - before })
   }
   hurt(damage: number, source: Point, force = 100) {
     const p = this.p
     if (this.phase !== 'fight' || p.invuln > 0 || p.hp <= 0) return
     if (this.guard) {
       this.guard = false
+      this.blockElapsed = 0
+      this.trace?.('guard')
       p.invuln = 0.6
       this.ring(p, '#f3df86', 85)
       this.text(p, '护盾抵消', '#ffdf84')
@@ -223,6 +295,11 @@ export class Game implements World {
     }
     const armor = (this.p.index === 7 ? 3 : 1) + this.bonus.armor
     const n = Math.max(1, Math.round(damage * (this.danger ? 1.2 : 1) * this.overload - armor))
+    this.trace?.('hurt', {
+      amount: Math.min(n, p.hp),
+      source: (source as Enemy).kind ?? 'area',
+      threats: this.ai.threatCount,
+    })
     p.hp = Math.max(0, p.hp - n)
     p.invuln = 0.63
     p.flash = 0.06
@@ -252,6 +329,7 @@ export class Game implements World {
   }
   hit(e: Enemy, base: number, index: number, force = 60, shred = 1, brk = false, critChance = 0): boolean {
     if (e.hp <= 0 || this.phase !== 'fight') return false
+    if (!brk && e.kind === 'golem' && this.ai.rockGuard(e)) return false
     if (!brk && counter(index, e.index)) base *= 1.15
     const crit = Math.random() < 0.1 + critChance + this.bonus.crit
     // 精英对短时密集命中产生韧性。重击、主动破防和清屏道具不衰减。
@@ -298,6 +376,7 @@ export class Game implements World {
     this.particles(e, gua[e.index].color, e.rank ? 44 : 6)
     if (!e.phantom) this.drop('xp', e, e.rank ? 8 : Math.random() < 0.12 ? 3 : 1)
     if (!e.rank) return
+    this.trace?.('kill', { kind: e.kind, id: e.id, rank: e.rank })
     const n = e.rank === 2 ? 15 : 3
     this.earned += n
     this.save.earn(n)
@@ -334,8 +413,23 @@ export class Game implements World {
     }
     this.drops.push({ kind, x: p.x, y: p.y, value, pull: false })
   }
+  breaker(e: Enemy) {
+    return e.rank && e.shield > 0 ? this.weapons.find((w) => counter(w.index, e.index)) : undefined
+  }
+  inBurst(e: Enemy) {
+    return dist(this.p, e) <= 320 + e.r
+  }
+  shieldHint(e: Enemy) {
+    if (!e.rank || e.hp <= 0 || e.shield <= 0) return ''
+    const pair = gua[7 - e.index].name
+    if (!this.breaker(e)) return '缺' + pair + '卦'
+    if (!this.inBurst(e)) return '有' + pair + ' · 靠近'
+    if (this.burstCd > 0) return '爆发 ' + Math.ceil(this.burstCd) + ' 秒'
+    return pair + '破' + gua[e.index].name + ' · 爆发'
+  }
   burst() {
     if (this.burstCd > 0 || this.phase !== 'fight') return
+    this.burstElapsed = 0
     this.burstCd = this.bonus.burst
     this.shake(9)
     this.ring(this.p, '#b8fbff', 320, 0.42)
@@ -346,10 +440,11 @@ export class Game implements World {
     let broken = false
     let match = ''
     for (const e of this.enemies) {
-      if (e.hp <= 0 || dist(this.p, e) > 320 + e.r) continue
-      const brk = !!(e.rank && e.shield > 0 && this.weapons.some((w) => counter(w.index, e.index)))
-      if (brk) {
-        const attacker = this.weapons.find((w) => counter(w.index, e.index))!
+      if (e.hp <= 0 || !this.inBurst(e)) continue
+      const attacker = this.breaker(e)
+      const brk = !!attacker
+      if (attacker) {
+        this.trace?.('break', { upper: attacker.index, enemy: e.kind, shield: e.index })
         match = gua[attacker.index].name + '破' + gua[e.index].name
         e.stun = 3.2
         e.shield = 0
@@ -357,6 +452,7 @@ export class Game implements World {
       }
       this.hit(e, 45 + this.level * 6, this.p.index, 850, 1, brk)
     }
+    this.trace?.('burst', { broken })
     if (broken) {
       this.message(match + ' · 清盾并造成四倍伤害')
       this.white = 0.22
@@ -424,6 +520,7 @@ export class Game implements World {
   plan(upper: number, lower: number) {
     const w = this.weapons.find((v) => v.index === upper)
     if (!gua[upper] || !gua[lower] || w?.ult) return false
+    this.trace?.('recipe', { upper, lower })
     this.targets[upper] = lower
     if (w) w.lower = lower
     this.priority = upper
@@ -434,6 +531,7 @@ export class Game implements World {
     const c = this.choices[card]
     if (c?.upper === undefined || !gua[lower] || this.weapons.some((w) => w.index === c.upper && w.ult))
       return
+    this.trace?.('recipe', { upper: c.upper, lower })
     this.targets[c.upper] = lower
     const w = this.weapons.find((v) => v.index === c.upper)
     if (w) w.lower = lower
@@ -447,12 +545,14 @@ export class Game implements World {
     w.cd = 0
     if (!animate) return
     this.evolved = result
+    this.study.forge(w.index, w.lower)
     this.found = this.save.record(result.no)
     this.p.invuln = Math.max(1.3, this.p.invuln)
     this.ring(this.p, gua[w.index].color, 410)
     this.white = 0.14
     this.sfx.play('chest')
-    this.setPhase('evolve')
+    if (this.found) this.setPhase('evolve')
+    else this.message(result.name + ' · 上' + gua[w.index].name + '下' + gua[w.lower].name + '，合成完成')
   }
   private weaponChoice(index: number, gain = 1): Choice {
     const a = gua[index],
@@ -468,11 +568,8 @@ export class Game implements World {
       gain,
       forms,
       locked: w?.ult,
-      title: lv >= 3 ? pair.name : a.weapon,
-      tag:
-        (forms ? '合成' : w ? '强化' : '新武器') +
-        ' · ' +
-        (w ? a.weapon + ' ' + before + ' → ' + lv + ' 级' : a.name + '为' + a.nature + '　' + lv + ' 级'),
+      title: lv >= 3 ? pair.name : baseLabel(index),
+      tag: (forms ? '将合成' : w ? '强化' : '新武器') + ' · ' + (w ? before + ' → ' : '') + lv + ' 级',
       desc: lv >= 3 ? describe(index, lower) : a.desc,
       detail: upgrade(index, lv, before || undefined, lower),
       note:
@@ -481,7 +578,10 @@ export class Game implements World {
           : '3 级合成 ' + pair.name + ' · ' + specialty(index, lower),
       apply: () => {
         const item = w ?? { index, lower, lv, slot: this.weapons.length, cd: 0, ult: false }
-        if (!w) this.weapons.push(item)
+        if (!w) {
+          this.weapons.push(item)
+          this.study.see(index)
+        }
         item.lv = lv
         this.forge(item)
         if (this.priority === index) this.priority = undefined
@@ -612,6 +712,7 @@ export class Game implements World {
     const c = this.choices[i]
     if (!c) return
     this.setPhase('fight')
+    this.trace?.('pick', { title: c.title, upper: c.upper ?? -1, lower: c.lower ?? -1 })
     c.apply()
     this.sfx.play('tap')
   }
@@ -669,6 +770,14 @@ export class Game implements World {
     this.revision++
   }
   update(dt: number, dir: Point) {
+    if (this.lastNumbers !== this.options.numbers) {
+      this.lastNumbers = this.options.numbers
+      this.floats.length = 0
+    }
+    if (this.lastFx !== this.options.fx) {
+      this.lastFx = this.options.fx
+      this.motes.length = 0
+    }
     this.elapsed += dt
     if (this.phase === 'cutin' && this.elapsed >= 2.85) this.setPhase('fight')
     if (this.phase !== 'fight') return
@@ -678,6 +787,25 @@ export class Game implements World {
     }
     const before = this.time
     this.time += dt
+    this.attackElapsed += dt
+    this.burstElapsed += dt
+    this.blockElapsed += dt
+    if (this.trace && this.time >= this.nextSample) {
+      const goal = this.journey.tracking
+      this.trace('sample', {
+        x: Math.round(this.p.x),
+        y: Math.round(this.p.y),
+        dir: this.heading,
+        level: this.level,
+        speed: this.clock.rate,
+        target: goal?.index ?? -1,
+        distance: goal ? Math.round(dist(this.p, goal) / 10) : -1,
+        hp: this.p.hp,
+        kills: this.kills,
+        threats: this.ai.threatCount,
+      })
+      this.nextSample += 0.5
+    }
     if (this.arena && before < 660 && this.time >= 660) this.message('结界过载 · 双方伤害持续提升')
     const p = this.p
     this.shakePower *= Math.exp(-14 * dt)
@@ -691,16 +819,12 @@ export class Game implements World {
     p.slow -= dt
     p.root -= dt
     const mag = Math.hypot(dir.x, dir.y),
-      speed =
-        235 *
-        this.bonus.speed *
-        (this.journey.wind > 0 ? 1.2 : 1) *
-        (p.slow > 0 ? 0.48 : 1) *
-        (1 - 0.76 * p.stone)
+      speed = pace(this)
     p.moving = mag > 0.01 && p.root <= 0
+    this.headingFade = p.moving ? 1 : Math.max(0, this.headingFade - dt * 4)
     if (p.moving) {
       this.heading = Math.atan2(dir.y, dir.x)
-      if (this.save.golden && Math.random() < dt * 16) this.particles(p, '#cca539', 2)
+      if (this.save.golden && this.paintRandom() < dt * 16) this.particles(p, '#cca539', 2)
       p.x += (dir.x / mag) * speed * dt
       p.y += (dir.y / mag) * speed * dt
       if (dir.x) p.face = Math.sign(dir.x)

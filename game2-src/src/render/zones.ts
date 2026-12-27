@@ -562,9 +562,7 @@ function stream(id: number, n: number, x: number) {
   return n * valley + offset + bend + 116 * Math.sin(x * 0.0012 - a)
 }
 const breadth = (id: number, n: number, x: number) =>
-  (id === 1 ? 172 : id === 2 ? 93 : 118) +
-  25 * Math.sin(x * 0.01 + n) +
-  25 * Math.sin(0.0065 * x + n * 1.79)
+  (id === 1 ? 172 : id === 2 ? 93 : 118) + 25 * Math.sin(x * 0.01 + n) + 25 * Math.sin(0.0065 * x + n * 1.79)
 
 function channel(c: C, p: Palette, id: number, n: number, left: number, top: number) {
   const winter = id === 1,
@@ -592,16 +590,7 @@ function channel(c: C, p: Palette, id: number, n: number, left: number, top: num
     for (let k = 0; k < 84; k++) {
       const x = i * 128 + r() * 128,
         y = stream(id, n, x) + breadth(id, n, x) * (r() - 0.5) * 1.76
-      tip(
-        c,
-        x,
-        y,
-        x + r() * 76,
-        y + (r() - 0.5) * 6,
-        k % 3 ? p.ink + '23' : parchment + 'cf',
-        r() * 2 + 1,
-        3,
-      )
+      tip(c, x, y, x + r() * 76, y + (r() - 0.5) * 6, k % 3 ? p.ink + '23' : parchment + 'cf', r() * 2 + 1, 3)
     }
     if (rust)
       for (let k = 0; k < 3; k++) {
@@ -624,8 +613,7 @@ function channel(c: C, p: Palette, id: number, n: number, left: number, top: num
       if (i % 3 === 1 || i % 3 === -2 || (winter && i % 3 === 0))
         bridge(c, r, p, x, y, b * 2 + 136, pi / 2 + (r() > 0.5 ? 0.4 : -0.4))
       else if (i % 2) boat(c, x, y, 0.8 + r() * 0.4, p.deep)
-      else
-        for (let j = -4; j <= 4; j++) stone(c, r, p, x + r() * 19, y + (j * b) / 4, 14 + 10 * r(), winter)
+      else for (let j = -4; j <= 4; j++) stone(c, r, p, x + r() * 19, y + (j * b) / 4, 14 + 10 * r(), winter)
     }
   }
   for (let i = Math.floor(left / 85) - 2; i <= Math.ceil((left + tile) / 85) + 1; i++) {
@@ -693,18 +681,9 @@ function terrain(id: number, grain: HTMLCanvasElement, left: number, top: number
     )
   }
   // Coordinate-jittered patches are shared by all chunks they intersect.
-  function scatter(
-    step: number,
-    margin: number,
-    salt: number,
-    paint: (x: number, y: number, r: R) => void,
-  ) {
+  function scatter(step: number, margin: number, salt: number, paint: (x: number, y: number, r: R) => void) {
     for (let j = Math.floor((top - margin) / step); j <= Math.floor((top + tile + margin) / step); j++) {
-      for (
-        let i = Math.floor((left - margin) / step);
-        i <= Math.floor((left + tile + margin) / step);
-        i++
-      ) {
+      for (let i = Math.floor((left - margin) / step); i <= Math.floor((left + tile + margin) / step); i++) {
         const r = random(seedAt(i, j, salt + id))
         const x = (i + 0.12 + 0.76 * r()) * step,
           y = (j + 0.12 + 0.76 * r()) * step
@@ -796,6 +775,25 @@ export class Zones {
   private tiles = new Map<string, HTMLCanvasElement>()
   private current = -1
   private view?: HTMLCanvasElement
+  private wash?: HTMLCanvasElement
+  // Keep the original ink palette at the edges, with a softer combat area.
+  private soften(c: C, w: number, h: number, id: number, intensity: number) {
+    if (!this.wash) {
+      const brush = page(240, 240)
+      const grad = brush.createRadialGradient(120, 120, 0, 120, 120, 120)
+      const paper = palette[id].paper
+      grad.addColorStop(0, paper)
+      grad.addColorStop(0.42, paper + 'ed')
+      grad.addColorStop(1, paper + '00')
+      brush.fillStyle = grad
+      brush.fillRect(0, 0, 240, 240)
+      this.wash = brush.canvas
+    }
+    c.save()
+    c.globalAlpha = intensity > 0.8 ? 0.17 : intensity > 0.5 ? 0.32 : 0.48
+    c.drawImage(this.wash, -w * 0.08, -h * 0.08, w * 1.16, h * 1.16)
+    c.restore()
+  }
   private vista = -1
   menu(c: C, w: number, h: number, t: number, id: number, focusX: number) {
     const portrait = w < h * 0.94
@@ -845,9 +843,10 @@ export class Zones {
     this.tiles.set(key, bitmap)
     return bitmap
   }
-  draw(c: C, w: number, h: number, cx: number, cy: number, t: number, id: number) {
+  draw(c: C, w: number, h: number, cx: number, cy: number, t: number, id: number, intensity = 1) {
     if (this.current !== id) {
       this.tiles.clear()
+      this.wash = undefined
       this.current = id
     }
     const left = cx - Math.round(w / 2),
@@ -875,8 +874,9 @@ export class Zones {
     }
     const keep = Math.max(18, (x1 - x0 + 3) * (y1 - y0 + 3))
     while (this.tiles.size > keep) this.tiles.delete(this.tiles.keys().next().value!)
-    atmosphere(c, w, h, t, id, cx, cy)
-    if (id === 2) return
+    if (intensity > 0.5) atmosphere(c, w, h, t, id, cx, cy)
+    this.soften(c, w, h, id, intensity)
+    if (id === 2 || intensity <= 0.5) return
     for (let n = Math.ceil((top - 915) / valley); n <= Math.floor((top + h + 420) / valley); n++) {
       for (let i = Math.floor(left / 234) - 1; i <= (left + w) / 234; i++) {
         const x = i * 234 + 91,
@@ -885,7 +885,7 @@ export class Zones {
         if (X < -70 || X > w + 70 || Y < -30 || Y > h + 30) continue
         const m = (((t * 0.36 + i * 0.7) % 1) + 1) % 1
         c.save()
-        c.globalAlpha = 0.69 * (1 - m)
+        c.globalAlpha = intensity * 0.69 * (1 - m)
         for (let j = 0; j < 3; j++) {
           const r = 12 + m * 51 - j * 6
           c.beginPath()
