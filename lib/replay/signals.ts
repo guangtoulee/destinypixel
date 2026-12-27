@@ -25,15 +25,3 @@ export function validatedSignals(input: unknown): string[][] | null {
     return null;
   return input;
 }
-
-// Exhaust each tone's lines before drawing from a shared pool. A run of 12
-// identical bands still gets 12 different memories, without inventing a trend.
-export function memoryPrompts(values: number[], prompts: string[][], further: string[]) {
-  const counts = { tight: 0, even: 0, open: 0 };
-  let next = 0;
-  return values.map((value) => {
-    const tone = band(value);
-    const slot = counts[tone]++;
-    return prompts[slot]?.[{ tight: 0, even: 1, open: 2 }[tone]] ?? further[next++];
-  });
-}

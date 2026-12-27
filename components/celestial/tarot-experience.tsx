@@ -45,6 +45,7 @@ import { CardBack } from "./card-back";
 import { BottomDeck, type DeckDropPoint } from "./bottom-deck";
 import { TarotCardDialog } from "./tarot-card-dialog";
 import { ReadingPanel } from "./reading-panel";
+import { YearReviewLink } from "./year-review-link";
 import { TarotTableLight } from "./tarot-scene";
 import { TarotKeepsake } from "./tarot-keepsake";
 import { tarotWorkspaceCopy } from "@/lib/tarot-workspace-copy";
@@ -1191,6 +1192,8 @@ export default function TarotExperience({
             })}
         </div>
       )}
+
+      {ready && <YearReviewLink locale={locale} source="tarot" />}
 
       <section className="tarot-question" id="tarot-question">
         <h2>{c.detailTitle}</h2>

@@ -22,6 +22,7 @@ import { AstrologyRequestError, requestChart, requestInterpretation } from "@/li
 import { astrologyFeedback } from "@/lib/celestial/astrology-feedback";
 import { trackToolEvent } from "@/lib/analytics";
 import { ChartWheel, type ChartSelection } from "./chart-wheel";
+import { YearReviewLink } from "./year-review-link";
 
 // The example chart is fully interactive without a saved report or AI reader.
 const SaveCelestialRecord = dynamic(() => import("./save-record").then(m => m.SaveCelestialRecord));
@@ -375,6 +376,8 @@ export default function AstrologyExperience({
           </p>
         </section>
       </div>
+      {!isDemo && <YearReviewLink locale={locale} source="astrology" />}
+
       <section className="cel-chart-detail">
         <div className="cel-tabs" role="tablist" aria-label={c.astrology}>
           {["planets", "houses", "aspects"].map((t) => (

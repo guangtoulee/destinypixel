@@ -1,43 +1,16 @@
 import "server-only";
 import { toTraditional } from "@/lib/journal-locales";
 import { shortJson } from "@/lib/ai/short-json";
-import { type Band, validatedSignals } from "./signals";
+import { validatedSignals } from "./signals";
 
-// A different everyday detail for each calendar slot keeps a long run
-// of identical conditions from producing twelve versions of one question.
-const scenes = [
-  "a meal shared with someone",
-  "a small gift",
-  "a familiar bus or train ride",
-  "a plan for a free afternoon",
-  "an item left in a shopping basket",
-  "a message after a long day",
-  "a household bill",
-  "an everyday choice at the grocery store",
-  "a weekend invitation",
-  "replacing something worn out",
-  "a call to a friend",
-  "a small end-of-year treat",
-];
+// Keep the month and its money band in a stable key. The model receives
+// no account identifier, location, birth chart, journal or comparison answers.
 export function letterCues(rows: string[][]) {
   return Object.fromEntries(
-    rows.map(([money, work, connection, change], i) => {
-      const key = "m" + String(i + 1).padStart(2, "0") + "_" + money;
-      const focus =
-        money === "tight"
-          ? "Money: a squeeze, waiting for income, needing to economise."
-          : money === "open"
-            ? "Money: more freedom to spend a little."
-            : change === "up"
-              ? "Back to ordinary spending after a tighter month."
-              : change === "down"
-                ? "Back to an ordinary budget after a more comfortable month."
-                : i % 2
-                  ? "Work: " + { open: "making progress", even: "usual routine", tight: "effort" }[work as Band]
-                  : "Personal connections: " +
-                    { open: "a warm exchange", even: "the everyday", tight: "distance" }[connection as Band];
-      return [key, focus + " Possible detail: " + scenes[i] + ". Do not presume that it happened."];
-    }),
+    rows.map(([money, work, love, change], i) => [
+      "m" + String(i + 1).padStart(2, "0") + "_" + money,
+      { money, work, love, cashChange: change },
+    ]),
   );
 }
 
@@ -56,15 +29,17 @@ export function readLetters(data: unknown, rows: string[][]) {
   const result = Object.keys(letterCues(rows)).map((key, index) => {
     const raw = notes[key];
     if (typeof raw !== "string") return "";
-    // Keep the single question. An unsolicited second statement could
-    // otherwise invent a shared memory or assert a financial event.
-    const text = raw.trim().match(/^[^。！!？?.]*[？?]/)?.[0] || "";
+    const text = raw.trim();
     const cash = rows[index][0];
     if (
-      text.length < 12 ||
-      text.length > 415 ||
+      text.length < 35 ||
+      text.length > 500 ||
+      !/[。.]$/.test(text) ||
+      /[？?！!#*]|[一二三四五六七八九十]+月份|\bMay\b(?! (?:have|be))|\b(?:open|even|tight)\s*[,/|]|(?:本月|你)(?:一定|必定)|宇宙|接住自己|能量场|能量場|注定|[Yy]ou definitely|[Yy]ou must have|(?:你已|你曾|你在).{0,9}(?:失业|失業|破产|破產|离婚|離婚|分手|发财|發財)|[0-9]+[%％元块萬万]|[$￥¥€]/.test(
+        text,
+      ) ||
       namedMonth.test(text) ||
-      /https?:|[<>]|我们一起|我們一起|你说过|你說過|你提到|我记得你|我記得你|you told me|when we met|保本|稳赚|必然|肯定发生|注定|一定会|必赚|必亏|增持|减仓|buy stocks|guaranteed/i.test(
+      /https?:|[<>]|我们一起|我們一起|你说过|你說過|你提到|我记得你|我記得你|you told me|when we met|保本|稳赚|穩賺|必然|肯定发生|肯定發生|注定|一定会|一定會|必赚|必賺|必亏|必虧|增持|减仓|減倉|buy stocks|guaranteed/i.test(
         text,
       ) ||
       (cash === "tight" && ease.test(text.replace(/(?:不|没|沒)(?:太|大)?[宽寬]裕/g, ""))) ||
@@ -82,14 +57,16 @@ export function readLetters(data: unknown, rows: string[][]) {
 export async function interpretYear(months: unknown, locale: "zh" | "zh-TW" | "en") {
   const signals = validatedSignals(months);
   if (!signals) throw new Error("invalid");
-  const system =
-    (locale === "en"
-      ? "In warm, conversational English, ask someone looking back on their year one gentle, concrete question for each prompt. Use 18 to 35 words per question. Start each with a question word or an auxiliary verb."
+  const instruction =
+    locale === "en"
+      ? "Write in natural English for a reader looking back on 2026. Give each month 2 or 3 sentences, 38 to 62 words. Describe one plausible pattern in the past. Explain why something everyday could have felt different, such as doing the work and being paid at different times. No questions, salutations, coaching, clichés, cosmic imagery or invented anecdotes. Vary openings. Skip month names and headings."
       : "用" +
         (locale === "zh-TW" ? "台灣繁體中文" : "简体中文") +
-        "给正在回望这一年的人写十二个问题。每条只写一个带问号的问句，句末必须为？。每句25到55字。请抓住细小的生活场景，像老朋友随口问一句。轮换用回想、选择、比较、感受等不同问法，最多两句以有没有开头。tight 要看得出钱紧，open 要看得出宽松。用“有过……吗”或“会不会”等留一点余地，不能预设电话、邀请或消费已发生。不要假装认识对方，不说曾一起经历什么，不断言对方的遭遇。不要用能量、接住、允许自己、课题之类的话。") +
-    " Transform the input JSON one string at a time. Keep its exact structure and keys. Replace each instruction string with ONLY ONE question ending in a question mark. No statements or additional fields. Money direction comes only from that key: tight=budget strain, open=financial ease, even=ordinary. No month names, financial advice, numbers, claims or predictions. Keep it conditional and in the past. Return JSON.";
-  const result = await shortJson(system, { months: letterCues(signals) }, 2200, 38000);
+        "写一份回看二〇二六年的流月详批。每月一段，约65到100字，两三句陈述句。口气像熟悉人情世故的老师，平实、温厚、说得明白。先读完整年再落笔，挑出当月最有分量的一两件事；有转折写清前后差别，财运与事业不一致时讲透其中的缘由。财紧可以落在等款、手头周转，财宽可以落在应付固定开销后还有余地。提的是可能的情形，不可擅自断定读者做过什么。别替读者编电话、购物、聊天等细节，不说具体金额，不许提问。不要每段都用本月、这段时间、可能开头，不列小标题，不写月份数字、不写建议和鸡汤。不要说能量、课题、接住、允许自己、松一口气。不要编造干支、星象或术语。";
+  const system =
+    instruction +
+    " Return JSON with one months object. Preserve all twelve keys exactly, replacing each object with one plain prose string ending in a period. Interpret that key's money (available cash), work (progress), love (closeness): tight = harder, even = ordinary, open = easier. cashChange is relative to the prior month, not an absolute level. Never invert a cue. Use past tense and uncertainty, no predictions, questions, financial advice, numbers or labels. No markdown.";
+  const result = await shortJson(system, { months: letterCues(signals) }, 3500, 42000);
   const notes = readLetters(result.months, signals);
   return locale === "zh-TW" ? notes.map(toTraditional) : notes;
 }

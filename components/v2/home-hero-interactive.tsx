@@ -8,6 +8,7 @@ import {
   Layers, Library, LoaderCircle, LockKeyhole, MoonStar, Orbit, PencilLine, Sparkle,
 } from "lucide-react";
 import ArchetypeMotionPlayer from "@/components/archetype-motion-player";
+import { YearReviewLink } from "@/components/celestial/year-review-link";
 import { CollectButton } from "@/components/collection/collect-button";
 import { orbitLanguage } from "@/components/orbit/language";
 import { archetypeMotion, archetypePosterPath, archetypeVideoPath } from "@/lib/archetype-motion";
@@ -251,6 +252,7 @@ export function HomeHero({ locale, pillars, copy: c }: Props) {
             </div>
           </div>
           {error && <p id="home-date-error" className={styles.error} role="alert">{error}</p>}
+          <YearReviewLink locale={locale} source="home" />
         </div>
         <Stage copy={c} locale={locale} pillars={pillars} mode={mode} matched={matched} preview={preview} example={example} show={setExample} />
       </div>

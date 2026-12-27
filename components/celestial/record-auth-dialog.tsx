@@ -5,7 +5,7 @@ import { welcomeCopy } from "@/lib/welcome-copy";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { recordCopy, memberAccountHref } from "@/lib/celestial/record-copy";
 import styles from "./records.module.css";
-export function RecordAuthDialog({locale, open, onClose, onAuthenticated, saving=true}: {locale:ReportLocale; open:boolean; onClose:()=>void; onAuthenticated:()=>void|Promise<void>; saving?:boolean}) {
+export function RecordAuthDialog({locale, open, onClose, onAuthenticated, saving=true, intro}: {locale:ReportLocale; open:boolean; onClose:()=>void; onAuthenticated:()=>void|Promise<void>; saving?:boolean; intro?:{title:string; note:string}}) {
   const c=recordCopy(locale), ref=useRef<HTMLDialogElement>(null), titleId=useId();
   const [mode,setMode]=useState<"login"|"register">("login"), [busy,setBusy]=useState(false), [error,setError]=useState("");
   useEffect(()=>{if(open && !ref.current?.open) ref.current?.showModal(); else if(!open) ref.current?.close();},[open]);
@@ -23,8 +23,8 @@ export function RecordAuthDialog({locale, open, onClose, onAuthenticated, saving
   }
   return <dialog className={styles.dialog} ref={ref} aria-labelledby={titleId} onCancel={e=>{if(busy)e.preventDefault();else onClose();}} onClose={onClose}>
     <button type="button" className={styles.close} onClick={onClose} disabled={busy} aria-label={c.close}>×</button>
-    <span className={styles.mark} aria-hidden="true">✧</span><h2 id={titleId}>{c.authTitle}</h2><p>{saving?c.authNote:c.loginToView}</p>
-    {memberBenefitsEnabled && mode==="register" && <p><strong>{welcomeCopy(locale).gift}</strong></p>}
+    <span className={styles.mark} aria-hidden="true">✧</span><h2 id={titleId}>{intro?.title ?? c.authTitle}</h2><p>{intro?.note ?? (saving?c.authNote:c.loginToView)}</p>
+    {!intro && memberBenefitsEnabled && mode==="register" && <p><strong>{welcomeCopy(locale).gift}</strong></p>}
     <div className={styles.tabs}>{(["login","register"] as const).map(m=><button key={m} type="button" aria-pressed={mode===m} disabled={busy} onClick={()=>{setMode(m);setError("");}}>{c[m]}</button>)}</div>
     <form onSubmit={submit}>
       <label>{c.email}<input name="email" type="email" autoComplete="username" required maxLength={254} /></label>

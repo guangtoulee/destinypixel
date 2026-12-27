@@ -1,14 +1,16 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Feather, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowRight, ArrowUpRight, ArrowUp, LockKeyhole, BookOpen, RotateCcw } from "lucide-react";
 import { SiteHeaderV2 } from "@/components/v2/site-chrome";
 import { BirthCityInput } from "@/components/birth-city-input";
 import { sectionHref } from "@/lib/locale-links";
 import type { PlaceValue } from "@/lib/geo/place-search";
 import type { ReplayCopy } from "@/lib/replay/copy";
 import type { Replay } from "@/lib/replay/model";
-import { band, memoryPrompts, monthlySignals } from "@/lib/replay/signals";
+import { ReviewSignin } from "./review-signin";
+import { annualReading, localReadings } from "@/lib/replay/reading";
+import { band, monthlySignals } from "@/lib/replay/signals";
 import { replayLocales, type ReplayLocale } from "@/lib/replay/paths";
 import s from "./year-review.module.css";
 
@@ -67,7 +69,7 @@ export function YearReview({ c, locale }: Props) {
   function move() {
     requestAnimationFrame(() => {
       top.current?.focus({ preventScroll: true });
-      top.current?.scrollIntoView({ block: "start" });
+      top.current?.scrollIntoView({ block: "start", behavior: "instant" });
     });
   }
   async function calculate(event: FormEvent) {
@@ -189,7 +191,7 @@ export function YearReview({ c, locale }: Props) {
   );
 }
 
-const colors = ["#ffce89", "#97cadd", "#dfa0ad"];
+const colors = ["#a56524", "#35756d", "#a04f65"];
 const level = (n: number) => ({ tight: 0, even: 1, open: 2 })[band(n)];
 
 function Review({ c, locale, result, reset }: Props & { result: Result; reset: () => void }) {
@@ -199,9 +201,37 @@ function Review({ c, locale, result, reset }: Props & { result: Result; reset: (
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [notes, setNotes] = useState<string[]>([]),
     [status, setStatus] = useState<"idle" | "loading" | "error" | "ready">("idle");
-  const focus = result.focus[active],
-    month = months[index],
-    english = locale === "en";
+  const english = locale === "en";
+  const [signedIn, setSignedIn] = useState<boolean>();
+  const [showSignin, setShowSignin] = useState(false);
+  const overview = annualReading(c.text, c.months, result.focus, months);
+  const readings = localReadings(c.text, months);
+  const summary = useRef<HTMLElement>(null);
+  const cards = useRef<Array<HTMLElement | null>>([]);
+  function jump(i: number) {
+    pick(i);
+    const target = cards.current[i];
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: "start" });
+  }
+  useEffect(() => {
+    let current = true;
+    const check = async () => {
+      try {
+        const response = await fetch("/api/2026", { cache: "no-store", signal: AbortSignal.timeout(7500) });
+        const data = response.ok ? await response.json() : null;
+        if (current) setSignedIn(data?.signedIn === true);
+      } catch {
+        if (current) setSignedIn(false);
+      }
+    };
+    void check();
+    window.addEventListener("focus", check);
+    return () => {
+      current = false;
+      window.removeEventListener("focus", check);
+    };
+  }, []);
   const name = (n: string) => c.terms[n] || n;
   const x = (i: number) => 12 + i * 52,
     y = (v: number) => 88 - v * 23;
@@ -211,8 +241,12 @@ function Review({ c, locale, result, reset }: Props & { result: Result; reset: (
     setActive(k);
     if (!result.focus[k].flat) pick(result.focus[k].tighter);
   }
-  async function generate() {
+  async function generate(authenticated = false) {
     if (status === "loading" || status === "ready") return;
+    if (!authenticated && !signedIn) {
+      setShowSignin(true);
+      return;
+    }
     setStatus("loading");
     try {
       const response = await fetch("/api/2026", {
@@ -221,6 +255,12 @@ function Review({ c, locale, result, reset }: Props & { result: Result; reset: (
         body: JSON.stringify({ locale, months: monthlySignals(months.map((m) => m.values)) }),
         signal: AbortSignal.timeout(50000),
       });
+      if (response.status === 401) {
+        setSignedIn(false);
+        setStatus("idle");
+        setShowSignin(true);
+        return;
+      }
       if (!response.ok) throw Error();
       const data = await response.json();
       if (!Array.isArray(data.months) || data.months.length !== 12) throw Error();
@@ -239,210 +279,242 @@ function Review({ c, locale, result, reset }: Props & { result: Result; reset: (
           {c.new}
         </button>
       </div>
-      <section className={s.graph} aria-label={c.plot}>
-        <div className={s.tabs}>
-          {c.axes.map((axis, k) => (
-            <button key={axis} aria-pressed={active === k} onClick={() => choose(k)}>
-              <i style={{ background: colors[k] }} />
-              {axis}
-            </button>
+      <section ref={summary} tabIndex={-1} className={"transit-overview-card " + s.overview} aria-label={c.overview}>
+        <div className={s.summary}>
+          <div className="transit-overview-card__head">
+            <span>{c.context}</span>
+            <h2>{c.overview}</h2>
+          </div>
+          {overview.map((line, k) => (
+            <p key={k}>{line}</p>
           ))}
         </div>
-        <svg className={s.plot} viewBox="0 0 596 176" preserveAspectRatio="none" aria-hidden="true">
-          {[19, 53.5, 88, 122.5, 157].map((v) => (
-            <path
-              key={v}
-              d={"M12 " + v + "h572"}
-              stroke="#ffffff"
-              opacity={v === 88 ? 0.24 : 0.1}
-              strokeDasharray={v === 88 ? "4 4" : ""}
-            />
-          ))}
-          <path d={"M" + x(index) + " 6V170"} stroke={colors[active]} opacity=".6" />
-          {[0, 1, 2]
-            .filter((k) => k !== active)
-            .concat(active)
-            .map((k) => (
-              <g key={k} opacity={active === k ? 1 : 0.35}>
-                <polyline
-                  points={months.map((m, i) => x(i) + "," + y(m.values[k])).join(" ")}
-                  strokeWidth={active === k ? 3 : 1.5}
-                  vectorEffect="non-scaling-stroke"
-                  stroke={colors[k]}
-                  fill="none"
-                  strokeLinejoin="round"
-                />
-                {months.map((m, i) => (
-                  <circle
-                    key={i}
-                    cx={x(i)}
-                    cy={y(m.values[k])}
-                    r={index === i ? 7 : 3.8}
-                    fill={colors[k]}
-                    stroke="#172b3a"
-                    strokeWidth="1.5"
-                  />
-                ))}
-              </g>
-            ))}
-          {months.map((_, i) => (
-            <rect key={i} x={x(i) - 26} y="0" width="52" height="176" fill="transparent" onClick={() => pick(i)} />
-          ))}
-        </svg>
-        <div className={s.months}>
-          {months.map((m, i) => (
-            <button
-              key={i}
-              aria-label={c.names[i] + " · " + c.axes[active] + " · " + label(i, active)}
-              aria-pressed={index === i}
-              onClick={() => pick(i)}
-            >
-              {m.month}
-            </button>
-          ))}
-        </div>
-        {focus.flat ? (
-          <p>{c.flat}</p>
-        ) : (
-          <div className={s.stats}>
-            {(
-              [
-                [focus.tighter, c.dip],
-                [focus.easier, c.peak],
-                ...(focus.turn ? [[focus.pivot, focus.turn > 0 ? c.up : c.down] as const] : []),
-              ] as const
-            ).map(([i, title]) => (
-              <button key={title} onClick={() => pick(i)}>
-                <span>{title}</span>
-                <strong>
-                  {i === focus.pivot && title !== c.dip && title !== c.peak ? c.months[i - 1] + " → " : ""}
-                  {c.months[i]}
-                </strong>
+        <div className={s.graph}>
+          <div className={s.tabs}>
+            {c.axes.map((axis, k) => (
+              <button key={axis} aria-pressed={active === k} onClick={() => choose(k)}>
+                <i style={{ background: colors[k] }} />
+                {axis}
               </button>
             ))}
           </div>
-        )}
-        <p>{c.help}</p>
-      </section>
-      <div className={s.columns}>
-        <article className={s.letter}>
-          <header>
-            <button disabled={index === 0} onClick={() => pick(index - 1)} aria-label={c.back}>
-              <ChevronLeft />
-            </button>
-            <h2 aria-live="polite">{c.names[index]}</h2>
-            <button disabled={index === 11} onClick={() => pick(index + 1)} aria-label={c.next}>
-              <ChevronRight />
-            </button>
-          </header>
-          {notes[index] && (
-            <div className={s.prose}>
-              <span>
-                <Feather size={16} /> {c.notes} · DeepSeek
-              </span>
-              <p>{notes[index]}</p>
-            </div>
-          )}
-          {c.axes.map((axis, k) => (
-            <section key={axis}>
-              <h3>
-                {axis} <small>{label(index, k)}</small>
-              </h3>
-              <p>
-                {
-                  memoryPrompts(
-                    months.map((m) => m.values[k]),
-                    c.prompts[k],
-                    c.further[k],
-                  )[index]
-                }
-              </p>
-            </section>
-          ))}
-          <div className={s.judge}>
-            <h3>
-              {c.ask}{" "}
-              <small>
-                {c.read} {Object.keys(answers).length}/12
-              </small>
-            </h3>
-            <div>
-              {c.answers.map((answer, i) => (
-                <button
-                  key={answer}
-                  aria-pressed={answers[index] === i}
-                  onClick={() =>
-                    setAnswers((prev) => {
-                      const values = { ...prev };
-                      if (values[index] === i) delete values[index];
-                      else values[index] = i;
-                      return values;
-                    })
-                  }
-                >
-                  {answer}
-                </button>
+          <svg className={s.plot} viewBox="0 0 596 176" preserveAspectRatio="none" aria-hidden="true">
+            {[19, 53.5, 88, 122.5, 157].map((v) => (
+              <path
+                key={v}
+                d={"M12 " + v + "h572"}
+                stroke="#6b6458"
+                opacity={v === 88 ? 0.24 : 0.1}
+                strokeDasharray={v === 88 ? "4 4" : ""}
+              />
+            ))}
+            <path d={"M" + x(index) + " 6V170"} stroke={colors[active]} opacity=".6" />
+            {[0, 1, 2]
+              .filter((k) => k !== active)
+              .concat(active)
+              .map((k) => (
+                <g key={k} opacity={active === k ? 1 : 0.35}>
+                  <polyline
+                    points={months.map((m, i) => x(i) + "," + y(m.values[k])).join(" ")}
+                    strokeWidth={active === k ? 3 : 1.5}
+                    vectorEffect="non-scaling-stroke"
+                    stroke={colors[k]}
+                    fill="none"
+                    strokeLinejoin="round"
+                  />
+                  {months.map((m, i) => (
+                    <circle
+                      key={i}
+                      cx={x(i)}
+                      cy={y(m.values[k])}
+                      r={index === i ? 7 : 3.8}
+                      fill={colors[k]}
+                      stroke="#fffdf9"
+                      strokeWidth="1.5"
+                    />
+                  ))}
+                </g>
               ))}
-            </div>
-            <p className={s.muted}>{c.memory}</p>
+            {months.map((_, i) => (
+              <rect key={i} x={x(i) - 26} y="0" width="52" height="176" fill="transparent" onClick={() => jump(i)} />
+            ))}
+          </svg>
+          <div className={s.months}>
+            {months.map((m, i) => (
+              <button
+                key={i}
+                aria-label={c.names[i] + " · " + c.axes[active] + " · " + label(i, active)}
+                aria-pressed={index === i}
+                onClick={() => jump(i)}
+              >
+                {m.month}
+              </button>
+            ))}
           </div>
-        </article>
-        <div className={s.ai} aria-live="polite">
-          {status === "ready" ? (
-            <strong>{notes.every(Boolean) ? c.aiDone : c.aiPartial}</strong>
-          ) : (
-            <button onClick={generate} className={s.primary} disabled={status === "loading"}>
-              <Feather size={17} />
-              {status === "loading" ? c.aiWait : c.ai}
-            </button>
-          )}
-          {status === "error" && (
-            <p role="alert" className={s.error}>
-              {c.aiFailed}
-            </p>
-          )}
-          <p className={s.muted}>{c.aiHelp}</p>
+          <p>{c.help}</p>
         </div>
-        <aside>
-          <details className={s.details}>
-            <summary>
-              {c.basis} · {c.months[index]}
-            </summary>
-            <p>{unknown ? c.limited : c.full}</p>
-            <h3>{c.season}</h3>
-            {month.segments.map((seg) => (
-              <p key={seg.from}>
-                {new Date(Date.parse(seg.from) + 8 * 3600000).toISOString().slice(5, 10)} · {seg.year} / {seg.month}{" "}
-                {english ? seg.godEn : name(seg.god || "")}
-              </p>
-            ))}
-            <h3>{c.natal}</h3>
-            <p>{birth.sun ? (english ? birth.sun.sign : name(birth.sun.signCn)) : c.none}</p>
-            <h3>{c.transit}</h3>
-            {month.signs.map((p) => (
-              <p key={p.body}>{english ? p.body + " · " + p.sign : p.bodyCn + " · " + name(p.signCn)}</p>
-            ))}
-            {!unknown && (
-              <>
-                <h3>{c.angles}</h3>
-                <p>
-                  {month.aspects.length
-                    ? month.aspects
-                        .map((a) => (english ? a : a.replace(/Sun|Venus|Mars|Jupiter|Saturn/g, (k) => c.terms[k])))
-                        .join(" · ")
-                    : c.empty}
-                </p>
-              </>
-            )}
-          </details>
-          <details className={s.details}>
-            <summary>{c.why}</summary>
-            <p>{c.method}</p>
-            <p>{c.sky}</p>
-          </details>
-          <p className={s.muted}>{c.limits}</p>
-        </aside>
+      </section>
+      <div className={s.ai} aria-live="polite">
+        {status === "ready" ? (
+          <strong>{notes.every(Boolean) ? c.aiDone : c.aiPartial}</strong>
+        ) : (
+          <>
+            <div>
+              <h3>{c.aiTitle}</h3>
+              <p>{c.aiHelp}</p>
+              {status === "error" && <p role="alert">{c.aiFailed}</p>}
+            </div>
+            <button
+              className={s.primary}
+              onClick={() => void generate()}
+              disabled={status === "loading" || signedIn === undefined}
+            >
+              {signedIn ? <BookOpen size={16} /> : <LockKeyhole size={16} />}
+              {status === "loading" ? c.aiWait : signedIn ? c.ai : c.signIn}
+            </button>
+          </>
+        )}
       </div>
+      {showSignin && (
+        <ReviewSignin
+          locale={locale}
+          onClose={() => setShowSignin(false)}
+          onAuthenticated={() => {
+            setSignedIn(true);
+            void generate(true);
+          }}
+        />
+      )}
+      <div className={s.byMonth}>
+        <h2>{c.timeline}</h2>
+        <details className={s.details}>
+          <summary>{c.why}</summary>
+          <p>{c.method}</p>
+          <p>{c.sky}</p>
+        </details>
+      </div>
+      <div className={"monthly-timing-grid " + s.timeline}>
+        {months.map((month, i) => {
+          const last = month.segments.at(-1)!;
+          const beginning = new Date(Date.parse(last.from) + 8 * 3600000);
+          const termDate = english
+            ? beginning.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+            : beginning.getUTCDate() + "日";
+          return (
+            <article
+              key={i}
+              className={"season-card monthly-timing-card " + s.chapter}
+              ref={(el) => {
+                cards.current[i] = el;
+              }}
+              tabIndex={-1}
+              data-month={i + 1}
+              aria-label={c.names[i]}
+            >
+              <span className="monthly-index" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <header>
+                <div className="monthly-card-head">
+                  <h3>
+                    {c.months[i]}
+                    {last.term && (
+                      <span>
+                        {english ? last.termEn : last.term + " · " + last.month}{" "}
+                        {english ? " · " + termDate : "（" + termDate + c.after + "）"}
+                      </span>
+                    )}
+                  </h3>
+                </div>
+                <button
+                  aria-label={c.jump}
+                  onClick={() => {
+                    summary.current?.focus({ preventScroll: true });
+                    summary.current?.scrollIntoView();
+                  }}
+                >
+                  <ArrowUp size={16} />
+                  {c.jump}
+                </button>
+              </header>
+              <div className={s.levels}>
+                {c.axes.map((axis, k) => (
+                  <span key={axis}>
+                    <i style={{ background: colors[k] }} />
+                    {axis} {label(i, k)}
+                  </span>
+                ))}
+              </div>
+              <p className={s.story}>{readings[i]}</p>
+              {notes[i] && (
+                <p className={s.interpretation}>
+                  <small>DeepSeek</small>
+                  {notes[i]}
+                </p>
+              )}
+              <div className={s.tools}>
+                <details className={s.details}>
+                  <summary>{c.basis}</summary>
+                  <p>{unknown ? c.limited : c.full}</p>
+                  <h3>{c.season}</h3>
+                  {month.segments.map((seg) => (
+                    <p key={seg.from}>
+                      {new Date(Date.parse(seg.from) + 8 * 3600000).toISOString().slice(5, 10)} · {seg.year} /{" "}
+                      {seg.month} {english ? seg.godEn : name(seg.god || "")}
+                    </p>
+                  ))}
+                  <h3>{c.natal}</h3>
+                  <p>{birth.sun ? (english ? birth.sun.sign : name(birth.sun.signCn)) : c.none}</p>
+                  <h3>{c.transit}</h3>
+                  {month.signs.map((p) => (
+                    <p key={p.body}>{english ? p.body + " · " + p.sign : p.bodyCn + " · " + name(p.signCn)}</p>
+                  ))}
+                  {!unknown && (
+                    <>
+                      <h3>{c.angles}</h3>
+                      <p>
+                        {month.aspects.length
+                          ? month.aspects
+                              .map((a) =>
+                                english ? a : a.replace(/Sun|Venus|Mars|Jupiter|Saturn/g, (k) => c.terms[k]),
+                              )
+                              .join(" · ")
+                          : c.empty}
+                      </p>
+                    </>
+                  )}
+                </details>
+
+                <details className={s.details}>
+                  <summary>{answers[i] === undefined ? c.compare : c.answers[answers[i]]}</summary>
+                  <div className={s.judge}>
+                    {c.answers.map((answer, v) => (
+                      <button
+                        key={answer}
+                        aria-pressed={answers[i] === v}
+                        onClick={() =>
+                          setAnswers((prev) => {
+                            const next = { ...prev };
+                            if (next[i] === v) delete next[i];
+                            else next[i] = v;
+                            return next;
+                          })
+                        }
+                      >
+                        {answer}
+                      </button>
+                    ))}
+                  </div>
+                  <p>
+                    {c.read} {Object.keys(answers).length}/12 · {c.memory}
+                  </p>
+                </details>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <p className={s.muted}>{c.limits}</p>
     </>
   );
 }

@@ -12,13 +12,13 @@ const toolEvents = [
 export type ToolEvent = (typeof toolEvents)[number];
 
 const publicPaths = new Set([
-  "/", "/2027", "/taisui", "/tools", "/learn", "/tuteng", "/palm", "/face", "/oracle",
+  "/", "/2026", "/2027", "/taisui", "/tools", "/learn", "/tuteng", "/palm", "/face", "/oracle",
   "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/prompt", "/prompt/articles", "/juben",
   "/daoyan", "/image", "/english", "/danci", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
 ]);
 
 const mainSitePaths = new Set([
-  "/", "/2027", "/taisui", "/white", "/tools", "/learn", "/tuteng", "/palm", "/face",
+  "/", "/2026", "/2027", "/taisui", "/white", "/tools", "/learn", "/tuteng", "/palm", "/face",
   "/oracle", "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
 ]);
 
@@ -78,10 +78,20 @@ export function analyticsPage(pathname: string): string {
   return "other";
 }
 
+export const yearReviewEntries = {
+  home: { path: "/", entry: "year_2026_home" },
+  tarot: { path: "/tarot", entry: "year_2026_tarot" },
+  astrology: { path: "/astrology", entry: "year_2026_astrology" },
+} as const;
+
 /** Fixed labels for the annual-feature handoffs; never accept text or personal data. */
 export function annualAnalyticsEntry(pathname: string, hash: string, marked?: string, sourcePathname?: string): string | undefined {
   // Language switches and ordinary section links are not fresh feature entries.
   if (pathname === sourcePathname && !(pathname === "/2027" && ["#zodiac-ranking", "#your-year"].includes(hash))) return undefined;
+  if (pathname === "/2026") {
+    if (hash) return undefined;
+    return Object.values(yearReviewEntries).find(({ path, entry }) => path === sourcePathname && entry === marked)?.entry;
+  }
   const allowed = ["year_2027_ranking", "taisui_guide", "taisui_peace", "year_2027_personal"];
   if (marked && allowed.includes(marked)) return marked;
   if (pathname === "/taisui") return "taisui_peace";

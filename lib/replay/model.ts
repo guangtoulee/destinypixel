@@ -55,6 +55,8 @@ export function replay2026(input: Year2027Input) {
           duration * ((god ? themes[god.name][i] : 0) + (annual ? themes[annual.name][i] * 0.25 : 0) + modifier[i]);
       return {
         from: seg.startUtc,
+        term: seg.jie,
+        termEn: seg.jieEn,
         month: seg.monthPillar,
         year: seg.yearPillar,
         god: god?.name,

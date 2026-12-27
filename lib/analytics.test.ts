@@ -31,6 +31,21 @@ test("annual handoffs use only fixed entry labels within the existing funnel", (
   assert.equal(annualAnalyticsEntry("/2027", "#your-year", undefined, "/2027"), "year_2027_personal");
 });
 
+test("the yearly review records only the three matching public placements", () => {
+  assert.equal(isMainSitePath("/2026"), true);
+  assert.equal(analyticsPage("/2026"), "/2026");
+  for (const [path, entry] of [["/", "year_2026_home"], ["/tarot", "year_2026_tarot"], ["/astrology", "year_2026_astrology"]]) {
+    assert.equal(annualAnalyticsEntry("/2026", "", entry, path), entry);
+    assert.equal(annualAnalyticsEntry("/2026", "", entry, "/2026"), undefined);
+    assert.equal(annualAnalyticsEntry("/2026", "#result=PRIVATE", entry, path), undefined);
+    assert.equal(annualAnalyticsEntry("/2026", "", "private question", path), undefined);
+    assert.equal(annualAnalyticsEntry("/2027", "", entry, path), undefined);
+  }
+  assert.equal(annualAnalyticsEntry("/2026", "", "year_2026_tarot", "/astrology"), undefined);
+  assert.equal(sanitizeAnalyticsUrl("https://www.destinypixel.com/2026?locale=zh-TW&birthDate=2000-01-01&city=London&question=PRIVATE#chart"),
+    "https://www.destinypixel.com/2026?locale=zh-TW");
+});
+
 test("only controlled campaign labels survive URL sanitization", () => {
   assert.equal(sanitizeAnalyticsUrl("https://www.destinypixel.com/tuteng?utm_source=xiaohongshu&utm_medium=social&utm_campaign=totem_demo&email=private#totem=private"),
     "https://www.destinypixel.com/tuteng?utm_source=xiaohongshu&utm_medium=social&utm_campaign=totem_demo");
