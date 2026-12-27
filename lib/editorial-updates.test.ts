@@ -136,7 +136,7 @@ const laterPublicEntries = new Map([
   [absoluteUrl("/tools?locale=zh-TW"), null], [absoluteUrl("/tools?locale=ru"), null],
   ...indexableGuanyin.map(n => [absoluteUrl("/sticks/guanyin/" + n), "2026-12-24"] as const),
   ...["/2027", "/sticks/guanyin", "/about", "/privacy", "/terms", "/contact"].flatMap(path => journalLocales.map(locale =>
-    [absoluteUrl(locale === "en" ? path : path + "?locale=" + locale), memberBenefitsEnabled && ["/privacy", "/terms"].includes(path) ? "2026-12-25" : "2026-12-21"] as const)),
+    [absoluteUrl(locale === "en" ? path : path + "?locale=" + locale), memberBenefitsEnabled && ["/privacy", "/terms"].includes(path) ? "2026-12-27" : "2026-12-21"] as const)),
   [absoluteUrl("/day-pillar?locale=ru"), "2026-12-21"], [absoluteUrl("/day-pillar?locale=zh-TW"), "2026-12-21"],
   [absoluteUrl("/taisui"), "2026-10-21"], [absoluteUrl("/taisui?locale=zh"), "2026-10-21"],
 ]);
@@ -147,7 +147,7 @@ const laterToolDates = new Map([
   ...["/astrology", "/tarot", "/compatibility", "/product-facts", "/discover", "/iching"].flatMap(path =>
     journalLocales.map(locale => [
       absoluteUrl(locale === "en" ? path : `${path}?locale=${locale}`),
-      { previous: path === "/astrology" || path === "/tarot" ? "2026-09-29" : path === "/iching" ? "2026-10-11" : "2026-09-30", current: path === "/astrology" ? "2026-12-17" : path === "/product-facts" && memberBenefitsEnabled ? "2026-12-25" : "2026-12-21" },
+      { previous: path === "/astrology" || path === "/tarot" ? "2026-09-29" : path === "/iching" ? "2026-10-11" : "2026-09-30", current: path === "/astrology" ? "2026-12-17" : path === "/product-facts" && memberBenefitsEnabled ? "2026-12-27" : "2026-12-21" },
     ] as const),
   ),
 ]);

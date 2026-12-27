@@ -5,7 +5,7 @@ import { absoluteUrl } from "@/lib/seo";
 import { stickTypeOrder, stickTypeTotals } from "@/lib/sticks/catalog";
 
 import { memberBenefitsEnabled } from "./member-benefits";
-export const productFactsUpdatedAt = memberBenefitsEnabled ? "2026-12-25" : "2026-12-21";
+export const productFactsUpdatedAt = memberBenefitsEnabled ? "2026-12-27" : "2026-12-21";
 export const placeSource = {
   name: "GeoNames",
   url: "https://www.geonames.org/",

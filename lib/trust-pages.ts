@@ -9,7 +9,7 @@ import { publicSupportEmail } from "./support-contact";
 export { brandMailbox, publicSupportEmail } from "./support-contact";
 export { trustPaths, type TrustPath };
 export const reviewedAt = "2026-12-21";
-export const reviewDate = (path: TrustPath) => memberBenefitsEnabled && (path === "/terms" || path === "/privacy") ? "2026-12-25" : reviewedAt;
+export const reviewDate = (path: TrustPath) => memberBenefitsEnabled && (path === "/terms" || path === "/privacy") ? "2026-12-27" : reviewedAt;
 
 function languageUrls(path: TrustPath) {
   return {
