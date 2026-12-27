@@ -94,6 +94,10 @@ export function replayCopy(locale: ReplayLocale) {
       "月笺暂时没写完。曲线和每月解读都还在，可以稍后再试。",
       "The notes couldn’t be completed. You can still browse each reading and try later.",
     ),
+    aiPartial: t(
+      "有些月份没生成合适的月笺，保留了原来的解读。",
+      "Some notes didn’t fit. The original readings are still here for those months.",
+    ),
     aiDone: t("十二封月笺已写好，切换月份就能读。", "Twelve notes are ready. Choose a month to read one."),
     why: t("这条曲线怎么算？", "How do the curves work?"),
     basis: t("这个月的盘面", "This month’s chart"),

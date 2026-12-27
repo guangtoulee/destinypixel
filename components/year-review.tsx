@@ -335,7 +335,7 @@ function Review({ c, locale, result, reset }: Props & { result: Result; reset: (
               <ChevronRight />
             </button>
           </header>
-          {notes.length > 0 && (
+          {notes[index] && (
             <div className={s.prose}>
               <span>
                 <Feather size={16} /> {c.notes} · DeepSeek
@@ -389,7 +389,7 @@ function Review({ c, locale, result, reset }: Props & { result: Result; reset: (
         </article>
         <div className={s.ai} aria-live="polite">
           {status === "ready" ? (
-            <strong>{c.aiDone}</strong>
+            <strong>{notes.every(Boolean) ? c.aiDone : c.aiPartial}</strong>
           ) : (
             <button onClick={generate} className={s.primary} disabled={status === "loading"}>
               <Feather size={17} />

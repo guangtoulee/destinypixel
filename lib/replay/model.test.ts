@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { resolveCity } from "@/lib/geo/cities";
 import { replay2026, focusMonths } from "./model";
 import { memoryPrompts, monthlySignals, validatedSignals, type Marks } from "./signals";
-import { readLetters } from "./letters";
+import { readLetters, letterCues, interpretYear } from "./letters";
 import { annualCalendar } from "@/lib/year2027/model";
 
 const example = {
@@ -63,11 +63,33 @@ test("DeepSeek payload constrained to 12 sets of labels, missing and duplicated 
   assert.equal(validatedSignals([...cues.slice(0, 11), ["birthDate", "even", "even", "up"]]), null);
   assert.equal(validatedSignals(cues.slice(0, 11)), null);
   assert.ok(!JSON.stringify(cues).includes(example.birthDate));
-  const rows = cues.map((_, i) => "When you look back, what do you remember about month " + i + "?");
-  assert.deepEqual(readLetters(rows), rows);
-  assert.throws(() => readLetters(rows.map(() => rows[0])));
-  assert.throws(() => readLetters(rows.slice(1)));
-  assert.throws(() => readLetters(["the result is guaranteed?", ...rows.slice(1)]));
+  const keys = Object.keys(letterCues(cues));
+  const rows = Object.fromEntries(
+    keys.map((key, i) => [key, "When you look back, what do you remember about month " + i + "?"]),
+  );
+  assert.deepEqual(readLetters(Object.fromEntries(Object.entries(rows).reverse()), cues), Object.values(rows));
+  assert.throws(() => readLetters(Object.fromEntries(keys.map((k) => [k, rows[keys[0]]])), cues));
+  assert.throws(() => readLetters({}, cues));
+  assert.equal(readLetters({ ...rows, [keys[0]]: "Is the result guaranteed?" }, cues)[0], "");
+  assert.equal(readLetters({ ...rows, [keys[0]]: undefined }, cues)[0], "");
+});
+
+test("notes cannot jump months or reverse tight and easy money cues", () => {
+  const cues = Array.from({ length: 12 }, (_, i) => [i % 2 ? "tight" : "open", "open", "even", "level"]);
+  const notes = Object.fromEntries(
+    Object.keys(letterCues(cues)).map((k, i) => [k, "What everyday detail would you remember, " + i + "?"]),
+  );
+  notes.m08_tight = "八月有没有哪件事让你觉得，手头松一点的时候，心里也跟着松一点？";
+  notes.m04_tight = "你还记得手头宽松些的时候，都请谁吃饭了吗？";
+  notes.m02_tight = "What did you do with the extra cash?";
+  notes.m01_open = "那阵子手头是不是突然就变得特别紧了？";
+  notes.m06_tight = "十月的晚上，你还记得那次花费吗？";
+  notes.m12_tight = "那阵子几笔账是不是碰巧赶到了一起？";
+  const lines = readLetters(notes, cues);
+  assert.deepEqual(lines.map((v, i) => (v ? null : i + 1)).filter(Boolean), [1, 2, 4, 6, 8]);
+  assert.equal(lines[11], notes.m12_tight);
+  assert.equal(new Set(Object.values(letterCues(Array(12).fill(["tight", "even", "even", "level"])))).size, 12);
+  assert.ok(readLetters({ ...notes, m08_tight: "手頭不寬裕的時候，有沒有哪個週末你乾脆待在家？" }, cues)[7]);
 });
 
 test("even a flat chart has 12 different memories for every theme and language", () => {
@@ -85,5 +107,27 @@ test("even a flat chart has 12 different memories for every theme and language",
         assert.ok(prompts.every(Boolean));
       }
     });
+  }
+});
+
+test("traditional monthly notes normalize returned Simplified Chinese and preserve the keyed order", async () => {
+  const rows = Array.from({ length: 12 }, () => ["even", "even", "even", "level"]);
+  const originalFetch = global.fetch,
+    originalEnv = process.env;
+  try {
+    process.env = { ...originalEnv, DEEPSEEK_API_KEY: "test-local", DEEPSEEK_API_URL: "https://local.example.test" };
+    global.fetch = async (_, init) => {
+      const { messages } = JSON.parse(String(init?.body));
+      const request = JSON.parse(messages[1].content);
+      const months = Object.fromEntries(
+        Object.keys(request.months).map((key, i) => [key, "回头看看那阵子，购物车里第" + (i + 1) + "件东西还在吗？"]),
+      );
+      return Response.json({ choices: [{ message: { content: JSON.stringify({ months }) } }] });
+    };
+    const output = await interpretYear(rows, "zh-TW");
+    assert.ok(output.every((text, i) => text.includes("購物車裡第" + (i + 1) + "件東西")));
+  } finally {
+    global.fetch = originalFetch;
+    process.env = originalEnv;
   }
 });
