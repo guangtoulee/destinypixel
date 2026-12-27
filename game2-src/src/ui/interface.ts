@@ -2,12 +2,13 @@ import { Atlas, bars } from './atlas'
 import { maps, distanceUnits, blessings } from '../core/routes'
 import { difficulty } from '../entities/encounters'
 import { gua, hex } from '../core/gua'
-import { Game, names, timer, type Choice } from '../core/game'
+import { supports, supportLimit, valueOfSupport } from '../core/support'
+import { Game, defaultPaths, names, timer, type Choice } from '../core/game'
 import { Progress, skills } from '../core/save'
 import type { Sfx } from '../audio/sfx'
 import type { Stage } from '../render/stage'
 import { icon } from './icons'
-import { describe, upgrade } from '../weapons/arsenal'
+import { describe, specialty, upgrade } from '../weapons/arsenal'
 
 const el = (id: string) => document.getElementById(id)!
 const btn = (act: string, content: string, cls = '', name = '') =>
@@ -31,8 +32,8 @@ const shell = (body: string, cls = '') =>
   '</div></section>'
 const cmds = [
   ['level', '升一级'],
-  ['max', '主武器满级'],
-  ['tool', '配追踪辅助'],
+  ['max', '合成主武器'],
+  ['tool', '获得天干辅助'],
   ['mini', '召唤精英'],
   ['chest', '掉落灵匣'],
   ['medusa', '美杜莎'],
@@ -40,10 +41,10 @@ const cmds = [
   ['hydra', '九头蛇'],
   ['baihu', '白虎'],
   ['route', '到追踪阵眼'],
-  ['fill', '四组满级'],
+  ['fill', '试用八件满级'],
 ]
 const help =
-  '<div class="instructions"><h3>拾灵气，学武器</h3><p>拖动屏幕、按方向键或 WASD 移动。自动攻击，拾取灵气升级。上排最多四把武器，第一把跟随人物。</p><h3>找辅助，合成六十四卦</h3><p>下排每格的辅助只配正上方的武器。按 M 打开地图，选择方位追踪。也能在升级时选择辅助。武器到 5 级、配上辅助，打开灵匣即可进化。点亮 4 处和 8 处阵眼各得一只灵匣，精英也会掉落。</p><h3>爆发破盾，活过十分钟</h3><p>空格、右键或点「爆发」击退近敌。乾坤、兑艮、离坎、震巽互破。武器能破盾时靠近精英爆发，触发四倍伤害。躲开橙圈，十分钟后击败首领。T 切换倍速，Esc 暂停。</p></div>'
+  '<div class="instructions"><h3>走入八方，活过十分钟</h3><p>拖动屏幕、方向键或 WASD 移动，自动攻击。空格、右键或点「爆发」震退近敌。乾坤、兑艮、离坎、震巽互破。靠近对应精英爆发，破盾时造成四倍伤害。</p><h3>八件武器，六十四种合成</h3><p>武器决定上卦，选卡时点「改选下卦」决定招式。3 级合成，5 级满级。也可点左上武器或在卦谱中指定下一把。辅助任选六种，全局生效。</p><h3>山河无界，每境八阵</h3><p>每境点亮 2、6 处阵眼时可选辅助，4、8 处给灵匣。蓝环盾卫破盾前免控，红带出现时侧移。十分钟后原地迎战首领。M 打开地图，T 切换倍速，Esc 暂停。连续升级至少相隔 9 秒，多余灵气保留。</p></div>'
 const faces = [
   [0.565, 0.138],
   [0.54, 0.133],
@@ -60,9 +61,11 @@ export class Interface {
   private popup = ''
   private debug = false
   private danger = false
-  private plan?: number
+  private destination?: number
+  private paths: number[] = [...defaultPaths]
   private atlas: Atlas
   private rev = -1
+  private branch = -1
   game: Game | null = null
   constructor(
     private stage: Stage,
@@ -113,16 +116,17 @@ export class Interface {
    <nav class="util">${btn('book', icon('book') + ' 卦谱 ' + this.save.data.book.length + '/64', 'light')}${tool('help', 'help', '玩法说明')}${this.sound()}${tool('screen', 'screen', '切换全屏')}</nav>
    <main class="menu" style="--ink:${q.color}">
     <header class="title"><h1>八卦幸存者</h1><span class="seal">山水<br>绘卷</span></header>
-    <div class="rule"><b>选 择 侠 客</b><i></i><span>八方入阵 · 十分钟生存</span></div>
+    <div class="rule"><b>选 择 侠 客</b><i></i><span>八件武器 · 十分钟生存</span></div>
     <div class="cards">${gua.map((a) => `<button data-act="select${a.index}" class="card ${a.index === i ? 'active' : ''}" aria-pressed="${a.index === i}" aria-label="${a.name}为${a.nature} · ${a.job} · ${a.weapon}"><span>${this.pic(a.art, true)}</span><b>${a.name}</b><em>${a.nature}</em></button>`).join('')}</div>
     <section class="bio">
       <div class="mark">${bars(q.lines)}<small>${q.dir} · ${q.nature}</small></div>
       <div><div class="who"><h2>${q.job}</h2><strong>${q.weapon}</strong></div>
       <p>${q.desc}</p></div>
+      ${btn('book', '<small>3 级合成</small><b>' + hex(i, this.paths[i]).name + ' ' + icon('arrow', 16) + '</b>', 'goal')}
     </section>
     <div class="rule"><b>选 择 山 河</b><i></i><div class="tabs mode">${btn('normal', '标准', this.danger ? '' : 'active')}${btn('danger', '险境', this.danger ? 'active' : '', '怪潮加密，敌人造成更多伤害')}</div></div>
     <div class="regions">${maps.map((a, j) => btn('map' + j, '<em>' + ['壹', '贰', '叁'][j] + '</em>' + a.name, j === this.stage.mapId ? 'active' : '')).join('')}</div>
-    <div class="aim">${icon('pin', 16)} ${this.plan === undefined ? m.flavor : '追踪' + gua[this.plan].dir + ' · ' + gua[this.plan].tool + '　可合成' + hex(i, this.plan).name}</div>
+    <div class="aim">${icon('pin', 16)} ${this.destination === undefined ? '山河无界　' + m.flavor : '追踪' + gua[this.destination].dir + ' · ' + gua[this.destination].name + '阵'}</div>
     <div class="startrow">${btn('start', '进入画卷 ' + icon('arrow', 24), 'red start')}${btn('skills', '本命修炼 <small>真元 ' + this.save.data.yuan + '</small>', 'light')}</div>
    </main>
    <div class="herolabel"><strong>${q.name}</strong><span>${q.pin}</span><i></i>${q.verse}</div>`
@@ -141,7 +145,10 @@ export class Interface {
       this.stage.mapId,
       this.danger,
     ))
-    if (this.plan !== undefined) g.journey.track(this.plan)
+    g.targets = [...this.paths]
+    g.main.lower = g.targets[g.main.index]
+    if (this.destination !== undefined) g.journey.track(this.destination)
+    this.branch = -1
     this.debug = false
     this.popup = ''
     this.rev = -1
@@ -150,7 +157,7 @@ export class Interface {
    <button id="mission" data-act="atlas"><small id="missionTitle"></small><b id="law"></b><span id="hint"></span></button>
    <div class="watch"><div><strong id="watch"></strong><button data-act="speed" id="speed" title="切换战斗倍速 T">${icon('fast', 17)}<b>1×</b></button></div><span id="kills"></span><small id="pressure"></small></div>
    <div id="news"></div><div id="boss"></div>
-   <nav class="util">${btn('atlas', icon('compass') + ' 卦谱', 'light')}${tool('debug', 'debug', '调试')}${this.sound()}${tool('pause', 'pause', '暂停')}</nav>
+   <nav class="util">${btn('book', icon('compass') + ' 卦谱', 'light')}${tool('debug', 'debug', '调试')}${this.sound()}${tool('pause', 'pause', '暂停')}</nav>
    <aside id="debug" hidden>${cmds.map(([cmd, n], j) => btn('d-' + cmd, '<kbd>' + '1234567890-'[j] + '</kbd>' + n)).join('')}</aside>
    <div class="life"><div><b id="level"></b><span id="hp"></span></div><i><b id="blood"></b></i><i><b id="xp"></b></i><small id="xpHint"></small></div>
    <span id="tips">拖动或 WASD 移动　·　空格爆发　·　M 地图</span>
@@ -197,11 +204,12 @@ export class Interface {
     }
     this.overlay.innerHTML = shell(close() + body)
   }
-  private book(tab: number) {
+  private book(tab: number, upper?: number) {
     const g = this.game
     this.atlas.tab = tab
-    this.atlas.upper = g?.main.index ?? this.stage.selected
-    this.atlas.lower = g?.journey.tracking?.index ?? this.plan ?? 7 - this.atlas.upper
+    this.atlas.upper = upper ?? g?.main.index ?? this.stage.selected
+    this.atlas.lower = (g?.targets ?? this.paths)[this.atlas.upper]
+    this.atlas.location = g?.journey.tracking?.index ?? this.destination ?? this.atlas.lower
     if (g) g.setPhase('atlas')
     this.popup = 'book'
     this.showBook()
@@ -230,8 +238,12 @@ export class Interface {
       else void document.documentElement.requestFullscreen?.().catch(() => {})
       return
     }
-    if (action === 'book' || action === 'atlas') {
-      if (!g || g.phase === 'fight') this.book(g ? 0 : 1)
+    if (action === 'book' || action === 'atlas' || action === 'buffs' || action.startsWith('gear')) {
+      if (!g || g.phase === 'fight')
+        this.book(
+          action === 'atlas' ? 0 : action === 'buffs' ? 2 : 1,
+          action.startsWith('gear') ? +action.slice(4) : undefined,
+        )
       return
     }
     if (this.popup === 'book') {
@@ -241,15 +253,26 @@ export class Interface {
         a.upper = +action[4]
         a.lower = +action[5]
       }
-      if (action.startsWith('loc')) a.lower = +action.slice(3)
+      if (action.startsWith('loc')) a.location = +action.slice(3)
       if (action === 'swap') [a.upper, a.lower] = [a.lower, a.upper]
-      if (action === 'track') {
+      if (action === 'plan') {
         if (g) {
-          g.journey.track(a.lower)
+          if (g.plan(a.upper, a.lower))
+            g.message('优先选择' + gua[a.upper].weapon + ' · 目标' + hex(a.upper, a.lower).name)
           this.back()
         } else {
-          this.plan = a.lower
-          this.select(a.tab ? a.upper : this.stage.selected)
+          this.paths[a.upper] = a.lower
+          this.select(a.upper)
+        }
+        return
+      }
+      if (action === 'track') {
+        if (g) {
+          g.journey.track(a.location)
+          this.back()
+        } else {
+          this.destination = a.location
+          this.menu()
         }
         return
       }
@@ -271,6 +294,16 @@ export class Interface {
         return this.dialog('skills')
       }
       return this.menu()
+    }
+    if (action.startsWith('change') && g.choices.length) {
+      this.branch = +action.slice(6)
+      return this.phase(g)
+    }
+    if (action === 'leavePaths' || action.startsWith('path')) {
+      if (action !== 'leavePaths') g.retarget(this.branch, +action.slice(4))
+      this.branch = -1
+      this.rev = g.revision
+      return this.phase(g)
     }
     if (action === 'pause' && ['fight', 'pause'].includes(g.phase))
       g.setPhase(g.phase === 'pause' ? 'fight' : 'pause')
@@ -295,6 +328,11 @@ export class Interface {
         this.select((this.stage.selected + (code === 'ArrowLeft' ? 7 : 1)) % 8)
       return
     }
+    if (this.branch >= 0) {
+      if (code === 'Escape') this.act('leavePaths')
+      if (/^Digit[1-8]$/.test(code)) this.act('path' + (+code[5] - 1))
+      return
+    }
     if (code === 'Escape' && g.phase === 'altar') {
       this.act('pick-1')
       return
@@ -313,104 +351,106 @@ export class Interface {
     else if (code === 'Enter' && (g.phase === 'evolve' || (g.phase === 'chest' && g.choices.length === 1)))
       this.act('pick0')
   }
-  private choice(c: Choice, i: number) {
-    const upper = c.upper === undefined ? null : gua[c.upper],
-      lower = c.lower === undefined ? null : gua[c.lower]
-    const q = c.title === upper?.weapon ? upper : (lower ?? upper)
-    const evo = this.game?.phase === 'chest' && !!this.game.ready.length
-    const mark = evo && upper && lower ? upper.lines + lower.lines : q?.lines
-    return btn(
-      'pick' + i,
-      `<div class="ctop"><kbd>${i + 1}</kbd>${c.tag}</div><div class="pickhead" style="color:${q?.color ?? '#90612e'}">${mark ? bars(mark) : icon('grow', 35)}<h2>${c.title}</h2></div><p>${c.desc}</p><div class="stat">${c.detail}</div><small>${c.note}</small><b class="pickgo">${evo ? '合成' : this.game?.phase === 'altar' ? '装上' : '选择'} ${icon('arrow', 15)}</b>`,
-      'choice',
+
+  private branches(g: Game) {
+    const c = g.choices[this.branch],
+      u = c.upper!
+    return shell(
+      `<h2>${gua[u].weapon} · 选下卦</h2><p>上卦为${gua[u].name}。任选一种招式，武器升到 3 级时合成。</p>
+     <div class="branches">${gua
+       .map((b) => {
+         const h = hex(u, b.index)
+         return btn(
+           'path' + b.index,
+           `<div class="pairname">${bars(h.lines)}<h3>${h.name}</h3><b>${specialty(u, b.index)}</b></div><small>${describe(u, b.index)}</small>`,
+           c.lower === b.index ? 'chosen' : '',
+         )
+       })
+       .join('')}</div>${btn('leavePaths', '返回选卡', 'thin')}`,
+      'pathpanel',
     )
   }
+  private choice(c: Choice, i: number) {
+    const a = c.upper === undefined ? null : gua[c.upper],
+      b = c.lower === undefined ? null : gua[c.lower],
+      s = c.support === undefined ? null : supports[c.support]
+    const mark = s
+      ? `<b class="stamp" style="--tone:${s.color}">${s.sign}</b>`
+      : a
+        ? bars(a.lines + ((c.forms || c.locked) && b ? b.lines : ''))
+        : icon('grow', 35)
+    const swap = a && !c.locked ? btn('change' + i, '改选下卦 ' + icon('arrow', 14), 'changePath') : ''
+    return `<div class="pickwrap">${btn(
+      'pick' + i,
+      `<div class="ctop"><kbd>${i + 1}</kbd>${c.tag}</div>
+     <div class="pickhead" style="color:${s?.color ?? a?.color ?? '#90612e'}">${mark}<h2>${c.title}</h2></div>
+     <p>${c.desc}</p><div class="stat">${c.detail}</div><small>${c.note}</small>
+     <b class="pickgo">${c.forms ? '合成' : '选择'} ${icon('arrow', 15)}</b>`,
+      'choice',
+    )}${swap}</div>`
+  }
   private cards(g: Game) {
-    const s = gua[g.altar],
-      isLevel = g.phase === 'level',
-      isTool = g.phase === 'altar',
-      evo = g.phase === 'chest' && g.ready.length
-    const title = isLevel
-      ? '选择一项强化'
-      : isTool
-        ? s.dir + ' · ' + s.name + '为' + s.nature
-        : evo
-          ? '选择进化武器'
-          : '灵匣奖励'
-    const caption = isLevel
-      ? '升至 ' + g.level + ' 级　·　武器升到 5 级，配上辅助，开灵匣进化'
-      : isTool
-        ? s.verse + '　·　' + blessings[s.index] + '　·　选择一把武器装上' + s.tool
-        : evo
-          ? '本次可以合成一卦，进化后锁定这一组。'
-          : '本次可领取一项奖励'
+    if (this.branch >= 0) return this.branches(g)
+    const a = gua[g.altar],
+      altar = g.phase === 'altar',
+      lv = g.phase === 'level'
+    const title = lv ? '选择一项强化' : altar ? a.dir + ' · ' + a.name + '为' + a.nature : '灵匣奖励'
+    const caption = lv
+      ? '升至 ' + g.level + ' 级　·　武器 3 级合卦，5 级满级　·　辅助全局生效'
+      : altar
+        ? a.verse + '　·　' + blessings[a.index] + '　·　点亮 ' + g.journey.seals.size + ' 阵'
+        : '任选一项，最多连升两级。合成前可以改选下卦。'
     return shell(
-      `<h2>${title}</h2><p>${caption}</p><div class="choices count${g.choices.length}">${g.choices.map((c, i) => this.choice(c, i)).join('')}</div>${isTool ? btn('pick-1', '保留现有装备', 'thin') : ''}`,
+      `<h2>${title}</h2><p>${caption}</p><div class="choices">${g.choices.map((c, i) => this.choice(c, i)).join('')}</div>${altar ? btn('pick-1', '跳过辅助', 'thin') : ''}`,
       'chooser',
     )
   }
   private gear(g: Game) {
-    const order = [0, 1, 2, 3]
-    return (
-      '<div class="slots">' +
-      [true, false]
-        .map(
-          (top) =>
-            '<span>' +
-            (top ? '武器' : '辅助') +
-            '</span>' +
-            order
-              .map((i) => {
-                const w = g.weapons[i],
-                  n = top ? w?.index : w?.lower
-                if (n === undefined) return '<div class="slot vacant">' + (top ? '+' : '—') + '</div>'
-                const a = gua[n]
-                return (
-                  '<div class="slot ' +
-                  (w.ult ? 'done' : '') +
-                  '" style="--tone:' +
-                  a.color +
-                  '">' +
-                  bars(a.lines) +
-                  '<small>' +
-                  (top ? a.weapon + (w.ult ? ' ★' : ' ' + w.lv) : a.tool) +
-                  '</small></div>'
-                )
-              })
-              .join(''),
-        )
-        .join('') +
-      '</div>'
-    )
+    const main = Array.from({ length: 8 }, (_, i) => {
+      const w = g.weapons[i]
+      if (!w) return '<div class="slot vacant">＋</div>'
+      const a = gua[w.index],
+        h = hex(w.index, w.lower)
+      return btn(
+        'gear' + w.index,
+        `${bars(w.ult ? h.lines : a.lines)}<small>${w.ult ? h.name : a.weapon}<sup>${w.lv}</sup></small>`,
+        'slot ' + (w.ult ? 'done' : ''),
+        (w.ult ? h.name : a.weapon) +
+          ' ' +
+          w.lv +
+          '级 · ' +
+          (w.ult ? describe(w.index, w.lower) : '预定' + h.name),
+      )
+    }).join('')
+    const buff = Array.from({ length: supportLimit }, (_, i) => {
+      const e = g.supports[i]
+      if (!e) return '<div class="sign vacant">—</div>'
+      const a = supports[e.index]
+      return `<span class="sign" style="--tone:${a.color}">${a.sign}<sup>${e.lv}</sup></span>`
+    }).join('')
+    return `<div class="slots"><span>武器</span>${main}</div><button type="button" class="signs" data-act="buffs"><span>辅助</span>${buff}</button>`
   }
   private phase(g: Game) {
     const p = g.phase
     if (p === 'atlas') return this.showBook()
     let html = ''
-    const builds = g.weapons
-      .map((w) => {
-        const a = gua[w.index],
-          b = w.lower === undefined ? null : gua[w.lower]
-        return (
-          '<div><b>' +
-          a.weapon +
-          ' ' +
-          w.lv +
-          '级　' +
-          (b
-            ? '＋ ' +
-              b.tool +
-              '　' +
-              (w.ult ? '已进化' : w.lv === 5 ? '开匣合成' : '5 级可合成') +
-              ' ' +
-              hex(a.index, b.index).name
-            : '未配辅助') +
-          '</b><small>' +
-          (b ? describe(a.index, b.index) : a.desc + '　' + upgrade(a.index, w.lv)) +
-          '</small></div>'
-        )
-      })
-      .join('')
+    const builds = ['pause', 'lost', 'won'].includes(p)
+      ? g.weapons
+          .map((w) => {
+            const a = gua[w.index],
+              h = hex(a.index, w.lower)
+            return `<div><b>${w.ult ? h.name : a.weapon} ${w.lv}级　${w.ult ? specialty(a.index, h.lower) : '3 级合成 ' + h.name}</b><small>${w.ult ? describe(a.index, h.lower) : a.desc + '　' + upgrade(a.index, w.lv)}</small></div>`
+          })
+          .join('') +
+        (g.supports.length
+          ? `<div class="bonuses">${g.supports
+              .map((e) => {
+                const a = supports[e.index]
+                return `<b>${a.sign} · ${a.stat} ${valueOfSupport(e.index, e.lv)}</b>`
+              })
+              .join('')}</div>`
+          : '')
+      : ''
     if (['level', 'altar', 'chest'].includes(p)) html = this.cards(g)
     if (p === 'pause')
       html = shell(
@@ -422,7 +462,7 @@ export class Interface {
           g.kills +
           ' 击破</p><section class="builds">' +
           builds +
-          '</section><p>武器 5 级配辅助，开灵匣进化。按 M 查方位。</p><div class="actions">' +
+          '</section><p>武器 3 级合成。点左上角武器可查看卦谱。</p><div class="actions">' +
           btn('menu', '返回选人', 'light') +
           btn('pause', '继续战斗', 'red') +
           '</div>',
@@ -442,7 +482,9 @@ export class Interface {
           '</h2><p>' +
           gua[h.upper].weapon +
           ' ＋ ' +
-          gua[h.lower].tool +
+          gua[h.lower].name +
+          '卦　·　' +
+          specialty(h.upper, h.lower) +
           '</p><strong>' +
           describe(h.upper, h.lower) +
           '</strong><p>' +
@@ -520,7 +562,13 @@ export class Interface {
       'pressure',
       g.arena ? '封锁结界' : '怪潮 ' + difficulty(g.level, g.time, g.danger).rate.toFixed(1) + '/秒',
     )
-    set('level', g.hero.name + ' · ' + g.hero.weapon + '　' + g.level + ' 级')
+    set(
+      'level',
+      (g.main.ult ? hex(g.main.index, g.main.lower).name : g.hero.name + ' · ' + g.hero.weapon) +
+        '　' +
+        g.level +
+        ' 级',
+    )
     set('hp', Math.ceil(g.p.hp) + ' / ' + g.p.maxHp)
     el('blood').style.width = (g.p.hp / g.p.maxHp) * 100 + '%'
     el('xp').style.width = Math.min(100, (g.xp / g.need) * 100) + '%'
@@ -530,17 +578,18 @@ export class Interface {
         g.xp +
         ' / ' +
         g.need +
+        (g.xp >= g.need && g.levelWait ? '　' + g.levelWait + '秒后升级' : '') +
         (g.guard ? '　护盾' : '') +
         (q.boost ? '　增伤' : '') +
         (q.wind ? '　疾行' : ''),
     )
-    set('missionTitle', maps[g.mapId].quest + '　' + q.seals.size + '/8　·　地图 M')
+    set('missionTitle', q.regionName + '　' + q.seals.size + '/8　·　地图 M')
     set(
       'law',
       g.arena
         ? '击败首领'
         : s
-          ? s.dir + ' ' + s.name + ' · ' + s.tool + '　' + distanceUnits(g.p, s) + '米'
+          ? s.name + '阵 · ' + q.direction(s) + '　' + distanceUnits(g.p, s) + '米'
           : '八方已点亮',
     )
     set(
@@ -551,7 +600,7 @@ export class Interface {
           ? '阵眼恢复 ' + Math.ceil(q.cooldown(s)) + '秒'
           : s
             ? q.hint
-            : '点击追踪所需辅助',
+            : '往远处走，进入下一境',
     )
     set('burst', g.burstCd > 0 ? g.burstCd.toFixed(1) + ' 秒' : '已就绪')
     el('tips').hidden = g.time > 8

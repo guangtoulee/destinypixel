@@ -1,12 +1,13 @@
 import { BattleClock } from './clock'
 import { gua, counter, hex } from './gua'
 import { names, elites } from '../entities/bestiary'
-import { Journey, blessings } from './routes'
+import { bonuses, supports, supportLimit, supportRanks, valueOfSupport, type Support } from './support'
+import { Journey } from './routes'
 import type { Player, Enemy, Point, World } from './model'
 import type { Progress } from './save'
 import type { Sfx } from '../audio/sfx'
 import { Encounters } from '../entities/encounters'
-import { Arsenal, describe, upgrade, type Weapon, type Effect } from '../weapons/arsenal'
+import { Arsenal, describe, specialty, upgrade, type Weapon, type Effect } from '../weapons/arsenal'
 
 type DropKind = 'xp' | 'spirit_chest' | 'magnet' | 'rod' | 'soup'
 interface Drop extends Point {
@@ -34,25 +35,21 @@ export interface Choice {
   desc: string
   upper?: number
   lower?: number
+  support?: number
+  gain?: number
+  locked?: boolean
+  forms?: boolean
   detail: string
   note: string
   apply: () => void
 }
 export type Phase =
-  | 'fight'
-  | 'pause'
-  | 'level'
-  | 'chest'
-  | 'cutin'
-  | 'won'
-  | 'lost'
-  | 'atlas'
-  | 'altar'
-  | 'evolve'
+  'fight' | 'pause' | 'level' | 'chest' | 'cutin' | 'won' | 'lost' | 'atlas' | 'altar' | 'evolve'
 export { names }
 export const dist = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
-const pick = <T>(a: T[]) => a[Math.floor(Math.random() * a.length)]
-const bound = (v: number, b: number) => Math.max(-b, Math.min(b, v))
+const draw = <T>(items: T[]) => items.splice(Math.floor(Math.random() * items.length), 1)[0]
+// 乾取坎成讼、艮取坎成蒙、坤取乾成泰。可在卦谱或选卡时改走任意一路。
+export const defaultPaths = [5, 2, 5, 4, 3, 2, 5, 0] as const
 export const timer = (t: number) =>
   [Math.floor(t / 60), Math.floor(t % 60)].map((x) => String(x).padStart(2, '0')).join(':')
 
@@ -74,7 +71,6 @@ export class Game implements World {
   earned = 0
   burstCd = 0
   guard = false
-  guardCd = 0
   boss?: Enemy
   freeze = 0
   white = 0
@@ -88,6 +84,14 @@ export class Game implements World {
   floats: FloatText[] = []
   drops: Drop[] = []
   weapons: Weapon[] = []
+  targets: number[] = [...defaultPaths]
+  priority?: number
+  supports: Support[] = []
+  bonus = bonuses([])
+  nextLevel = 8
+  get levelWait() {
+    return Math.max(0, Math.ceil(this.nextLevel - this.time))
+  }
   heading = -Math.PI / 2
   altar = 0
   evolved?: ReturnType<typeof hex>
@@ -126,7 +130,7 @@ export class Game implements World {
       root: 0,
     }
     this.perks = save.get(index).slice()
-    this.weapons.push({ index, lv: 1, cd: 0, ult: false, slot: 0 })
+    this.weapons.push({ index, lower: this.targets[index], lv: 1, cd: 0, ult: false, slot: 0 })
     this.journey = new Journey(this)
     this.ai = new Encounters(this)
     this.arsenal = new Arsenal(this)
@@ -138,7 +142,7 @@ export class Game implements World {
   get need() {
     const n = this.level
     return Math.ceil(
-      (19 + 7 * n + 2 * n * n + 2.65 * Math.max(0, n - 4) ** 2) * (this.danger && n > 1 ? 1.3 : 1),
+      (52 + 12 * n + 4 * n * n + 3.2 * Math.max(0, n - 4) ** 2) * (this.danger && n > 1 ? 1.3 : 1),
     )
   }
   get hero() {
@@ -217,7 +221,7 @@ export class Game implements World {
       this.text(p, '护盾抵消', '#ffdf84')
       return
     }
-    const armor = this.p.index === 7 ? 3 : 1
+    const armor = (this.p.index === 7 ? 3 : 1) + this.bonus.armor
     const n = Math.max(1, Math.round(damage * (this.danger ? 1.2 : 1) * this.overload - armor))
     p.hp = Math.max(0, p.hp - n)
     p.invuln = 0.63
@@ -239,14 +243,17 @@ export class Game implements World {
     if (e.kind === 'minotaur') return
     if (e.kind === 'golem') v *= 0.25
     const a = Math.atan2(e.y - p.y, e.x - p.x)
-    v *= (this.p.index === 6 ? 1.4 : 1) * (e.rank === 2 ? 0.06 : e.rank === 1 ? 0.34 : 1)
+    v *=
+      (v > 0 ? this.bonus.force : 1) *
+      (this.p.index === 6 ? 1.4 : 1) *
+      (e.rank === 2 ? 0.06 : e.rank === 1 ? 0.34 : 1)
     e.kx = Math.cos(a) * v
     e.ky = Math.sin(a) * v
   }
   hit(e: Enemy, base: number, index: number, force = 60, shred = 1, brk = false, critChance = 0): boolean {
     if (e.hp <= 0 || this.phase !== 'fight') return false
     if (!brk && counter(index, e.index)) base *= 1.15
-    const crit = Math.random() < 0.1 + critChance
+    const crit = Math.random() < 0.1 + critChance + this.bonus.crit
     // 精英对短时密集命中产生韧性。重击、主动破防和清屏道具不衰减。
     if (e.rank && !brk && base < 420) {
       const q = this.pressure.get(e) ?? { last: this.time, combo: 0 }
@@ -256,7 +263,7 @@ export class Game implements World {
       base *= 0.28 + 0.72 / (1 + 0.18 * (q.combo - 1))
     }
     if (e.rank === 2) base *= this.overload
-    const damage = Math.round(base * (brk ? 4 : crit ? 2 : 1))
+    const damage = Math.round(base * this.bonus.damage * (brk ? 4 : crit ? 2 : 1))
     const color = gua[e.index].color
     if (e.shield > 0) {
       e.shield = Math.max(0, e.shield - damage * shred * (e.burn > 0 ? 1.2 : 1))
@@ -304,8 +311,8 @@ export class Game implements World {
     supplies.forEach((kind, i) => {
       const angle = 2.094 * i
       this.drop(kind, {
-        x: bound(e.x + Math.cos(angle) * 68, 1440),
-        y: bound(e.y + Math.sin(angle) * 68, 1040),
+        x: e.x + Math.cos(angle) * 68,
+        y: e.y + Math.sin(angle) * 68,
       })
     })
     this.message(names[e.kind] + ' 已击破　·　真元 +3')
@@ -329,7 +336,7 @@ export class Game implements World {
   }
   burst() {
     if (this.burstCd > 0 || this.phase !== 'fight') return
-    this.burstCd = 6
+    this.burstCd = this.bonus.burst
     this.shake(9)
     this.ring(this.p, '#b8fbff', 320, 0.42)
     this.ring(this.p, this.hero.color, 295, 0.59)
@@ -366,7 +373,12 @@ export class Game implements World {
     for (let i = arr.length - 1; i >= 0; i--) {
       const d = arr[i],
         distance = dist(p, d)
-      if (d.kind === 'xp' && distance < 125) d.pull = true
+      // 灵匣留在原地。只回收离开数个屏幕的普通掉落，吸附中的灵气保留。
+      if (!d.pull && d.kind !== 'spirit_chest' && distance > Math.max(3200, this.w * 1.6, this.h * 1.6)) {
+        arr.splice(i, 1)
+        continue
+      }
+      if (d.kind === 'xp' && distance < 125 * this.bonus.magnet) d.pull = true
       if (d.pull && distance > 18) {
         const step = Math.min(1, (dt * (650 + distance * 2)) / distance)
         d.x += (p.x - d.x) * step
@@ -408,55 +420,114 @@ export class Game implements World {
       }
     }
   }
-  private weaponChoice(index: number): Choice {
+  // 选择卦谱中的格子时，改变尚未合成的路线，并保证下次选卡看得到该武器。
+  plan(upper: number, lower: number) {
+    const w = this.weapons.find((v) => v.index === upper)
+    if (!gua[upper] || !gua[lower] || w?.ult) return false
+    this.targets[upper] = lower
+    if (w) w.lower = lower
+    this.priority = upper
+    this.revision++
+    return true
+  }
+  retarget(card: number, lower: number) {
+    const c = this.choices[card]
+    if (c?.upper === undefined || !gua[lower] || this.weapons.some((w) => w.index === c.upper && w.ult))
+      return
+    this.targets[c.upper] = lower
+    const w = this.weapons.find((v) => v.index === c.upper)
+    if (w) w.lower = lower
+    this.choices[card] = this.weaponChoice(c.upper, c.gain)
+    this.revision++
+  }
+  private forge(w: Weapon, animate = true) {
+    if (w.ult || w.lv < 3) return
+    const result = hex(w.index, w.lower)
+    w.ult = true
+    w.cd = 0
+    if (!animate) return
+    this.evolved = result
+    this.found = this.save.record(result.no)
+    this.p.invuln = Math.max(1.3, this.p.invuln)
+    this.ring(this.p, gua[w.index].color, 410)
+    this.white = 0.14
+    this.sfx.play('chest')
+    this.setPhase('evolve')
+  }
+  private weaponChoice(index: number, gain = 1): Choice {
     const a = gua[index],
       w = this.weapons.find((w) => w.index === index),
-      lv = (w?.lv ?? 0) + 1
-    const pair = w?.lower === undefined ? undefined : hex(index, w.lower)
+      before = w?.lv ?? 0,
+      lv = Math.min(before + gain, 5),
+      lower = this.targets[index],
+      pair = hex(index, lower)
+    const forms = lv >= 3 && !w?.ult
     return {
       upper: index,
-      lower: w?.lower,
-      title: a.weapon,
-      tag: w
-        ? '武器升级  ' + w.lv + ' → ' + lv + ' 级'
-        : '新武器 · 第 ' + (this.weapons.length + 1) + ' 格',
-      desc: a.desc,
-      detail: upgrade(index, lv, w?.lv),
-      note: pair
-        ? '已配' + gua[pair.lower].tool + ' · ' + (lv === 5 ? '开匣合成' : '5 级可合成') + pair.name
-        : '上卦 ' + a.name + ' · 可配任意辅助',
-      apply: () => {
-        if (w) w.lv = lv
-        else this.weapons.push({ index, slot: this.weapons.length, lv: 1, ult: false, cd: 0 })
-      },
-    }
-  }
-  private toolChoice(w: Weapon, lower: number): Choice {
-    const a = gua[w.index],
-      b = gua[lower],
-      pair = hex(w.index, lower)
-    return {
-      upper: w.index,
       lower,
-      title: b.tool,
-      tag: a.weapon + (w.lower === undefined ? ' · 新辅助' : ' · 替换' + gua[w.lower].tool),
-      desc: b.mod,
-      detail: a.weapon + ' ＋ ' + b.tool + ' → ' + pair.name,
-      note: describe(w.index, lower),
+      gain,
+      forms,
+      locked: w?.ult,
+      title: lv >= 3 ? pair.name : a.weapon,
+      tag:
+        (forms ? '合成' : w ? '强化' : '新武器') +
+        ' · ' +
+        (w ? a.weapon + ' ' + before + ' → ' + lv + ' 级' : a.name + '为' + a.nature + '　' + lv + ' 级'),
+      desc: lv >= 3 ? describe(index, lower) : a.desc,
+      detail: upgrade(index, lv, before || undefined, lower),
+      note:
+        lv >= 3
+          ? specialty(index, lower) + ' · ' + pair.meaning
+          : '3 级合成 ' + pair.name + ' · ' + specialty(index, lower),
       apply: () => {
-        w.lower = lower
-        this.message(a.weapon + ' 已装上' + b.tool + ' · ' + pair.name)
+        const item = w ?? { index, lower, lv, slot: this.weapons.length, cd: 0, ult: false }
+        if (!w) this.weapons.push(item)
+        item.lv = lv
+        this.forge(item)
+        if (this.priority === index) this.priority = undefined
       },
     }
   }
-  offerTool(lower: number) {
-    const available = this.weapons.filter((w) => !w.ult && w.lower !== lower)
-    if (!available.length) {
-      this.message(gua[lower].name + '阵已点亮 · ' + blessings[lower])
-      return
+  private supportChoice(index: number, gain = 1): Choice {
+    const a = supports[index],
+      item = this.supports.find((s) => s.index === index)
+    const prev = item?.lv ?? 0,
+      lv = Math.min(supportRanks, prev + gain)
+    return {
+      support: index,
+      title: a.name,
+      tag: '天干辅助 · ' + (prev ? prev + ' → ' + lv + ' 级' : '新获 ' + lv + ' 级'),
+      desc: a.desc,
+      detail: a.stat + ' ' + (prev ? valueOfSupport(index, prev) + ' → ' : '') + valueOfSupport(index, lv),
+      note: '全局生效 · 不占武器位',
+      apply: () => {
+        if (item) item.lv = lv
+        else this.supports.push({ index, lv })
+        const old = this.bonus
+        this.bonus = bonuses(this.supports)
+        const extra = this.bonus.health - old.health
+        this.p.maxHp += extra
+        if (extra) this.heal(extra)
+        this.burstCd = Math.min(this.burstCd, this.bonus.burst)
+        this.message(a.sign + ' · ' + a.name + '　' + a.stat + ' ' + valueOfSupport(index, lv))
+      },
     }
-    this.altar = lower
-    this.choices = available.map((w) => this.toolChoice(w, lower))
+  }
+  private supportPool() {
+    return supports.flatMap((_, index) => {
+      const item = this.supports.find((s) => s.index === index)
+      return (item ? item.lv < supportRanks : this.supports.length < supportLimit) ? [index] : []
+    })
+  }
+  offerShrine(index: number, first: boolean) {
+    // 大多阵眼只给即时祝福，减少战斗中断。每境两个里程碑提供独立的辅助三选一。
+    const count = this.journey.seals.size
+    if (!first || !(count === 2 || count === 6) || this.phase !== 'fight') return
+    const pool = this.supportPool()
+    this.choices = []
+    while (this.choices.length < 3 && pool.length) this.choices.push(this.supportChoice(draw(pool)))
+    this.choices = this.choices.concat(this.extras()).slice(0, 3)
+    this.altar = index
     this.setPhase('altar')
   }
   private extras(): Choice[] {
@@ -493,79 +564,39 @@ export class Game implements World {
       },
     ]
   }
+  private rewards(chest: boolean) {
+    const list: Choice[] = []
+    const held = this.weapons.filter((w) => w.lv < 5).map((w) => w.index)
+    const fresh = gua.filter((a) => !this.weapons.some((w) => w.index === a.index)).map((a) => a.index)
+    const support = this.supportPool()
+    const add = (pool: number[], preferred?: number) => {
+      if (!pool.length) return
+      const i = preferred !== undefined ? pool.indexOf(preferred) : -1
+      const n = i < 0 ? draw(pool) : pool.splice(i, 1)[0]
+      list.push(this.weaponChoice(n, chest ? 2 : 1))
+    }
+    // 每次给一个现有武器、一个新武器、一件辅助。灵匣优先让两把待练武器可选。
+    const next = held.find((i) => !this.weapons.find((w) => w.index === i)?.ult)
+    add(held, this.priority !== undefined && held.includes(this.priority) ? this.priority : next)
+    if (chest && held.length && !fresh.includes(this.priority ?? -1)) add(held)
+    else add(fresh, this.priority)
+    if (support.length) list.push(this.supportChoice(draw(support), chest ? 2 : 1))
+    while (list.length < 3 && (held.length || fresh.length)) add(held.length ? held : fresh)
+    while (list.length < 3 && support.length) list.push(this.supportChoice(draw(support)))
+    this.choices = list.concat(this.extras()).slice(0, 3)
+  }
   levelUp() {
     if (this.phase !== 'fight') return
     this.level++
-    this.heal(7)
+    this.nextLevel = this.time + 9
+    this.heal(5)
     this.sfx.play('level')
-    const list: Choice[] = []
-    const canLevel = this.weapons.filter((w) => w.lv < 5)
-    const empty = this.weapons.filter((w) => !w.ult && w.lower === undefined)
-    const other = gua.filter((a) => !this.weapons.some((w) => w.index === a.index))
-    if (canLevel.length) list.push(this.weaponChoice(canLevel[0].index))
-    if (this.weapons.length < 4) list.push(this.weaponChoice(pick(other).index))
-    if (empty.length) list.push(this.toolChoice(empty[0], pick(gua).index))
-    const pool = canLevel.slice(1).map((w) => this.weaponChoice(w.index))
-    if (this.weapons.length < 4)
-      for (const a of other)
-        if (!list.some((c) => c.upper === a.index)) pool.push(this.weaponChoice(a.index))
-    while (list.length < 3 && pool.length)
-      list.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0])
-    this.choices = list.concat(this.extras()).slice(0, 3)
+    this.rewards(false)
     this.setPhase('level')
-  }
-  get ready() {
-    return this.weapons.filter((w) => !w.ult && w.lv === 5 && w.lower !== undefined)
   }
   private openChest() {
     this.sfx.play('chest')
-    this.choices = this.ready.map((w) => {
-      const lower = w.lower!,
-        a = hex(w.index, lower)
-      return {
-        upper: w.index,
-        lower,
-        title: a.name,
-        tag: '进化 · 第 ' + a.no + ' 卦',
-        desc: describe(w.index, lower),
-        detail: gua[w.index].weapon + ' ＋ ' + gua[lower].tool,
-        note: a.meaning,
-        apply: () => {
-          w.ult = true
-          w.cd = 0
-          this.evolved = a
-          this.found = this.save.record(a.no)
-          this.p.invuln = 1.5
-          this.ring(this.p, gua[w.index].color, 460)
-          this.white = 0.16
-          this.sfx.play('chest')
-          this.setPhase('evolve')
-        },
-      }
-    })
-    if (!this.choices.length) {
-      const w = this.weapons.find((w) => w.lv < 5)
-      if (w) {
-        const n = Math.min(5 - w.lv, 2)
-        this.choices = [
-          {
-            upper: w.index,
-            title: gua[w.index].weapon,
-            tag: '灵匣奖励 · 升 ' + n + ' 级',
-            desc: gua[w.index].desc,
-            detail: upgrade(w.index, w.lv + n, w.lv),
-            note: '当前 ' + w.lv + ' 级 → ' + (w.lv + n) + ' 级',
-            apply: () => {
-              w.lv += n
-            },
-          },
-        ]
-      } else {
-        const empty = this.weapons.find((w) => w.lower === undefined)
-        if (empty) this.choices = [this.toolChoice(empty, 7 - empty.index)]
-        else this.choices = this.extras()
-      }
-    }
+    this.rewards(true)
     this.setPhase('chest')
   }
   choose(i = 0) {
@@ -592,11 +623,13 @@ export class Game implements World {
         break
       case 'max':
         this.main.lv = 5
-        this.message('主武器已到 5 级')
+        this.forge(this.main)
         break
-      case 'tool':
-        if (!this.main.ult) this.main.lower = this.journey.tracking?.index ?? this.main.index
+      case 'tool': {
+        const pool = this.supportPool()
+        if (pool.length) this.supportChoice(draw(pool)).apply()
         break
+      }
       case 'mini': {
         const e = this.ai.spawn(elites[this.mini++ % elites.length])
         e.index = 7 - this.p.index
@@ -617,14 +650,13 @@ export class Game implements World {
         break
       }
       case 'fill':
-        for (const a of gua) {
-          if (this.weapons.length === 4) break
+        for (const a of gua)
           if (!this.weapons.some((w) => w.index === a.index)) this.weaponChoice(a.index).apply()
-        }
         for (const w of this.weapons) {
           w.lv = 5
-          w.lower ??= 7 - w.index
+          this.forge(w, false)
         }
+        this.message('八件满级武器 · 试用合成不计入图鉴')
         break
       case 'medusa':
       case 'taotie':
@@ -659,7 +691,12 @@ export class Game implements World {
     p.slow -= dt
     p.root -= dt
     const mag = Math.hypot(dir.x, dir.y),
-      speed = 235 * (this.journey.wind > 0 ? 1.2 : 1) * (p.slow > 0 ? 0.48 : 1) * (1 - 0.76 * p.stone)
+      speed =
+        235 *
+        this.bonus.speed *
+        (this.journey.wind > 0 ? 1.2 : 1) *
+        (p.slow > 0 ? 0.48 : 1) *
+        (1 - 0.76 * p.stone)
     p.moving = mag > 0.01 && p.root <= 0
     if (p.moving) {
       this.heading = Math.atan2(dir.y, dir.x)
@@ -668,8 +705,8 @@ export class Game implements World {
       p.y += (dir.y / mag) * speed * dt
       if (dir.x) p.face = Math.sign(dir.x)
     }
-    p.x = bound(p.x + p.kx * dt, 1450)
-    p.y = bound(p.y + p.ky * dt, 1050)
+    p.x += p.kx * dt
+    p.y += p.ky * dt
     p.kx *= Math.exp(-9 * dt)
     p.ky *= Math.exp(-9 * dt)
     this.echoes = this.echoes.filter((e) => {
@@ -704,7 +741,7 @@ export class Game implements World {
     if (this.phase !== 'fight') return
     this.enemies = this.enemies.filter((e) => e.hp > 0)
     this.collect(dt)
-    if (this.phase === 'fight' && this.xp >= this.need) {
+    if (this.phase === 'fight' && this.xp >= this.need && !this.levelWait) {
       this.xp -= this.need
       this.levelUp()
     }

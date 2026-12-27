@@ -37,10 +37,11 @@ for (const fps of [20, 60, 120]) {
 }
 const g = blank()
 for (let i = 0; i < 3; i++) g.clock.cycle()
+g.time = 8
 g.xp = g.need
 g.clock.advance(g, 0.06, still)
 assert.equal(g.phase, 'level')
-assert(g.time <= 1 / 60)
+assert(g.time <= 8 + 1 / 60)
 g.choose(0)
 g.time = 599.99
 g.clock.advance(g, 0.06, still)

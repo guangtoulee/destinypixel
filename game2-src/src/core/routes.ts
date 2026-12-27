@@ -7,35 +7,47 @@ export const maps = [
     name: '碧溪竹渡',
     quest: '寻八方',
     flavor: '踏入八处阵眼，收齐八卦。',
-    width: 755,
-    height: 540,
+    width: 1110,
+    height: 1110,
     order: [5, 6, 3, 4, 2, 7, 1, 0],
   },
   {
     name: '寒江雪汀',
     quest: '守寒灯',
     flavor: '在每处阵眼内停留 1.5 秒点灯。',
-    width: 860,
-    height: 600,
+    width: 1280,
+    height: 1280,
     order: [2, 1, 0, 5, 6, 3, 4, 7],
   },
   {
     name: '丹霞古道',
     quest: '破八阵',
     flavor: '在每处阵眼中使用爆发破阵。',
-    width: 795,
-    height: 620,
+    width: 1210,
+    height: 1210,
     order: [3, 2, 1, 5, 0, 7, 4, 6],
   },
 ]
+// A region holds one complete Later Heaven dial. Cell coordinates never wrap,
+// so enemies, projectiles and loot need no special seam handling.
+export const regionSize = 5400
+const shrineRadius = 106
+const headings = ['正东', '东南', '正南', '西南', '正西', '西北', '正北', '东北']
+type Region = { seals: Set<number>; until: number[] }
 export type Shrine = Gua & { radius: number }
 export function distanceUnits(a: Point, b: Point) {
   return Math.round(Math.hypot(a.x - b.x, a.y - b.y) / 10)
 }
 export class Journey {
-  points: Shrine[]
-  seals = new Set<number>()
-  private until = Array(8).fill(0) as number[]
+  points: Shrine[] = []
+  private visits = new Map<string, Region>()
+  private region!: Region
+  private column = 0
+  private row = 0
+  regionName = '中境'
+  get seals() {
+    return this.region.seals
+  }
   private selected?: number
   private last?: number
   boost = 0
@@ -44,10 +56,52 @@ export class Journey {
   show = 0
   caption = ''
   constructor(private g: Game) {
-    const m = maps[g.mapId]
-    this.points = gua.map((p) => ({ ...p, x: p.x * m.width, y: p.y * m.height, radius: 98 }))
-    // Start with a complementary lower trigram. The player can choose a different route at any time.
-    this.selected = [7, 6, 5, 4, 3, 2, 1, 0][g.p.index]
+    this.enter(0, 0)
+    // Begin with the opposite trigram. A route only guides movement, never a weapon recipe.
+    this.selected = 7 - g.p.index
+  }
+  private enter(column: number, row: number) {
+    this.column = column
+    this.row = row
+    const key = column + ',' + row
+    this.regionName =
+      (column ? (column > 0 ? '东' : '西') + Math.abs(column) : '') +
+        (row ? (row > 0 ? '南' : '北') + Math.abs(row) : '') || '中境'
+    let region = this.visits.get(key)
+    if (!region) {
+      region = { seals: new Set(), until: Array(8).fill(0) }
+      this.visits.set(key, region)
+    }
+    this.region = region
+    this.charge = 0
+    this.last = undefined
+    const m = maps[this.g.mapId]
+    this.points = gua.map((s) => ({
+      ...s,
+      x: column * regionSize + s.x * m.width,
+      y: row * regionSize + s.y * m.height,
+      radius: shrineRadius,
+    }))
+  }
+  private checkRegion() {
+    const p = this.g.p
+    // Switch only in the empty belt between adjacent dials. A margin avoids
+    // toggling at the boundary due to recoil. A tracked index follows the dial.
+    const next = (v: number, i: number) =>
+      Math.abs(v - i * regionSize) > regionSize / 2 + 128 ? Math.round(v / regionSize) : i
+    const x = next(p.x, this.column),
+      y = next(p.y, this.row)
+    if (x !== this.column || y !== this.row) {
+      this.enter(x, y)
+      this.caption = '行至' + this.regionName + ' · 本境点亮 ' + this.seals.size + ' / 8'
+      this.show = 2.5
+    }
+  }
+  direction(s: Point) {
+    const dx = s.x - this.g.p.x,
+      dy = s.y - this.g.p.y
+    if (dx * dx + dy * dy <= shrineRadius ** 2) return '阵内'
+    return headings[(Math.round((Math.atan2(dy, dx) * 4) / Math.PI) + 8) % 8]
   }
   get multiplier() {
     return this.boost > 0 ? 1.3 : 1
@@ -60,7 +114,7 @@ export class Journey {
     this.selected = i
   }
   cooldown(s: Shrine) {
-    return Math.max(0, this.until[s.index] - this.g.time)
+    return Math.max(0, this.region.until[s.index] - this.g.time)
   }
   get inside() {
     const p = this.g.p
@@ -70,9 +124,10 @@ export class Journey {
     if (this.g.mapId === 1)
       return this.charge > 0 ? '守灯 ' + this.charge.toFixed(1) + ' / 1.5 秒' : '入阵停留 1.5 秒'
     if (this.g.mapId === 2) return '在阵内按爆发'
-    return '踏入阵眼取辅助'
+    return '踏入阵眼点亮卦位'
   }
   onBurst() {
+    if (!this.g.arena) this.checkRegion()
     const s = this.inside
     if (s && this.g.mapId === 2 && !this.g.arena && !this.cooldown(s)) this.light(s)
   }
@@ -81,6 +136,7 @@ export class Journey {
     this.wind = Math.max(0, this.wind - dt)
     this.show = Math.max(0, this.show - dt)
     if (this.g.arena) return
+    this.checkRegion()
     const s = this.inside
     if (!s || this.cooldown(s)) {
       this.charge = 0
@@ -99,7 +155,7 @@ export class Journey {
   private light(s: Shrine) {
     const g = this.g,
       first = !this.seals.has(s.index)
-    this.until[s.index] = g.time + 45
+    this.region.until[s.index] = g.time + 45
     this.seals.add(s.index)
     if (this.selected === s.index) this.selected = undefined
     this.charge = 0
@@ -126,7 +182,7 @@ export class Journey {
       g.message('八方集齐 · 生命上限 +20，获得灵匣')
     }
     if (first && this.seals.size === 4) g.drop('spirit_chest', g.p)
-    if (g.phase === 'fight') g.offerTool(s.index)
+    if (g.phase === 'fight') g.offerShrine(s.index, first)
   }
 }
 export const blessings = [

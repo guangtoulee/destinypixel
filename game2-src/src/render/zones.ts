@@ -1,4 +1,4 @@
-/** Paint on dry paper once per map. Keep brush randomness separate from the battle RNG. */
+/** Paint dry paper in streamed tiles. Keep brush randomness separate from the battle RNG. */
 type C = CanvasRenderingContext2D
 type R = () => number
 type Pigment = string | CanvasGradient
@@ -539,66 +539,102 @@ function bridge(c: C, r: R, p: Palette, x: number, y: number, len: number, angle
   }
   c.restore()
 }
-function channel(c: C, r: R, p: Palette, id: number) {
+// The same world-space brush marks are replayed on both sides of a tile seam.
+// A new creek, frozen river or flagstone trail meanders across every valley.
+const tile = 768,
+  halo = 4,
+  resolution = 0.75,
+  valley = 1760
+const seedAt = (i: number, j: number, salt: number) => {
+  let v = Math.imul(i, 0x9e3779b1) ^ Math.imul(j, 0x85ebca6b) ^ Math.imul(salt, 0xc2b2ae35)
+  v = Math.imul(v ^ (v >>> 16), 0x21f0aaad)
+  return (((v ^ (v >>> 15)) & 0x7fffffff) % 2147483646) + 1
+}
+function stream(id: number, n: number, x: number) {
+  const a = n * 11.74
+  const offset = id === 1 ? 262 : id === 2 ? 144 : 327
+  const bend =
+    id === 1
+      ? 192 * Math.sin(x * 0.0045 + a)
+      : id === 2
+        ? 251 * Math.sin(x * 0.003 + a)
+        : 220 * Math.sin(x * 0.004 + 0.21 + a)
+  return n * valley + offset + bend + 116 * Math.sin(x * 0.0012 - a)
+}
+const breadth = (id: number, n: number, x: number) =>
+  (id === 1 ? 172 : id === 2 ? 93 : 118) +
+  25 * Math.sin(x * 0.01 + n) +
+  25 * Math.sin(0.0065 * x + n * 1.79)
+
+function channel(c: C, p: Palette, id: number, n: number, left: number, top: number) {
   const winter = id === 1,
     rust = id === 2
-  // Several meanders cross each route. World coordinates keep the painted banks fixed.
-  const center = (x: number) =>
-    winter
-      ? 262 + 192 * Math.sin(x * 0.0045)
-      : rust
-        ? 144 + 251 * Math.sin(x * 0.003) - 0.22 * x
-        : 327 + 220 * Math.sin(x * 0.004 + 0.21) + 0.12 * x
-  const breadth = (x: number) =>
-    (winter ? 172 : rust ? 93 : 118) + 25 * Math.sin(x * 0.01) + 25 * Math.sin(0.0065 * x)
-  const X = 2350
-  for (let i = 0; i < 5; i++) {
+  const colors = rust
+    ? [p.ink + '2a', p.haze, parchment + '94', p.paper, p.haze + 'c2']
+    : [p.wash + '7e', p.water, parchment + '8d', p.water, p.wash + '52']
+  for (let layer = 0; layer < colors.length; layer++) {
     c.beginPath()
-    for (let j = 0; j < 2; j++)
-      for (let k = -X; k <= X; k += 10) {
-        const x = j ? -k : k
-        c.lineTo(x, center(x) + (j ? -1 : 1) * (breadth(x) - i * 9 + r() * 14))
+    for (const side of [1, -1]) {
+      for (let k = -32; k <= tile + 32; k += 8) {
+        const x = left + (side === 1 ? k : tile - k)
+        const fray = seedAt(x, n, side * (layer + 1)) % 14
+        c.lineTo(x, stream(id, n, x) + side * (breadth(id, n, x) - layer * 9 + fray))
       }
+    }
     c.closePath()
-    c.fillStyle = rust
-      ? [p.ink + '2a', p.haze, parchment + '94', p.paper, p.haze + 'c2'][i]
-      : [p.wash + '7e', p.water, parchment + '8d', p.water, p.wash + '52'][i]
+    c.fillStyle = colors[layer]
     c.fill()
   }
-  for (let i = 0; i < 3300; i++) {
-    const x = (r() - 0.5) * 2 * X,
-      y = center(x) + breadth(x) * (r() - 0.5) * 1.76
-    const len = r() * 76
-    tip(c, x, y, x + len, y + (r() - 0.5) * 6, i % 3 ? p.ink + '23' : parchment + 'cf', r() * 2 + 1, 3)
-  }
-  if (rust) {
-    for (let i = 0; i < 109; i++) {
-      const x = (r() - 0.5) * 2 * X,
-        y = center(x)
-      const s = 24 + r() * 8
-      for (let j = 0; j < 3; j++) {
-        const h = y + (j - 1) * 38 + r() * 7
-        rough(c, r, x, h, s, s * 0.58, p.ink + '3a', 0.24)
-        rough(c, r, x, h - 3, s * 0.99, s * 0.6, p.paper + 'df', 0.17)
+  // Generate river details from fixed 128-pixel stretches, even if only a
+  // sliver of the adjacent stretch is visible.
+  for (let i = Math.floor(left / 128) - 1; i <= Math.floor((left + tile) / 128); i++) {
+    const r = random(seedAt(i, n, id + 53))
+    for (let k = 0; k < 84; k++) {
+      const x = i * 128 + r() * 128,
+        y = stream(id, n, x) + breadth(id, n, x) * (r() - 0.5) * 1.76
+      tip(
+        c,
+        x,
+        y,
+        x + r() * 76,
+        y + (r() - 0.5) * 6,
+        k % 3 ? p.ink + '23' : parchment + 'cf',
+        r() * 2 + 1,
+        3,
+      )
+    }
+    if (rust)
+      for (let k = 0; k < 3; k++) {
+        const x = i * 128 + k * 43
+        for (let j = -1; j <= 1; j++) {
+          const y = stream(id, n, x) + j * 38 + r() * 7,
+            s = 24 + r() * 8
+          rough(c, r, x, y, s, s * 0.58, p.ink + '3a', 0.24)
+          rough(c, r, x, y - 3, s * 0.99, s * 0.6, p.paper + 'df', 0.17)
+        }
       }
-    }
-  } else {
-    for (let i = 0; i < 11; i++) {
-      const x = -2100 + i * 429,
-        a = r() > 0.5 ? 0.4 : -0.4
-      if (i % 3 === 0 || (winter && i % 2 === 1))
-        bridge(c, r, p, x, center(x), breadth(x) * 2 + 136, pi / 2 + a)
-      else if (i % 2) boat(c, x, center(x), 0.8 + r() * 0.4, p.deep)
+  }
+  for (let i = Math.floor((left - 240) / 442); i <= Math.ceil((left + tile + 240) / 442); i++) {
+    const r = random(seedAt(i, n, 37 + id)),
+      x = i * 442 + 40 + r() * 91,
+      y = stream(id, n, x),
+      b = breadth(id, n, x)
+    if (x < left - 200 || x > left + tile + 200 || y < top - 380 || y > top + tile + 380) continue
+    if (!rust) {
+      if (i % 3 === 1 || i % 3 === -2 || (winter && i % 3 === 0))
+        bridge(c, r, p, x, y, b * 2 + 136, pi / 2 + (r() > 0.5 ? 0.4 : -0.4))
+      else if (i % 2) boat(c, x, y, 0.8 + r() * 0.4, p.deep)
       else
-        for (let j = -4; j <= 4; j++)
-          stone(c, r, p, x + r() * 19, center(x) + (j * breadth(x)) / 4, 14 + 10 * r(), winter)
+        for (let j = -4; j <= 4; j++) stone(c, r, p, x + r() * 19, y + (j * b) / 4, 14 + 10 * r(), winter)
     }
   }
-  for (let i = 0; i < 67; i++) {
-    const x = r() * X * 2 - X,
-      y = center(x) + (r() > 0.5 ? 1 : -1) * (breadth(x) + r() * 42)
-    for (let j = 0; j < 4; j++) stone(c, r, p, x + r() * 88, y + r() * 21, r() * 25 + 9, winter)
-    if (i % 3 !== 2) rush(c, r, p, x, y, r() * 0.75 + 0.4)
+  for (let i = Math.floor(left / 85) - 2; i <= Math.ceil((left + tile) / 85) + 1; i++) {
+    const r = random(seedAt(i, n, id + 28))
+    const x = i * 85 + 51 * r(),
+      y = stream(id, n, x) + (r() > 0.5 ? 1 : -1) * (breadth(id, n, x) + r() * 42)
+    if (y < top - 70 || y > top + tile + 150) continue
+    for (let j = 0; j < 3; j++) stone(c, r, p, x + r() * 71, y + r() * 21, r() * 21 + 9, winter)
+    if (i % 3) rush(c, r, p, x, y, r() * 0.75 + 0.4)
   }
 }
 function island(c: C, r: R, p: Palette, x: number, y: number, k: number, id: number) {
@@ -643,70 +679,86 @@ function island(c: C, r: R, p: Palette, x: number, y: number, k: number, id: num
     stone(c, r, p, x + (r() - 0.5) * 174 * k, y + j * 3, k * (19 + r() * 45) * (1 - j / 12), id === 1)
   for (let j = 0; j < 3; j++) rush(c, r, p, x + k * (r() - 0.5) * 180, y + 15, k * 0.65)
 }
-const worldW = 4380,
-  worldH = 3560
-function terrain(id: number, grain: HTMLCanvasElement) {
-  // A single reduced-resolution wash gives soft edges with a bounded memory cost.
-  const k = 0.76,
-    c = page(Math.ceil(worldW * k), Math.ceil(worldH * k)),
-    r = random(336 + id),
+function terrain(id: number, grain: HTMLCanvasElement, left: number, top: number) {
+  const side = (tile + halo * 2) * resolution
+  const c = page(side, side),
     p = palette[id]
-  c.scale(k, k)
-  c.translate(worldW / 2, worldH / 2)
   c.fillStyle = p.paper
-  c.fillRect(-worldW / 2, -worldH / 2, worldW, worldH)
-  const X = () => worldW * (r() - 0.5),
-    Y = () => worldH * (r() - 0.5)
-  for (let i = 0; i < 240; i++) {
-    const x = X(),
-      y = Y()
-    wash(c, x, y, 150 + r() * 473, 96 + r() * 321, i % 3 ? p.wash : parchment, i % 3 ? r() * 0.32 : 0.91)
-    for (let j = 0; j < 6; j++)
+  c.fillRect(0, 0, side, side)
+  c.scale(resolution, resolution)
+  c.translate(halo - left, halo - top)
+  function near(x: number, y: number, w: number, h: number) {
+    return (
+      x > left - w - halo && x < left + tile + w + halo && y > top - h - halo && y < top + tile + h + halo
+    )
+  }
+  // Coordinate-jittered patches are shared by all chunks they intersect.
+  function scatter(
+    step: number,
+    margin: number,
+    salt: number,
+    paint: (x: number, y: number, r: R) => void,
+  ) {
+    for (let j = Math.floor((top - margin) / step); j <= Math.floor((top + tile + margin) / step); j++) {
+      for (
+        let i = Math.floor((left - margin) / step);
+        i <= Math.floor((left + tile + margin) / step);
+        i++
+      ) {
+        const r = random(seedAt(i, j, salt + id))
+        const x = (i + 0.12 + 0.76 * r()) * step,
+          y = (j + 0.12 + 0.76 * r()) * step
+        if (near(x, y, margin, margin)) paint(x, y, r)
+      }
+    }
+  }
+  scatter(242, 590, 3, (x, y, r) => {
+    const pale = r() < 0.3
+    wash(c, x, y, 150 + r() * 423, 96 + r() * 321, pale ? parchment : p.wash, pale ? 0.91 : r() * 0.35)
+    for (let i = 0; i < 6; i++)
       rough(c, r, x + (r() - 0.5) * 317, y + (r() - 0.5) * 214, r() * 174, r() * 86, p.ink + '06', 0.31)
-  }
-  channel(c, r, p, id)
-  for (let i = 0; i < 340; i++) {
-    const x = X(),
-      y = Y()
-    for (let j = 0; j < 32; j++) {
-      const xx = x + (r() - 0.5) * 166,
-        yy = y + (r() - 0.5) * 84
-      dot(c, xx, yy, 0.6 + r() * 6, 0.4 + r() * 2, i % 2 ? p.deep + '1a' : parchment + '67', r() - 0.5)
+  })
+  for (let n = Math.ceil((top - 1180) / valley); n <= Math.floor((top + tile + 680) / valley); n++)
+    channel(c, p, id, n, left, top)
+  scatter(206, 110, 9, (x, y, r) => {
+    for (let i = 0; i < 32; i++)
+      dot(
+        c,
+        x + (r() - 0.5) * 166,
+        y + (r() - 0.5) * 84,
+        0.6 + r() * 6,
+        0.4 + r() * 2,
+        r() > 0.5 ? p.deep + '1a' : parchment + '67',
+        r() - 0.5,
+      )
+    if (r() > 0.67) rush(c, r, p, x, y, 0.14 + r() * 0.41)
+    if (r() > 0.82)
+      for (let i = 0; i < 4; i++) stone(c, r, p, x + r() * 71, y + r() * 22, 3 + r() * 11, id === 1)
+  })
+  // Clusters become thinner on the banks. A few old towers mark the highlands.
+  scatter(462, 560, 13, (x, y, r) => {
+    if (Math.abs(x) < 265 && Math.abs(y) < 280) return
+    const n = Math.round((y - 260) / valley)
+    if (Math.abs(y - stream(id, n, x)) < breadth(id, n, x) * 0.79) return
+    const dense = (Math.sin(x * 0.0035) + Math.cos(y * 0.0023)) * 0.16
+    const size = Math.min(1.23, 0.69 + r() * 0.44 + dense)
+    if (!near(x, y, 335 * size, 475 * size) || y < top - 92 * size) return
+    island(c, r, p, x, y, size, id)
+    if (r() > 0.84) {
+      const sx = x + 107 * size
+      wash(c, sx, y, 114, 32, p.deep, 0.65)
+      pagoda(c, r, sx, y - 6, 1.13 * size, p)
+      for (let j = 0; j < 4; j++) stone(c, r, p, sx + r() * 62 - 32, y + 2, 10 + 22 * r(), id === 1)
     }
-    if (i % 3 === 0) rush(c, r, p, x, y, 0.14 + r() * 0.41)
-    if (i % 4 === 1)
-      for (let j = 0; j < 5; j++) stone(c, r, p, x + r() * 71, y + r() * 22, 3 + r() * 11, id === 1)
-  }
-  for (let i = -3; i <= 3; i++)
-    for (let j = -3; j <= 3; j++) {
-      // Leave a path through the middle, with lighter washes behind the combatants.
-      const x = i * 543 + (r() - 0.5) * 320,
-        y = 441 * j + (r() - 0.5) * 191
-      if (Math.abs(x) < 282 && Math.abs(y) < 372) continue
-      island(c, r, p, x, y, 0.54 + r() * 0.59, id)
-    }
-  for (const side of [-1, 1]) {
-    for (let j = 0; j < 18; j++) {
-      island(c, r, p, side * (1514 + r() * 139), 213 * (j - 8), 1 + r() * 0.82, id)
-      island(c, r, p, (j - 9) * 204, side * (1220 + r() * 139), 1 + r() * 0.76, id)
-    }
-    for (let i = 0; i < 2; i++) {
-      c.save()
-      if (i) c.rotate(pi / 2)
-      const r = i ? 1050 : 1450
-      const g = c.createLinearGradient(side * (r - 59), 0, side * (r + 425), 0)
-      g.addColorStop(0, p.ink + '00')
-      g.addColorStop(0.15, p.deep + '48')
-      g.addColorStop(1, p.ink + 'fc')
-      c.fillStyle = g
-      c.fillRect(side * (r - 59), -worldW / 2, side * 960, worldW)
-      trail(c, side * r, -2190, side * r, 2190, p.accent + 'a8', 2)
-      c.restore()
-    }
-  }
+  })
   c.fillStyle = parchment + '31'
-  c.fillRect(-worldW / 2, -worldH / 2, worldW, worldH)
-  coat(c, grain)
+  c.fillRect(left - halo, top - halo, tile + halo * 2, tile + halo * 2)
+  c.resetTransform()
+  const ox = (left - halo) * resolution,
+    oy = (top - halo) * resolution
+  c.translate(-ox, -oy)
+  c.fillStyle = c.createPattern(grain, 'repeat')!
+  c.fillRect(ox, oy, side, side)
   return c.canvas
 }
 function atmosphere(c: C, w: number, h: number, t: number, id: number, x: number, y: number, menu = false) {
@@ -715,8 +767,8 @@ function atmosphere(c: C, w: number, h: number, t: number, id: number, x: number
   c.save()
   for (let i = 0; i < (snow ? 131 : 57); i++) {
     const speed = 0.32 + (i % 7) * 0.09,
-      dx = menu ? 0 : x,
-      dy = menu ? 0 : y
+      dx = menu ? 0 : x % (w + 60),
+      dy = menu ? 0 : y % (h + 60)
     const a =
       ((i * 347.31 + Math.sin(i + speed * t) * 47 - speed * 48 * t - dx + 1e4 * (w + 60)) % (w + 60)) - 30
     const b = ((i * 134.48 + t * (snow ? 112 : 61) * speed - dy + 1e4 * (h + 60)) % (h + 60)) - 30
@@ -741,7 +793,7 @@ function atmosphere(c: C, w: number, h: number, t: number, id: number, x: number
 }
 export class Zones {
   private grain = paperGrain()
-  private painting?: HTMLCanvasElement
+  private tiles = new Map<string, HTMLCanvasElement>()
   private current = -1
   private view?: HTMLCanvasElement
   private vista = -1
@@ -785,28 +837,53 @@ export class Zones {
     }
     atmosphere(c, w, portrait ? dim : h, t, id, 0, 0, true)
   }
+  private paint(i: number, j: number, id: number) {
+    const key = i + ',' + j
+    const saved = this.tiles.get(key)
+    if (saved) this.tiles.delete(key)
+    const bitmap = saved ?? terrain(id, this.grain, i * tile, j * tile)
+    this.tiles.set(key, bitmap)
+    return bitmap
+  }
   draw(c: C, w: number, h: number, cx: number, cy: number, t: number, id: number) {
-    if (!this.painting || this.current !== id) {
-      this.painting = terrain(id, this.grain)
+    if (this.current !== id) {
+      this.tiles.clear()
       this.current = id
     }
-    if (Math.abs(cx) * 2 + w > worldW || Math.abs(cy) * 2 + h > worldH) {
-      c.fillStyle = palette[id].ink
-      c.fillRect(0, 0, w, h)
-      c.fillStyle = parchment + '31'
-      c.fillRect(0, 0, w, h)
+    const left = cx - Math.round(w / 2),
+      top = cy - Math.round(h / 2)
+    const x0 = Math.floor(left / tile),
+      y0 = Math.floor(top / tile)
+    const x1 = Math.floor((left + w - 1) / tile),
+      y1 = Math.floor((top + h - 1) / tile)
+    // Four world pixels of overlap prevent subpixel interpolation from
+    // pulling clear pixels into the edges of adjacent chunks.
+    const span = tile + 2 * halo
+    for (let j = y0; j <= y1; j++)
+      for (let i = x0; i <= x1; i++) {
+        c.drawImage(this.paint(i, j, id), i * tile - left - halo, j * tile - top - halo, span, span)
+      }
+    // Prefetch at most one upcoming chunk per frame, excluding distant areas.
+    const guard = 155
+    next: for (let j = Math.floor((top - guard) / tile); j <= Math.floor((top + h + guard) / tile); j++) {
+      for (let i = Math.floor((left - guard) / tile); i <= Math.floor((left + w + guard) / tile); i++) {
+        if (!this.tiles.has(i + ',' + j)) {
+          this.paint(i, j, id)
+          break next
+        }
+      }
     }
-    c.drawImage(this.painting, (w - worldW) * 0.5 - cx, (h - worldH) * 0.5 - cy, worldW, worldH)
+    const keep = Math.max(18, (x1 - x0 + 3) * (y1 - y0 + 3))
+    while (this.tiles.size > keep) this.tiles.delete(this.tiles.keys().next().value!)
     atmosphere(c, w, h, t, id, cx, cy)
-    if (id !== 2) {
-      for (let i = 0; i < 13; i++) {
-        const x = (i - 6) * 234 + 91
-        const center =
-          id === 1 ? 262 + 192 * Math.sin(x * 0.0045) : 327 + 220 * Math.sin(x * 0.004 + 0.21) + 0.12 * x
-        const X = x + w * 0.5 - cx,
-          Y = center + h * 0.5 - cy + Math.sin(i * 29) * 51
-        if (X < 0 || X > w || Y < 0 || Y > h) continue
-        const m = (t * 0.36 + i * 0.7) % 1
+    if (id === 2) return
+    for (let n = Math.ceil((top - 915) / valley); n <= Math.floor((top + h + 420) / valley); n++) {
+      for (let i = Math.floor(left / 234) - 1; i <= (left + w) / 234; i++) {
+        const x = i * 234 + 91,
+          X = x - left,
+          Y = stream(id, n, x) - top + Math.sin(i * 29) * 51
+        if (X < -70 || X > w + 70 || Y < -30 || Y > h + 30) continue
+        const m = (((t * 0.36 + i * 0.7) % 1) + 1) % 1
         c.save()
         c.globalAlpha = 0.69 * (1 - m)
         for (let j = 0; j < 3; j++) {

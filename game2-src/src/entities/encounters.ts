@@ -1,9 +1,7 @@
 import type { Enemy, Kind, Point, World } from '../core/model'
 import { bossesByMap, names, tierOf, wavesByMap, type Boss } from './bestiary'
 
-const TAU = Math.PI * 2,
-  X = 1450,
-  Y = 1050
+const TAU = Math.PI * 2
 const rand = Math.random
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 const toward = (a: Point, b: Point) => Math.atan2(b.y - a.y, b.x - a.x)
@@ -18,29 +16,24 @@ function pull(a: Point, b: Point, amount: number) {
   a.y += (b.y - a.y) * factor
 }
 function confine(p: Point, arena: World['arena'], r: number) {
-  p.x = clamp(p.x, -X + r, X - r)
-  p.y = clamp(p.y, -Y + r, Y - r)
   if (arena) {
     const excess = distance(p, arena) - arena.r + r
     if (excess > 0) pull(p, arena, excess)
   }
 }
 
-// Each incoming wave reads the current level, including gains from shrines and chests.
-// Keep a hard safety ceiling on actor count, not on health or wave frequency.
+// 不捡灵气也会遇到后半程的强敌。等级提升额外加压，场上单位数始终有上限。
 export function difficulty(level: number, time: number, danger = false) {
   const l = Math.max(0, level - 1),
     t = clamp(time / 600, 0, 1),
-    // Keep the same time and level scaling as the Ganzhi edition.
-    surge = clamp((time - 180) / 420, 0, 1) * clamp((level - 12) / 20, 0, 1),
+    surge = clamp((time - 135) / 465, 0, 1) * (0.45 + 0.55 * clamp((level - 8) / 15, 0, 1)),
     density = danger ? 1.3 : 1
   return {
     surge,
     density,
-    rate: (12.5 + 0.89 * l + 21 * t + 20 * surge) * density,
-    cap: Math.min(960, Math.round((224 + 15.5 * l + 310 * t) * density)),
-    hp:
-      (1.12 + 0.17 * l + 2.65 * t + 0.104 * l * t + 0.93 * t * t) * (1 + 1.2 * surge) * (danger ? 1.4 : 1),
+    rate: (12.5 + 1.13 * l + 25 * t + 24 * surge) * density,
+    cap: Math.min(880, Math.round((224 + 16 * l + 305 * t) * density)),
+    hp: (1.12 + 0.18 * l + 2.85 * t + 0.11 * l * t + 1.1 * t * t) * (1 + 3.18 * surge) * (danger ? 1.4 : 1),
   }
 }
 
@@ -189,6 +182,11 @@ const isRush = (m: Attack) => !!rushWidth[m]
 const firstStrike = 18,
   impactRadius = 115,
   impactDelay = 1.18
+
+// 阵前盾卫放出锁路斩。落点、角度和宽度均在预警开始时确定，允许从空隙穿过。
+type Lane = Point & { angle: number; width: number }
+const laneTell = 1.08,
+  laneReach = 520
 // The boss paintings share the same ground anchor. Keep the pull
 // point and overlaid core at the mouth even when the sprite is mirrored.
 const maw = (e: Enemy) => ({ x: e.x, y: e.y - 57 })
@@ -248,28 +246,49 @@ export class Encounters {
   private shots: Shot[] = []
   private minds = new WeakMap<Enemy, Mind>()
   private cells = new Map<number, Enemy[]>()
+  private stride = 1
+  private previous?: Point
+  private velocity = { x: 0, y: 0 }
+  private heading?: number
   private gazing = false
   private activeCasts = 0
   private lastLevel = 1
   private nextStrike = firstStrike
   private strike?: { marks: Point[]; age: number }
+  private lanes?: { rays: Lane[]; age: number }
+  private laneWaves = 0
 
   constructor(private g: World) {}
+
+  // 根据过去约 0.2 秒的实际位移预判直行路线，传送、击退与停步不产生虚假提前量。
+  private track(dt: number) {
+    const { p } = this.g
+    const v = this.velocity
+    if (!this.previous) this.previous = { x: p.x, y: p.y }
+    const dx = (p.x - this.previous.x) / dt,
+      dy = (p.y - this.previous.y) / dt
+    this.previous.x = p.x
+    this.previous.y = p.y
+    if (!p.moving || dx * dx + dy * dy > 500 * 500) v.x = v.y = 0
+    else {
+      const k = 1 - Math.exp(-6 * dt)
+      v.x += (dx - v.x) * k
+      v.y += (dy - v.y) * k
+    }
+    this.heading = v.x * v.x + v.y * v.y > 100 * 100 ? Math.atan2(v.y, v.x) : undefined
+  }
 
   private entry(near: boolean, a = rand() * TAU, flank = false): Point {
     const { p, w, h, arena } = this.g
     if (arena) return offset(arena, toward(p, arena) + (rand() - 0.5) * 3.3, arena.r - 28)
-    // New groups approach from screen edges. Reflect the direction at street boundaries.
+    // 世界坐标不折返，以玩家当前视野而非初始地图边缘作为进场基准。
     const side = Math.min(w / 2 / Math.abs(Math.cos(a)), h / 2 / Math.abs(Math.sin(a)))
     const distance = near
       ? Math.min(side * 0.79, 210 + rand() * 130)
       : flank
         ? Math.max(250, Math.min(530, side - 35 - rand() * 50))
         : Math.min(side + 36, 790)
-    const pos = offset(p, a, distance)
-    if (Math.abs(pos.x) > X - 50) pos.x = 2 * p.x - pos.x
-    if (Math.abs(pos.y) > Y - 50) pos.y = 2 * p.y - pos.y
-    return pos
+    return offset(p, a, distance)
   }
 
   spawn(kind: Kind, x?: number, y?: number): Enemy {
@@ -282,11 +301,11 @@ export class Encounters {
     const readiness = g.main?.ult ? 0.42 : g.main?.lv === 5 ? 0.22 : 0.065
     const hp = Math.round(
       rank === 2
-        ? (g.danger ? 1.22 : 1) * base * clamp(0.065 + (g.level - 1) / 25, readiness, 1.65)
+        ? (g.danger ? 1.28 : 1) * base * clamp(0.065 + (g.level - 1) * (0.04 + 0.032 * t), readiness, 2.2)
         : rank === 1
           ? (g.danger ? 1.22 : 1) *
-            Math.min(base, 350 + 285 * g.level) *
-            (1 + 0.026 * (g.level - 1) + 0.24 * t)
+            Math.min(base, 350 + 315 * g.level) *
+            (1 + 0.055 * (g.level - 1) + 1.8 * t)
           : base * difficulty(g.level, g.time, g.danger).hp,
     )
     const shield = rank ? Math.ceil(hp * (rank === 2 ? 0.17 : 0.24)) : 0
@@ -299,7 +318,7 @@ export class Encounters {
       id: this.nextId++,
       hp,
       maxHp: hp,
-      speed: speed * (rank ? 1 : (0.89 + rand() * 0.23) * (1 + 0.57 * t)),
+      speed: speed * (rank ? 1 + t * 0.14 : (0.89 + rand() * 0.23) * (1 + 1.1 * t)),
       index: rank && opposed ? 7 - g.p.index : Math.floor(rand() * 8),
       shield,
       maxShield: shield,
@@ -312,15 +331,15 @@ export class Encounters {
       face: pos.x > g.p.x ? -1 : 1,
       moving: false,
     }
-    // A small fraction of later support units can throw a single targeted projectile.
+    // 第二批中型敌人起混入远程射手，受全场同时预警数量限制。
     const ranged =
       (kind === 'warden' || kind === 'kappa') &&
       !this.final &&
-      g.level >= 4 &&
-      rand() < Math.min(0.34, (g.level - 2) * 0.035)
+      (g.level >= 4 || g.time >= 36) &&
+      rand() < Math.min(0.58, 0.09 + (g.level - 1) * 0.022 + t * 0.5)
     if (rank || ranged || kind === 'golem' || kind === 'wyrm' || kind === 'oni') {
       this.minds.set(e, {
-        cooldown: rank ? 0.82 + rand() * 0.58 : ranged ? 0.5 + rand() * 0.8 : 1.2 + rand() * 2,
+        cooldown: rank ? 0.82 + rand() * 0.58 : ranged ? 0.22 + rand() * 0.61 : 1.2 + rand() * 2,
         cycle: 0,
       })
     }
@@ -337,19 +356,27 @@ export class Encounters {
     this.final = true
     this.shots.length = 0
     this.strike = undefined
+    this.lanes = undefined
     this.bank = 0
     p.root = p.slow = p.stone = p.kx = p.ky = 0
     const r = 400
-    const arena = (g.arena = { x: clamp(p.x, -X + r, X - r), y: clamp(p.y, -Y + r, Y - r), r })
-    confine(p, arena, r * 0.43)
+    const arena = (g.arena = { x: p.x, y: p.y, r })
     // Keep any unfinished elite encounter. Expel only stragglers and a previous debug boss.
     let remaining = 36
     for (let i = g.enemies.length - 1; i >= 0; i--) {
       const e = g.enemies[i]
       if (e.rank === 2 || (!e.rank && (distance(e, arena) > r || --remaining < 0))) g.enemies.splice(i, 1)
-      else confine(e, arena, e.r)
+      else {
+        // 结界收拢后旧的冲刺方向和地面预警已失效，重新读条。
+        const mind = this.minds.get(e)
+        if (mind) {
+          mind.cast = undefined
+          mind.cooldown = 1.15
+        }
+        confine(e, arena, e.r)
+      }
     }
-    const pos = offset(p, distance(p, arena) > 15 ? toward(p, arena) : -0.55, 250)
+    const pos = offset(p, -0.55, 250)
     g.cutin(this.spawn(kind, pos.x, pos.y))
   }
 
@@ -392,7 +419,7 @@ export class Encounters {
       }
     }
     const t = Math.min(g.time / 600, 1),
-      threat = Math.max(t, (g.level - 1) / 38)
+      threat = Math.max(t, (g.level - 1) / 29)
     // Keep room to dodge inside the much smaller boss arena.
     const cap = this.final ? 48 + Math.min(45, Math.floor(g.level * 1.2)) : swarmCap
     const mediumChance = threat >= 0.055 || g.time >= 6 ? Math.min(0.36, 0.21 + threat * 0.18) : 0
@@ -410,42 +437,85 @@ export class Encounters {
       this.bank--
     }
     if (!this.final && g.time >= this.nextWave) {
-      this.nextWave = g.time + Math.max(8, 11 - 0.1 * g.level)
-      const heading = rand() * TAU,
+      this.nextWave = g.time + Math.max(7, 11 - 0.12 * g.level - 1.4 * t)
+      const heading =
+          this.heading === undefined || g.time < 32 ? rand() * TAU : this.heading + (rand() - 0.5) * 0.85,
         n = Math.min(
           Math.floor(density * (33 + 36 * t + 1.56 * g.level + Math.max(0, g.level - 12) * 1.62)),
           cap - g.enemies.length,
         )
-      // Split the wave between up to three approaches. Keep gaps between packs for escape.
-      const groups = threat >= 0.35 ? 3 : 2
+      // 从两翼、三面到四面合拢，队列间留出斜向闪避通路。
+      const groups = g.time >= 300 ? 4 : g.time >= 105 ? 3 : 2
       for (let i = 0; i < n; i++) {
         const flank = ((i % groups) * TAU) / groups
         const pos = this.entry(false, heading + flank + (i / n - 0.5) * 1.37, i < n * 0.55)
         const leader = i < groups && g.time >= 16
         const mob = this.spawn(leader ? choose(large) : randomMob(), pos.x, pos.y)
         // A fast front line breaks through before the rest of each flank arrives.
-        if (leader) mob.speed *= 1.65
-        else if (i < n * 0.25) mob.speed *= 1.35
+        if (leader) {
+          mob.speed *= 1.65
+          if (g.time >= 72) {
+            mob.shield = mob.maxShield = Math.ceil(mob.hp * (1.3 + 1.7 * t))
+            if (!i) this.lockLanes(mob)
+          }
+        } else if (i < n * 0.25) mob.speed *= 1.35 + 0.6 * t
       }
     }
     return false
   }
 
+  private lockLanes(leader: Enemy) {
+    const g = this.g,
+      p = g.p
+    // 与橙圈错开，避免预警彼此遮盖。
+    if (this.strike) return
+    const angle = this.heading ?? toward(leader, p)
+    const width = g.time < 240 ? 52 : 62
+    const rays: Lane[] = [{ x: p.x, y: p.y, angle, width }]
+    if (g.time >= 180 || g.danger) {
+      const center = offset(p, angle, this.heading === undefined ? 0 : 204)
+      rays.push({ ...center, angle: angle + Math.PI / 2, width })
+    }
+    this.lanes = { rays, age: -laneTell }
+    if (!this.laneWaves++) g.message('盾卫锁路 · 侧身避开红线')
+  }
+
+  private cut(dt: number) {
+    const lane = this.lanes
+    if (!lane) return
+    const { p } = this.g
+    const warning = lane.age < 0
+    lane.age += dt
+    if (warning && lane.age >= 0) {
+      for (const r of lane.rays) {
+        const x = p.x - r.x,
+          y = p.y - r.y,
+          dx = Math.cos(r.angle),
+          dy = Math.sin(r.angle)
+        if (Math.abs(x * dy - y * dx) < r.width && Math.abs(x * dx + y * dy) < laneReach) {
+          this.g.hurt(28, r, 165)
+          break
+        }
+      }
+    }
+    if (lane.age > 0.22) this.lanes = undefined
+  }
+
   private groundStrike(dt: number) {
     const g = this.g,
       p = g.p
-    if (!this.final && g.time >= this.nextStrike) {
+    if (!this.final && !this.lanes && g.time >= this.nextStrike) {
       const caster = g.enemies.find(
         (e) => tierOf(e.kind) === 2 && e.hp > 0 && e.stun <= 0 && distance(e, p) < 600,
       )
       if (caster) {
         if (this.nextStrike === firstStrike) g.message('重妖落雷 · 离开橙色预警圈')
-        this.nextStrike = g.time + Math.max(6, 11 - (g.time - firstStrike) / 90)
+        this.nextStrike = g.time + Math.max(5.2, 10 - (g.time - firstStrike) / 83)
         const marks: Point[] = [{ x: p.x, y: p.y }]
-        const a = toward(p, caster)
-        // The extra circles form a straight line. Leave the perpendicular escape routes open.
-        if (g.time >= 120) marks.push(offset(p, a, 190))
-        if (g.time >= 300) marks.push(offset(p, a + Math.PI, 190))
+        const a = this.heading ?? toward(p, caster)
+        // 锁定落雷时的直行路线。圆心在 1.18 秒的预警期间不再移动，可侧闪。
+        if (g.time >= 90) marks.push(offset(p, a, 205))
+        if (g.time >= 270) marks.push(offset(p, a, this.heading === undefined ? -205 : 395))
         this.strike = { marks, age: -impactDelay }
         g.ring(caster, '#ff853e', 64, 0.48)
       }
@@ -467,20 +537,30 @@ export class Encounters {
   }
 
   update(dt: number) {
-    if (dt <= 0 || this.wave(dt)) return
+    if (dt <= 0) return
+    this.track(dt)
+    if (this.wave(dt)) return
     const g = this.g,
       p = g.p
+    // 视野外的怪物循环利用，回收半径覆盖横竖屏四角。局部网格宽度随半径改变。
+    const recycle = Math.max(920, Math.hypot(g.w, g.h) * 0.5 + 108)
+    this.stride = 2 * Math.ceil(recycle / 55) + 8
+    this.cut(dt)
     this.groundStrike(dt)
     this.cells.clear()
     this.gazing = false
     this.activeCasts = 0
     for (const e of g.enemies) if (!e.rank && this.minds.get(e)?.cast) this.activeCasts++
-    const contactScale = 1 + clamp(g.level - 11, 0, 28) * 0.015
+    const contactScale = 1 + clamp(g.level - 8, 0, 24) * 0.016 + Math.min(1, g.time / 600) * 0.18
     const damping = Math.exp(-9 * dt)
     const n = g.enemies.length
     for (let i = 0; i < n; i++) {
       const e = g.enemies[i]
       if (e.hp <= 0) continue
+      if (!e.rank && e.shield > 0) {
+        // 盾破前可顶着控制推进，破盾后沿用常规的硬直和击退。
+        e.stun = e.slow = e.kx = e.ky = 0
+      }
       if (e.kind === 'minotaur') e.kx = e.ky = 0
       if (e.kind === 'golem') {
         const friction = Math.exp(-28 * dt)
@@ -495,6 +575,23 @@ export class Encounters {
       e.stun = Math.max(0, e.stun - dt)
       const mind = this.minds.get(e)
       e.moving = false
+      const d = distance(e, p)
+      if (!g.arena && d > recycle) {
+        // 精英保留残血、护盾与异常状态，绕到玩家前方。普通群怪只让少量前压，避免整群堵路。
+        const ahead = this.heading !== undefined && (e.rank || rand() < 0.23)
+        const a = ahead ? this.heading! + (rand() - 0.5) * (e.rank ? 0.56 : 1.88) : rand() * TAU
+        const next = this.entry(false, a)
+        e.x = next.x
+        e.y = next.y
+        e.kx = e.ky = 0
+        e.face = e.x > p.x ? -1 : 1
+        if (mind) {
+          mind.cast = undefined
+          mind.cooldown = e.rank ? 0.56 : 0.85
+        }
+        if (e.rank) g.ring(e, '#ff5638', e.r * 2.6, 0.64)
+        continue
+      }
       if (e.stun > 0) {
         // Chip stuns pause a cast. A broken shield cancels the cast entirely.
         if (mind?.cast && e.stun > 0.35) {
@@ -502,16 +599,9 @@ export class Encounters {
           mind.cooldown = 0.68
         }
       } else {
-        const d = distance(e, p)
         const a = toward(e, p)
         if (Math.abs(p.x - e.x) > 4 && !mind?.cast) e.face = p.x > e.x ? 1 : -1
-        if (!e.quest && !e.rank && !g.arena && d > Math.max(g.w * 0.74, 920)) {
-          Object.assign(e, this.entry(false))
-          if (mind) {
-            mind.cast = undefined
-            mind.cooldown = 0.85
-          }
-        } else if (!(mind && this.attack(e, mind, d, a, dt)) && d > e.r + p.r - 4) {
+        if (!(mind && this.attack(e, mind, d, a, dt)) && d > e.r + p.r - 4) {
           const wing = e.kind === 'harpy' || e.kind === 'head'
           let weave = wing ? 0.62 * Math.sin(g.time * 2.8 + e.id * 7) * Math.min(1, d / 170) : 0
           let factor = 1
@@ -523,6 +613,7 @@ export class Encounters {
             weave = (e.id % 2 ? 1 : -1) * 0.48
             factor = 1.15
           }
+          if (e.rank === 1 && !g.arena) factor += clamp((d - 380) / 450, 0, 1) * 0.55
           const strafe =
             !!mind &&
             (e.kind === 'siren' ||
@@ -545,16 +636,18 @@ export class Encounters {
         }
       }
       if (!e.rank) this.separate(e, dt)
-      confine(e, g.arena, e.r)
     }
+    // 后加入网格的怪物也会挤动前面的怪物，等所有推挤和吞噬牵引结算后再检查结界。
+    if (g.arena) for (const e of g.enemies) confine(e, g.arena, e.r)
     if (!this.gazing) p.stone = Math.max(0, p.stone - dt * 0.54)
     this.fly(dt)
   }
 
   // Only nearby trash mobs exert pressure on one another. A flat key avoids an O(n²) crowd pass.
   private separate(e: Enemy, dt: number) {
-    const key = Math.floor(e.x / 55) + 128 * Math.floor(e.y / 55)
-    for (let i = -128; i <= 128; i += 128)
+    const p = this.g.p,
+      key = Math.floor((e.x - p.x) / 55) + this.stride * Math.floor((e.y - p.y) / 55)
+    for (let i = -this.stride; i <= this.stride; i += this.stride)
       for (let j = -1; j <= 1; j++) {
         const neighbors = this.cells.get(key + i + j)
         if (!neighbors) continue
@@ -587,8 +680,13 @@ export class Encounters {
       const move = pattern(e.kind, m.cycle)
       if (m.cooldown > 0 || d > patterns[move][4]) return false
       if (!e.rank) {
-        if (this.activeCasts >= 3) return false
+        if (this.activeCasts >= (g.time >= 180 && !this.final ? 5 : 3)) return false
         this.activeCasts++
+      }
+      // 射手和突进精英开招时预判一小段位移，随后锁死方向，实弹沿预警线飞行。
+      if (!this.final && this.heading !== undefined && (move === 'dart' || isRush(move))) {
+        const lead = Math.min(d / 300, 1) * (move === 'dart' ? 0.87 : 0.64)
+        a = Math.atan2(p.y + this.velocity.y * lead - e.y, p.x + this.velocity.x * lead - e.x)
       }
       // Lock the marks at the start of the tell. The warning area's center must
       // not follow the player, even if the caster gets knocked sideways.
@@ -676,7 +774,7 @@ export class Encounters {
       g.shake(6)
       g.particles(c.marks[0], tint(move), 28)
     } else if (move === 'dart' && before < 0) {
-      this.shoot(e, e.kind === 'kappa' ? 'tide' : 'shard', c.angle, 252)
+      this.shoot(e, e.kind === 'kappa' ? 'tide' : 'shard', c.angle, 252 + Math.min(110, g.time * 0.3))
     } else if (move === 'spout' && before < 0) {
       for (let i = -1; i <= 1; i++) this.shoot(e, 'tide', c.angle + i * 0.19, 197)
     } else if (move === 'needles') {
@@ -745,7 +843,7 @@ export class Encounters {
     }
     if (c.age >= duration) {
       m.cycle++
-      m.cooldown = recovery
+      m.cooldown = recovery * (1 - Math.min(0.24, g.time / 2500))
       m.cast = undefined
     }
     return true
@@ -768,7 +866,8 @@ export class Encounters {
       s.y += Math.sin(s.angle + swing) * s.speed * dt
       const hit = distance(s, g.p) < g.p.r + (s.kind === 'crack' ? 11 : 6)
       if (hit) {
-        g.hurt(s.kind === 'crack' ? 18 : s.kind === 'tide' ? 9 : 12, s.last, 96)
+        if (s.kind === 'tide' && g.p.invuln <= 0 && !g.arena) g.p.slow = Math.max(g.p.slow, 0.5)
+        g.hurt(s.kind === 'crack' ? 18 : s.kind === 'tide' ? 11 : 14, s.last, 96)
         g.particles(s, shotColors[s.kind], 5)
       }
       if (
@@ -785,11 +884,13 @@ export class Encounters {
     ctx.save()
     if (over) {
       for (const e of this.g.enemies) {
+        if (!e.rank && e.shield > 0 && e.hp > 0) drawGuard(ctx, e)
         if (e.rank !== 2 || e.hp <= 0 || e.stun > 0.35) continue
         const cast = this.minds.get(e)?.cast
         if (cast?.move === 'vortex') drawMaw(ctx, e, cast.age)
         if (cast?.move === 'gaze') drawEyes(ctx, e, cast)
       }
+      if (this.lanes) for (const r of this.lanes.rays) drawLane(ctx, r, this.lanes.age)
       for (const s of this.shots) drawShot(ctx, s)
       if (this.strike) {
         const s = this.strike
@@ -821,6 +922,38 @@ export class Encounters {
 }
 
 type Canvas = CanvasRenderingContext2D
+function drawGuard(c: Canvas, e: Enemy) {
+  c.save()
+  c.translate(e.x, e.y - e.r)
+  c.strokeStyle = '#183944'
+  c.lineWidth = 5
+  circle(c, e.r * 1.21)
+  c.stroke()
+  c.strokeStyle = '#85ecff'
+  c.lineWidth = 3
+  c.beginPath()
+  c.arc(0, 0, e.r * 1.21, -Math.PI / 2, (TAU * e.shield) / e.maxShield - Math.PI / 2)
+  c.stroke()
+  c.restore()
+}
+function drawLane(c: Canvas, r: Lane, age: number) {
+  const active = age >= 0
+  const progress = active ? 1 - age / 0.22 : 1 + age / laneTell
+  c.save()
+  c.translate(r.x, r.y)
+  c.rotate(r.angle)
+  c.globalAlpha = active ? progress : 0.14 + 0.17 * progress
+  c.fillStyle = active ? '#ff8c55' : '#c21d29'
+  c.fillRect(-laneReach, -r.width, 2 * laneReach, 2 * r.width)
+  c.globalAlpha = active ? progress : 0.78
+  c.strokeStyle = active ? '#fff2b6' : '#ae172a'
+  c.lineWidth = active ? 5 : 2
+  c.strokeRect(-laneReach, -r.width, 2 * laneReach, 2 * r.width)
+  c.fillStyle = active ? '#fff6e7' : '#ff3a2a'
+  const start = active ? 0 : (1 - progress) * laneReach
+  for (const sign of [-1, 1]) c.fillRect(sign * start, -2, sign * (laneReach - start), 4)
+  c.restore()
+}
 function circle(ctx: Canvas, r: number) {
   ctx.beginPath()
   ctx.arc(0, 0, r, 0, TAU)

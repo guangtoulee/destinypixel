@@ -13,10 +13,24 @@ const random = Math.random
 let seed = 817
 const seeded = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 Math.random = seeded
-const [{ Game }, { gua, hex }, { maps }, { Progress }, { difficulty }] = await Promise.all(
-  ['core/game', 'core/gua', 'core/routes', 'core/save', 'entities/encounters'].map((name) =>
-    vite.ssrLoadModule('/src/' + name + '.ts'),
-  ),
+const [
+  { Game },
+  { gua, hex },
+  { maps, regionSize },
+  { Progress },
+  { difficulty },
+  { specialty, describe },
+  { supports, bonuses },
+] = await Promise.all(
+  [
+    'core/game',
+    'core/gua',
+    'core/routes',
+    'core/save',
+    'entities/encounters',
+    'weapons/arsenal',
+    'core/support',
+  ].map((name) => vite.ssrLoadModule('/src/' + name + '.ts')),
 ).finally(() => {
   Math.random = random
   return vite.close()
@@ -40,6 +54,8 @@ function checkBook() {
   )
   for (const [u, l, no, name] of [
     [7, 0, 11, '地天泰'],
+    [6, 5, 4, '山水蒙'],
+    [0, 5, 6, '天水讼'],
     [0, 7, 12, '天地否'],
     [3, 4, 32, '雷风恒'],
     [4, 3, 42, '风雷益'],
@@ -63,37 +79,43 @@ function checkBook() {
     assert.equal(h.lines, gua[h.upper].lines + gua[h.lower].lines)
     assert(h.meaning, h.name)
   }
+  for (const f of [specialty, describe]) {
+    const labels = pairs.map((h) => f(h.upper, h.lower))
+    assert(labels.every((x) => x.length > 1))
+    assert.equal(new Set(labels).size, 64)
+  }
   return pairs
 }
 
 function evolve(h) {
   const g = fixture(h.upper)
-  g.offerTool(h.lower)
-  assert.equal(g.phase, 'altar', h.name)
-  assert.equal(g.choices[0].title, gua[h.lower].tool)
-  const preview = g.choices[0].note
-  g.choose(0)
+  assert(g.plan(h.upper, h.lower))
   assert.equal(g.main.lower, h.lower)
   for (let lv = 2; lv <= 5; lv++) {
-    assert.equal(g.ready.length, 0, h.name)
+    g.time = g.nextLevel
     g.drop('xp', g.p, g.need)
     tick(g)
-    assert.equal(g.phase, 'level', h.name)
-    g.choose(g.choices.findIndex((c) => c.title === gua[h.upper].weapon))
-    assert.equal(g.main.lv, lv, h.name)
+    assert.equal(g.phase, 'level')
+    const i = g.choices.findIndex((c) => c.upper === h.upper)
+    assert(i >= 0)
+    const choice = g.choices[i]
+    if (lv >= 3) {
+      assert.equal(choice.title, h.name)
+      assert.equal(choice.desc, describe(h.upper, h.lower))
+    }
+    g.choose(i)
+    if (lv === 3) {
+      assert.equal(g.phase, 'evolve')
+      assert.deepEqual(g.evolved, h)
+      assert(g.main.ult && g.found)
+      assert.equal(g.plan(h.upper, (h.lower + 1) % 8), false)
+      g.choose()
+    }
+    assert.equal(g.phase, 'fight')
+    assert.equal(g.main.lv, lv)
+    assert.equal(g.main.ult, lv >= 3)
+    assert.equal(g.supports.length, 0)
   }
-  assert.equal(g.ready.length, 1, h.name)
-  g.drop('spirit_chest', g.p)
-  tick(g)
-  assert.equal(g.phase, 'chest', h.name)
-  assert.equal(g.choices[0].title, h.name)
-  assert.equal(g.choices[0].desc, preview)
-  g.choose(0)
-  assert.equal(g.phase, 'evolve', h.name)
-  assert.deepEqual(g.evolved, h)
-  assert(g.main.ult && g.found && !g.ready.length, h.name)
-  g.choose(0)
-  assert.equal(g.phase, 'fight', h.name)
   return g
 }
 
@@ -164,23 +186,116 @@ function checkRoute(map) {
       for (let i = 0; g.burstCd > 0 && i < 361; i++) tick(g)
       g.burst()
     }
-    assert.equal(g.phase, 'altar', s.name)
-    assert.equal(g.altar, s.index)
     assert.equal(g.journey.seals.size, count)
     assert(g.journey.cooldown(s) > 0)
-    g.choose(0)
-    assert.equal(g.main.lower, s.index)
-    tick(g)
+    if (count === 2 || count === 6) {
+      assert.equal(g.phase, 'altar')
+      assert.equal(g.altar, s.index)
+      assert(g.choices.every((c) => c.support !== undefined))
+      g.choose(-1)
+    }
     if (count === 4 || count === 8) {
-      assert.equal(g.phase, 'chest', '收集 ' + count + ' 处阵眼应奖励灵匣')
-      g.choose(0)
+      if (g.phase === 'fight') tick(g)
+      assert.equal(g.phase, 'chest')
+      g.choose(g.choices.findIndex((c) => c.support !== undefined))
     }
     assert.equal(g.phase, 'fight')
+    assert.equal(g.main.lower, 5)
   }
   assert.equal(g.journey.tracking, undefined)
-  assert.equal(g.p.maxHp, hp + 20)
+  assert.equal(g.p.maxHp, hp + 20 + g.bonus.health)
+  g.p.x = regionSize
+  g.p.y = 0
+  tick(g)
+  assert.equal(g.journey.regionName, '东1')
+  assert.equal(g.journey.seals.size, 0)
+  assert(g.journey.tracking)
+  g.p.x = 0
+  tick(g)
+  assert.equal(g.journey.seals.size, 8)
+  assert.equal(g.journey.regionName, '中境')
 }
 
+function checkEndless() {
+  const g = fixture(0)
+  g.p.y = 230
+  for (let i = 0; i < 3600; i++) g.update(1 / 60, { x: 1, y: 0 })
+  assert(g.p.x > 14000)
+  for (const boss of ['medusa', 'taotie', 'hydra', 'baihu']) {
+    const g = new Game(6, new Progress(), silent)
+    g.p.x = -567000
+    g.p.y = 431000
+    g.debug(boss)
+    assert.equal(g.phase, 'cutin')
+    assert.equal(g.arena.x, g.p.x)
+    assert.equal(g.arena.y, g.p.y)
+    g.setPhase('fight')
+    for (let i = 0; i < 40; i++) tick(g)
+    assert(g.enemies.every((e) => Math.hypot(e.x - g.p.x, e.y - g.p.y) < 1100))
+  }
+}
+
+function checkRewards() {
+  const g = fixture(6)
+  assert.equal(g.need, 68)
+  g.drop('xp', g.p, 300)
+  tick(g)
+  assert.equal(g.phase, 'fight')
+  g.time = 8
+  tick(g)
+  assert.equal(g.phase, 'level')
+  g.retarget(0, 3)
+  g.choose(0)
+  assert.equal(g.main.lower, 3)
+  assert.equal(g.xp, 232)
+  g.time += 8.8
+  tick(g)
+  assert.equal(g.phase, 'fight')
+  g.time += 0.2
+  tick(g)
+  assert.equal(g.phase, 'level')
+  g.retarget(0, 5)
+  g.choose()
+  assert.equal(g.evolved.name, '山水蒙')
+  g.choose()
+  for (const a of gua) {
+    if (a.index === 6) continue
+    assert(g.plan(a.index, 5))
+    g.levelUp()
+    g.choose(g.choices.findIndex((c) => c.upper === a.index))
+    assert(g.plan(a.index, 5))
+    g.drop('spirit_chest', g.p)
+    tick(g)
+    assert.equal(g.phase, 'chest')
+    g.choose(g.choices.findIndex((c) => c.upper === a.index))
+    assert.equal(g.phase, 'evolve')
+    g.choose()
+  }
+  assert.equal(g.weapons.length, 8)
+  assert(g.weapons.every((w, i) => w.ult && w.lv === 3 && w.lower === 5 && w.slot === i))
+  assert.equal(new Set(g.weapons.map((w) => w.index)).size, 8)
+  for (let k = 0; k < 40; k++) g.debug('tool')
+  assert.equal(g.supports.length, 6)
+  assert(g.supports.every((s) => s.lv === 3))
+  assert.equal(new Set(g.supports.map((s) => s.index)).size, 6)
+  assert.equal(g.weapons.length, 8)
+  assert.equal(supports.length, 10)
+  for (const [i, key] of [
+    'damage',
+    'speed',
+    'range',
+    'haste',
+    'armor',
+    'health',
+    'crit',
+    'force',
+    'magnet',
+    'burst',
+  ].entries()) {
+    const base = bonuses([])
+    assert.notEqual(bonuses([{ index: i, lv: 1 }])[key], base[key])
+  }
+}
 function checkWaves() {
   for (const danger of [false, true]) {
     const g = new Game(0, new Progress(), silent, 0, danger)
@@ -215,22 +330,11 @@ try {
   for (const h of checkBook()) checkAttack(evolve(h), h)
   checkSave()
   assert.equal(memory.get('ganzhi.archive.v1'), 'preserved')
-  const run = fixture(0)
-  assert.equal(run.need, 28)
-  run.debug('fill')
-  for (const slot of [2, 0, 3, 1]) {
-    run.debug('chest')
-    tick(run)
-    assert.equal(run.phase, 'chest')
-    const idx = run.choices.findIndex((c) => c.upper === run.weapons[slot].index)
-    assert(idx >= 0)
-    run.choose(idx)
-    assert.equal(run.phase, 'evolve')
-    run.choose()
-  }
-  assert(run.weapons.every((w) => w.ult))
-  assert(!run.ready.length)
-  console.log('通过 · 64 卦进化、伤害与卦印，图鉴与养成存档，三图 24 处阵眼，双难度开场怪潮')
+  checkEndless()
+  checkRewards()
+  console.log(
+    '通过 · 64 把武器合成、命中与卦印，八武器与天干辅助、升级节奏、三区阵眼和回访、远地首领与双难度怪潮',
+  )
 } finally {
   Math.random = random
   if (previous) Object.defineProperty(globalThis, 'localStorage', previous)

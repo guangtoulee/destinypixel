@@ -189,10 +189,26 @@ export class Stage {
       }
     }
     if (!g.arena) this.shrines(g, t)
-    for (const f of g.effects)
-      if (['ring', 'sigil', 'frost', 'lotus', 'blast'].includes(f.kind)) this.effect(f)
-    this.loot(g, t)
     const visible = (e: Point) => Math.abs(p.x - e.x) < w / 2 + 125 && Math.abs(p.y - e.y) < h / 2 + 185
+    const stamps: Effect[] = []
+    const crowded = g.effects.length > 52 || g.arsenal.missiles.length > 26
+    for (const f of g.effects) {
+      if (f.sig) {
+        stamps.push(f)
+        // A full floor seal has 64 ticks. Merge concurrent washes but keep
+        // each weapon's six-line stamp visible outside the combat dial.
+        if (stamps.length > 1) continue
+      }
+      if (
+        f.kind !== 'arc' &&
+        f.kind !== 'vine' &&
+        f.kind !== 'bolt' &&
+        Math.abs(f.x - p.x) < w / 2 + f.r + 10 &&
+        Math.abs(f.y - p.y) < h / 2 + f.r + 10
+      )
+        this.effect(f, crowded)
+    }
+    this.loot(g, t)
     const actors = g.enemies.filter(visible)
     for (const e of g.echoes) if (visible(e)) actors.push(e)
     actors.sort((a, b) => a.y - b.y)
@@ -200,12 +216,17 @@ export class Stage {
     // Dense formations must not hide attack tells, elite shields or the player's feet.
     g.ai.draw(c, false)
     for (const a of actors) if (a.rank || a.quest) this.actor(a, g, g.time)
-    for (const m of g.arsenal.missiles) this.projectile(m)
-    for (const f of g.effects) if (['arc', 'vine', 'bolt'].includes(f.kind)) this.effect(f)
+    if (crowded) c.globalAlpha = 0.8
+    for (const m of g.arsenal.missiles) if (visible(m)) this.projectile(m)
+    c.globalAlpha = 1
+    for (const f of g.effects)
+      if (f.kind === 'arc' || f.kind === 'vine' || f.kind === 'bolt') this.effect(f, crowded)
     this.compass(g)
+    if (crowded) glow(c, p.x, p.y - 32, 58, rice, 0.96, 1.18)
     this.actor(p, g, g.time)
     g.ai.draw(c, true)
     for (const m of g.motes) {
+      if (!visible(m)) continue
       fx.globalAlpha = Math.min(1, m.life * 7)
       drop(fx, m.x, m.y, m.size * 0.77, m.size * 0.52, m.color, m.size)
       if (m.size > 3.2) glow(fx, m.x, m.y, 7, gold, 0.46)
@@ -218,6 +239,7 @@ export class Stage {
       fx.globalCompositeOperation = 'source-over'
     }
     for (const f of g.floats) {
+      if (!visible(f)) continue
       if ((f.size === 14 || f.size === 23) && Math.abs(f.x - p.x) < 38 && Math.abs(f.y - p.y + 30) < 54)
         continue
       c.globalAlpha = Math.min(1, f.life * 4)
@@ -230,7 +252,7 @@ export class Stage {
         round(f.size * (1 + 0.33 * Math.max(0, 1 - (f.ttl - f.life) * 7))),
       )
     }
-    for (const f of g.effects) if (f.sig) this.signature(g, f)
+    for (const f of stamps) this.signature(g, f, stamps.length > 3)
     c.restore()
     fx.restore()
     if (!g.arena) this.direction(g, t)
@@ -383,7 +405,13 @@ export class Stage {
       c.fillText(s.name + '为' + s.nature, 0, 17)
       c.font = 'bold 16px ' + lettering
       c.fillStyle = col
-      c.fillText(cool ? '再等 ' + Math.ceil(cool) + ' 秒' : s.tool, 0, 40)
+      c.fillText(
+        cool
+          ? '再等 ' + Math.ceil(cool) + ' 秒'
+          : ['蓄力', '回血', '增伤', '落雷', '疾行', '冻结', '护盾', '护盾'][s.index],
+        0,
+        40,
+      )
       label(c, s.dir + ' · ' + s.verse, 0, -r - 11, rice, 17)
       c.restore()
     }
@@ -394,12 +422,13 @@ export class Stage {
     const dx = s.x - g.p.x,
       dy = s.y - g.p.y,
       d = Math.hypot(dx, dy)
-    if (d < s.radius + 112) return
+    const horizontal = Math.abs(dx) > Math.abs(dy) * 0.64
+    if (d < s.radius + (horizontal ? 174 : 112)) return
     const a = Math.atan2(dy, dx)
     const throughCorner = Math.abs(Math.sin(2 * a)) > 0.57
     const r = Math.min(
-      Math.max(190, d - 41),
-      Math.min(this.w, this.h) * (throughCorner ? 0.372 : 0.286) + Math.sin(t * 4) * 5,
+      Math.max(horizontal ? 264 : 190, d - 41),
+      Math.min(this.w, this.h) * (throughCorner ? 0.416 : horizontal ? 0.395 : 0.286) + Math.sin(t * 4) * 5,
     )
     const c = this.fx
     c.save()
@@ -514,7 +543,7 @@ export class Stage {
     c.scale(a.face * (1 - 0.05 * bob), 1 + 0.056 * bob)
     if (enemy?.phantom) c.globalAlpha = 0.54
     if (a.hp <= 0) c.globalAlpha *= a.flash / 0.06
-    if (!enemy && p.invuln > 0.1) c.globalAlpha = 0.69 + 0.28 * Math.cos(t * 30)
+    if (!enemy && p.invuln > 0.1) c.globalAlpha = 0.83 + 0.17 * Math.cos(t * 30)
     c.drawImage(im, -w / 2, -h, w, h)
     if (a.flash > 0) {
       if (!this.white.has(key)) {
@@ -646,21 +675,23 @@ export class Stage {
     c.restore()
   }
   // Keep simultaneous upper/lower pairings in separate positions outside the compass.
-  private signature(g: Game, f: Effect) {
+  private signature(g: Game, f: Effect, dense: boolean) {
     const { c } = this,
       sign = signs[f.sig! - 1],
       slot = g.weapons.find((w) => w.index === sign.upper)?.slot ?? 0
-    const x = g.p.x + (slot % 2 ? 1 : -1) * 144,
-      y = g.p.y + (slot < 2 ? -76 : 107) - 19 * (1 - f.life / f.ttl)
+    const row = [-1, 1, -3, 3][Math.floor(slot / 2)] ?? 0
+    const x = g.p.x + (slot % 2 ? 1 : -1) * (Math.abs(row) === 1 ? 175 : 149),
+      y = g.p.y + row * 43 - 10 * (1 - f.life / f.ttl),
+      size = dense ? 15 : 19
     c.save()
-    c.globalAlpha = Math.min(1, (3 * f.life) / f.ttl)
-    drop(c, x, y, 24, 24, ink)
+    c.globalAlpha = Math.min(dense ? 0.8 : 1, (3 * f.life) / f.ttl)
+    drop(c, x, y, size, size, ink)
     stroke(c, gold, 1.5)
-    yao(c, sign.lines, x, y, 23, rice)
-    label(c, sign.name, x, y - 31, rice, 16)
+    yao(c, sign.lines, x, y, size, rice)
+    label(c, sign.name, x, y - size - 5, rice, dense ? 13 : 15)
     c.restore()
   }
-  private effect(f: Effect) {
+  private effect(f: Effect, crowded: boolean) {
     const { c } = this,
       { x, y, kind, color, end, r } = f,
       u = 1 - f.life / f.ttl
@@ -669,7 +700,7 @@ export class Stage {
     c.translate(x, y)
     c.lineJoin = 'round'
     c.lineCap = 'round'
-    c.globalAlpha = Math.min(1, (1 - u) * 1.58)
+    c.globalAlpha = Math.min(1, (1 - u) * 1.58) * (crowded && !f.sig ? 0.61 : 1)
     if (end) {
       const dx = end.x - x,
         dy = end.y - y

@@ -281,7 +281,7 @@ h3 {
   transform: rotate(45deg);
 }
 .bio {
-  gap: 23px;
+  gap: 15px;
   border-block: 1px solid var(--border);
   padding: 14px 8px 15px;
   background: linear-gradient(95deg, #fffcf25e, transparent);
@@ -659,11 +659,12 @@ hr {
 }
 .slots {
   display: grid;
-  grid-template-columns: 24px repeat(4, 54px);
+  grid-template-columns: 18px repeat(4, 88px);
   gap: 4px;
   align-items: center;
 }
 .slots > span {
+  grid-row: span 2;
   font-size: 14px;
   writing-mode: vertical-rl;
   letter-spacing: 0.15em;
@@ -943,15 +944,6 @@ kbd {
   gap: 4px;
   margin-top: auto;
 }
-.count4 .choice {
-  width: 228px;
-  min-width: 0;
-  max-width: 228px;
-  padding: 14px;
-}
-.count4 h2 {
-  font-size: 29px;
-}
 .evolution {
   text-align: center;
 }
@@ -1190,4 +1182,300 @@ kbd {
     animation: none !important;
     transition: none !important;
   }
+}
+/* The three controls in a reward round stay independent of the branch picker. */
+.goal {
+  margin-left: auto;
+  min-width: 114px;
+  border-left: 1px solid var(--border);
+  padding: 3px 5px 3px 12px;
+  display: grid;
+  gap: 5px;
+}
+.goal small {
+  color: var(--tea);
+}
+.goal b {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  color: var(--red);
+}
+.goal:hover {
+  background: #fff8e49e;
+}
+.portrait .goal {
+  min-width: 132px;
+}
+.portrait .goal small {
+  font-size: 19px;
+}
+.portrait .goal b {
+  font-size: 22px;
+}
+.stamp {
+  font: 30px var(--brush);
+  width: 42px;
+  height: 42px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--tone);
+  box-shadow: inset 0 0 0 2px var(--tone);
+  border-radius: 4px;
+}
+.matrix .equipped {
+  outline: 2px solid #876c3d;
+  outline-offset: -2px;
+}
+.matrix .equipped.active {
+  outline-color: #d7c59f;
+}
+.buffbook {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 26px;
+}
+.buffbook section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding: 11px 0;
+}
+.buffbook section small {
+  margin: 3px 0 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--tea);
+}
+.builds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+  max-height: 390px;
+  overflow: auto;
+  touch-action: pan-y;
+}
+.builds > div {
+  padding: 9px 0;
+}
+.builds > div:only-child,
+.builds .bonuses {
+  grid-column: 1/-1;
+}
+.builds .bonuses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  gap: 7px;
+}
+.bonuses b {
+  font-size: 15px;
+  background: #e8ddc5;
+  color: #645032;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+#kit {
+  padding: 7px 10px;
+}
+.slots {
+  gap: 5px;
+}
+.slot {
+  min-width: 0;
+  height: 30px;
+  gap: 3px;
+  flex-direction: row;
+  white-space: nowrap;
+}
+.slot .bars {
+  width: 17px;
+}
+.slot.done .bars {
+  gap: 1px;
+}
+.slot.done .bars i {
+  height: 2.3px;
+}
+button.slot:hover {
+  outline: 1px solid #ac3529;
+}
+.slot small {
+  font-size: 13px;
+}
+.portrait .slots {
+  grid-template-columns: 20px repeat(4, 104px);
+}
+.portrait .slot {
+  height: 34px;
+}
+.portrait .slot small {
+  font-size: 16px;
+}
+.portrait .sign {
+  font-size: 20px;
+}
+.portrait .slots > span,
+.portrait .signs > span:first-child {
+  font-size: 16px;
+}
+#kit sup {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-weight: bold;
+  padding-left: 2px;
+}
+.signs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px repeat(6, 1fr);
+  gap: 4px;
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--tea);
+}
+.sign {
+  color: var(--tone);
+  font-size: 16px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--tone) 11%, transparent);
+  padding: 3px;
+  border-radius: 3px;
+}
+.vacant {
+  background: #7b705416;
+  color: #85785688;
+}
+.signs:hover {
+  background: #f3e4c7;
+}
+#mission {
+  top: 140px;
+}
+.portrait #kit {
+  top: 144px;
+}
+.portrait #mission {
+  top: 285px;
+}
+.portrait #news {
+  top: 286px;
+  max-width: 337px;
+}
+.portrait #boss {
+  top: 370px;
+  max-width: 337px;
+}
+.portrait .buffbook {
+  grid-template-columns: 1fr;
+}
+.portrait .tabs:not(.mode) button {
+  padding: 11px 15px;
+}
+.portrait .builds {
+  display: block;
+  max-height: 630px;
+}
+.portrait .bonuses b {
+  font-size: 20px;
+}
+.portrait .buffbook section {
+  padding: 9px 0;
+}
+.pickwrap {
+  position: relative;
+  display: flex;
+}
+.pickwrap .choice {
+  min-height: 354px;
+  width: 306px;
+  max-width: 306px;
+}
+.pickwrap .choice:hover {
+  transform: none;
+}
+.changePath {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  color: #32695b;
+  padding: 8px;
+  font-size: 16px;
+  gap: 2px;
+}
+.changePath:hover {
+  background: #265e500e;
+}
+.pathpanel {
+  width: min(1010px, 95%);
+  padding: 22px 30px;
+  text-align: center;
+}
+.branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px 13px;
+  margin: 12px auto 16px;
+}
+.branches button {
+  display: block;
+  text-align: left;
+  background: #f7f1e0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+.branches .bars {
+  width: 27px;
+  gap: 2px;
+}
+.branches .bars i {
+  height: 3px;
+}
+.branches .pairname {
+  margin: 0;
+  gap: 12px;
+}
+.branches .pairname h3 {
+  margin: 0;
+  font-size: 27px;
+}
+.branches .pairname b {
+  color: var(--tea);
+  font: 16px var(--body);
+}
+.branches button small {
+  line-height: 1.4;
+  margin: 6px 0 0;
+  color: var(--black);
+  font-size: 16px;
+}
+.branches button:hover,
+.branches .chosen {
+  background: #f6e2bc;
+  border-color: var(--red);
+}
+.portrait .pickwrap .choice {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+}
+.portrait .changePath {
+  right: 15px;
+  left: auto;
+  bottom: auto;
+  top: 52px;
+  font-size: 20px;
+}
+.portrait .pickgo {
+  top: 14px;
+}
+.portrait .branches {
+  grid-template-columns: 1fr;
+}
+.portrait .branches button small {
+  font-size: 20px;
+}
+.portrait .branches .pairname b {
+  font-size: 20px;
 }
