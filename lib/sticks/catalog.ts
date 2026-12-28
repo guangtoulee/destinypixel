@@ -351,12 +351,14 @@ function generatedSignText(type: OtherCollection, number: number, locale: Report
     };
   }
 
+  // English themes already contain complete sentences. Only the inline action ends in a comma.
+  const inlineAction = theme.action.replace(/\.$/, "").toLowerCase();
   return {
     level,
     title: `${theme.title} · Stick ${number}`,
-    poem: `${theme.image} First see: ${theme.focus}. Then guard against: ${theme.warning}. If you can ${theme.action.toLowerCase()}, the matter has room to turn.`,
-    plain: `${theme.focus}. This sign is less about simple luck and more about separating conditions, timing, the other side's behavior, and your own capacity. Layer ${phase} of the sign leans toward stabilizing first, then acting.`,
-    advice: `${theme.action}. Also watch this risk: ${theme.warning}. If the question involves a person or cooperation, trust clear action more than attitude.`,
+    poem: `${theme.image} First see: ${theme.focus} Then guard against: ${theme.warning} If you can ${inlineAction}, the matter has room to turn.`,
+    plain: `${theme.focus} This sign is less about simple luck and more about separating conditions, timing, the other side's behavior, and your own capacity. Layer ${phase} of the sign leans toward stabilizing first, then acting.`,
+    advice: `${theme.action} Also watch this risk: ${theme.warning} If the question involves a person or cooperation, trust clear action more than attitude.`,
     sourceNote:
       "DestinyPixel full-number normalized sign text; exact temple verses will continue to be manually verified and replaced.",
   };

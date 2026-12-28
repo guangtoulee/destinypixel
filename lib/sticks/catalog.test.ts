@@ -4,6 +4,21 @@ import { toTraditional } from "@/lib/journal-locales";
 import { getStickSign, stickTypeOrder, stickTypeTotals } from "./catalog";
 import { classicStickSeeds } from "./classic-source";
 
+test("English Yuelao and Wealth readings use a single punctuation mark at each join", () => {
+  for (const type of ["yuelao", "wealth"] as const) {
+    for (let n = 1; n <= stickTypeTotals[type]; n++) {
+      const sign = getStickSign(type, n, "en");
+      for (const field of ["poem", "plain", "advice"] as const) {
+        assert.doesNotMatch(sign[field], /\.[.,]/, `${type} ${n} ${field}`);
+      }
+    }
+  }
+  const first = getStickSign("yuelao", 1, "en");
+  assert.match(first.poem, /Connection can grow slowly\. Then guard against:/);
+  assert.match(first.poem, /give the bond natural space, the matter/);
+  assert.match(first.advice, /Give the bond natural space\. Also watch/);
+});
+
 test("every Russian sign uses Russian text, including generated and classic fallbacks", () => {
   for (const type of stickTypeOrder) {
     for (let number = 1; number <= stickTypeTotals[type]; number += 1) {
