@@ -25,9 +25,15 @@ import { trackToolEvent } from "@/lib/analytics";
 import { ChartWheel, type ChartSelection } from "./chart-wheel";
 import { YearReviewLink } from "./year-review-link";
 
-// The example chart is fully interactive without a saved report or AI reader.
-const SaveCelestialRecord = dynamic(() => import("./save-record").then(m => m.SaveCelestialRecord));
-const NatalReadingPanel = dynamic(() => import("./natal-reading-panel").then(m => m.NatalReadingPanel));
+// Keep the calculated chart interactive while the optional panels load.
+const SaveCelestialRecord = dynamic(
+  () => import("./save-record").then(m => m.SaveCelestialRecord),
+  { loading: () => null },
+);
+const NatalReadingPanel = dynamic(
+  () => import("./natal-reading-panel").then(m => m.NatalReadingPanel),
+  { loading: () => null },
+);
 
 const ChartDialog = dynamic(() => import("@/components/orbit/chart-dialog"), { ssr: false });
 

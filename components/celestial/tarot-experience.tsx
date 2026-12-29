@@ -53,8 +53,11 @@ import { tarotWorkspaceCopy } from "@/lib/tarot-workspace-copy";
 
 // The save panel only appears after a card is placed. Keep its translation
 // dictionary and account UI out of the initial public card-table bundle.
-const SaveCelestialRecord = dynamic(() =>
-  import("./save-record").then((module) => module.SaveCelestialRecord),
+// Give the save bar its own loading boundary so a slow first download
+// cannot replace the interactive table while the next card is being dealt.
+const SaveCelestialRecord = dynamic(
+  () => import("./save-record").then((module) => module.SaveCelestialRecord),
+  { loading: () => null },
 );
 
 const subscribeToHydration = () => () => {};
