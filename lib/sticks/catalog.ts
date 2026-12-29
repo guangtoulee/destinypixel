@@ -381,7 +381,7 @@ function classicText(type: OtherCollection, number: number, locale: ContentLocal
   // A handwritten title or reading (Guandi 33) can supplement the source
   // but must never override the actual grade for that number.
   const custom = seeds[type]?.[number]?.[locale];
-  if (locale === "zh") return custom ? { ...custom, poem: classic.poem, level: classic.level } : classic;
+  if (locale === "zh") return type === "guandi" && custom ? { ...custom, poem: classic.poem, level: classic.level } : classic;
   if (type === "yuelao" || type === "wealth") return custom ?? null;
   const level = classicLevels[classic.level][locale];
   if (custom) return { ...custom, level };

@@ -112,6 +112,33 @@ test("localized classic grades come from the underlying lot, including Guandi 33
   assert.match(getStickSign("guandi", 1, "en").sourceNote, /general reflections/);
 });
 
+test("Yuelao and Wealth have 60 unique traditional Chinese lots each without synthetic mad-lib templates", () => {
+  const numbers = Array.from({ length: 60 }, (_, i) => i + 1);
+  for (const type of ["yuelao", "wealth"] as const) {
+    assert.deepEqual(Object.keys(classicStickSeeds[type] ?? {}).map(Number), numbers, type);
+    for (const locale of ["zh", "zh-TW"] as const) {
+      const signs = numbers.map((n) => getStickSign(type, n, locale));
+      for (const field of ["title", "poem", "plain", "advice"] as const) {
+        assert.equal(new Set(signs.map((s) => s[field])).size, 60, `${type} ${locale} ${field}`);
+      }
+      for (const sign of signs) {
+        assert.ok(sign.isSeeded, `${type} ${sign.number} seeded`);
+        assert.ok(!sign.reflectionOnly, `${type} ${sign.number} not reflectionOnly`);
+        assert.doesNotMatch(sign.plain, /第 \d+ 层象意/, `${type} ${sign.number} no generated template`);
+        assert.doesNotMatch(sign.sourceNote, /考据精修|啬色园|verified|official/i);
+      }
+    }
+    assert.equal(
+      Array.from({ length: 60 }, (_, i) => getStickSign("wealth", i + 1, "zh").poem.split("\n").length).every((n) => n === 4),
+      true,
+    );
+  }
+  assert.match(getStickSign("yuelao", 1, "zh").poem, /^关关雎鸠/);
+  assert.match(getStickSign("yuelao", 33, "zh").poem, /^可以托六尺之孤/);
+  assert.match(getStickSign("wealth", 1, "zh").poem, /^日出便见风云散/);
+  assert.match(getStickSign("wealth", 59, "zh").title, /管鲍/);
+});
+
 test("only general prompts in the Wong and Guandi collections use the reflection label", () => {
   for (const type of stickTypeOrder) {
     for (const locale of ["zh", "zh-TW", "en", "ru"] as const) {
