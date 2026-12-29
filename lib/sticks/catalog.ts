@@ -382,6 +382,7 @@ function classicText(type: OtherCollection, number: number, locale: ContentLocal
   // but must never override the actual grade for that number.
   const custom = seeds[type]?.[number]?.[locale];
   if (locale === "zh") return custom ? { ...custom, poem: classic.poem, level: classic.level } : classic;
+  if (type === "yuelao" || type === "wealth") return custom ?? null;
   const level = classicLevels[classic.level][locale];
   if (custom) return { ...custom, level };
 
@@ -395,13 +396,21 @@ function classicText(type: OtherCollection, number: number, locale: ContentLocal
     };
   }
 
-  // Guandi has Chinese verses but only a small set of localized motifs.
-  // Keep those prompts separate from the original verse and its grade.
+  // Guandi and untranslated Wong Tai Sin lots have verified Chinese verses and grades.
+  // Keep general localized reflection prompts separate from the original verse.
   const themes = generatedThemes[type][locale];
   const theme = themes[(number - 1) % themes.length];
+  const fallbackTitle =
+    type === "huangdaxian"
+      ? locale === "ru"
+        ? `Вонг Тай Син · Жребий ${number}`
+        : `Wong Tai Sin · Lot ${number}`
+      : locale === "ru"
+        ? `Гуаньди · Жребий ${number}`
+        : `Guandi · Lot ${number}`;
   return {
     level,
-    title: locale === "ru" ? `Гуаньди · Жребий ${number}` : `Guandi · Lot ${number}`,
+    title: fallbackTitle,
     reflectionOnly: true,
     poem: theme.image,
     plain: theme.focus,
