@@ -5,19 +5,19 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Jia Shen Day Pillar (甲申): The Ironwood Ape",
     "description": "Jia Shen Day Pillar · The Ironwood Ape. You can stay very still in a crisis. Sometimes the nerves arrive after everyone else has gone home.",
     "topic": "The Ironwood Ape",
-    "introduction": "Ten minutes to curtain and the drape jams halfway up. Backstage, people run in every direction. The Ironwood Ape sits down for a good look at the pulley. Only after the show do you notice your palms are wet.",
-    "takeaway": "You can stay very still in a crisis. Sometimes the nerves arrive after everyone else has gone home.",
+    "introduction": "Picture a gnarled pine gripping a sheer cliff face in howling wind, with an armored ape perched steady on the edge where nobody else dares stand. People born on a Jia Shen day carry that exact wiring: smooth, predictable weeks bore you half to death, yet the moment an emergency blows up and everyone else freezes, your pulse slows down and your brain cuts straight to the exit route.",
+    "takeaway": "Your gift is surgical nerve on the cliff edge; your blind spot is keeping your armor strapped on at the dinner table long after the storm has cleared.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Roots on a cliff",
+        "title": "1. The cliffside pine and the armored ape",
         "paragraphs": [
-          "Jia Shen (甲申) is number 21 in the sixty-day cycle. The Day Master is Yang Wood (甲). The Monkey branch (申) has Metal as its main element. Metal cuts Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "The ape tests a root growing out of a crack before shifting its weight. The most precarious move on the cliff is also the slowest."
+          "Jia Shen sits at position twenty-one in the sixty-day cycle. On the card, living timber meets cold steel and sheer rock: a stubborn tree driving its roots straight into stone cracks while an armored ape watches the drop below without blinking. There is nothing pampered or greenhouse-grown about this portrait.",
+          "That visual tension captures your core paradox. You have a rebellious spine that bristles the instant anyone tries to boss you around with empty rank, yet you willingly shoulder crushing pressure when a real crisis hits. Resistance does not break your momentum—it wakes you up and sharpens your grip."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Profile",
             "Jia Shen"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "21 / 60"
             ],
             [
-              "Day Master",
-              "甲 · Yang Wood"
+              "Character card",
+              "The Ironwood Ape"
             ],
             [
-              "Day branch",
+              "Day animal",
               "申 · Monkey"
             ],
             [
-              "Principal branch element",
-              "Metal"
+              "Visual mood",
+              "Cliffside pine & steel armor"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: The 60-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: Classical Chinese natural phases",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A quiet Sunday",
+        "title": "2. Ice-cold in a crisis, restless on a quiet Tuesday",
         "paragraphs": [
-          "In a pinch you know who to call and what can wait. On a Sunday with no plans you check your phone to see if anyone needs you.",
-          "It feels good to be wanted. What would you enjoy doing with the afternoon if nobody called?"
+          "Friends know who to call at two in the morning when a deal collapses or an emergency lands. You skip the panic, trim away ten distractions, and grab the one lever that stops the bleeding. Coaxing works on you; intimidation only makes you dig in ten times harder.",
+          "Your trouble starts when life turns peaceful. Because your nervous system equates adrenaline with feeling alive, quiet weeks make you itch for friction. If you are not careful, you end up treating minor delays like deliberate sabotage or picking needless arguments with authority figures just to feel an edge push back."
         ]
       },
       {
         "id": "love",
-        "title": "3. When worry sounds like blame",
+        "title": "3. Fierce chemistry, razor-sharp tongue",
         "paragraphs": [
-          "Your partner gets lost. When the call finally comes you open with “I told you to avoid that road.” Now they’re even more flustered.",
-          "“I’m so glad you called. I was getting worried. What shops can you see?” Lead with what you felt while you waited."
+          "Timid people who nod at everything lose your respect before dessert arrives. You want a partner with backbone and quick wit—someone who holds their ground in a debate and meets you eye to eye as an equal. When you respect someone, your loyalty under fire is absolute.",
+          "The relationship killer is weaponized honesty during a fight. Because you spot weak points instinctively, anger tempts you to fire one surgical sentence right at your partner's deepest insecurity, turning a forgotten errand into a character verdict. Bite back that lethal jab and stick to the single fact on the table—your partner is your teammate, not an adversary across a courtroom."
         ]
       },
       {
         "id": "career",
-        "title": "4. Ten minutes after the show",
+        "title": "4. Built for the hard jobs nobody else dares touch",
         "paragraphs": [
-          "Everyone wants to leave once the curtain comes down. The clues you need tomorrow are still fresh tonight.",
-          "Ask each person what they noticed just before the jam. Someone remembers hearing that little click at the very first rehearsal."
+          "Polite paperwork and low-stakes office politics drain the soul right out of you. Your real money comes from high-pressure arenas where calm nerve commands a premium: crisis turnarounds, litigation, trauma or surgical medicine, cybersecurity incident response, restructuring, and tough commercial negotiations.",
+          "Treat messy constraints as your competitive moat. When everyone else complains that a project is broken beyond repair, you walk into the wreckage, cut clean priorities, and earn your reputation quickly. Just save that combat edge for real external battles instead of burning political capital sparring with your own manager during slow quarters."
         ]
       },
       {
         "id": "recovery",
-        "title": "5. Who’s on call tonight?",
+        "title": "5. Knowing when to step off emergency duty",
         "paragraphs": [
-          "The show is over but questions keep arriving in the group chat. A quick answer usually brings another question.",
-          "Make sure everyone knows who’s on duty next. Those clammy hands could take their time peeling an orange now."
+          "Every rescue mission needs a clear handoff signal. Tell yourself 'I will relax once everything runs perfectly' and you will stay on twenty-four-hour alert for the rest of your life. Define a concrete finish line instead: once the outage is contained and the regular owner holds the notes, your emergency shift is over.",
+          "Stepping back also lets the people around you grow up instead of remaining permanent bystanders waiting for you to save the day. Real toughness is not proving you can hang off a cliff forever—it is climbing back onto flat ground, unbuckling the armor, and letting an ordinary evening feel safe."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Across or upstream?",
+        "title": "6. Jia Shen vs. Ren Shen: Two very different Monkeys",
         "paragraphs": [
-          "Jia Shen and Ren Shen share the Monkey branch. When the river rises, the Ironwood Ape looks for a branch spanning both banks.",
-          "The Spring Monkey heads upstream to see where the extra water came from."
+          "Both Jia Shen and Ren Shen share the quick-minded Monkey animal, yet their instincts move in completely different directions. Ren Shen, The Spring Monkey, operates like a rushing mountain stream—endlessly curious, fluid, and quick to analyze every angle before anyone even asks for advice.",
+          "As The Ironwood Ape, you care far less about clever commentary and far more about decisive action under pressure. Where The Spring Monkey has to learn not to flood people with uninvited solutions, your lesson is knowing when a hard intervention has done its job so you can hand back control cleanly."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Allow for the journey home",
+        "title": "7. Loosen your grip where the ground has flattened",
         "paragraphs": [
-          "After the last big effort, how long did it take you to feel at ease again? Was it the moment you hung up the phone or the next morning when you woke to the sound of a neighbor walking the dog?",
-          "Leave room for that stretch of time in your next schedule."
+          "Pick one area of your work or home life that started during a rough survival stretch—a tight financial patch, a chaotic job launch, or a rocky move—and check which defensive habit you are still running even though the emergency ended months ago.",
+          "Drop one piece of unnecessary armor this week, whether that means delegating a routine check without hovering or answering a minor hiccup in a calm, plain voice. Let your grip match today's ground instead of yesterday's cliff."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Jia Shen birthday",
+        "title": "8. Checking your Day Pillar on the calendar",
         "paragraphs": [
-          "A Monkey year alone can’t tell you whether you were born on a Jia Shen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Ironwood Ape and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in the Year of the Monkey does not mean you carry a Jia Shen Day Pillar; the sixty-day cycle rolls forward continuously across every month and year. Look up your exact Gregorian birth date to confirm your day pair, leave an unknown birth hour blank rather than guessing, and double-check local time if you were born right around midnight.",
+          "The Hong Kong Observatory and classical philosophy references below explain the historical sixty-pair calendar and its natural imagery. Think of The Ironwood Ape as a sharp mirror for how you handle pressure and conflict—not a fixed verdict on your fate, career ceiling, or relationships."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Natural rhythms and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "甲申日柱：绝壁神猿",
     "description": "甲申日柱 · 绝壁神猿。最慌的时候你有办法静下来。等大家都放心了，自己的紧张才慢慢冒出来。",
     "topic": "绝壁神猿",
-    "introduction": "演出前十分钟，幕布升到一半卡住了。满后台都是脚步声，绝壁神猿却拉了张凳子坐下，仰头看滑轮到底卡在哪儿。等散了场，才发现手心全是汗。",
-    "takeaway": "最慌的时候你有办法静下来。等大家都放心了，自己的紧张才慢慢冒出来。",
+    "introduction": "狂风呼啸的悬崖峭壁上，一棵苍松硬生生扎进岩缝，披甲神猿稳稳攀在最险的边缘。生在甲申日的人骨子里就是这副配置：风平浪静的日子反而让你憋得慌，可一旦天塌下来、全场乱作一团，你的心跳立马慢下来，一眼就能杀出那条唯一的活路。",
+    "takeaway": "你的看家本领是在悬崖边杀出重围，最大的修行则是到了平地学会卸下铠甲，别把身边的自己人也当成对手。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 崖壁上的树根",
+        "title": "1. 悬崖苍松与披甲神猿的硬茬底色",
         "paragraphs": [
-          "甲申在六十甲子中排第21。甲属阳木，是这一日的日主。申对应猴，本气属金。单看这两项，金克木。传统八字还会结合季节和其余三柱来读。",
-          "岩缝里的树根盘得很紧，猿伸手一试，才把身体的分量移过去。画里最惊险的一步，恰好也是最慢的。"
+          "甲申排在六十甲子日历循环的第二十一位。卡面画的绝不是温室盆景，而是劲松咬住冷硬岩石、铁甲神猿立在峭壁边缘的硬核画面：脚下是万丈深渊，迎面是刀割般的山风，偏偏越险越有精神。",
+          "这幅画面直接戳中了你一身反骨的性格反差。你吃软不吃硬，谁敢拿官架子或狠话压你，只会激出你十倍的逆反狠劲；可真遇到别人不敢接的危局，你却比谁都扛得住事，阻力越大，你手上的劲道越稳。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "甲申"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "21 / 60"
             ],
             [
-              "日主",
-              "甲 · 阳木"
+              "卡片称号",
+              "绝壁神猿"
             ],
             [
-              "日支",
+              "日支生肖",
               "申 · 猴"
             ],
             [
-              "地支本气",
-              "金"
+              "画面底色",
+              "悬崖劲松与铁甲神猿"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：古典自然意象与循环传统",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 闲下来反而不习惯",
+        "title": "2. 危局里稳如手术刀，太平时反而手痒找仗打",
         "paragraphs": [
-          "遇上急事，你知道先找谁、该把哪件事往后放。可到了一个没安排的周日，你打开手机，看看有没有谁需要帮忙。",
-          "总有人来找，确实挺让人高兴。电话没响的时候，你还想拿这半天做点什么？"
+          "身边人遇到突发烂摊子，凌晨两点第一个想到的往往是你。别人吓得六神无主时，你能瞬间砍掉十件没用的废话，先止血、再破局、一步步把局面拽回来。你从不靠卖惨博同情，靠的是真刀真枪把硬骨头啃下来。",
+          "但急救本事太强也有副作用。习惯了靠高压激发出状态，一过上按部就班的安稳日子你就浑身刺挠，看谁动作慢半拍都像在故意拆台。分清眼前到底是火烧眉毛的事故，还是吃顿饭就能聊开的日常小摩擦，别拿防暴盾牌去接普通家常话。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 别把担心说成责备",
+        "title": "3. 慕强又护短，唯独吵架时嘴比刀子还毒",
         "paragraphs": [
-          "恋人迷了路，好不容易打通电话，你第一句是「早就叫你别走那边」。他听完更着急了。",
-          "「你总算打来了，刚才我真有点怕。附近看得见什么店？」先让他听见那份惦记。"
+          "唯唯诺诺、没主见的软骨头根本入不了你的眼。你喜欢脑子快、有骨气、能跟你旗鼓相当过招的伴侣，哪怕偶尔有点拉扯交锋，也比一潭死水来得带劲。一旦认准了对方，真遇上事你是真敢挡在前面扛。",
+          "感情里最要命的死穴是嘴毒心硬。因为看人太准，一吵架上头你就容易开启战斗模式，专挑伴侣最痛的软肋一刀扎下去，把忘买东西、临时改约这种具体小事直接上升成「你这人根本靠不住」的人格审判。吵归吵，把那句扎心狠话咽回去，只讲眼前这一件事怎么改，别把枕边人当成法庭上的对手砍。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 散场后的十分钟",
+        "title": "4. 天生吃险中求胜这碗饭，靠啃硬骨头拿高薪",
         "paragraphs": [
-          "把幕布放下来那一刻，全组人都想回家。你却知道，明天最值钱的线索就藏在刚才那些乱七八糟的小动作里。",
-          "请每个人说说出事前最后看见了什么。有人想起头一场彩排就听见过那声轻响。"
+          "让你每天坐在格子间里填表磨洋工，不出三个月就能把你憋疯。你的高收入大多来自高压硬仗：诉讼律师、急诊外科、危机公关、网络安全应急、烂账重组或硬核商务谈判，越是别人吓得往后缩的险活，越是你的提款机。",
+          "把棘手的限制条件当成你的护城河，别人都嫌烂的摊子，你进去三刀两斧理出活路，身价自然立得住。唯独要提防太平月份闲得心慌，在公司里跟上司硬碰硬斗气；把浑身锋芒留给外面的真硬仗，别白白折在内耗上。"
         ]
       },
       {
         "id": "recovery",
-        "title": "5. 今晚谁守电话",
+        "title": "5. 救完场要懂得收刀，给自己定个下班信号",
         "paragraphs": [
-          "演出已经结束，工作群里还有人发消息。只要你回得快，问题就会一个个找过来。",
-          "确认下一班找谁，再把手机放远一点。那双一直冒汗的手，现在可以安安心心剥个橘子。"
+          "当惯了救火队长的人，最怕把「等一切彻底完美」当成收工标准——那样你这辈子都别想脱下防弹衣。给自己定一个看得见的交接点：故障止住了、清单交到日常负责人手里了，你这趟紧急任务就算漂亮收官。",
+          "学会撒手，也是给身边人留出长本事的空间，省得大家都习惯当鼓掌看戏的旁观者，凡事指望你兜底。真正的狠人不是一辈子吊在悬崖上秀臂力，而是仗打赢了能踏踏实实走回平地，喝杯热茶睡个安稳觉。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 先过河，还是先溯源",
+        "title": "6. 对比壬申：绝壁神猿与源泉灵猴",
         "paragraphs": [
-          "甲申和壬申都以猴为伴。遇到水涨，绝壁神猿先找一根两岸都够得着的树枝。",
-          "源泉灵猴沿河往上走，想看看是什么让水涨起来的。"
+          "甲申和壬申虽然牌面动物都是机敏过人的猴，骨子里的发力方式却截然不同。壬申是「源泉灵猴」，像山涧奔涌不息的活水，脑子转得飞快，还没等别人开口求助，就已经把前因后果分析出三套方案。",
+          "你这只「绝壁神猿」却懒得在嘴皮子上绕弯子，你是典型的行动派狠角色，专门在硬碰硬的绝境里抢落脚点。源泉灵猴要修的是管住好为人师的嘴，而你要修的是打赢硬仗后及时松开紧绷的拳头。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 给散场留一点时间",
+        "title": "7. 脚下已经是平地了，换个省力的握法",
         "paragraphs": [
-          "想想上回忙完一件大事，过了多久你才真正放松。是把最后一个电话挂断的时候，还是第二天醒来，听见窗外有人在遛狗的时候？",
-          "下一次排日程，把那段路也算进去。"
+          "挑一件你当初在苦日子或高压期硬扛着干起来的事——比如刚创业时的紧绷盯盘、换新岗位时的事必躬亲，或是搬家初期的全面戒备——仔细看看今天哪一部分其实已经顺畅了，而你的肩膀和语气却还停留在当年的备战状态。",
+          "这周故意卸掉一个早就没必要的防备动作，比如把一件常规小活彻底放手交给同事不再返工紧盯，或者在家里遇到小疏漏时慢三秒再用平常音量开口，让身体记住平地的踏实感。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是甲申日",
+        "title": "8. 查准你的日柱：属猴不等于甲申日",
         "paragraphs": [
-          "猴年出生的人，日柱未必是甲申。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「绝壁神猿」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "很多人以为属猴那年出生就是甲申，其实日柱按公历生日一天一轮、六十天一循环，和出生年份的生肖完全是两码事。查询时输入准确公历年月日即可；拿不准出生时辰就留空别瞎猜，只有在午夜换日前后出生才需要额外核对具体钟点与出生地经度。",
+          "下方香港天文台与古典哲学资料展示了六十甲子历法的来龙去脉。把「绝壁神猿」当成一面照见你抗压本能与相处脾气的老友镜子就够了，真正的牌怎么打，方向盘始终握在你自己手里。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const jiaShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "自然气场与亲密关系相处之道",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

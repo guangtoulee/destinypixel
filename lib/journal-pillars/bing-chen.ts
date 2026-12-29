@@ -5,19 +5,19 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Bing Chen Day Pillar (丙辰): The Solar Dragon",
     "description": "Bing Chen (丙辰) pairs Yang Fire with the Dragon branch. The Solar Dragon makes a crowd feel welcome. Who gets to spend time with you before you’re too tired to talk?",
     "topic": "The Solar Dragon",
-    "introduction": "You see the last guests out and find your family in a corner by two bowls of noodles gone soft. They were waiting for you to sit down and eat with them.",
-    "takeaway": "The Solar Dragon makes a crowd feel welcome. Who gets to spend time with you before you’re too tired to talk?",
+    "introduction": "Picture morning sun flooding across a high mountain range while a golden dragon rises above the ridge. Bing Chen enters rooms with unmistakable warmth and scale—generous, rally-the-troops upbeat, and wired to think in panoramic frames. People naturally lean on you because you make daunting ventures look doable. Your hidden ache is stubborn pride that refuses to show fatigue in public, paired with a classic blind spot: giving ninety percent of your light to outsiders while bringing home whatever scraps remain.",
+    "takeaway": "Shining across a wide horizon means little if the table inside your own house feels cold. Guard prime energy for the people who actually share your roof, and match grand vision with hard cash discipline.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Bing Chen and the five elements",
+        "title": "1. Blazing dawn over a vast mountain ridge",
         "paragraphs": [
-          "Bing Chen is number 53 in the sixty-day cycle. 丙 is Yang Fire, the Day Master. 辰 is the Dragon branch. Its main element is Earth. Fire generates Earth. Think of the ashes left after a wood fire.",
-          "The Solar Dragon is DestinyPixel’s illustrated card for Bing Chen. Morning light spills over the hills and reaches a long way."
+          "Bing Chen occupies position 53 in the sixty-day calendar cycle, pairing brilliant morning sunlight with the expansive, high-ground presence of the Dragon. Nothing about this portrait is cramped or petty; it radiates open-handed warmth, civic scale, and an instinct to build stages big enough for everyone.",
+          "Drawing a solar dragon card does not crown anyone effortless royalty or guarantee public fame. What it spotlights is a vivid behavioral tug-of-war: you inspire real loyalty through generosity and big-picture courage, yet your pride makes it dangerously easy to overextend yourself just to keep looking invincible."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Bing Chen"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "53 / 60"
             ],
             [
-              "Day Master",
-              "丙 · Yang Fire"
+              "Character card",
+              "The Solar Dragon"
             ],
             [
-              "Day branch",
+              "Day animal",
               "辰 · Dragon"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Blazing sunrise & golden mountain ridge"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: sixty-day calendar cycle reference",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Making people welcome",
+        "title": "2. Everyone's powerhouse in public, stubbornly proud in private",
         "paragraphs": [
-          "You can sort out a late arrival and find a high chair without leaving the doorway for long.",
-          "Someone asks if you’ve eaten. You say yes. Thinking back, it was a spoonful of soup in the kitchen."
+          "You carry a rare ability to lift the temperature of a discouraged room. Big-hearted and allergic to nitpicking, you rally disparate people around ambitious goals and step forward readily when someone needs backing. Crowds gather around you because your enthusiasm feels genuine rather than calculated.",
+          "Behind closed doors, that sun-like reputation turns into heavy armor you struggle to take off. Because everybody treats you as the unshakeable pillar, you swallow stress, cash pressure, and exhaustion behind a wide grin rather than admitting you need help. Carrying the sky alone eventually drains even the brightest battery."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · What’s left for home?",
+        "title": "3. Lavish protector caught in the spotlight blind spot",
         "paragraphs": [
-          "After a day of telling stories you can barely manage a hello at home. Your partner has seen the photos and wonders where that smile went.",
-          "“I’m all talked out. Give me a shower and I want to hear about your interview.” You sit down with wet hair. You remembered."
+          "You gravitate toward bright, self-assured partners who appreciate big horizons and know how to celebrate life. Once committed, you hold nothing back materially—picking up tabs, solving family headaches, and showering your partner with generous protection.",
+          "Your relationship blind spot is textbook streetlight shadow: lighting up every acquaintance, client, and friend all day, then collapsing onto the couch at night silent, distracted, and spent. Grand gifts cannot replace live daily presence; trim nonessential social circuits so your partner gets your best hours instead of leftovers."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Who can cover the door?",
+        "title": "4. Monetizing charisma without subsidizing everyone else",
         "paragraphs": [
-          "The stage is ready. Two guests are lost outside. Hosting an event gets difficult when three small things need you at once.",
-          "Show a colleague around the venue beforehand. With someone else at the door you might finally hear the opening remarks."
+          "Small, isolated cubicles waste your best gear. Media platforms, education, public initiatives, large-scale project leadership, hospitality, and community-driven enterprises turn your natural rallying power into durable commercial clout. The wider the stage you orchestrate, the stronger your earning leverage grows.",
+          "Where money slips through your fingers is ego-driven generosity—picking up messy bills to look magnanimous or expanding headcount before revenue actually lands in the bank. Pair your panoramic vision with a hard-nosed operator who guards margins, collections, and cash flow without flinching."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Bing Chen and Ding Wei",
+        "title": "5. Bing Chen and Ding Wei: mountain sunrise versus night campfire",
         "paragraphs": [
-          "Bing Chen pairs Yang Fire with the Dragon. Ding Wei pairs Yin Fire with the Goat. Both branches have Earth as their main element.",
-          "You can see the Solar Dragon’s morning light from miles away. The Candle Ram lights the face of the person sitting beside you."
+          "Set The Solar Dragon alongside Ding Wei, The Candle Ram, and you see two warm-hearted builders working at entirely different scales. The Solar Dragon casts daylight across an entire ridge—drawn to public momentum, sweeping projects, and gathering large crowds under one banner. The Candle Ram tends a steady flame on a quiet summer plain, pouring patience and care into an intimate circle and hands-on craft.",
+          "The Candle Ram has to watch out for staying tucked inside familiar walls when bigger doors open, whereas The Solar Dragon has to watch out for casting light so wide that the people standing closest feel overlooked."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Save yourself a seat",
+        "title": "6. Cancel one obligation dinner and bring prime energy home",
         "paragraphs": [
-          "If there’s a dinner you really have to attend this week, could you leave a little early? Get home in time to hear the rest of this morning’s story.",
-          "And when you host, save a bowl of hot noodles for yourself too."
+          "Drop one purely performative networking dinner or favor outing from your calendar this week and protect those two evening hours for home. Before walking through your front door, silence work notifications for thirty minutes, take three slow breaths to shed your public host persona, and give undivided attention to one ordinary conversation across the dinner table.",
+          "Skipping one crowded room will not shrink your reputation by a millimeter, while showing up genuinely awake at home anchors all that outward ambition in real human warmth."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Dragon birth year does not automatically mean Bing Chen",
         "paragraphs": [
-          "To check for a Bing Chen day, use the year, month and day of your birth in the Gregorian calendar. The Dragon here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Solar Dragon scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in a Dragon year does not assign you the Bing Chen day pillar; the sixty-day calendar turns one notch every single day. Check your accurate pillar using your full birth year, month, and day, leaving the birth hour blank whenever the exact clock time is unknown.",
+          "A day card offers a crisp snapshot of your public drive and private blind spots rather than a fixed script for success. Birth season and fuller time markers shape the finer nuances, and the Hong Kong Observatory link below lays out the historical sixty-day calendar structure."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Birthday portraits and relationship dynamics",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丙辰日柱详解：旭日金龙",
     "description": "丙辰日柱，阳火配辰（龙）。旭日金龙愿意替大家张罗。忙完一屋子人的事，还想把哪段好时光留给亲近的人？",
     "topic": "旭日金龙",
-    "introduction": "宴席散了，你送走最后一桌客人，才看见家里人坐在角落里，面前两小碗面已经坨了。他们一直在等你一起吃。",
-    "takeaway": "旭日金龙愿意替大家张罗。忙完一屋子人的事，还想把哪段好时光留给亲近的人？",
+    "introduction": "破晓时分铺满整片山脉的滚烫朝阳，加上腾跃在云岭之上的金龙——这就是丙辰自带的大场面气场。生在这一天的人，往人群里一站就像块满格大电池，热心仗义、格局敞亮，身边总围着一帮愿意跟着你折腾的追随者。你最让人服气的是自带聚光灯的感召力；最憋屈的则是死要面子活受罪，在外面把光和热全洒给了别人，推开家门却只剩满身疲惫。",
+    "takeaway": "太阳照得再远，也得先把自家屋檐底下捂热。少接几场撑场面的无效饭局，把最精神的那格电留给身边人，大盘子也要盯死真金白银的回款。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 丙辰的五行怎么看",
+        "title": "1. 破晓朝阳照山岭，天生爱搭大舞台的敞亮底色",
         "paragraphs": [
-          "丙辰排在六十甲子的第53位。丙属阳火，叫作日主。辰对应龙，本气属土。这里是火生土，可以想想柴火燃尽后的灰烬。",
-          "「旭日金龙」是 DestinyPixel 给这张卡起的名字。早晨的阳光越过山头，很远的地方也跟着亮起来。"
+          "丙辰排在六十甲子日历循环的第 53 位，画面里是漫天朝阳洒向辽阔山岭与盘旋金龙。这张卡半点不小家子气，骨子里透着慷慨、敞亮、爱张罗大场面的天然热乎劲儿。",
+          "当然，抽到这么威风的画面不代表老天保你躺赢当救世主。它真正点破的是你身上的两股拉扯：顺势时你能凭一腔热忱把人心拢在一起干大事，可一旦好面子过了头，就会为了维持风光无两的形象硬撑烂摊子，连累都舍不得在人前喊一声。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "丙辰"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "53 / 60"
             ],
             [
-              "日主",
-              "丙 · 阳火"
+              "卡片称号",
+              "旭日金龙"
             ],
             [
-              "日支",
+              "日支生肖",
               "辰 · 龙"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "破晓朝阳与盘山金龙"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期参考",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：东方传统自然意象哲学",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 撑起一场热闹",
+        "title": "2. 外人眼里的永动机靠山，私底下死撑面子绝不露怯",
         "paragraphs": [
-          "谁的车晚点了，哪一桌得留把儿童椅，你在门口站一会儿就能把事情安排好。",
-          "别人问你吃了没有，你说吃了。真要算起来，只有在后厨尝过的一口汤。"
+          "你身上有种很难得的大气感，不爱揪着鸡毛蒜皮算小账，看问题总能一眼抓到大方向。朋友落难或团队士气低迷时，你往那儿一站说几句掏心窝子的话，立马就能把场子重新热起来，大家都爱认你当主心骨。",
+          "可外人看你永远阳光灿烂，只有你自己知道偶像包袱有多沉。因为习惯了当别人的靠山，哪怕账上吃紧、心里委屈得翻江倒海，到了人前你照样咬牙笑着买单撑场面。把脆弱全锁进柜子里硬扛，最容易在半夜把自己熬空。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 回家还剩多少话",
+        "title": "3. 出手阔绰的守护者，千万别犯灯下黑的老毛病",
         "paragraphs": [
-          "在外头讲了一天笑话，回家连“今天怎么样”都懒得答。伴侣看见朋友发的照片，疑惑你怎么一到家就变了个人。",
-          "“我今天说累了。让我洗个澡，出来听你讲讲面试的事。”等你擦着头发坐下来，他才知道你还记得。"
+          "谈恋爱你喜欢明朗大方、自信有朝气、懂欣赏你格局的伴侣，最烦扭扭捏捏猜来猜去。一旦认定了对方，你护短又舍得砸资源，买礼物、兜底救急从不眨眼，恨不得把全世界的好东西都搬回家。",
+          "但你感情里最大的雷就叫灯下黑。你在外面当了一整天温暖全世界的大太阳，替朋友平事、陪客户谈笑风生，把九成热情全耗光了，回到家瘫在沙发上连句整话都懒得跟伴侣多说。伴侣要的是活生生陪在身边的爱人，不是坐在台下鼓掌的观众；砍掉无用社交，把高光精力留给家里才不寒心。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 有人替你守门吗",
+        "title": "4. 靠感召力拢人干大事，场面再大也得盯死现金流",
         "paragraphs": [
-          "主持一场活动，最费神的往往是几件小事同时来找你。台上等着开场，门外还有两个找不着路的来宾。",
-          "提前带一位搭档走一遍场地。下次他在门口招呼，你就能坐在第一排听完开场白。"
+          "把你塞进格子间干孤零零的螺丝钉苦活纯属暴殄天物。大型项目操盘、传媒文化、教育培训、社群平台创业或者跨界资源整合，舞台越宽广、需要串联的人心越多，你那股一呼百应的感染力就越能变成真金白银。",
+          "你搞钱最怕栽在好面子充散财童子上——别人吹你两句大气，你就热血上头替人兜烂账、盲目铺摊子，看着排面震天响，一算净利全是窟窿。做大盘子必须配个不讲情面的铁算盘搭档，死死盯住成本、合同与回款落袋，不拿真金白银换虚名。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丙辰和丁未放在一起看",
+        "title": "5. 丙辰与丁未：漫山朝阳，对上夏夜烛火",
         "paragraphs": [
-          "丙辰是阳火配龙，丁未是阴火配羊。虽然生肖不同，两个日支的本气都属土。",
-          "旭日金龙像山头那片光，远处也看得见。夏夜神羊像桌上一点烛光，照得见坐在身边的人。"
+          "把旭日金龙和丁未日的夏夜神羊放在一块儿看，两张卡都带着暖意与落地的厚实感，照亮的范围却一广一聚。旭日金龙像铺满整片山岭的早太阳，天生爱往大舞台、公众视野与宏大目标上使劲；夏夜神羊则像旷野夏夜里守着一豆暖光的手艺人，把热度稳稳收在知心小圈子与耐得住寂寞的精细活计里。",
+          "夏夜神羊要防的是守着一亩三分地钻牛角尖不肯向外破局；旭日金龙要防的则是光撒得太宽太远，暖了满大街的路人，却忘了照亮眼前最亲的那双眼睛。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给自己也留个位子",
+        "title": "6. 这周推掉一场场面酒局，进家门前先留半小时静音",
         "paragraphs": [
-          "这周如果还有一场非去不可的饭局，看看能不能早走一会儿。回家时趁人还没睡，把早上没听完的事问完。",
-          "下一场由你做东，也记得给自己盛一碗热面。"
+          "这周主动推掉一场纯粹为了给别人捧场撑面子的饭局，把省出来的两小时干干净净留给家里。推开家门前先在楼下或车里把工作群调成免打扰，深呼吸三次卸掉外面的大哥大姐包袱，进屋后放下手机，认认真真听伴侣或家人把今天挂心的一件小事聊透。",
+          "少喝一顿场面酒，江湖上没人会少敬你半分；可把最清醒温和的一格电留给自家餐桌，你那身耀眼的光芒才真正有了稳当的落脚处。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是丙辰日柱",
+        "title": "7. 属龙不等于丙辰日，先核准出生日期再看画像",
         "paragraphs": [
-          "用公历生日就能查当天是否为丙辰日。这里的龙对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「旭日金龙」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "龙年出生和丙辰日柱完全是两码事，六十甲子日历每天往前推一格，不跟着年份生肖走。查自己的日柱卡片需要输入准确的出生年月日；假如不清楚具体出生在几点钟，保持空白不填就好，别瞎猜一个时辰填进去。",
+          "单张日柱卡片是一幅精准抓拍的性格速写，帮你看清自己在人群里的发光点与背地里的死穴，出生季节与更完整的时间坐标还会带来细微冷暖差异。下方附有香港天文台的历法周期资料供参考，拿它提醒自己少撑虚面子、多顾眼前人就够受用了。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const bingChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "生日画像怎么看相处磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

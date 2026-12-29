@@ -5,19 +5,19 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Bing Zi Day Pillar (丙子): The Sunlit Rat",
     "description": "Bing Zi Day Pillar · The Sunlit Rat. The Sunlit Rat enjoys a good party and the quiet ride home in equal measure.",
     "topic": "The Sunlit Rat",
-    "introduction": "You make the whole table laugh. When someone suggests karaoke, what you really want is the window seat on the last bus and a slow ride across town.",
-    "takeaway": "The Sunlit Rat enjoys a good party and the quiet ride home in equal measure.",
+    "introduction": "Picture bright winter sun flashing across black, ice-cold water: dazzling from across the street, startlingly cool the second you dip your hand below the surface. People born on a Bing Zi (丙子) day—The Sunlit Rat—are natural head-turners who can warm up a stiff room in three sentences flat with style, humor, and magnetic ease. Everybody assumes they are your new best friend, yet once the party clears out, a detached inner sentinel locks the velvet rope tight—very few souls ever make it past your lobby.",
+    "takeaway": "Spotlight charisma opens almost any door fast; real wealth and intimacy depend on what stays standing after the room goes quiet.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Light on the river",
+        "title": "1. Dazzling winter glare dancing over ice-dark water",
         "paragraphs": [
-          "Bing Zi (丙子) is number 13 in the sixty-day cycle. The Day Master is Yang Fire (丙). The Rat branch (子) has Water as its main element. Water checks Fire in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "Winter sun glitters on the river. Dip your fingers in and the cold comes as a surprise. Both impressions belong to the same stretch of water."
+          "Bing Zi sits at position thirteen in the sixty-day calendar cycle, captured on its character card as The Sunlit Rat (极光金鼠): a sleek, golden figure darting through brilliant beams of light over deep night water. Nothing about your presence blends into the wallpaper. Even when you dress simply, you carry an instinctive sense for presentation, timing, and visual punch that draws eyes the moment you step into a room.",
+          "What makes this portrait fascinating is the sharp temperature drop right underneath that sunny surface. You are never swept away by the crowd you just charmed; half your brain is running the show while the other half sits back in a cool balcony seat scoring every detail. Understanding that built-in contrast explains why people adore your energy yet sometimes leave wondering who you actually are when the lights dim."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Bing Zi"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "13 / 60"
             ],
             [
-              "Day Master",
-              "丙 · Yang Fire"
+              "Character card",
+              "The Sunlit Rat"
             ],
             [
-              "Day branch",
+              "Day animal",
               "子 · Rat"
             ],
             [
-              "Principal branch element",
-              "Water"
+              "Visual mood",
+              "Bright winter light over deep cold water"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. The pleasure of a good audience",
+        "title": "2. Life of the party at eight, locked fortress by midnight",
         "paragraphs": [
-          "You genuinely love telling stories, especially when the most solemn person at the table folds over laughing.",
-          "At home you mute the group chat. Friends who see you sparkle in company rarely guess how much pleasure an evening alone can bring."
+          "Socially, you have effortless range. You know how to flatter without sounding cheap, crack the exact joke that breaks awkward tension, and make newcomers feel like VIPs. Colleagues and acquaintances routinely describe you as sunny, generous, and impossibly easy to talk to—because while you are on stage, that warmth is a hundred percent genuine.",
+          "Then your social battery hits zero, the curtain drops, and your inner glass wall slides shut. Alone at home, you are unsentimental, private, and fiercely selective about who gets access to your real worries. Acquaintances who mistake your dinner-table sparkle for unconditional 24/7 closeness often feel whiplash when you go brisk and distant the next afternoon. Give people clear signals about your rhythm instead of letting the temperature swing shock them."
         ]
       },
       {
         "id": "love",
-        "title": "3. Is this a date?",
+        "title": "3. High-voltage attraction—and the overnight freeze-out trap",
         "paragraphs": [
-          "“Come on Friday, everyone will be there.” You’re eager to introduce someone to your friends. They’ve been waiting for an invitation meant for two.",
-          "Meet an hour early and walk around the neighborhood. Some stories belong on that walk."
+          "Let us be honest: aesthetics and presence matter hugely to you in romance. You fall for partners who carry themselves well, dress with intention, match your wit in public, and hold their own when you walk into a room together. When someone catches your eye, your courtship is cinematic, generous, and intoxicating—nobody pours on early-stage sunshine better than you.",
+          "Your classic relationship landmine is the sudden vertical drop from summer heat to dead winter. The instant a partner says something clumsy, looks sloppy, or cracks the idealized picture in your head, something inside you snaps shut and your face goes sub-zero overnight. Leaving a lover stranded in an icebox without telling them what broke the spell feels brutal from the other side. Voice the letdown plainly while it is still small instead of flipping the kill switch in silence."
         ]
       },
       {
         "id": "career",
-        "title": "4. When the host steps aside",
+        "title": "4. Front-stage magnetism is your lever—backend substance keeps the money",
         "paragraphs": [
-          "A funny opening gets people talking. Later a guest starts describing the street where he grew up. His voice grows quiet.",
-          "Step back half a pace and let him keep the microphone. Watch the audience lean forward."
+          "Hiding you in a windowless back office is a waste of natural leverage. You thrive wherever visibility, aesthetics, persuasion, and personal brand move the needle: high-ticket sales, media and live hosting, fashion and beauty, public relations, consumer brand building, or founder-led storytelling. One sharp pitch or appearance from you can unlock partnerships that take quieter grinders six months of cold emails to reach.",
+          "Where you bleed money is mistaking applause for retained profit—either blowing half your income maintaining an expensive image, or winning big front-end deals and losing renewals because boring backend delivery bored you. Anchor your personal shine to a repeatable product, tight operations, or a detail-obsessed partner who locks down fulfillment after you close the room."
         ]
       },
       {
         "id": "attention",
-        "title": "5. The line someone remembered",
+        "title": "5. Stop burning energy keeping every room dazzled",
         "paragraphs": [
-          "At the door people tell you how funny you were. Later a message arrives from someone who heard your joke about moving house.",
-          "“Are the neighbors upstairs still dragging furniture around at midnight?” Someone heard the worry inside the joke."
+          "Because turning on the charm comes so naturally, you easily slip into performing even when nobody is paying admission. You over-polish casual presentations, pick up group tabs to keep the mood high, or drop bold invitations in the heat of a great evening that tomorrow-you has zero desire to honor. Attention is cheap fuel; treating every burst of enthusiasm like a binding contract wears you out and confuses everyone around you.",
+          "Save your high-wattage energy for arenas and relationships that actually compound. In business, track conversion, repeat orders, and cash left in the account after marketing costs—not compliments or likes. In private life, only promise the next dinner you genuinely look forward to attending on a tired Wednesday."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Two pictures of Fire",
+        "title": "6. Bing Zi beside Bing Wu: cool-core spotlight versus all-out wildfire",
         "paragraphs": [
-          "Bing Zi and Bing Wu share Yang Fire. The Sunlit Rat scatters light across water, changing with every ripple.",
-          "Where the Magma Horse runs, even the stones grow warm underfoot."
+          "Put Bing Zi (丙子, The Sunlit Rat) next to Bing Wu (丙午, The Magma Horse) and you immediately see two completely different breeds of radiance. The Magma Horse burns hot all the way down to the bone—what you see on its face is exactly what is roaring in its chest, charging full throttle with zero filter and zero cool-down switch.",
+          "The Sunlit Rat shines bright on the surface while keeping cold, deep water underneath. While The Magma Horse risks scorching bridges in a flash of unfiltered passion, The Sunlit Rat never loses its head—its risk is detaching so cleanly behind the smile that partners and allies feel shut out in the cold without warning."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Plan the ride home",
+        "title": "7. Replace the silent freeze-out with one honest sentence",
         "paragraphs": [
-          "When the next invitation arrives, tell your friends which part you’d love to join. Check the last bus and allow enough time for a leisurely walk from the restaurant to the stop.",
-          "“Count me in for dinner. I’ll skip karaoke.” The ride home belongs in the evening’s plans too."
+          "Next time your enthusiasm drops mid-conversation—whether a date suddenly annoys you, a friend drains your battery, or a shiny project starts looking messy—catch yourself before you pull the polite disappearing freeze. Speak one calm, direct sentence within twenty-four hours naming either your real need for offline quiet time or the specific detail that rubbed you wrong.",
+          "Giving people a dimmer switch instead of yanking the power cord out of the wall saves your best relationships from needless frostbite and proves your warmth can hold steady past opening night."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Bing Zi birthday",
+        "title": "8. Calendar math versus real-world character habits",
         "paragraphs": [
-          "A Rat year alone can’t tell you whether you were born on a Bing Zi day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Sunlit Rat and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in a Rat year does not make your day pillar Bing Zi; the sixty-day cycle advances day by day through the Gregorian calendar on its own track. Check your full birth date accurately, leave unknown birth hours unguessed, and use verified birth time and city only when your birthday sits right on a late-night transition.",
+          "Observatory calendar tables and classical philosophy texts explain where the sixty-pair framework comes from, while this portrait zooms in on the everyday push-and-pull between front-stage charm and private detachment. Use it to build steadier follow-through in work and love—not as a shortcut label for judging anyone's sincerity."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "How two people's rhythms click or clash in relationships",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丙子日柱：极光金鼠",
     "description": "丙子日柱 · 极光金鼠。极光金鼠喜欢热闹，也喜欢散场后那一段没人催你说话的路。",
     "topic": "极光金鼠",
-    "introduction": "晚饭时你把全桌人逗得直笑。散场后，有人问要不要接着唱歌，你却想一个人坐末班车，靠窗把这座城从头看到尾。",
-    "takeaway": "极光金鼠喜欢热闹，也喜欢散场后那一段没人催你说话的路。",
+    "introduction": "想象冬日正午的灿烂阳光直直打在幽深冰冷的寒潭水面上：隔远了看金光闪闪、耀眼得让人移不开视线，真伸手探进水底才发现凉彻骨髓——这就是丙子「极光金鼠」最绝的反差。你走哪儿都是自带追光的门面担当，审美在线、嘴甜会来事，再冷的场子你三言两语就能热起来；人人都以为跟你一见如故，其实散场关上门后你比谁都清醒克制，心门焊得死紧，压根没几个人能真正走进你的核心圈。",
+    "takeaway": "好皮囊和好人缘能替你一脚踹开大门，但能不能留住真金白银与长久真心，全看聚光灯暗下去之后你还拿得出什么。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 水面上的光",
+        "title": "1. 寒潭水面上的耀眼极光：外头百倍热，里头十分凉",
         "paragraphs": [
-          "丙子在六十甲子中排第13。丙属阳火，是这一日的日主。子对应鼠，本气属水。单看这两项，水克火。传统八字还会结合季节和其余三柱来读。",
-          "冬天的太阳映在水上，远看亮得晃眼。手伸进水里，凉意才从指尖传来。两种感觉可以同时出现在同一条河上。"
+          "丙子排在六十甲子的第十三位，卡片画像是「极光金鼠」：深邃冷冽的夜水之上，金色灵鼠踏着炫目的光束腾跃而过。你天生就没有当背景板的命，哪怕穿件素色衬衫站在角落，身上那股讲究劲儿、灵动眼神和说话节奏，也照样能把一屋子人的目光吸过来。",
+          "但这张画像最耐嚼的地方，是水面上下截然不同的温度。你从来不会被自己炒热的气氛冲昏头脑——你一半脑子在台上谈笑风生、照顾全场体面，另一半脑子却稳稳坐在二楼包厢里冷眼旁观，谁几斤几两、场面底下藏着什么算盘，你心里门儿清。这种外热内冷的底色，让你魅力十足，却也常让身边人觉得抓不住真正的你。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "丙子"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "13 / 60"
             ],
             [
-              "日主",
-              "丙 · 阳火"
+              "卡片称号",
+              "极光金鼠"
             ],
             [
-              "日支",
+              "日支生肖",
               "子 · 鼠"
             ],
             [
-              "地支本气",
-              "水"
+              "画面底色",
+              "寒潭深水与跃动金光"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲学的背景脉络",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 热闹时也很自在",
+        "title": "2. 晚饭局上的气氛担当，午夜回家后的独行孤岛",
         "paragraphs": [
-          "你是真喜欢讲故事，尤其喜欢看一个平时很严肃的人笑得趴在桌上。",
-          "只是回了家就想关掉群消息。朋友看见你在人群里自在的样子，很难想到安静一晚也能让你那么快活。"
+          "论社交手腕与临场反应，同龄人里没几个拼得过你。你夸人不显得肉麻，接梗不让人尴尬，三分钟就能让第一次见面的客户或新朋友觉得被重视、被照亮。大家提起你清一色夸你阳光大方好相处——因为只要站在台前，你给出去的那份热情确实不掺假。",
+          "可一旦社交电量见底、推开自家房门，你心里那道透明玻璃门立马落锁。私底下的你极度重隐私、怕黏腻，讨厌别人没分寸地打探你的软肋。那些把你饭桌上的客气热情当成「咱们已经铁到不分彼此」的人，第二天撞上你公事公办的冷淡脸，往往像被泼了一盆冰水。提前给别人打好「我独处时不回闲聊」的预防针，能少惹一半无谓的误会。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 怎么才算约会",
+        "title": "3. 顶配颜控加气场控，最忌一秒下头把人晾进冰窖",
         "paragraphs": [
-          "「周五来玩吧，大伙儿都来。」你想着把他介绍给朋友。他却一直在等一句只有两个人的邀请。",
-          "提前一小时到附近走走，路上再把想说的悄悄话讲完。"
+          "在这儿就不说虚话了：谈恋爱你就是实打实的颜控加气场控。邋遢俗气、说话没趣的人根本入不了你的眼，能让你心动的伴侣，必定得带出门有体面、审美合拍、接得住你的机灵梗。刚上头追人的时候，你给的浪漫浓度堪称满分，惊喜、体贴、眼神拉丝样样到位，没几个人顶得住你全力开火的魅力。",
+          "可你在感情里最伤人的死穴，就是热度退得毫无征兆——前一秒还像盛夏烈日，下一秒只要对方暴露出一点狼狈短板、说错一句话，把你心里的完美滤镜敲出条缝，你瞬间就像拔了插头一样冷脸抽离。被你一句话不解释直接晾进冰窖里的伴侣，往往连自己怎么死的都不知道。有落差、有不爽就趁小摊开讲，别动不动就用急冻模式判人出局。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 主持人退到一旁",
+        "title": "4. 天生吃镜头饭与场面饭，但得靠硬交付把钱锁进兜里",
         "paragraphs": [
-          "活动开场冷清，你讲个趣闻就能让大家愿意搭话。后来有位嘉宾谈到自己走过的老街，声音越来越轻。",
-          "这回往后挪半步，把话筒留给他。台下的人也往前坐了坐。"
+          "把你塞进不见天日的后台天天抠枯燥数据，纯属暴殄天物。你天生就该站在看得见光的前排搞钱：高端销售、时尚美业、传媒主持、公关谈判、个人品牌或者消费品操盘，你的形象气质、审美嗅觉和那张会说话的嘴就是硬通货。别人磨破嘴皮跑半年都敲不开的门，你亮个相、聊顿茶的工夫就能把合作意向拿下来。",
+          "你搞钱路上最大的漏勺有两个：一是太爱面子，赚十块花八块去撑行头排场，看着风光兜里没剩几个子儿；二是前端拉新猛如虎，后端繁琐交付却懒得深耕，客户冲着你的招牌来，却因为后续跟进掉链子不再复购。赶紧把你的个人名气绑在过硬的可复购产品上，或者配一个抠细节的管家型搭档替你守住后院，场面财才能沉淀成真资产。"
         ]
       },
       {
         "id": "attention",
-        "title": "5. 被记住的那一句",
+        "title": "5. 别为了捧场随口许诺，更别把掌声当成真订单",
         "paragraphs": [
-          "散场有人夸你风趣，让你惦记的却是另一个人。他听见你开玩笑说最近想搬家，过后发来一条消息。",
-          "「你那边的楼上还在半夜挪家具吗？」原来那天讲了一桌笑话，也有人听见了你的烦恼。"
+          "因为你太擅长把气氛烘托到位，有时候连你自己都会被热闹架到半空中：兴头上一拍胸脯答应每周聚会、为了场面好看抢着买单，或者看着满屏点赞叫好就以为新项目稳赚不赔。热闹场子里的叫好声是最便宜的泡沫，你如果为了维持人人喜欢你的光鲜人设四处透支精力，最后只会把自己掏空。",
+          "学会把「场面客套」和「真金白银的契约」切开看。做生意别光听谁夸你品味好，直接盯转化率、复购率与扣掉包装费后的净现金流；交朋友和谈恋爱也别在兴头上乱开空头支票，只答应那些到了疲惫周三晚上你依然真心想赴的约。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 火在什么地方",
+        "title": "6. 丙子对比丙午：寒潭上的追光灯，与烧透底的熔岩火",
         "paragraphs": [
-          "丙子和丙午都带着太阳的亮。极光金鼠把一片光洒在水面，涟漪一动，光也跟着变。",
-          "熔岩天马跑过的地方，脚下的石头也跟着热起来。"
+          "把丙子（极光金鼠）和丙午（熔岩天马）放在一块儿比，一眼就能看出两种截然不同的热法。熔岩天马是从表皮一直滚烫到骨髓里的烈火，喜怒哀乐全挂在脸上，冲起来不计后果、根本没有降温键。",
+          "极光金鼠却是水面发光、水底结冰：你再热闹的场面里也留着三分清醒的算计与退路。熔岩天马怕的是一时冲动把桥烧断，你极光金鼠从来不会失控发疯，你怕的是心底那层冰隔得太厚，笑着笑着就把真心疼你的人冻在了门外。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 提前说好几点走",
+        "title": "7. 下次突然下头时，逼自己先讲一句实在话再降温",
         "paragraphs": [
-          "接下一次邀请时，把你最想参加的那一段告诉朋友。看看回家的末班车几点发，给自己留够从饭馆慢慢走到车站的时间。",
-          "「我来吃饭，唱歌就不去了。」回家那段时间也算进今晚的安排。"
+          "下次不管是约会聊天突然觉得对方哪句话很扫兴，还是朋友聚会中途你电量耗尽想立刻抽身，先刹住你那套「直接冷脸不接茬」的本能反应。在二十四小时之内，老老实实给对方递一句清楚的大白话——要么直说「我明天得关机独处歇一天，不是针对你」，要么点明「刚才那句话让我挺不舒服的，咱们换个方式沟通」。",
+          "给关系装一个慢慢调暗的旋钮，而不是一言不发直接拉闸断电。你会发现只要把降温的理由摊在明处，真正值得留的人不仅不会缠着你，反而更敬重你的坦诚。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是丙子日",
+        "title": "8. 按公历生日查准卡片，别把日历符号当人品标签",
         "paragraphs": [
-          "鼠年出生的人，日柱未必是丙子。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「极光金鼠」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "属鼠的人不等于就是丙子日柱；六十甲子沿着公历日历一天一换，跟出生年份的生肖毫不相干。查询时用完整准确的公历年月日就行，不知道具体出生几点钟就保持空白，犯不着硬猜；只有在午夜换日交界处出生的情况，才需要拿确切出生时间与出生地点去精细比对。",
+          "香港天文台与哲学百科文献交代了这套六十日周期的历法渊源，而眼前的画像则是把水面金光的意象落回现实，帮你看清台前魅力与幕后疏离的反差。拿它来校准自己的交付耐性与恋爱沟通就对了，任何出生日卡片都不给谁贴「花心」或「稳赢」的死标签。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const bingZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "两个人在亲密关系里怎么看相处节奏",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

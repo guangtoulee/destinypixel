@@ -5,19 +5,19 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Gui Wei Day Pillar (癸未): The Rain Sheep",
     "description": "Gui Wei Day Pillar · The Rain Sheep. After a long walk in the rain, it’s lovely to hear someone say “My turn to hold it.”",
     "topic": "The Rain Sheep",
-    "introduction": "The Rain Sheep tilts the umbrella toward a friend all the way home. Only when you hang up your coat do you notice how dark the left shoulder has gone.",
-    "takeaway": "After a long walk in the rain, it’s lovely to hear someone say “My turn to hold it.”",
+    "introduction": "Picture fine misty rain falling over parched summer pasture around a soft-eyed sheep: everyone nearby breathes easier in the cool relief, while the sheep's own wool ends up soaked right to the skin. People born on a Gui Wei (癸未) day—The Rain Sheep—carry a quiet, disarming gentleness that makes guarded adults spill their deepest worries within ten minutes of sitting down. Empathy is your natural gift and your biggest drain: you absorb other people's casual venting like a dry sponge, then lie awake half the night wringing out feelings that were never yours to carry.",
+    "takeaway": "Gentle empathy is high-value currency when you stop working as an unpaid off-hours feelings sponge and take your partner's plain words at face value.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Rain on a hillside",
+        "title": "1. Fine misty rain soaking into warm dry ground",
         "paragraphs": [
-          "Gui Wei (癸未) is number 20 in the sixty-day cycle. The Day Master is Yin Water (癸). The Goat branch (未) has Earth as its main element. Earth regulates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "The grass smells fresh almost as soon as the rain reaches the ground. The fleece sticks together in damp curls. It takes a spell of sunshine to fluff up again."
+          "Gui Wei sits at position twenty in the sixty-day calendar cycle, pictured on its card as The Rain Sheep (烟雨灵羊): a calm, soft-featured sheep standing under fine drifting drizzle across warm earth. Nothing about your presence feels sharp, boastful, or threatening. You notice quivering voices, tired shoulders, and awkward silences immediately, instinctively softening the room so bruised people feel safe lowering their shield.",
+          "Yet mist soaking into dry ground disappears fast if no roof collects it. Because you tune in so closely to everybody else's weather, your own emotional skin runs paper-thin. Without firm boundaries around your off-hours and your self-worth, caring attention slips into exhausting over-absorption, leaving you drenched while the person who vented walks away refreshed."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Gui Wei"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "20 / 60"
             ],
             [
-              "Day Master",
-              "癸 · Yin Water"
+              "Character card",
+              "The Rain Sheep"
             ],
             [
-              "Day branch",
-              "未 · Goat / Sheep"
+              "Day animal",
+              "未 · Sheep"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Soft misty drizzle over warm pasture"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Who’s gone quiet?",
+        "title": "2. Everyone's favorite confidant—and a midnight overthinking machine",
         "paragraphs": [
-          "Everyone is talking about school friends. The newcomer has no way in, so you ask about his recent move and the conversation opens up.",
-          "Sometimes you have a story of your own still half told. Pick it up again when the laughter dies down."
+          "Friends, coworkers, and even near-strangers treat you like a walking sanctuary. Your voice stays unhurried, your eyes stay kind, and you listen without interrupting to brag about yourself. In teams torn up by big egos, you are often the quiet glue keeping people human toward one another.",
+          "The hidden price arrives after everyone goes home. A passing sigh from your boss or a coworker's forty-minute complaint dump sticks inside your chest for days, replaying on loop while you wonder whether you said two words wrong. Remind yourself daily: noticing someone else's storm does not assign you ownership of fixing their sky."
         ]
       },
       {
         "id": "love",
-        "title": "3. A little comfort",
+        "title": "3. Sweet, devoted closeness—sabotaged by catastrophic text-reading",
         "paragraphs": [
-          "You come home upset. Your partner looks exhausted, so you ask if they’ve eaten. Soon they’re full and asleep and you’re lying wide awake.",
-          "There’s a second sentence that could follow the first. “I had a hard day too. Could we sit together after dinner?”"
+          "In love, you are affectionate, attentive, and deeply invested in daily closeness. You thrive on warm reassurance, shared routines, thoughtful small touches, and knowing you hold an unmistakable favorite spot in your partner's heart. When you feel secure, your tenderness turns home into the softest landing pad imaginable.",
+          "Your relationship landmine is hyper-sensitive story-spinning whenever reassurance lags by half a beat. A partner stuck in traffic sends a brisk two-word reply without punctuation, and within ninety minutes your imagination has directed a full breakup tragedy—leaving you either tearful, testing them with cryptic questions, or needing two hours of exhausting emotional triage. Stop auditioning imaginary disasters; read plain messages literally and ask one direct, calm question instead of testing whether they still love you."
         ]
       },
       {
         "id": "career",
-        "title": "4. Designing for the reader",
+        "title": "4. Turning deep human sensitivity into high-trust professional value",
         "paragraphs": [
-          "For a booklet aimed at older readers you enlarge the type, give phone numbers their own line and choose a matte paper.",
-          "Only when someone tries to dial do you see their thumb covering the last digits. Even thoughtful design needs a reader in the room."
+          "Cutthroat cold-calling boiler rooms and ruthless zero-sum politics shred your nerves for mediocre pay. Your real financial edge lives wherever soothing anxiety, reading subtle human needs, and crafting thoughtful experiences command genuine respect: counseling and coaching, people operations and talent care, user research, hospitality, boutique floral or sensory design, healthcare support, and high-touch client service.",
+          "Clients stay loyal to you for years because rare human warmth cannot be automated away. Your main income leak is chronic underpricing out of soft-hearted guilt—throwing in extra hours free, apologizing while sending invoices, or answering needy client messages at eleven at night. Charge full professional rates cleanly; structured hours actually protect the gentleness your clients pay for."
         ]
       },
       {
         "id": "reciprocity",
-        "title": "5. When help arrives",
+        "title": "5. Close the unpaid feelings-dump hotline after hours",
         "paragraphs": [
-          "A friend offers to wash up. You’re halfway through explaining that guests never do dishes in your home.",
-          "If you’re tired tonight, point out the tea towel by the sink. You could use some company in the kitchen."
+          "Many Rain Sheep secretly believe they must become indispensable emotional first-responders before they deserve basic reciprocity or a fair paycheck. So you sit through the same friend's two-hour drama every Thursday night, absorb every stressed teammate's panic, and then feel hurt when nobody asks how your week went.",
+          "Listening is generous; serving as an unpaid twenty-four-hour emotional trash bin is self-abandonment. Practice gentle, firm off-ramps: 'I care about you and want to hear how this shakes out, and right now I only have fifteen minutes before I log off for the evening.' People who value you respect the roof over your energy; people who only wanted a sponge simply find another bucket."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Shelter for two",
+        "title": "6. Gui Wei beside Xin Wei: mist-softened empath versus crisp desert artisan",
         "paragraphs": [
-          "Gui Wei and Xin Wei share the Sheep branch. The Rain Sheep moves closer to shelter a companion.",
-          "The Oasis Ram tests the ground behind a rock for a dry patch big enough for both."
+          "Place Gui Wei (癸未, The Rain Sheep) beside Xin Wei (辛未, The Oasis Ram) and you see two sensitive sheep temperaments shaped by completely different weather. The Oasis Ram stands in dry desert light with crisp standards and visible pride around craft—selective, poised, and quick to guard its dignity when criticized.",
+          "The Rain Sheep moves through soft mist, leading with porous warmth and emotional attunement first. Where The Oasis Ram risks walling people out behind sharp aesthetic judgment, The Rain Sheep risks leaving every fence gate wide open until everybody else's mud tracks straight across its living room."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. An offer you’d welcome",
+        "title": "7. Cap one venting session at fifteen minutes and read texts literally",
         "paragraphs": [
-          "What small job would make today easier if someone shared it with you? Maybe it’s carrying rice upstairs or picking up a bouquet that’s already wrapped at the florist on the way home.",
-          "Try telling a friend exactly what would help and asking when they’re free."
+          "Run two sanity-saving habits all week: first, whenever a friend, relative, or colleague starts unloading heavy negativity onto you outside paid work scope, set a kind fifteen-minute time boundary upfront and physically step away when time is up; second, when a partner's short message triggers anxious mind-reading, forbid yourself from inventing subtext and take the literal words as complete truth until you talk face to face.",
+          "Watch how much energy returns to your own body by Friday when you keep an umbrella over your head while helping others out of the rain."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Gui Wei birthday",
+        "title": "8. Check your exact Gregorian date—sensitivity is a tool, not fragility",
         "paragraphs": [
-          "A Goat year alone can’t tell you whether you were born on a Gui Wei day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Rain Sheep and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in a Sheep or Goat year does not make your day pillar Gui Wei; the sixty-day calendar cycle advances independently day after day across the Gregorian calendar. Look up your exact year, month, and day, leave unknown birth hours blank instead of guessing, and verify with recorded birth time and city only near midnight transitions.",
+          "Observatory calendar tables and classical philosophy texts explain the traditional sixty-day cycle, while this portrait illuminates real-world habits around empathy, pricing boundaries, and relationship reassurance. Use it to build a sturdy roof over your kindness—never as a fragile label that traps you inside other people's weather."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "How two people's rhythms click or clash in relationships",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "癸未日柱：烟雨灵羊",
     "description": "癸未日柱 · 烟雨灵羊。撑了一路伞的人，偶尔也想有人伸手接过去，说「这段我来」。",
     "topic": "烟雨灵羊",
-    "introduction": "雨下得很细，烟雨灵羊把伞朝朋友那边偏了一路。回家脱下外套才看见，自己左边的肩膀湿了一大片。",
-    "takeaway": "撑了一路伞的人，偶尔也想有人伸手接过去，说「这段我来」。",
+    "introduction": "想象燥热干渴的夏末草坡上飘来一阵细密温润的烟雨，站在雨雾里的白羊眼神干净柔和，周围干裂的土地和焦躁的路人全被润得舒坦极了，偏偏只有它自己一身绒毛湿透贴在身上——这就是癸未「烟雨灵羊」最让人心疼的反差。你说话轻声细语、毫无攻击性，再防备心重的人坐你对面十分钟都忍不住掏心窝子；共情力强是老天赏你的天赋也是你的劫，别人随口倒点苦水发句牢骚，人家说完拍拍屁股睡觉去了，你却像块干海绵全吸进肚里，关起门来一个人内耗半宿。",
+    "takeaway": "温柔细腻是能换来高溢价的稀缺本事，但下班后关掉免费情绪树洞、谈恋爱按字面意思听话少脑补潜台词，你才不会把自己淋成落汤鸡。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 坡上的细雨",
+        "title": "1. 润进干土里的江南烟雨：润了别人，别湿透自己",
         "paragraphs": [
-          "癸未在六十甲子中排第20。癸属阴水，是这一日的日主。未对应羊，本气属土。单看这两项，土克水。传统八字还会结合季节和其余三柱来读。",
-          "雨丝落进土里，草坡很快有了清新的味道。羊毛却一绺一绺贴在身上，要等出太阳才慢慢蓬松起来。"
+          "癸未排在六十甲子的第二十位，卡片画像是「烟雨灵羊」：温润暖土之上，绵密细雨如雾飘落，神态温顺的灵羊静静伫立其中。你身上半点锋利扎人的棱角都没有，进屋不用谁交代，谁今天眼圈发红、谁语气里压着委屈、哪两句话没接上让场子冷了，你全能第一时间感知到，顺手递杯温水就把紧绷气氛化开了。",
+          "可烟雨落进干泥地里，要是没个屋檐接住，转眼就被吸得一滴不剩。因为你对周围人的喜怒哀乐太不设防，情绪皮肤薄得像层宣纸，别人随手甩过来的一点阴天冷风都能让你在心里下一整夜暴雨。看懂这张卡，就是要学会给自己的善意撑一把伞，别总拿自己的体温去烘干全世界的潮湿。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "癸未"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "20 / 60"
             ],
             [
-              "日主",
-              "癸 · 阴水"
+              "卡片称号",
+              "烟雨灵羊"
             ],
             [
-              "日支",
+              "日支生肖",
               "未 · 羊"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "温润草坡与绵密江南烟雨"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲学的背景脉络",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 总能看出谁不自在",
+        "title": "2. 谁见了都想掏心窝子的天然树洞，夜里却在替别人失眠",
         "paragraphs": [
-          "一桌子人在聊旧同学，旁边新来的朋友插不上话。你问起他最近搬家的事，把他也带进了话题里。",
-          "偶尔你自己也有个讲到一半的故事。等这一阵笑声过去，接着讲吧。"
+          "在熟人圈和办公室里，你几乎是公认的「人形解压阀」。你从不打断别人炫耀自己，也不会居高临下教人做人，听人说话时眼神专注又温和，连平时嘴最严的硬汉都愿意跟你吐两句真心苦水。在一群争强好胜的团队里，往往全靠你在中间柔声调和才没散架。",
+          "可散场之后的账单全算在了你自己头上。上司随口皱了下眉头、同事拉着你吐槽了四十分钟家里烂事，你带回家能在脑子里反复回放三天，一边替人家揪心，一边怀疑是不是自己哪句话没接妥当。每天醒来先提醒自己一句大实话：察觉到别人头顶在下雨，不代表老天爷派你去替他补天。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 想被哄一会儿",
+        "title": "3. 恋爱里最渴望稳稳偏爱，千万别因为慢回半拍就脑补分手大戏",
         "paragraphs": [
-          "你明明在生气，见对方满脸疲倦，又先问了他一句「吃了吗？」等他吃饱睡了，剩你一个人翻来覆去。",
-          "「我今天也有点难受，吃完陪我坐一会儿吧。」这一句可以跟在第一句后面。"
+          "一谈起恋爱，你特别容易把重心围着伴侣转。你喜欢黏糊糊的日常烟火气、高频的温度确认和被人稳稳捧在手心里的偏爱感；只要安全感给足了，你的体贴与柔软简直能把家变成神仙温柔乡，把伴侣照顾得服服帖帖。",
+          "但你在感情里最磨人的死穴，就是心思太细太敏感，风吹草动就能在脑子里演完八十集苦情连续剧。伴侣开会忙晕了回你两个字没加标点符号，或者下班回家累得少笑了两下，你不到一个钟头就能脑补出「他肯定厌倦我了」的全套剧本，接着要么委屈掉眼泪，要么拐弯抹角出题试探对方爱不爱你，把大心脏的伴侣都折腾得精疲力竭。记住救命良药：按字面意思听人说话！没听见亲口说不爱，就统统当成对方只是单纯犯困或忙糊涂了。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 替读者想一步",
+        "title": "4. 温柔就是你的硬通货，唯独别心软不好意思谈高价",
         "paragraphs": [
-          "排一本给老人看的小册子，你把字放大，电话单独列一行，又找了张不反光的纸。",
-          "拿着样本去请人试拨，才发现翻页时号码会被手指盖住。体贴到这一步，还得靠读者帮你看。"
+          "天天狼性厮杀、硬抢存量客户的冷血电销局会把你折磨得掉光头发。你真正值大钱的赛道，全在深度跟人打交道、抚平焦虑与打造细腻体验的行当里：心理咨询与教练、人才关怀与组织服务、用户深度调研、精品买手与花艺空间美学、高端康养护理或是私人管家式客户服务。",
+          "在冷冰冰的机器时代，你那份让人如沐春风的体贴根本没人能替代，老客户粘性高得惊人。你财路上最大的窟窿全出在「脸皮薄心太软」——报价时总怕贵了亏欠人家、该收的超时咨询费抹不开面子免掉，甚至晚上十一点还在免费回客户的家长里短。大大方方按专业价值收足费用、定死上下班界限，你养足了精气神，给付费客户的温柔才真正值钱。"
         ]
       },
       {
         "id": "reciprocity",
-        "title": "5. 有人愿意来帮忙",
+        "title": "5. 立刻关掉二十四小时免费营业的「情绪垃圾站」",
         "paragraphs": [
-          "朋友要替你洗碗，你习惯说「不用，哪有让客人干活的道理」。",
-          "今天要是累了，告诉他抹布在水池右边。两个人边洗边聊，比你一个人留在厨房里有趣。"
+          "很多烟雨灵羊心里藏着一个隐形误区：总觉得自己得先当一个随叫随到、百求百应的老好人，才配得上别人的喜欢与照顾。于是同一个朋友每个礼拜四晚上找你倒两小时一模一样的烂桃花苦水，你也硬着头皮陪聊到半夜，等轮到你自己难受想说两句时，发现身边人全忙着自己的事没人接茬。",
+          "倾听是情分，免费当全天候情绪垃圾桶那是糟蹋自己。学会用最软的语气立最硬的门禁：「我特别心疼你这事儿，但我今晚八点半得准时断网歇脑子，咱们只聊十五分钟核心问题好不好？」真心惜你的人自然会尊重你的屋檐；只想找块免费抹布擦眼泪的人趁早散了，反倒替你腾出了清净好空气。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 一场雨里的两只羊",
+        "title": "6. 癸未对比辛未：细雨润人的温柔树洞，与荒漠雕玉的挑剔名匠",
         "paragraphs": [
-          "癸未与辛未都配羊。烟雨灵羊往同伴身边靠，想帮它遮一遮雨。",
-          "荒漠金羊在试岩石背后那小块地，摸摸还有哪儿是干的。"
+          "同样是羊，把癸未（烟雨灵羊）和辛未（荒漠金羊）摆在一块儿比，性子简直一个是江南水雾、一个是塞外晴沙。荒漠金羊骨子里带着一股清冷傲气与极高审美门槛，护着自己手里的精细活计，谁敢外行指手画脚立马竖起防备。",
+          "烟雨灵羊则软和通透得多，总是先拿共情与善意去接住对面的人。荒漠金羊要防的是门槛修太高把热乎人情挡在门外；你烟雨灵羊要防的则是院子连扇篱笆门都不装，任谁带着一脚泥都能直接踩进你心里最干净的客厅。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 今天想请谁帮忙",
+        "title": "7. 这周给倒苦水设个十五分钟闹钟，收到短消息严禁脑补潜台词",
         "paragraphs": [
-          "想一件今天有人搭把手就会轻松许多的小事。比如捎一袋米上楼，或者下班路过花店时，代你取走那束已经包好的花。",
-          "把想请他做的那一句发出去，看看他什么时候方便。"
+          "这礼拜拿两件小事直接给自己撑起晴雨伞：第一，只要有熟人或同事在工作职责之外又找你长篇大论倒负能量苦水，开头先温柔打好招呼「我这会儿只有十五分钟空档」，到点准时起身收尾绝不拖堂；第二，收到伴侣简短回复心里刚想开始演苦情戏时，立刻逼自己按纯字面意思读三遍，没见面核实前一个标点符号的潜台词都不准瞎编。",
+          "坚持到周五晚上你再摸摸自己的胸口，会发现原本被别人抽干的力气全回到了自己身上，看谁都顺眼轻松了许多。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是癸未日",
+        "title": "8. 查准公历生日，细腻是你的天赋雷达而不是玻璃心判决",
         "paragraphs": [
-          "羊年出生的人，日柱未必是癸未。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「烟雨灵羊」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "属羊的人不代表日柱就是癸未；六十甲子按公历日期一天天循环往下走，跟出生年份的生肖完全是两套独立算法。输入完整的公历年月日即可核对，拿不准出生时辰就保持留空别乱猜；只有在午夜换日临界点出生的朋友，才需要结合真实记录的钟点与城市做核验。",
+          "天文台历表与传统哲学文献交代了六十日历法周期的来龙去脉，而这篇画像拆解的是高共情天赋、谈钱边界与亲密关系里过度敏感的现实习惯。拿它给自己的温柔修一座结实屋檐就好，任何日历符号都不会把你定性成受气包。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const guiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "两个人在亲密关系里怎么看相处节奏",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

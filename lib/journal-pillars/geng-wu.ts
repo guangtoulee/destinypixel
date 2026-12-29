@@ -1,22 +1,23 @@
 import type { JournalTranslation } from "../journal";
+
 export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Geng Wu Day Pillar (庚午): The Blade Horse",
     "description": "Geng Wu Day Pillar · The Blade Horse. How much did that half beat matter? Sometimes you need to hear the whole song.",
     "topic": "The Blade Horse",
-    "introduction": "Rehearsal ends. Everyone packs up the sheet music. The Blade Horse goes back to the drum kit to play the opening four beats again. A rushed entrance that nobody mentioned has been nagging at you all night.",
-    "takeaway": "How much did that half beat matter? Sometimes you need to hear the whole song.",
+    "introduction": "Crooked shortcuts, slippery excuses, and backroom double-talk make your jaw tighten on sight—and nobody in the building holds you to a harsher standard than you hold yourself. Forged where white-hot flame meets heavy steel, The Blade Horse stands upright, keeps promises to the letter, and calls nonsense out to its face. Colleagues trust your spine even when your blunt temper stings; trouble only starts when you carry that relentless inspection ruler through your own front door and accidentally turn romance into boot camp.",
+    "takeaway": "A tempered blade is forged to cut through real obstacles, not to measure every crack on the kitchen table. The Blade Horse thrives once iron discipline stays aimed at big missions while home stays warm enough for imperfect human beings.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Steel in the forge",
+        "title": "1. Armored charger out of a roaring forge: white-hot heat and clean steel",
         "paragraphs": [
-          "Geng Wu (庚午) is number 7 in the sixty-day cycle. The Day Master is Yang Metal (庚). The Horse branch (午) has Fire as its main element. Fire shapes Metal in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "Sparks fly under the horse’s hooves. A smith watches for the right heat before striking the blade. The Wu in this pair is 午, the Horse branch. The stem 戊 also reads Wu in English."
+          "Geng Wu (庚午) stands at position seven in the traditional sixty-day calendar cycle, anchored by the Horse day animal (午). Picture an armored warhorse charging straight out of a blazing blacksmith forge: glowing heat and hammered steel fused into one disciplined, forward-driving silhouette.",
+          "DestinyPixel names this official character card The Blade Horse to capture integrity tested under pressure. That forge imagery never implies you are doomed to suffer or punish yourself endlessly; rather, it sketches a temperament that respects clear rules, earns authority the hard way, and refuses to bend its spine when convenience tempts everyone else to cheat."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick facts",
             "Geng Wu"
           ],
           "rows": [
@@ -25,68 +26,68 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "7 / 60"
             ],
             [
-              "Day Master",
-              "庚 · Yang Metal"
+              "Character card",
+              "The Blade Horse"
             ],
             [
-              "Day branch",
+              "Day animal",
               "午 · Horse"
             ],
             [
-              "Principal branch element",
-              "Fire"
+              "Visual mood",
+              "Roaring forge & tempered steel"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: traditional sixty-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: traditional Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A tougher judge than your coach",
+        "title": "2. Personality: clean-fighting straight shooter who is hardest on themselves",
         "paragraphs": [
-          "After the race you can list every mistake. Your coach wants to know how you thought of changing course in the final stretch.",
-          "Watching the replay, you see how beautifully you handled that turn. You nearly missed it in your search for faults."
+          "There is zero murky gray fog around The Blade Horse. If you give your word on a deadline, people can set their watches by it; if a deal smells shady, you walk out rather than pocket dirty money. Your temper can flare fast and sharp when teammates slack off, yet even people who clash with you admit one thing freely—you fight in broad daylight and never slip a knife behind anyone's back.",
+          "Your blind spot is swinging heavy steel at tiny mosquitoes. Because discipline keeps your own life upright, sloppy habits in other people can feel like personal provocations. Learning to separate non-negotiable ethical lines from harmless stylistic differences saves you from burning valuable alliances over five-cent disagreements."
         ]
       },
       {
         "id": "love",
-        "title": "3. Ten minutes early",
+        "title": "3. Love: rock-solid fidelity—once you unpin the drill-sergeant badge",
         "paragraphs": [
-          "You promise a lift at ten and park outside at nine fifty. Switch places and by a quarter past ten you’re furious.",
-          "What stings may be the missing text. A little warning would have let you sit down and finish your coffee."
+          "When The Blade Horse commits to a partner, loyalty and accountability are non-negotiable. Flaky ghosting and half-hearted situationships disgust you; you show devotion by standing steady through ugly seasons, honoring every promise, and taking real responsibility for the life you build together.",
+          "Yet loving someone faithfully never appoints you their commanding officer. Because you push yourself ruthlessly, it feels dangerously natural to audit your partner's punctuality, spending, or daily routines against your private code. A lover wants an equal teammate they can exhale beside at midnight—not an inspector grading barracks neatness every evening."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. The words came out fast",
+        "title": "4. Relationship trap: turning ten minutes late into a trial on moral character",
         "paragraphs": [
-          "“Can’t you even get this right?” One look at their face tells you how that sounded.",
-          "An apology belongs here. The practical part can follow once you’ve heard them out. How long were you waiting, and when would you have liked a call?"
+          "Watch how fast a minor hiccup escalates when your temper runs hot: your partner shows up ten minutes late to dinner, and instead of saying waiting outside annoyed you, you open with 'you have zero respect for anyone else's time.' Instantly a solvable scheduling snag mutates into a courtroom prosecution of their entire moral character—forcing them onto the defensive while your practical grievance gets buried under hurt pride.",
+          "Stick strictly to the concrete event without indicting their soul. Tell them plainly that waiting without a heads-up left you hanging, ask for a quick message next time traffic jams up, and actually listen to their answer. If lateness happens four weeks straight, negotiate a realistic buffer together—one honest slip does not make someone dishonorable, and dropping the gavel early keeps affection intact."
         ]
       },
       {
         "id": "career",
-        "title": "5. Keeping time for a singer",
+        "title": "5. Career and money: climb fast in clear-rule arenas built on real merit",
         "paragraphs": [
-          "A drummer keeps time and listens for the singer’s breath. Practice frees your ears for both.",
-          "When a new player struggles, play the tricky bar together. Let them hear the difference in a room where nobody is keeping score."
+          "Chaotic workplaces run on nepotism, vague promises, and slippery politics will drive you up the wall. The Blade Horse excels inside structured, high-accountability arenas where clear standards and decisive execution win respect: executive operations, legal and regulatory compliance, public service, engineering leadership, quality governance, and turnaround management.",
+          "Your earning power compounds steadily through an unblemished reputation and willingness to tackle hard, high-stakes mandates nobody else dares sign for. Just remember that senior leadership requires tactical flexibility alongside backbone—let teammates take a different road to the target as long as safety, integrity, and the final deliverable hold firm."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Two ways to work with Metal",
+        "title": "6. How The Blade Horse differs from The Iron Titan",
         "paragraphs": [
-          "Geng Wu and Geng Shen share a Metal Day Master. The Blade Horse rehearses a difficult passage until it feels natural.",
-          "The Iron Titan might get down on the floor and adjust the angle of the pedal."
+          "Compare Geng Wu (庚午, The Blade Horse) with another steel-spined card in the sixty-day cycle, Geng Shen (庚申, The Iron Titan). Both cards prize directness, competence, and decisive action, yet their internal temperature feels unmistakably different: The Blade Horse runs hot with forged-in-fire honor, public accountability, and visible passion for fair rules, whereas The Iron Titan leans toward cool, self-contained mechanical efficiency and solo problem-crushing autonomy.",
+          "Reading both portraits side by side helps you spot which edge actually drives your daily friction—whether you get tripped up by expecting everyone to match your fiery code of duty, or by bulldozing ahead like a one-person machine. Neither card ranks tougher or more loyal than the other, and neither replaces listening to a real partner's habits."
         ],
         "sources": [
           {
@@ -97,26 +98,26 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Hands off the pause button",
+        "title": "7. Run a three-second principle filter before drawing your blade",
         "paragraphs": [
-          "Listen to a recording of your work all the way through once. Try a seat farther from the speakers. Give yourself a chance to hear the performance as someone in the audience would.",
-          "Which few seconds would you play again for pleasure? Write down what went well there."
+          "Over the next three days, catch the exact moment somebody at home or work does something slightly sloppy that makes your shoulders stiffen—loading dishes differently, phrasing a slide deck in a rounder tone than yours, or running five minutes behind on a casual plan. Before firing off a sharp correction, ask yourself one blunt filter question: does this actually violate honesty and safety, or does it simply rub against my personal preference?",
+          "Whenever the answer is personal preference, deliberately leave your sword in its sheath and let the moment pass uncorrected. Saving your steel strictly for fights that truly matter preserves both your authority at work and the warmth inside your living room."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Geng Wu birthday",
+        "title": "8. Verify your calendar date and keep standards aimed at what counts",
         "paragraphs": [
-          "A Horse year alone can’t tell you whether you were born on a Geng Wu day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Blade Horse and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Enter your complete Gregorian birthday into our free finder to check whether you carry Geng Wu (庚午); being born in a Horse year has no bearing on your day card, and date-only lookups never fabricate unknown birth hours. If you were born close to midnight, verify exact clock time and birthplace longitude when running a full four-part chart.",
+          "The calendar and philosophical references above anchor the traditional sixty-day cycle, while The Blade Horse portrait focuses on clean integrity, structured career growth, and trading barracks severity for clear, fair agreements in love."
         ],
         "sources": [
           {
-            "label": "What is a Day Pillar?",
+            "label": "What is a Day Pillar and how date lookup works",
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationship compatibility",
+            "label": "Character dynamics and relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -131,19 +132,19 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "庚午日柱：烈火战马",
     "description": "庚午日柱 · 烈火战马。练到最后，多出来的半拍究竟碍不碍事？有时要听完整首曲子才知道。",
     "topic": "烈火战马",
-    "introduction": "排练散场，大家都把谱子收起来了。烈火战马倒回去，又敲了一遍开头那四拍。刚才快了半拍，台下没人听出来，自己却惦记了一整晚。",
-    "takeaway": "练到最后，多出来的半拍究竟碍不碍事？有时要听完整首曲子才知道。",
+    "introduction": "撞见偷奸耍滑、出尔反尔或者背后捅刀子的烂事，你眉头一拧当场就能发作——而整栋楼里被你管得最严、逼得最狠的人，恰恰是你自己。庚午「烈火战马」就像一把在滚烫炉火里千锤百炼出来的快刀，行事光明磊落、说一不二、极有担当。哪怕你急脾气上来说话冲得呛人，大伙儿心里也服你是个坦坦荡荡的真君子；唯独你把那把严苛的自律标尺原封不动带进家门、把谈恋爱搞成教官查内务的时候，枕边人可就真有点喘不上气了。",
+    "takeaway": "好刀千锤百炼是为了上阵劈开真难关的，不是拿来在自家饭桌上挑灰尘的。烈火战马活得通透的秘诀，是把硬骨头留给外头的硬仗，把松弛和烟火气留给屋里的人。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 火里磨出来的锋芒",
+        "title": "1. 熔炉里跃出的披甲战马：烈焰淬快刀，半点歪风不沾",
         "paragraphs": [
-          "庚午在六十甲子中排第7。庚属阳金，是这一日的日主。午对应马，本气属火。单看这两项，火克金。传统八字还会结合季节和其余三柱来读。",
-          "马蹄踏过，火星四溅。烈火战马借了锻刀的画面，火候到了才好下锤。午在这里读作马的地支，和天干里的戊是两个字。"
+          "庚午排在传统六十甲子历法循环的第七位。画面是一匹披挂铁甲的战马从熊熊燃烧的锻炉中奔跃而出：滚烫炉火把刀锋淬炼得笔直雪亮，既有滚烫的热血冲劲，又有宁折不弯的筋骨。DestinyPixel 将这张角色卡定名为「烈火战马」。",
+          "这幅烈焰锻刀的画面，绝不是说你这辈子非得吃苦受罪才能出头，而是精准抓住了你「越在高压硬仗底下越显真章」的脾气。你天生敬重明明白白的规矩，瞧不上歪门邪道的捷径，凭一身硬桥硬马的真本事在场上立威。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "庚午"
           ],
           "rows": [
@@ -152,68 +153,68 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "7 / 60"
             ],
             [
-              "日主",
-              "庚 · 阳金"
+              "卡片称号",
+              "烈火战马"
             ],
             [
-              "日支",
+              "日支生肖",
               "午 · 马"
             ],
             [
-              "地支本气",
-              "火"
+              "画面底色",
+              "烈焰熔炉与百炼快刀"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：传统六十甲子历法说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：中国传统自然哲学背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 有个比老师还严的人",
+        "title": "2. 性格反差：急脾气冲在明处，心底却是坦荡君子",
         "paragraphs": [
-          "比赛刚结束，你就知道哪两处没发挥好。教练拿着成绩单过来，倒先问你「最后那一段，怎么想到换路的？」",
-          "回去重看录像，才发现那一段跑得真漂亮。光顾着挑错，差点没看见自己临场做对了什么。"
+          "跟烈火战马共事过的人，最佩服的就是你身上那股干净劲儿。答应下来的活儿砸锅卖铁也会按时交差，碰上违背良心和底线的脏钱，你扭头就走连眼皮都不眨一下。你火气上来时说话确实不留情面，像刀子一样直戳痛处，可谁都知道你绝不记阴仇、绝不在背后搞小动作，吵完翻篇照样公道办事。",
+          "最容易让你吃亏的，是拿砍大树的快刀去削芝麻绿豆的小毛病。因为你对自己狠得下心守规矩，看别人做事拖沓、细节散漫就容易气不打一处来，非要在无关大局的枝节上跟人硬碰硬。分清哪些是碰不得的铁底线、哪些只是各人习惯不同，能帮你省下大半无谓的火气。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 准时来接你",
+        "title": "3. 恋爱模式：认准了就负责到底，但进门先卸掉纪律牌",
         "paragraphs": [
-          "答应十点来接，九点五十车就停在楼下。换成你在门口等，过了十点一刻还没消息，心里就开始冒火。",
-          "你在意的也许是那条没发来的消息。有人提前说晚到，你还能安心坐下把咖啡喝完。"
+          "在感情忠诚度与责任感这块，烈火战马几乎挑不出毛病。你最烦不清不楚的暧昧拉扯，一旦认准了眼前人，就是实打实奔着扛起责任、护对方周全去的：守信用、有担当、遇上大风大浪绝不临阵脱逃，是标准的模范伴侣底子。",
+          "可你的雷点也恰恰长在「要求太高」上。你拿管束自己的那套军规原样套在伴侣脖子上——作息乱一点你要管，办事慢半拍你要训，无形中把温馨小家搞成了天天打分的军训场。爱人找的是下班能一块儿瘫在沙发上喘口气的知冷知热伴侣，可不是找个随时吹哨子查内务的教官。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 一句话说得太快",
+        "title": "4. 相处死穴：约会迟到十分钟，别一开口就给人品判死刑",
         "paragraphs": [
-          "「你连这点事都办不好？」话刚出口，看见对方脸色就知道重了。",
-          "把那句收回来，明明白白道个歉。再谈迟到时，说清你在楼下等了多久，希望下回几点收到消息。"
+          "瞧瞧你火气蹿上来时最典型的翻车现场：伴侣约会迟到了十分钟，你明明只是站在风口干等着急，嘴一张却直接扣大帽子——「你这人打骨子里就不尊重别人的时间！」一句话直接把一次普通的堵车耽搁，拔高成了对人家整个人品的公开审判；对方被迫急红了脸替自己辩护，原本改个提前发消息的习惯就能解决的小事，硬是吵成了两败俱伤。",
+          "就事论事，别动不动上纲上线审人品。直接讲清具体困扰：「我在外头干等心里没底，下回路上耽搁提前发条消息告诉我一声。」听听对方的实情，不代表纵容迟到；要是真连着三四回都拖拉，再平心静气约个双方都能守住的弹性时间。收起审判锤，你的靠谱才不会变成伤人的刺。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 台上的半拍",
+        "title": "5. 职场与搞钱：规章严明的大平台最吃香，靠硬实力与操守步步高升",
         "paragraphs": [
-          "合奏里鼓手要稳，还得听见主唱在哪里换气。练熟了才腾得出耳朵听别人。",
-          "带新人时，把最容易错的地方单独拿出来合一遍。让他听见差别，比当众数落更容易记住。"
+          "那种全靠拍马屁混圈子、朝令夕改没章法的草台班子，你待不了一个月就想掀桌子。烈火战马天生适合在规矩清晰、赏罚分明、讲究硬碰硬真本事的大舞台上打硬仗：大型企业核心高管、法务合规、公职与纪律体系、工程品控、审计风控以及攻坚项目管理，越是难啃的硬骨头，越能衬出你的身价。",
+          "你的钱和地位，全靠过硬的专业战绩与干干净净的好名声一步一个脚印挣出来。往上走到了带大队伍的位置，只记着补一课「抓大放小」——只要下属没踩红线、最终交付拿得出手，过程里允许别人用跟你不完全一样的步子跑完全程，路才会越走越宽。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 同样一副金骨头",
+        "title": "6. 烈火战马与机械神猿：同是一身硬骨头，火候与路数截然不同",
         "paragraphs": [
-          "庚午和庚申的日主都属金。烈火战马会把难处反复练到顺手。",
-          "机械神猿或许先拆开鼓架，看看踏板能不能换个角度。"
+          "把庚午「烈火战马」跟六十甲子里另一张硬核角色卡庚申「机械神猿」摆在一块儿比，差别一眼就能看穿。两张卡都干脆利落、讲实力、不玩虚的，但烈火战马带着炉火锻烧出来的滚烫正义感与道德洁癖，看重明面上的规矩、荣誉与滚烫担当；机械神猿则更像冷峻精密的重装机甲，讲求极致的单兵效率与冷静拆解，少了那股爱替规矩动肝火的热劲儿。",
+          "对照这两幅画像，能帮你看清自己平时卡壳的根源：究竟是因为见不得别人坏规矩而急火攻心，还是只顾推土机式往前冲忘了顾及人心？两张卡没有谁比谁更强更忠贞的高下之分，更不能单凭卡名替伴侣贴死标签。"
         ],
         "sources": [
           {
@@ -224,26 +225,26 @@ export const gengWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 把录音听到最后",
+        "title": "7. 拔刀纠正别人之前，先过一遍三秒钟的原则筛子",
         "paragraphs": [
-          "挑一遍练习录音，从头到尾听完，手别放在暂停键上。找张离音箱远一点的椅子坐下，就当自己也买了票，第一次来听这场演出。",
-          "哪一段你愿意再听一次？先记下那几秒做得好的地方。"
+          "接下来这三天，留神盯紧家里或办公室里让你眉头一皱、话已经顶到嗓子眼的那一瞬间——比如伴侣叠衣服的法子跟你不一样、同事写汇报没按你的格式排，或者朋友非正式聚会晚到了五分钟。在开口训话之前，先在心里过一道硬筛子：这件事到底是踩了诚信与安全的铁底线，还是纯粹没顺着我的个人习惯来？",
+          "只要答案属于后者，故意把嘴边那句挑刺咽回去，放过这处无伤大雅的小毛边。把你那把锋利的快刀留给真正值得亮剑的大是大非，你在职场上的威信和家里的温度反而都能翻一倍。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是庚午日",
+        "title": "8. 先按公历生日核准日柱，别把生肖年份和出生日混为一谈",
         "paragraphs": [
-          "马年出生的人，日柱未必是庚午。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「烈火战马」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "在免费工具里输入完整公历生日即可查验自己是不是庚午日柱；马年出生可不代表就是庚午日，按日期查询也不会凭空编造未知的出生时辰。若出生在午夜零点前后，想排算完整个人出生图谱时记得核对准确钟点与出生地经度。",
+          "上方的天文台与哲学资料梳理了六十甲子历法与传统自然观脉络，而烈火战马画像点透的是你刚直守信的职场王牌与高压挑剔的恋爱雷区。好规矩是两个人商量着定出来的，不是一个人拿刀架着逼出来的。"
         ],
         "sources": [
           {
-            "label": "日柱是什么，怎样查询",
+            "label": "日柱是什么：按公历生日查你的专属卡片",
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "性格画像与感情相处适配指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

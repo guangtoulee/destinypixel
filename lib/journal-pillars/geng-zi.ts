@@ -5,19 +5,19 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Geng Zi Day Pillar (庚子): The Bell Rat",
     "description": "Geng Zi (庚子) pairs Yang Metal with the Rat branch. The Bell Rat hears the one detail that doesn’t add up. Which questions belong in the meeting and which can wait?",
     "topic": "The Bell Rat",
-    "introduction": "“Hang on. Did you say the fifteenth or fifteen days from now?” Phones come back out around the table. Two groups have spent the afternoon planning for entirely different dates.",
-    "takeaway": "The Bell Rat hears the one detail that doesn’t add up. Which questions belong in the meeting and which can wait?",
+    "introduction": "Thirty-seventh in the sixty-day calendar cycle, Geng Zi rings out as The Bell Rat: a crisp bronze bell echoing across cold midnight water beside a sharp-eyed rat. Cool and polished on the surface, you carry sky-high intellectual pride underneath and spot a logical crack from across the room in three seconds flat. While everyone else trades polite warm-up pleasantries, one surgical sentence from you strips a weak pitch down to the bone—your brilliance is undeniable, and so is the chill left behind when you forget to leave people a dignified exit.",
+    "takeaway": "Get paid handsomely for your flaw-spotting radar at work, and retire the prosecutor's gavel the minute you step into a boss's reception or your own living room.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Geng Zi and the five elements",
+        "title": "1. A bronze bell ringing across cold water at position thirty-seven",
         "paragraphs": [
-          "Geng Zi is number 37 in the sixty-day cycle. 庚 is Yang Metal, the Day Master. 子 is the Rat branch. Its main element is Water. In the traditional cycle Metal generates Water. Here Metal is the Day Master.",
-          "The Bell Rat is DestinyPixel’s illustrated card for Geng Zi. One tap of the bell carries across a room."
+          "Geng Zi occupies slot thirty-seven on the sixty-day calendar wheel, pairing our official character card The Bell Rat (金钟灵鼠) with the calendar Rat. Keep birth year separate from birth day: you do not need to be born in a Rat year to carry Geng Zi, only on a Gregorian calendar date where the sixty-day count hits thirty-seven.",
+          "Strike a cast-bronze bell over still night water and the tone travels clean, bright, and impossible to ignore. That acoustic image captures how your mind works in plain sight: crisp distinctions, zero tolerance for muddy thinking, and an urge to ring out the exact truth whether the room asked for a reality check or not."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Geng Zi"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "37 / 60"
             ],
             [
-              "Day Master",
-              "庚 · Yang Metal"
+              "Character card",
+              "The Bell Rat"
             ],
             [
-              "Day branch",
+              "Day animal",
               "子 · Rat"
             ],
             [
-              "Principal branch element",
-              "Water"
+              "Visual mood",
+              "Crisp bronze bell ringing over cold dark water & an alert rat"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical natural imagery background",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A good ear for a mismatch",
+        "title": "2. Calm exterior, sky-high intellectual pride, and a tongue that draws blood",
         "paragraphs": [
-          "Give you two versions of a story and you want to know where they part company. Friends are glad of that when they bring you a bill that makes no sense.",
-          "It feels different to be the friend hearing “But last time you said…” in front of a whole table."
+          "You rarely shout or flail—your edge is surgical precision. Hand you a tangled dispute or an overhyped proposal and you slice straight past the buzzwords to the one broken assumption holding everything up. People who value candor love having your brain in their corner because you save months of wishful detours.",
+          "The trouble starts when intellectual pride turns every casual conversation into an IQ test. Impatient with slower thinkers, you pounce on sloppy phrasing, dismantle half-formed ideas before they finish breathing, and drop dry one-liners that leave colleagues humiliated in front of peers. Winning thirty seconds of verbal dominance often costs you allies you actually needed."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · Before you scroll back",
+        "title": "3. Drawn to fast, equal minds—doomed whenever home turns into a debate tournament",
         "paragraphs": [
-          "“We hardly spend any time together.” You scroll back to Wednesday and show him the dinner photo. You’re both smiling. He looks sadder than ever.",
-          "He might miss the half hour you used to spend by the river afterward, phones away. Ask what he’d love to do together again."
+          "Clingy drama and vacuous small talk bore you stiff; you fall exclusively for quick, independent minds who can trade wit and sharp perspectives at full speed. Once someone earns your respect, your affection is refreshingly clean and helpful—you untangle your partner's messiest career or life knots in twenty minutes without breaking a sweat.",
+          "Your fatal habit in romance is treating emotional complaints like flawed legal briefs. When a tired partner sighs that you 'never spend quiet evenings together,' listing Tuesday and Thursday receipts to prove 'never' is factually false wins the dictionary point while missing their loneliness completely. Drop the cross-examination at home: affection runs on warmth and mercy, not on proving your partner wrong."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Who needs to know?",
+        "title": "4. Cashing in on flaw-hunting precision without sabotaging yourself at the table",
         "paragraphs": [
-          "If the departure date on a ticket is wrong, the whole group needs to know. A misspelled place name on a colleague’s slide might take one quiet message.",
-          "How many people are about to act on the information? That’s a useful way to decide how loudly to speak."
+          "You were built for professions that actively pay people to find cracks, test logic, and speak incisively: litigation and legal review, risk and financial auditing, investigative journalism, cybersecurity, policy critique, and sharp product strategy. Where polite yes-men let disasters slip past, your critical radar catches expensive time bombs early.",
+          "Your biggest income killer is showing off your razor tongue in the wrong room—publicly embarrassing a senior executive or paying client during a dinner or group meeting just because their logic had a hole in it. Save ruthless takedowns for paid audit reports, and deliver face-saving private solutions when decision-makers have pride on the line."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Geng Zi and Wu Zi",
+        "title": "5. Compare Geng Zi with Wu Zi: ringing bronze clarity versus silent deep-vault leverage",
         "paragraphs": [
-          "Both are Rat days. The branch keeps its Water association. It’s the Day Master that changes from Yang Metal in Geng Zi to Yang Earth in Wu Zi.",
-          "Given a disputed bill, the Treasure Rat finds the old receipt. The Bell Rat spots the item that was charged twice."
+          "Compare Geng Zi (The Bell Rat) with fellow Rat card Wu Zi (The Treasure Rat) and two completely different styles of midnight sharpness appear. The Treasure Rat keeps its calculations silent—happy to let others boast at the microphone so long as the real margins and reserve assets land safely inside its vault.",
+          "The Bell Rat cannot stand leaving bad logic uncorrected in the open air, trading quiet leverage for the clean ring of an outspoken truth. Learning from The Treasure Rat when to stay quiet and pocket the practical win instead of correcting every fool in the room upgrades your career overnight."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Change the first few words",
+        "title": "6. Daily restraint drills so sharp insight wins allies instead of enemies",
         "paragraphs": [
-          "Open a reply you haven’t sent yet. If it starts with “You got this wrong again,” could you point to the figures that differ on the two sheets?",
-          "“I’ve got two totals for Friday. Which one are you using?” That’s enough to start looking."
+          "Once every day when you spot an obvious flaw in a meeting pitch or dinner conversation that does not directly threaten your bottom line, deliberately swallow your instant rebuttal—ask one curious question about what problem the speaker is trying to solve, or move your feedback into a private one-on-one note.",
+          "When your partner vents frustration at home tonight, forbid yourself from fact-checking their adjectives for the first ten minutes; acknowledge the tiredness behind the sentence first before offering a single fix."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Checking your exact Gregorian date without turning sharpness into an excuse",
         "paragraphs": [
-          "To check for a Geng Zi day, use the year, month and day of your birth in the Gregorian calendar. The Rat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Bell Rat scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "A Rat birth year does not establish a Geng Zi day; the sixty-day cycle advances one pair per calendar day all year round. Enter your full Gregorian birth date to confirm your card, and leave an unknown birth hour blank rather than guessing.",
+          "Observatory tables verify the historical calendar sequence, while The Bell Rat portrait reflects real-world dynamics around analytical speed, blunt speech, and relationship warmth. Read it to aim your clarity where it pays off—not to excuse cutting remarks."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "庚子日柱详解：金钟灵鼠",
     "description": "庚子日柱，阳金配子（鼠）。金钟灵鼠听得出一句话里哪里不对。什么时候该当场问，什么时候等散会再谈？",
     "topic": "金钟灵鼠",
-    "introduction": "“等一下，你刚才说的是十五号，还是十五天以后？”一句话问完，满桌的人又掏出手机看日历。两边忙了一下午，原来各自盯着不同的一天。",
-    "takeaway": "金钟灵鼠听得出一句话里哪里不对。什么时候该当场问，什么时候等散会再谈？",
+    "introduction": "排在六十甲子第三十七位的庚子，对应角色卡「金钟灵鼠」：寒夜深潭边一口敲得清越透亮的金钟，配上一只眼神冷峻机警的灵鼠。你外表看着斯文冷静，骨子里傲气冲天，脑子转得比闪电还快，谁话里有半点逻辑漏洞都逃不过你的耳朵。别人还在寒暄铺垫打圆场，你一句话就能直接戳穿虚实——聪明是真聪明，嘴上不给人留半级台阶、一开口把满屋子得罪光也是真常见。",
+    "takeaway": "挑刺拆台的犀利脑子在专业岗上值千金，但酒桌开会给足别人面子、回家别把伴侣当辩论对手，你的路才不会越走越窄。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 庚子的五行怎么看",
+        "title": "1. 六十甲子第三十七位：寒潭清越金钟与夜行灵鼠的冷峻画面",
         "paragraphs": [
-          "庚子排在六十甲子的第37位。庚属阳金，叫作日主。子对应鼠，本气属水。五行里有金生水的说法，这里从日主的金看到日支的水。",
-          "「金钟灵鼠」是 DestinyPixel 给这张卡起的名字。钟敲一下，屋里的人都能听见。"
+          "庚子排在六十甲子循环的第三十七位，对应官方角色卡「金钟灵鼠」，日历生肖为鼠。先厘清历法常识：生在庚子日跟属不属鼠是两码事，六十天一轮的纪日按公历天天往前走，任何年份出生的人，只要生日那天对上第三十七格，拿到的就是这张卡。",
+          "一口铸工精良的铜钟在冷水潭边敲响，声音清脆、穿透力极强，连水面涟漪都清清楚楚。这幅画面把你的思维质感画活了：不爱黏糊糊的人情和稀泥，凡事非要辨出个是非黑白、说出个一针见血的准话才痛快。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "庚子"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "37 / 60"
             ],
             [
-              "日主",
-              "庚 · 阳金"
+              "卡片称号",
+              "金钟灵鼠"
             ],
             [
-              "日支",
+              "日支生肖",
               "子 · 鼠"
             ],
             [
-              "地支本气",
-              "水"
+              "画面底色",
+              "寒潭清越回响的金钟与目光敏锐的灵鼠"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然意象背景参考",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 听得出差别",
+        "title": "2. 一眼看穿漏洞的清醒头脑，亏在心高气傲总爱当众拆台",
         "paragraphs": [
-          "同一件事听过两种说法，你很想弄明白中间差了哪一步。朋友遇上说不清的账，常愿意拿给你看看。",
-          "可在一桌人面前听你把“上次你明明说”讲完，出错的人大概已经顾不上想怎么改了。"
+          "你很少靠拍桌子瞪眼发脾气，你的杀伤力全在脑子和嘴皮子上。再乱的一团麻交到你手里，你三两下就能抽掉虚假包装，精准揪出最核心的逻辑硬伤。跟明白人共事时你效率奇高，别人绕三天弯子想不通的症结，你两句话就能点透。",
+          "可你最容易栽跟头的地方，是藏不住骨子里的智力优越感。碰上反应慢半拍或者爱讲场面话的人，你就忍不住想刺人家两句；朋友刚冒出个不成熟的想法，你迎头就是一盆冷水把漏洞批个遍。嘴上痛快了三十秒，转身却让人对你敬而远之，暗地里不知丢了多少本该到手的助力。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 别急着翻聊天记录",
+        "title": "3. 只对脑子够快的聪明人动心，最忌吵架把家里变成辩论赛场",
         "paragraphs": [
-          "“你最近都没陪我。”你往回翻到周三，把那天一起吃饭的照片亮给他看。照片上两个人都笑着，他看完更难过了。",
-          "也许他想念的是饭后关了手机沿河散步的那半个钟头。问问他最想一起做什么。"
+          "黏黏糊糊的恋爱脑和言之无物的客套话根本入不了你的眼，能让你真正上头的，一准是脑子够快、接得住你的冷幽默、在各自领域有真本事的聪明人。一旦认准了对方，你护短的方式格外干脆——伴侣工作生活遇上棘手烂摊子，你能帮着把前因后果和破局步骤理得明明白白。",
+          "感情里的致命死穴，是你一遇摩擦就自动开启法庭质证模式。伴侣累了一天抱怨一句「你最近总没空陪我」，你立刻翻出上周二和周四的时间表逐条驳斥「总没空」用词不准——字面官司你全赢了，伴侣心里那点求安慰的委屈也被你冻成了冰渣子。记住，家里是讲情分的地方，赢了道理输了枕边人是最蠢的买卖。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 把错处圈给谁看",
+        "title": "4. 天生吃挑刺拆台的硬核专业饭，千万戒掉会上卖弄聪明打脸老板",
         "paragraphs": [
-          "车票的出发日印错了，得赶紧让整队人知道。汇报里同事把一处地名打错了，发条私信就来得及。",
-          "都能把错改过来。分别在于，眼下有多少人正要照着这个消息行动？"
+          "让你去干那种天天赔笑脸哄人开心的公关活简直是折磨，你天生就该去「靠挑错和批判拿高薪」的赛道发光：诉讼法务、内控审计、深度调查、网络安全、策略咨询与犀利内容评论。别人碍于情面不敢捅破的风险窟窿，正是你立功受赏的饭碗。",
+          "职场最忌讳你把专业锋芒用错了场合：在大庭广众的饭局或全体例会上，为了证明自己比谁都清醒，当众戳穿老板或大客户的逻辑破绽，让人家下不来台。把刀子留在正式审计报告里替公司省钱，私下关起门给拍板的人递带台阶的解决方案，你才能既拿高薪又坐稳高位。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 庚子和戊子放在一起看",
+        "title": "5. 与戊子深海金鼠对照：敲响金钟的锋芒与闷声算账的城府",
         "paragraphs": [
-          "这两天的日支都是子，生肖同为鼠，本气属水。再看前一个字，庚属阳金，戊属阳土。",
-          "碰到一张旧账单，深海金鼠找出当初留好的收据，金钟灵鼠指给你看哪一笔算了两遍。"
+          "同样带着鼠的机警敏锐，把庚子「金钟灵鼠」和戊子「深海金鼠」放在一起对照格外通透。深海金鼠像沉在深水里的掌柜，看穿了别人的漏洞也懒得嘴上逞强，只要实际利益和底牌稳稳攥在自己兜里，面上乐得看别人表演。",
+          "金钟灵鼠则是眼里容不下糊涂话，心里看清了就非得敲响铜钟喊破不可。你的锋利表达能劈开迷雾，但凡事开口前学两分深海金鼠「看破不说破、先算实际利弊」的城府，你的聪明才不会被自己那张快嘴白白消耗掉。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 把开头换几个字",
+        "title": "6. 给快嘴装道消音垫：每天都能保住人缘与财路的两条练习",
         "paragraphs": [
-          "找一封写好还没发的回信。假如开头是“你又算错了”，能不能直接写清两张表是哪一行的数对不上？",
-          "“周五这笔我看到两个数，你那边以哪个为准？”这就够对方着手查了。"
+          "每天在会议或聚餐上看到一个不触及你核心利益的逻辑漏洞时，刻意练习一次「看破不接茬」：把顶到嘴边的反驳咽回去，改成私下单独发一条建设性提醒，或者干脆微笑听完给对方留足场面。",
+          "晚上在家听伴侣吐槽或抱怨时，前十分钟严禁挑对方用词夸张的毛病，先顺着对方的疲惫接一句暖心话，等情绪落稳了再问要不要你帮忙出主意。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是庚子日柱",
+        "title": "7. 按完整公历生日查准日柱，别拿脑子快当嘴上刻薄的通行证",
         "paragraphs": [
-          "用公历生日就能查当天是否为庚子日。这里的鼠对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「金钟灵鼠」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "鼠年出生不代表就是庚子日，日柱只按公历出生那一天在六十甲子轮盘上的位置来定。查询时输入准确公历年月日，不清楚具体出生时辰就保留空白，不必硬猜。",
+          "天文台历法资料提供准确的日期依据，金钟灵鼠的画像则是帮你照见敏捷逻辑与犀利口风背后的利弊。把锋芒用在能变现的专业战场上，把温和留给饭碗合作方与家里人，才算真正活明白了。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const gengZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

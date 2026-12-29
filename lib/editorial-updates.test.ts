@@ -499,7 +499,7 @@ test("Ding You matches the revised Traditional Chinese copy and the unchanged Ru
   // The original Traditional Chinese hash is also checked in the day-pillar receipts.
   // Serialization is exactly JSON.stringify(translation), including section order and links.
   const preservedHashes = {
-    "zh-TW": "ce8e592aade8e02286f622bc44602dfa47b0ffc7e3bac7621be08e8be0956144",
+    "zh-TW": "09571bc5bc099430d8e57173215e9d2db3a387b2edd1ef49d74c9599c71f03a5",
     ru: "3e96f2a4315f57e2a9aa0b748b030cb0e3b7de1803b958d8baa141b3a8a7b8ff",
   };
   for (const locale of ["zh-TW", "ru"] as const) {

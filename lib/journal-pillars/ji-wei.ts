@@ -5,19 +5,19 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ji Wei Day Pillar (己未): The Dusty Ram",
     "description": "Ji Wei (己未) pairs Yin Earth with the Goat branch. The Dusty Ram works hard to make a home comfortable. Who could take over for an afternoon while you do something just for fun?",
     "topic": "The Dusty Ram",
-    "introduction": "The yard was bare when you moved in. Six months later there are spring onions under the window and a mended chair by the door. The seeds are about the only thing you bought.",
-    "takeaway": "The Dusty Ram works hard to make a home comfortable. Who could take over for an afternoon while you do something just for fun?",
+    "introduction": "Picture a wind-scoured high plain under blazing sun where a sure-footed mountain ram plants its hooves into dry gravel and refuses to yield an inch. Ji Wei never auditions for the loudest spotlight in the room, yet when storms flatten flashier personalities, you are still standing upright. You expect zero handouts and build everything brick by brick with your own two hands. Your strength is legendary endurance; your hidden knot is turning daily life and love into a grim endurance test where nobody is allowed to relax.",
+    "takeaway": "Surviving hard weather is your superpower, not a sentence to live without lightness. Delegate part of the load and make room for beauty that serves no practical checklist.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Ji Wei and the five elements",
+        "title": "1. Open dry steppe and hooves that never slip",
         "paragraphs": [
-          "Ji Wei is number 56 in the sixty-day cycle. 己 is Yin Earth, the Day Master. 未 is the Goat branch. Its main element is Earth. Earth appears in both parts of the pair.",
-          "The Dusty Ram is DestinyPixel’s illustrated card for Ji Wei. Even a little shade on an open plain makes a fine resting place."
+          "Ji Wei holds position 56 in the sixty-day calendar cycle, pairing sun-baked open ground with the stubborn, self-reliant grit of the Ram. There is no flashy ornamentation anywhere in this frame—only firm footing, dry wind, and quiet determination that outlasts almost anything.",
+          "Drawing an arid-plain portrait does not doom anyone to a lifetime of struggle. What it reveals is deep skepticism toward shortcuts: you trust only sweat-tested results, which builds unshakeable foundations while tempting you to treat leisure and tenderness as luxuries you have not earned yet."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Ji Wei"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "56 / 60"
             ],
             [
-              "Day Master",
-              "己 · Yin Earth"
+              "Character card",
+              "The Dusty Ram"
             ],
             [
-              "Day branch",
-              "未 · Goat / Sheep"
+              "Day animal",
+              "未 · Ram / Sheep"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Wind-swept dry plain & sure-footed ram"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: sixty-day calendar cycle reference",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Building a home by degrees",
+        "title": "2. Quiet marathon runner who struggles to cut anyone slack",
         "paragraphs": [
-          "An afternoon spent fixing a wobble can give you more pleasure than buying a chair. Especially that first steady sit.",
-          "If every repair has to wait for you, though, when did you last sit out here and enjoy the yard?"
+          "You carry zero tolerance for empty posturing. While talkers brag about ten-year visions, you quietly fix broken systems, master hard skills, and grind through thankless stretches without asking for applause. In real emergencies, your calm self-reliance makes you the anchor everyone wishes they had.",
+          "The flip side of expecting nothing from anybody is fierce inner rigidity. Once you lock onto how something ought to be done, you dig your heels in deep, judge slip-ups harshly—starting with your own—and flare into sudden, sharp irritation when people around you move at a looser human pace."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · Just because you like it",
+        "title": "3. Rock-solid everyday devotion starved of playfulness",
         "paragraphs": [
-          "Your partner brings home a string of lights. You point out there’s a porch light already. At dusk he hangs them in the tree and carries two chairs outside.",
-          "“I just wanted to sit out here with you a little longer.” Some purchases earn their keep in unexpected ways."
+          "Smooth talkers and grand romantic bluffers bounce straight off your armor. You respect grounded, capable partners who keep promises, and you express affection through unmistakable action—showing up in crises, keeping household finances rock-steady, and carrying daily responsibilities without drama.",
+          "Where intimacy dries out is relentless austerity. Measuring every weekend, purchase, and conversation strictly by usefulness drains the oxygen out of a home, and digging into stubborn standoffs over small domestic flaws wears partners down. Loosen the screws—a little unscripted fun and pointless romance keep practical loyalty alive."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Show someone the trick",
+        "title": "4. Compounding wealth through hard craft and learning to delegate",
         "paragraphs": [
-          "The shop shutter sticks and only you know which way to push it. On your days off there’s a phone call from the doorway.",
-          "Close up together one night and let your colleague try the trick. You might both get home earlier."
+          "Engineering, property operations, manufacturing, turnaround management, accounting, medicine, and deep technical trades reward your stamina handsomely. Because you willingly tackle unglamorous, long-cycle problems that scare off impatient competitors, your reputation compounds into ironclad financial security.",
+          "Two traps threaten your upside: chasing speculative hype out of sudden envy when fast-money bubbles inflate around you, and hoarding every task on your own back because nobody else meets your bar. Stay out of lottery-ticket gambles, and train capable teammates to carry eighty-percent tasks so you can scale."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ji Wei and Ding Wei",
+        "title": "5. Ji Wei and Ding Wei: wind-scoured steppe versus warm night candle",
         "paragraphs": [
-          "Both are Goat days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Earth in Ji Wei to Yin Fire in Ding Wei.",
-          "The Candle Ram leaves a light on for a late arrival. The Dusty Ram smooths the path to the door."
+          "Place The Dusty Ram next to Ding Wei, The Candle Ram, and two very different rhythms appear across the same open terrain. The Candle Ram carries a sheltered evening flame—attentive to emotional nuance, cozy rituals, and keeping close companions warm around a shared table. The Dusty Ram faces high-noon wind head-on, stripping life down to durable essentials, personal independence, and battle-tested utility.",
+          "Where The Candle Ram must guard against absorbing everyone else's emotional weight, The Dusty Ram can borrow a page from that warm hearth—letting comfort into the house before every last chore on earth is finished."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Try out the chair",
+        "title": "6. Hand off one hoarded chore and buy one purely useless treat",
         "paragraphs": [
-          "Pick one small job the household assumes is yours and ask who’d like to take a turn. What would you like to do with that free afternoon?",
-          "If nothing comes to mind, try out the chair."
+          "Run two small experiments against your Spartan reflexes this week: pick one recurring task at work or home that you usually hoard out of distrust, state the clear finish line, and hand it off without redoing it yourself; then spend a modest sum on something purely delightful—fresh flowers, good music, or an unhurried café stop—with zero practical justification.",
+          "Watching an eighty-percent delegation succeed frees hours off your spine, while allowing unmeasured pleasure reminds your nervous system that security exists to be enjoyed, not merely defended."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Sheep or Goat birth year does not fix Ji Wei",
         "paragraphs": [
-          "To check for a Ji Wei day, use the year, month and day of your birth in the Gregorian calendar. The Goat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Dusty Ram scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in the year of the Sheep or Goat does not automatically make Ji Wei your day pillar; the sixty-day calendar steps forward day by day. Check your exact card with your complete birth year, month, and day, leaving an unknown birth hour blank rather than guessing.",
+          "Read this portrait as a practical check on endurance and self-imposed strictness rather than a prediction of hardship. Seasonal context and fuller time markers round out the picture, while the Hong Kong Observatory source below documents the sixty-day calendar cycle."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Birthday portraits and relationship dynamics",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "己未日柱详解：旷野神羊",
     "description": "己未日柱，阴土配未（羊）。旷野神羊肯花力气把小日子过稳。什么事可以交给别人，给自己腾一个空闲的下午？",
     "topic": "旷野神羊",
-    "introduction": "租来的院子光秃秃的。半年后，窗下有了一畦葱，门边搁着把修好的竹椅。你算了算，除了种子，几乎没添过新东西。",
-    "takeaway": "旷野神羊肯花力气把小日子过稳。什么事可以交给别人，给自己腾一个空闲的下午？",
+    "introduction": "烈日狂风席卷的苍茫荒原上，一只蹄子稳稳扣进碎石地、迎着风沙半步不退的耐寒岩羊——这就是己未不显山不露水的硬核底色。平时在人群里你低调得毫不起眼，从不跟人吹牛抢风头；可真遇上天塌下来的烂局面，那些咋咋呼呼的聪明人跑光了，就剩你还在一步一个血脚印地硬熬出头。你最让人敬畏的是打不垮的耐力，最拧巴的也是对自己和身边人太苛刻，总把好端端的日子过成紧绷的拉练。",
+    "takeaway": "能吃苦是你兜底的硬本事，不是逼自己一辈子不准享福的紧箍咒。学会把杂活分出去借力，给生活留点不讲性价比的甜头。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 己未的五行怎么看",
+        "title": "1. 苍茫旱原配岩羊，双份扎进大地里的死磕耐力",
         "paragraphs": [
-          "己未排在六十甲子的第56位。己属阴土，叫作日主。未对应羊，本气属土。日主和日支的本气都属土。",
-          "「旷野神羊」是 DestinyPixel 给这张卡起的名字。旷野里一小片能遮阴的地方，也够人好好歇一歇。"
+          "己未排在六十甲子日历循环的第 56 位，画面里是广袤干燥的原野与脚力惊人的旷野岩羊。这张卡上找不到半点花里胡哨的装饰，全靠实打实的脚掌抓地力与耐旱抗风的硬骨头撑场面。",
+          "抽到荒原岩羊绝不是说谁天生劳碌命要吃一辈子苦。它真正戳中的是你骨子里的实在脾性：你不信天上掉馅饼，只信亲手摸得着的真功夫，这让你攒下的家底稳如磐石，却也容易让你把松弛和享乐当成罪过，永远觉得还没到喘口气的时候。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "己未"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "56 / 60"
             ],
             [
-              "日主",
-              "己 · 阴土"
+              "卡片称号",
+              "旷野神羊"
             ],
             [
-              "日支",
+              "日支生肖",
               "未 · 羊"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "苍茫旷野与耐寒岩羊"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期参考",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：东方传统自然意象哲学",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 日子一点点搭起来",
+        "title": "2. 绝不指望救世主的孤勇者，死磕起来十头牛拉不回",
         "paragraphs": [
-          "你肯花一下午把晃动的椅子修好。坐下去那一刻，心里比买了把新的还高兴。",
-          "可要是家里每把椅子都得等你修，这个院子你又有多久没坐下来看过了？"
+          "你骨子里有种近乎冷酷的清醒独立，别人画再大的饼你也就是听听，心里只认自己手里的活儿和卡里的余额。越是周期长、难度大、别人嫌苦嫌烦撂挑子的烂摊子，落到你手里越能被你闷不吭声一点点啃下来。",
+          "但太早断了指望别人的念头，也让你活得格外紧绷孤僻。遇事你爱往死胡同里钻牛角尖，对自己犯的一点小错苛责到底，看身边人稍微散漫一点也气不打一处来；平时看着闷头老实，一旦倔脾气上来猛发火，那股轴劲能把屋里的空气瞬间冻成冰块。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 喜欢也算个理由",
+        "title": "3. 爱全落在柴米油盐里，别拿苦行尺子去卡枕边人",
         "paragraphs": [
-          "伴侣带回一串小灯泡，你说门口已经有灯了。天一黑他把灯串挂到树上，搬了两把椅子出来。",
-          "“我就是想跟你在外面多坐会儿。”有些东西用处不大，偏让一个晚上变得很可爱。"
+          "甜言蜜语和虚头巴脑的浪漫套路在你面前纯属白费唾沫，你只认踏实过日子、遇事真能顶上去的实在人。你的深情全藏在一粥一饭、按时交家用、家里坏了东西默默修好的行动里，靠谱得像脚底的大地。",
+          "可感情最怕没半点松快气儿。你习惯拿“有没有用、划不划算”去卡生活里的每件小事，伴侣买束花、周末想赖床点个外卖，你开口就是挑剔说教，拧巴急了还黑脸吼人。把那些严苛的死规矩松开两扣，允许家里多一点不讲道理的情趣和懒散，别把谈恋爱搞成军训拉练。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 让第二个人也会做",
+        "title": "4. 靠真手艺硬熬出铁打家底，切忌眼红快钱与闷头全包",
         "paragraphs": [
-          "店里卷帘门偶尔卡住，只有你知道该往哪边推。每逢你休息，同事站在门口给你打电话。",
-          "找一天跟他一起关店，让他自己试一遍。往后你们俩都能早点回家。"
+          "工程建筑、不动产运营、硬核制造、财税法务、医疗手艺或者疑难危机处理，越需要长周期真功夫打底的行当，越是你的提款机。别人嫌慢嫌苦绕着走的深水区，恰恰替你挡掉了九成浮躁对手，越往后你的招牌越值钱。",
+          "搞钱路上要避开两个大坑：一是看着别人炒风口赚快钱突然眼红下场跟风，投机局根本不合你的脾性，进去十有八九当接盘侠；二是谁干活你都嫌不够细，把所有苦活累活全背在自己一个人身上。学会放权借力，拿八十分标准用人，你才不会被琐事活活累垮。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 己未和丁未放在一起看",
+        "title": "5. 己未与丁未：烈风旱原，对上夏夜烛光",
         "paragraphs": [
-          "这两天的日支都是未，生肖同为羊，本气属土。再看前一个字，己属阴土，丁属阴火。",
-          "夏夜神羊替晚归的人留一盏灯，旷野神羊把通往家门的那段土路铺平。"
+          "把旷野神羊和丁未日的夏夜神羊放在一起看，同样是脚踏原野的羊，心窝里的温度却大不一样。夏夜神羊怀里揣着一豆温润烛火，细腻念旧、看重人情冷暖与小圈子的烟火温馨；旷野神羊则迎着正午烈日与戈壁狂风硬扛，更冷峻、更独立，凡事只看结不结实、能不能顶事。",
+          "夏夜神羊要防的是心肠太软总替别人的情绪背担子；旷野神羊则真该借对方那盏暖灯照照自己，别等苦全吃完了才想起来日子原本可以过得甜一点。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 椅子修好了，去坐坐",
+        "title": "6. 这周放手交出一桩杂活，再买一样纯粹好玩的小东西",
         "paragraphs": [
-          "挑件平日谁都默认归你管的小事，问问家里有没有人愿意换着做。省下来的那个下午，你想拿来做什么？",
-          "要是还没想好，先去院子里坐会儿。"
+          "这周专门跟自己的苦行惯性拧着干两件小事：挑一件你平时总嫌别人干不利索、习惯自己硬扛包揽的常规杂活，说清交付底线后彻底放手交给同事或家人去办，忍住绝不插手返工；下班路上顺手花几十块钱买一样纯粹好看好吃、半点实用功能都没有的小玩意儿带回家。",
+          "试一次你就会发现，别人干到八十分天压根塌不下来，而生活里多那一点不讲性价比的小痛快，反而能把你紧绷了半个月的肩膀彻底松开。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是己未日柱",
+        "title": "7. 属羊不等于己未日，查准完整年月日再读画像",
         "paragraphs": [
-          "用公历生日就能查当天是否为己未日。这里的羊对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「旷野神羊」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "羊年出生不代表日柱就是己未，六十甲子日历按天轮转，每六十天走完一轮。查询准确日柱必须输入完整的出生年月日；要是记不清具体出生在几点钟，直接留空别填，免得瞎猜时辰弄错参考。",
+          "这张卡片不是什么吃苦受累的宿命预告，而是一面照见你超强耐力与紧绷盲区的镜子，出生季节与其他时间刻度还会带来不同细节变化。下方附有香港天文台的历法周期资料，留住你的硬骨头、松开过头的死规矩，好日子就在脚下。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const jiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "生日画像怎么看相处磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

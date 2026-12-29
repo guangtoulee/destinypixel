@@ -5,19 +5,19 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Wu Wu Day Pillar (戊午): The Volcanic Horse",
     "description": "Wu Wu (戊午) pairs Yang Earth with the Horse branch. The Volcanic Horse holds steady through a lot. What’s behind the sharp reply that comes out over something small?",
     "topic": "The Volcanic Horse",
-    "introduction": "Three trips with a car full of luggage and nobody hears you complain. Then someone points out one last box in the corner and you slam your keys down.",
-    "takeaway": "The Volcanic Horse holds steady through a lot. What’s behind the sharp reply that comes out over something small?",
+    "introduction": "Picture a dark basalt mountain looking completely still against the horizon while white-hot magma churns right beneath its crust, and a powerful warhorse charges up the slope. Wu Wu tricks people at first meeting—you come across grounded, patient, and hard to rattle. Underneath sits a furnace of raw drive. You tear through heavy work at full gallop and shrug off minor annoyances, right up until someone crosses your red line and catches an eruption that shakes the whole room.",
+    "takeaway": "Contained heat powers turbines; unguarded eruptions burn down your own camp. Step into cool air before speaking in anger, and never sign big checks on an adrenaline spike.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Wu Wu and the five elements",
+        "title": "1. Two matching sounds, one subterranean furnace",
         "paragraphs": [
-          "Wu Wu is number 55 in the sixty-day cycle. 戊 is Yang Earth, the Day Master. 午 is the Horse branch. Its main element is Fire. The repeated Wu in the name stands for two different characters. Fire generates Earth. The Day Master is Earth.",
-          "The Volcanic Horse is DestinyPixel’s illustrated card for Wu Wu. You see the heat first, though the Day Master here is Earth."
+          "Wu Wu sits at position 55 in the sixty-day calendar cycle. Even though the two characters share a similar Mandarin sound, they paint a striking contrast on the card: solid mountain rock capping the untamed heat of a galloping Horse.",
+          "Pulling a volcanic portrait is not a free pass for a bad temper. What it captures is immense stored momentum—you can shoulder grueling pressure and deliver decisive breakthroughs when stakes run high, provided you respect the pressure valve before frustration blows the lid off."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Wu Wu"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "55 / 60"
             ],
             [
-              "Day Master",
-              "戊 · Yang Earth"
+              "Character card",
+              "The Volcanic Horse"
             ],
             [
-              "Day branch",
+              "Day animal",
               "午 · Horse"
             ],
             [
-              "Principal branch element",
-              "Fire"
+              "Visual mood",
+              "Dark basalt peak & subterranean magma"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: sixty-day calendar cycle reference",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. What about the first three trips?",
+        "title": "2. Dependable mountain exterior hiding a live reactor",
         "paragraphs": [
-          "The first trip was easy enough. You could manage the second. Coming downstairs after the third you saw everyone still standing around chatting.",
-          "The box weighs almost nothing. What stings is that nobody thought to help."
+          "On regular weekdays you look reassuringly steady. You hate petty gossip, keep your word without fanfare, and attack demanding tasks with clean, decisive speed. While others stall in endless meetings, you lower your shoulder and push heavy obstacles straight out of the road.",
+          "That calm exterior makes your rare blowups twice as shocking. Because you swallow small irritations silently for months, people assume nothing bothers you—until one boundary breach triggers a scorched-earth outburst where you spare nobody's pride. Learning to vent pressure early keeps that contrast from scaring away allies."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · Who hears the sharp reply?",
+        "title": "3. Blazing loyalty shadowed by sudden shockwaves",
         "paragraphs": [
-          "After a miserable afternoon, someone at home asks where the salt is. “Find it yourself.” The look on their face tells you how that came out.",
-          "“Sorry I snapped. I made half the trips by myself today and I’m still angry about it.”"
+          "Mind games and passive-aggressive hints drive you crazy; you fall for direct, candid partners who say what they mean. Once committed, you stand like a glowing shield between your loved one and the outside world, backing them fiercely when trouble knocks.",
+          "Your relationship Achilles' heel is the thirty-second eruption. Saying brutal, unfiltered things in a flash of rage can undo years of quiet devotion, even when your anger cools ten minutes later. The moment heat rushes to your temples, walk out the door for five minutes of cold air before letting a single sharp sentence leave your mouth."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · A short crew",
+        "title": "4. Built for big-surge ventures, guarded by cold math",
         "paragraphs": [
-          "One look at the load tells you how late this crew will be working. Say “I’ve got it” and everybody assumes you’re on schedule.",
-          "Count the trips out loud. It’s easier to call for help now than to find another van at closing time."
+          "Slow-drip clerical routines bore you stiff. Heavy operations, infrastructure, energy, real estate, competitive sports business, and bold turnaround projects fit your high-torque rhythm. Your best money often arrives in concentrated surges—quiet preparation followed by major deals that feed the business for years.",
+          "Your financial danger zone is signing huge commitments while riding an emotional high or a wounded ego. Bold conviction wins territory, yet impulsive all-in bets can crater cash reserves overnight. Pair yourself with an unflappable numbers partner and enforce a mandatory overnight cooling period before wiring major capital."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Wu Wu and Wu Shen",
+        "title": "5. Wu Wu and Wu Shen: erupting peak versus rich ore mountain",
         "paragraphs": [
-          "The Day Master stays the same, Yang Earth. Look at the animal to spot the change. The Horse branch carries Fire and the Monkey carries Metal.",
-          "The Volcanic Horse brings to mind heat beneath rock. The Mineral Ape draws attention to what comes out of the rock."
+          "Compare The Volcanic Horse with Wu Shen, The Mineral Ape, and you meet two mountain-scale heavyweights running on different engines. The Volcanic Horse carries molten fire inside the rock—built for explosive charges, gutsy turning points, and sheer willpower. The Mineral Ape holds dense veins of ore deep underground, excelling at cool calculation, resource extraction, and turning raw bulk into practical machinery.",
+          "Where The Mineral Ape has to guard against over-calculating until bold passion dries up, The Volcanic Horse benefits hugely from borrowing a slice of that cool arithmetic before charging down the hill."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. While you can still ask nicely",
+        "title": "6. Enforce a five-minute walkout and an overnight check rule",
         "paragraphs": [
-          "Next time somebody says there’s only a little left, look at what you’re already carrying. If your hands are full, ask for help with one particular job.",
-          "“Could you take that box upstairs while I park the car?”"
+          "Install two non-negotiable circuit breakers starting this week: whenever an argument at home or work makes your jaw clench and your volume spike, cut your sentence off mid-breath and walk outside into fresh air for five full minutes; and whenever a big purchase or investment excites you, sleep on the numbers overnight before signing.",
+          "Five minutes outside will never weaken a legitimate boundary, yet it stops ninety percent of the scorched-earth remarks and impulsive bets you would regret by morning."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Horse year on the calendar does not equal Wu Wu",
         "paragraphs": [
-          "To check for a Wu Wu day, use the year, month and day of your birth in the Gregorian calendar. The Horse here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Volcanic Horse scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in the year of the Horse does not automatically give you the Wu Wu day card; the sixty-day cycle rotates one day at a time. Enter your complete birth year, month, and day to look up your pillar, leaving an uncertain birth hour blank rather than guessing.",
+          "Use this day portrait to spot where your momentum shines and where pressure builds up unseen, remembering that birth season and wider time markers add extra nuance. The Hong Kong Observatory reference below outlines the historical sixty-day calendar cycle."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Birthday portraits and relationship dynamics",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "戊午日柱详解：熔岩神驹",
     "description": "戊午日柱，阳土配午（马）。熔岩神驹平时撑得住事，积了很久的火气却容易在一句小事上冒出来。那口气从哪儿来的？",
     "topic": "熔岩神驹",
-    "introduction": "一车行李你搬了三趟，谁都没听见你喊累。有人指着墙角说还剩个纸箱，你忽然把手里的钥匙重重往桌上一放。",
-    "takeaway": "熔岩神驹平时撑得住事，积了很久的火气却容易在一句小事上冒出来。那口气从哪儿来的？",
+    "introduction": "远远望去是一座沉稳黝黑的岩石大山，地壳底下却翻涌着上千度的滚烫岩浆，山脊上还奔腾着一匹烈性战马——这就是戊午藏得极深的劲爆底色。刚认识你的人总觉得你厚道踏实、压得住阵脚；只有离得近的人才知道你体内装了个高温反应堆。干起活来雷厉风行，平时鸡毛蒜皮挺能忍，可一旦有人踩过你的红线，瞬间掀桌炸裂的威力能把全场震懵。",
+    "takeaway": "管得住阀门的岩浆是重型发动机，管不住阀门就是炸自家营地的火药桶。火冲脑门时先出门吹五分钟冷风，上头时绝不掏大钱拍大板。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 戊午的五行怎么看",
+        "title": "1. 读音相近的两个字，藏着黑岩裹烈焰的猛劲",
         "paragraphs": [
-          "戊午排在六十甲子的第55位。戊属阳土，叫作日主。午对应马，本气属火。戊和午读音相近，前一个看土，后一个看火。这一组是火生土，日主属土。",
-          "「熔岩神驹」是 DestinyPixel 给这张卡起的名字。岩层下面藏着热，画面上很容易先看见火。查日主时要看前一个字，属土。"
+          "戊午排在六十甲子日历循环的第 55 位。这两个字在普通话里读音相近，凑在一起却画出了极具张力的反差：外层是敦实厚重的黑岩山体，里头是烈马奔腾般的滚烫热浪。",
+          "抽到火山烈马这张卡，可不是给乱发脾气发免死金牌。它点破的是你体内惊人的蓄能体质——别人扛不住的高压硬仗你能稳稳顶住并打出爆发一击，前提是别把闷气憋到临界点才一次性炸开。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "戊午"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "55 / 60"
             ],
             [
-              "日主",
-              "戊 · 阳土"
+              "卡片称号",
+              "熔岩神驹"
             ],
             [
-              "日支",
+              "日支生肖",
               "午 · 马"
             ],
             [
-              "地支本气",
-              "火"
+              "画面底色",
+              "黑岩火山与奔涌熔岩"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期参考",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：东方传统自然意象哲学",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 前几趟怎么没说",
+        "title": "2. 平日沉稳如山，踩到红线六亲不认",
         "paragraphs": [
-          "头一趟想着顺手，第二趟觉得还能行。第三趟你从楼上下来，几个人还站在原地聊天，心里已经有点不舒服。",
-          "那只纸箱轻得很。让你恼火的是，怎么没一个人想着来搭把手？"
+          "在日常牌桌上你半点不轻浮，说话算话、不爱嚼舌根，碰上难啃的硬任务从不推诿扯皮，闷声把肩膀顶上去三下五除二就能推平。这种靠谱的厚重感，让你在团队和朋友圈里特别有分量。",
+          "可你外稳内烈的反差一旦爆出来也真吓人。平时小委屈你全往肚子里压，别人还当你好欺负没脾气；等哪天触到底线，你压根不给缓冲预警，当场翻脸掀桌、谁的面子也不给。学会平时有刺早挑、有话早说，才不会攒成一场伤敌一千自损八百的大喷发。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 别让最近的人挨那一下",
+        "title": "3. 滚烫护短的靠山，别让三十秒气话寒了真心",
         "paragraphs": [
-          "外头受了气，回家听到一句“盐放哪儿了”，你回了一声“自己找”。对方愣了一下，你也听出这句话有多冲。",
-          "“对不起，刚才话说重了。今天搬家我一个人跑了好几趟，憋了一肚子气。”"
+          "你在感情里最烦猜心游戏和阴阳怪气，就喜欢真诚爽利、有话直说的敞亮伴侣。一旦认准了人，你就像堵烧得滚烫的挡风墙，扛责任、护短兜底毫不含糊，给足对方踏实感。",
+          "可你最大的感情杀手就是突然爆炸的那三十秒。气冲脑门时说话不留半点活口，哪怕十分钟后你火消了恨不得抽自己一巴掌，伴侣被吓退的心也很难捂回原样。记住，火往上撞的时候闭紧嘴巴先撤出房间吹五分钟冷风，绝不带气放狠话，是你守护感情的保命符。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 人手不够时",
+        "title": "4. 开张吃三年的重头生意经，拍板前先泼盆冷水",
         "paragraphs": [
-          "开工前看一眼货单，你已经知道靠眼前这几个人得忙到几点。说一句“我来吧”，大家都以为来得及。",
-          "把趟数和时间算给大伙儿听。早些叫人，比快关门时再满街找车从容。"
+          "一分一厘抠小账的流水活儿太憋屈你的爆发力。基建实业、能源重工、大宗资产运营、强竞争商业攻坚或者大型赛事项目，越是大开大合、需要硬魄力破局的战场越合你的胃口。你的财路往往走脉冲式——蓄力沉潜多时，一单打穿就能吃上好几年。",
+          "搞钱路上最险的坑，是热血上头或赌气时孤注一掷砸重金。顺风冲锋时你容易高估胜率，把全副筹码一把推上桌。凡是动大钱的买卖，身边务必配个冷血算账的搭档给你泼冷水，硬压二十四小时算清最坏退路再签字。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 戊午和戊申放在一起看",
+        "title": "5. 戊午与戊申：喷发火山，对上深山富矿",
         "paragraphs": [
-          "两边的日主都是阳土。差别在后一个字，午对应马，本气属火，申对应猴，本气属金。",
-          "熔岩神驹让人想到山底下的热，富矿神猿让人想到从岩层里取出来的矿石。"
+          "把熔岩神驹和戊申日的富矿神猿摆在一起看，两张卡都有高山般的厚重体量，山肚子里的货色却完全两样。熔岩神驹怀里揣的是滚烫岩浆，靠高热冲劲正面破局、打硬仗拿大单；富矿神猿山腹里埋的则是实打实的精良矿脉，脑子活、算盘精，最擅长把厚实家底拆解成精密运转的生财机器。",
+          "富矿神猿要防的是算得太精太细、少了点振臂一呼的热血劲头；而熔岩神驹恰恰该借对方三分冷静折算的本事，别让一时豪气烧穿了辛苦攒下的家底。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 趁还有商量的心情",
+        "title": "6. 太阳穴发紧立刻出门走五分钟，动大钱一律过夜再签",
         "paragraphs": [
-          "下次有人说“就剩这点儿了”，先看看自己手里还有多少东西。真腾不开手，直接点一个说得清的忙请他帮。",
-          "“这个箱子麻烦你拿上去，我去把车停好。”"
+          "从这周起给自己装两道零例外的物理保险丝：不管是跟伴侣拌嘴还是在酒桌上被人激将，只要察觉太阳穴发紧、嗓门往上飙，立刻把嘴里后半句咽回去，转身去楼下或走廊吹五分钟冷风再回来；凡是涉及大额转账、投资拍板的决定，不管当时看着多像千载难逢，一律强迫自己睡一觉过夜再落笔。",
+          "五分钟冷风吹不散你的真本事，却能替你拦下九成事后悔青肠子的狠话和冲动烂账。收放自如的火山，才是谁也撼不动的真靠山。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是戊午日柱",
+        "title": "7. 属马不等于戊午日，核准完整生日再对号入座",
         "paragraphs": [
-          "用公历生日就能查当天是否为戊午日。这里的马对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「熔岩神驹」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "马年出生不代表日柱就是戊午，六十甲子日历每天轮转一格，和年份生肖各走各的线。查自己的卡片请输入准确的出生年月日；要是不确定具体出生在几点钟，留空不填最科学，别随便猜个时辰凑数。",
+          "这张卡片不是给谁贴坏脾气的标签，而是帮你摸清自己体内那台重型引擎的发力点与过热红线，出生季节与其他时间刻度还会带来细微差异。下方附有香港天文台的历法资料供核查周期，懂蓄力又懂降温，你的路只会越走越宽。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const wuWuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "生日画像怎么看相处磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

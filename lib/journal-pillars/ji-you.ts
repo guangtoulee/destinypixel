@@ -5,19 +5,19 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ji You Day Pillar (己酉): The Harvest Rooster",
     "description": "Ji You (己酉) pairs Yin Earth with the Rooster branch. The Harvest Rooster knows how to enjoy a meal after a long day. What would let you put that one unfinished job out of mind?",
     "topic": "The Harvest Rooster",
-    "introduction": "The rice is ready. You slide a spatula under the golden crust and lift it out in one piece. It might be the most satisfying moment of a long day.",
-    "takeaway": "The Harvest Rooster knows how to enjoy a meal after a long day. What would let you put that one unfinished job out of mind?",
+    "introduction": "Forty-sixth in the sixty-day cycle, Ji You strolls onto the scene as The Harvest Rooster: a sleek golden rooster pacing leisurely across ripe autumn wheat fields, spilling bright gold coins with every unhurried peck. While half the world gives itself ulcers chasing impossible status ladders, your nerves stay wonderfully steady—even in chaos, you refuse to skip a good hot meal. Your gift is warm, grounded discernment; your trap is heavy comfort-zone inertia that refuses to budge once life hits seventy percent cozy.",
+    "takeaway": "Knowing how to enjoy a full table keeps you sane when anxious strivers burn out. Just never confuse peaceful contentment with handing your brain and future plans over to autopilot.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Ji You and the five elements",
+        "title": "1. A golden rooster foraging calmly across ripe autumn grain",
         "paragraphs": [
-          "Ji You is number 46 in the sixty-day cycle. 己 is Yin Earth, the Day Master. 酉 is the Rooster branch. Its main element is Metal. Earth generates Metal. Here the Day Master is Earth.",
-          "The Harvest Rooster is DestinyPixel’s illustrated card for Ji You. With the grain safely stored, there’s time to taste the new rice."
+          "Ji You sits at position forty-six in the sixty-day calendar cycle. On the DestinyPixel card, The Harvest Rooster wanders unhurriedly through endless golden wheat under crisp autumn light, pecking ripe grain while coins tumble onto warm soil. Nothing in this picture is frantic or starved—it is ripe timing, good appetite, and calm enjoyment of what sits right in front of you.",
+          "In real-world personality, that autumn field shows up as enviable emotional steadiness. People relax around you because you are easygoing, sensory-minded, and immune to manufactured panic. Yet ripe fields carry an obvious hazard: once your perch feels warm and well-fed, wild horses struggle to drag you toward any uphill climb."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Ji You"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "46 / 60"
             ],
             [
-              "Day Master",
-              "己 · Yin Earth"
+              "Character card",
+              "The Harvest Rooster"
             ],
             [
-              "Day branch",
+              "Day animal",
               "酉 · Rooster"
             ],
             [
-              "Principal branch element",
-              "Metal"
+              "Visual mood",
+              "Golden wheatfields & ripe harvest"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: 60-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Knowing when you have enough",
+        "title": "2. Unflappable lover of good meals who stalls out at seventy percent",
         "paragraphs": [
-          "While friends count the sights they can fit into a day, you’d happily spend the afternoon waiting for the dessert cart to come by.",
-          "Some things take more than patience. The kitchen tap has dripped for a month, though someone remembers to empty the bowl every day."
+          "You have one of the lowest anxiety settings in the entire sixty-day lineup. Good food, pleasant company, decent sleep, and unpretentious humor matter far more to you than winning cutthroat office bragging rights. Friends love your steady temper because you rarely pick petty fights or judge how other people live.",
+          "Let us be blunt about the shadow side, though: when your lazy streak locks in, nobody on earth can rush you. If seventy percent effort buys a comfortable life, you will flatly refuse to sweat for the remaining thirty. Years can slip past inside the same familiar rut while you wave off timely upgrades simply because moving requires too much bother."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · Who’s waiting for the plumber?",
+        "title": "3. Warm kitchen companionship tested by coasting on big decisions",
         "paragraphs": [
-          "A few drops hardly bother you. Your partner empties the bowl every morning before work. That daily bend down to the floor explains the difference.",
-          "“I’m home tomorrow morning. I’ll call the plumber.” That’s a relief after weeks of “We really ought to fix that.”"
+          "High-drama toxic romance holds zero appeal for you. You want a partner you can laugh and eat well with—turning ordinary weeknight dinners, grocery runs, and lazy Sundays into genuinely restorative domestic warmth. With an equally relaxed partner, your home feels like a haven.",
+          "Friction flares when you pair up with someone ambitious who wants to build, relocate, or level up together. While they haul the heavy cart uphill, your habit of shrugging off long-range planning and dodging uncomfortable effort makes them feel utterly stranded. Comfort stays sweet only when you step up and shoulder half the serious decisions instead of coasting in the passenger seat."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · The job you keep putting off",
+        "title": "4. Sharp nose for everyday cash-flow businesses, allergic to lazy due diligence",
         "paragraphs": [
-          "You can tell at a glance how much produce the shop needs. The supplier’s new order form has sat unopened in your top drawer for days.",
-          "Try filling in yesterday’s order. Ask about any unfamiliar boxes while the driver’s still there."
+          "Cutthroat speculative gambling does not fit your temperament, yet you possess keen instinct for tangible everyday demand. Food and beverage concepts, neighborhood retail, commercial property leasing, conservative wealth planning, and lifestyle or leisure services suit your practical taste. Customers trust you because you know immediately whether a product actually feels good to eat, wear, or use.",
+          "Your worst money mistakes happen when laziness hijacks your judgment. Eager for hands-off income without daily grind, you can get seduced by smooth-talking partners pitching effortless dividends—handing over capital without checking the books yourself. Even the steadiest cash cow leaks dry if the owner refuses to audit the numbers."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ji You and Wu Shen",
+        "title": "5. Ji You vs. Wu Shen: The Harvest Rooster and The Mineral Ape",
         "paragraphs": [
-          "Ji You pairs Yin Earth with the Rooster. Wu Shen pairs Yang Earth with the Monkey. Both branches have Metal as their main element.",
-          "The Mineral Ape tries three jam recipes with a basket of fruit. The Harvest Rooster saves the two ripest pieces to eat fresh."
+          "Compare Ji You (The Harvest Rooster) with Wu Shen (The Mineral Ape) and you meet two unapologetic lovers of good living who operate at completely different speeds. The Mineral Ape craves novelty, lively crowds, and fresh deal tables—constantly hopping across town to sample the newest room in sight.",
+          "The Harvest Rooster prefers familiar ground, predictable rhythm, and a quiet table where nobody has to perform. Where The Mineral Ape risks burning profits on restless showmanship, your danger is nesting so deeply inside a cozy corner that your skills rust while the market moves on without you."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Before lunch",
+        "title": "6. Tackle one postponed hard task before lunch and verify your own books",
         "paragraphs": [
-          "Choose a chore you think about every time you walk past it. While lunch cooks, do the first part, like sending a photo of the leak to the plumber.",
-          "The reply can wait. Eat while it’s hot."
+          "Pick the one tedious, high-impact obligation you have been putting off for weeks because life feels comfortable enough without it—renegotiating a lease, auditing an investment statement line by line, or mapping a concrete next step with your partner. Lock forty-five distraction-free minutes before lunch tomorrow and finish the ugly paperwork before rewarding yourself with a good meal.",
+          "Make one iron financial rule for yourself: never put money into any hands-off venture whose raw receipts and downside contract terms you have not personally inspected from top to bottom."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Rooster birth year is not the same thing as a Ji You day",
         "paragraphs": [
-          "To check for a Ji You day, use the year, month and day of your birth in the Gregorian calendar. The Rooster here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Harvest Rooster scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in a Rooster year does not automatically assign you the Ji You Day Pillar. Because the sixty-day cycle rotates day by day independently of the year sign, only your complete Gregorian birth date identifies which day pair belongs to you. Leave an unknown birth hour blank rather than guessing.",
+          "The calendar structure draws on traditional sexagenary timekeeping documented by the Hong Kong Observatory, while The Harvest Rooster portrait reflects real-world habits in plain language—not a mystical guarantee of effortless luck. Keep your gift for calm enjoyment, keep one sharp eye on the ledger, and move your feet when key turning points arrive."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "己酉日柱详解：丰收神凤",
     "description": "己酉日柱，阴土配酉（鸡）。丰收神凤懂得在忙完之后好好吃顿饭。还有件事一直拖着，怎么才能真歇下来？",
     "topic": "丰收神凤",
-    "introduction": "米饭刚熟，锅边结了薄薄一圈焦壳，你拿铲子把它完整地起了出来。忙了一天，最让你满意的也许就是这几分钟。",
-    "takeaway": "丰收神凤懂得在忙完之后好好吃顿饭。还有件事一直拖着，怎么才能真歇下来？",
+    "introduction": "己酉排在六十甲子第四十六位，官方卡片称号是「丰收神凤」：秋日一望无际的金黄麦田里，一只羽翼华贵的金凤慢悠悠踱着步，低头每啄一口饱满麦穗，就有亮闪闪的金币落在田埂上。别人活得紧绷焦虑像拉满的弓，你却天生自带松弛感与好口福，天塌下来也得先吃顿热乎饭再说。你的福气是心态稳、直觉准、不内耗；软肋则是懒筋一犯谁也催不动，有七分饱就绝不肯出十分汗。",
+    "takeaway": "懂得享受热气腾腾的现成日子，是你比焦虑狂活得通透的本事；但别把图省心当成甩手不管账的借口，关键节点肯迈腿才守得住粮仓。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 己酉的五行怎么看",
+        "title": "1. 金秋麦浪里闲庭信步、低头啄穗的金凤",
         "paragraphs": [
-          "己酉排在六十甲子的第46位。己属阴土，叫作日主。酉对应鸡，本气属金。土生金，日主看土，日支本气看金。",
-          "「丰收神凤」是 DestinyPixel 给这张卡起的名字。谷粒收进仓，终于到了坐下来尝尝新米的时候。"
+          "己酉位于六十日循环的第四十六位。端详「丰收神凤」这张像素卡，没有刀光剑影的厮杀，也没有苦寒绝境的死扛：秋高气爽的万顷熟麦田里，金凤羽毛油亮、步子舒缓，吃着嘴里的熟麦穗，脚边自然滚落金灿灿的收成。整幅画面写满了四个字——知足有余。",
+          "落到真人脾性上，你身上有种极其难得的不慌张。你不爱跟人恶性内卷，对吃穿品质和生活舒适度却格外敏锐，往哪儿一坐都能把周围紧绷的气氛抚平。但麦田太肥沃也容易养懒骨头：只要眼下小日子还过得去，让你跳出熟门熟路的安乐窝去啃硬仗，简直比拔你的毛还难。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "档案项",
             "己酉"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "46 / 60"
             ],
             [
-              "日主",
-              "己 · 阴土"
+              "卡片称号",
+              "丰收神凤"
             ],
             [
-              "日支",
+              "日支生肖",
               "酉 · 鸡"
             ],
             [
-              "地支本气",
-              "金"
+              "画面底色",
+              "金秋麦浪与饱满丰收"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲思背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 知道什么时候够了",
+        "title": "2. 天生好心态不内耗，唯独懒筋发作起来油盐不进",
         "paragraphs": [
-          "别人算着假期还能多去几个景点，你想在民宿门口坐一下午，等街角卖豆花的小车来。",
-          "也有些事等不来。厨房水龙头滴了一个月，底下那只碗倒是天天有人记得去倒。"
+          "在六十日柱里，你的精神内耗绝对排在最低那一档。你脾气随和、嘴巴会吃、待人宽厚，不爱揪着别人的小毛病上纲上线，跟谁相处都能留出三分余地。哪怕外头风声鹤唳，你回家煮碗热面吃下肚，照样能睡个踏实好觉。",
+          "可熟人最恨铁不成钢的，也是你骨子里那股贪图安逸的惰性。你太容易在七分饱的位置踩刹车了——明明再往前使一把劲就能上一个大台阶，你盘算一下觉得太累太折腾，干脆缩回沙发里装听不见。舒服圈一窝就是三五年，拖延症发作起来连神仙都催不动。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 谁在等师傅来",
+        "title": "3. 最懂把一日三餐过出烟火甜味，最怕遇上拼命伴侣嫌你甩手",
         "paragraphs": [
-          "你觉得漏两滴不碍事，另一半却得赶在上班前倒掉一碗水。你们对麻烦的看法差了每天这一次弯腰。",
-          "“明早我在家，我来约人修。”比“哪天得修修了”听着踏实多了。"
+          "虐恋拉扯、鸡飞狗跳的戏剧化爱情你躲得远远的。你找对象就图个相处舒坦不累心，最擅长陪着伴侣逛菜场、挑馆子、把普通周末的早午晚三餐过得热气腾腾有滋有味。跟同样喜欢慢节奏的人过日子，你们的小家温润得像老火靓汤。",
+          "矛盾往往出在伴侣想往上冲、你却只想原地趴窝的时候。如果另一半事业心强，正咬牙攒钱换房或开辟新局面，看到你天天优哉游哉不操心长远规划、遇到大事还总想当甩手掌柜，迟早会被你这副温吞佛系样气到心凉。小日子要享，家庭重担的扁担你也得主动挑起半边。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 熟手也有不爱碰的活儿",
+        "title": "4. 深耕餐饮租赁与民生口碑最稳当，切忌图省心盲信躺赚画饼",
         "paragraphs": [
-          "店里每天收多少货、备多少料，你心里有数。新来的供货单换了格式，你把它放到抽屉最上层，一直没打开。",
-          "只拿昨天那笔货试填一回。哪格看不懂，趁送货的人还在就问清楚。"
+          "刀口舔血的高杠杆投机买卖根本不适合你，你的财路长在人间烟火的实在需求里。特色餐饮食品、商业铺面租赁、稳健资产配置、社区生活零售或休闲康养服务，凭着你对品质好坏的敏锐直觉和厚道口碑，最容易做成长久细水长流的好生意。",
+          "搞钱上你最大的坑全由「懒得费神」挖出来。因为想找坐着收钱的省心路子，你有时听别人吹嘘「不用管事、稳拿分红」就心动掏钱，懒得亲自去跑现场查底账、抠合同漏洞。记住天下没有不用盯账的铁饭碗，再顺的摊子也得亲手捏住账本才不会漏光。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 己酉和戊申放在一起看",
+        "title": "5. 己酉对比戊申：丰收神凤与富矿神猿的两种享乐派",
         "paragraphs": [
-          "己酉是阴土配鸡，戊申是阳土配猴。虽然生肖不同，两个日支的本气都属金。",
-          "富矿神猿拿一篮果子试做三种果酱，丰收神凤想留两颗最熟的，洗洗就吃。"
+          "把己酉（丰收神凤）和戊申（富矿神猿）摆到一块，两位都是绝不肯亏待自己嘴巴和肚子的生活家，活法却一动一静。富矿神猿爱热闹、爱排场、爱满城跑着攒新局，哪里有新鲜好玩的场子就往哪里钻，花钱交朋友眼都不眨。",
+          "丰收神凤则恋旧又图省心，不喜欢到处应酬撑场面，守着自己熟门熟路的一亩三分地吃饱喝好就觉得神仙不换。富矿神猿要防的是摊子太花把本金造光，而丰收神凤要防的是在安乐窝里待得太懒，等外头天变了才发现翅膀生了锈。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 饭前能办完的那一步",
+        "title": "6. 午饭前先啃掉那件拖了半个月的烦心正事",
         "paragraphs": [
-          "挑一件每次路过都会想起、又懒得动手的事。趁午饭还没好，只做开头那一步，比如把漏水的地方拍给师傅看。",
-          "剩下的等对方回信。饭好了，趁热吃吧。"
+          "把你手头因为嫌麻烦一直拖着没办的那件要紧事挑出来——不管是去核对一笔理财或租约明细、重谈一份合同条款，还是跟伴侣坐下来把明年大开销的账算清。定死明天午饭前关掉闲聊软件硬干四十五分钟，不把这件硬事办利索绝不去吃好饭，专治温吞拖延。",
+          "在钱袋子上给自己立一条铁律：凡是号称「不用你操心就能稳拿回报」的合伙生意或理财项目，只要你懒得亲自查清底层流水和违约条款，一分钱都别往外掏。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是己酉日柱",
+        "title": "7. 属鸡年份不等于己酉日，对准完整公历日期别硬编钟点",
         "paragraphs": [
-          "用公历生日就能查当天是否为己酉日。这里的鸡对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「丰收神凤」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "生肖属鸡指的只是出生年份，跟出生当天的己酉日柱完全不是一回事。六十甲子按日轮转、周而复始，只有输入完整的公历年月日才能查出当天真正的日柱归属。如果记不准具体出生钟点，留空不填最稳妥，别为了好看随便编一个时间。",
+          "这套日期推算源自香港天文台记录的传统六十甲子历法规则，而「丰收神凤」的画像绝不是保佑你不劳而获的迷信签文，而是照出你心态松弛、重口福却易犯懒的真实脾性。护住你的好心态，把盯账和迈腿的勤快劲补上三分，日子自然越过越厚实。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const jiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "关系相处与合盘指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

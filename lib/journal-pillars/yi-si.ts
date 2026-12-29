@@ -5,19 +5,19 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Yi Si Day Pillar (乙巳): The Blooming Serpent",
     "description": "Yi Si (乙巳) pairs Yin Wood with the Snake branch. The Blooming Serpent loves to see a face light up. When everyone goes home, which part of the show would you still want to rehearse?",
     "topic": "The Blooming Serpent",
-    "introduction": "The party has barely started and everyone’s on their phone. You pick up an orange and do an impression of the fruit seller at the market. Even the next table turns to listen.",
-    "takeaway": "The Blooming Serpent loves to see a face light up. When everyone goes home, which part of the show would you still want to rehearse?",
+    "introduction": "Forty-second in the sixty-day cycle, Yi Si comes alive as The Blooming Serpent: a jewel-toned serpent with iridescent scales draped across scarlet tropical blossoms under blazing summer sun. You were never built to blend into beige wallpaper. Give you five minutes in a dull room and you know how to lift the energy, turn heads, and make ordinary moments sparkle. Your gift is unmistakable front-stage magnetism; your trap is letting your mood crash like a summer thunderstorm the second applause fades into routine.",
+    "takeaway": "Charm opens every door fast, yet staying power decides what you actually keep. Build work and love that still hold your loyalty on an unglamorous Tuesday afternoon.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yi Si and the five elements",
+        "title": "1. Glass-bright scales among high-summer blossoms",
         "paragraphs": [
-          "Yi Si is number 42 in the sixty-day cycle. 乙 is Yin Wood, the Day Master. 巳 is the Snake branch. Its main element is Fire. Wood feeds Fire, like twigs kindling a flame.",
-          "The Blooming Serpent is DestinyPixel’s illustrated card for Yi Si. A slight movement among the flowers draws your eye to the snake."
+          "Yi Si occupies the forty-second spot in the sixty-day cycle. On the DestinyPixel card, The Blooming Serpent coils gracefully through lush hibiscus blooms drenched in midday gold, every scale catching light like blown glass. Nothing in this scene hides underground—it is color, poise, and vivid presence out in full view.",
+          "In real life, that sunlit garden shows up as natural camera-readiness and social agility. You spot beauty fast, dress an idea in unforgettable language, and sense what makes a crowd lean forward. The flip side of living in full sun is heat fatigue: when nobody claps or the day turns repetitive, your patience evaporates at startling speed."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Yi Si"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "42 / 60"
             ],
             [
-              "Day Master",
-              "乙 · Yin Wood"
+              "Character card",
+              "The Blooming Serpent"
             ],
             [
-              "Day branch",
+              "Day animal",
               "巳 · Snake"
             ],
             [
-              "Principal branch element",
-              "Fire"
+              "Visual mood",
+              "Summer blossoms & iridescent scales"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: 60-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A good audience",
+        "title": "2. Effortless crowd magnet with a summer-rain temper",
         "paragraphs": [
-          "Someone laughs so hard they slap the table. You work the gesture right into the story. Half the fun is finding out what the audience gives you back.",
-          "In a quieter room it’s tempting to abandon the story after two lines. Someone might still be waiting to hear who bought the oranges."
+          "Walk into any dinner party, pitch room, or team gathering and you instinctively locate the pulse of the space. You have sharp taste, a quick tongue, and a knack for making people feel seen when you turn your beam on them. Even outside creative circles, you end up being the person everyone remembers from the table.",
+          "What catches friends off guard is how fast your weather flips. Your emotional barometer swings like July skies—radiant and generous while energy runs high, then suddenly prickly, deflated, or icy the moment you feel ignored or bored. Learning not to read a quiet room as a personal slight saves you half your emotional whiplash."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · A quiet seat beside you",
+        "title": "3. Movie-grade courtship colliding with three-minute fever",
         "paragraphs": [
-          "On a long bus ride your favorite listener puts on headphones. Suddenly you’ve got a head full of stories and nowhere to put them.",
-          "At the next stop he hands you an earbud. “There’s a song I want you to hear.” Your turn to listen."
+          "Half-hearted romance does nothing for you. When someone hooks your imagination, you pull out every stop—witty late-night banter, thoughtful styling, unforgettable dates, and electric chemistry that makes your partner feel like the only person on earth. Nobody creates thrilling early momentum quite like you.",
+          "Your classic relationship wreck happens six months later when laundry, bills, and quiet evenings replace fireworks. Suddenly every flaw looks huge, boredom itches under your skin, and your warmth drops twenty degrees overnight—or you stage grand public surprises chiefly to chase a rush your quiet partner never even wanted. Lasting intimacy starts when you stop confusing calm water with falling out of love."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · The second rehearsal",
+        "title": "4. Cash in on visibility, then lock away real craft and savings",
         "paragraphs": [
-          "The first run of a talk goes down beautifully. The second time it’s just you and a kitchen timer. Halfway through you want to start over.",
-          "Go back to the question someone asked. What example would you use if you were giving the whole talk just for that person?"
+          "Hiding in a gray back-office cubicle slowly starves your spirit. You thrive wherever presentation, taste, persuasion, and human attention drive revenue: fashion and beauty branding, public relations, live media, entertainment, experiential marketing, or high-touch client pitching. You know how to turn a flat product into a story people want to join.",
+          "The financial trap waiting for you is living purely off momentum and applause. Fast attention money often flows out just as fast on image upkeep, impulse upgrades, and chasing the next trendy wave. While the spotlight is hot, convert that visibility into hard proprietary skill, long-term contracts, and untouchable savings nobody can take when trends rotate."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Yi Si and Yi Hai",
+        "title": "5. Yi Si vs. Yi Hai: The Blooming Serpent and The Driftwood Boar",
         "paragraphs": [
-          "The Day Master stays the same, Yin Wood. Look at the animal to spot the change. The Snake branch carries Fire and the Pig carries Water.",
-          "The Driftwood Boar lets a story grow in private. The Blooming Serpent likes to try it out while there’s company."
+          "Put Yi Si (The Blooming Serpent) beside Yi Hai (The Driftwood Boar) and you see two wildly different creative temperaments. The Driftwood Boar glides through dark bioluminescent ocean currents, living inside a rich private dreamworld and often hesitant to drag delicate inner visions into harsh daylight.",
+          "The Blooming Serpent moves in the exact opposite direction—straight toward the sunniest branch in the garden. You come alive through expression, audience feedback, and immediate chemistry. Where The Driftwood Boar risks staying hidden forever in private reverie, your challenge is making sure your roots stay fed even when the stage lights click off."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. What still makes you smile?",
+        "title": "6. Finish the unglamorous middle before chasing a new spark",
         "paragraphs": [
-          "Find a recording you once enjoyed making and then left alone. Hide the comments and listen from the beginning. Where do you still smile?",
-          "Try another few lines from there, just for your own amusement."
+          "Watch yourself the next time a project, fitness streak, or relationship enters its flat middle stretch and your brain starts inventing reasons to bail or stir up drama just to feel something bright. Commit to a strict seventy-two-hour cooling rule before quitting or snapping: deliver one concrete promise you already made with zero audience watching, and prove to yourself that your word works without applause.",
+          "Do the same audit on your bank account every payday when visibility pays off. Skim a fixed slice straight into boring, locked-away reserves before spending a dime on celebratory treats or wardrobe upgrades, turning fleeting spotlight heat into real staying power."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Snake year on the calendar is not a Yi Si day",
         "paragraphs": [
-          "To check for a Yi Si day, use the year, month and day of your birth in the Gregorian calendar. The Snake here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Blooming Serpent scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in the Year of the Snake does not automatically make Yi Si your Day Pillar. Because the sixty-day cycle marches straight across months and years without resetting on New Year's Day, only your complete Gregorian birth date reveals your actual day pair. If your exact birth hour was never recorded, keep it blank instead of inventing one.",
+          "The calendar structure rests on traditional sexagenary timekeeping documented by the Hong Kong Observatory, while The Blooming Serpent portrait translates human habits into sharp everyday language. Use it to harness your natural stage presence and steady your follow-through—never as a rigid box telling you how long love or career highs will last."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "乙巳日柱详解：花间灵蛇",
     "description": "乙巳日柱，阴木配巳（蛇）。花间灵蛇喜欢看见别人眼睛一亮。掌声停了，还有哪一点值得留下来慢慢做？",
     "topic": "花间灵蛇",
-    "introduction": "聚会刚开始，大家还低头看手机。你拿起桌上的橘子，学起菜场大叔挑橘子的口气，连隔壁桌的人都转过头来听。",
-    "takeaway": "花间灵蛇喜欢看见别人眼睛一亮。掌声停了，还有哪一点值得留下来慢慢做？",
+    "introduction": "乙巳排在六十甲子第四十二位，官方卡片称号是「花间灵蛇」：盛夏烈日当空的花园里，一条鳞片如彩色琉璃般绚烂的灵蛇盘绕在怒放的朱槿繁花之上。你生来就不是躲在角落当背景板的人，审美毒、嘴又甜，再沉闷的场子只要你进门五分钟就能聊得热气腾腾。你的天赋是让人挪不开眼的感染力；软肋则是脾气和热情都像盛夏雷阵雨，一旦没了掌声与新鲜感，翻脸降温比谁都快。",
+    "takeaway": "把场子热起来是老天爷赏你的本事，能在散场后的平淡日子里守住手艺和真心，才是你真正立得住的底牌。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 乙巳的五行怎么看",
+        "title": "1. 盛夏繁花丛中流光溢彩的琉璃灵蛇",
         "paragraphs": [
-          "乙巳排在六十甲子的第42位。乙属阴木，叫作日主。巳对应蛇，本气属火。木生火，像干枝引燃的一点火光。",
-          "「花间灵蛇」是 DestinyPixel 给这张卡起的名字。花丛里有点动静，人的目光就跟着那条蛇走。"
+          "乙巳位于六十日循环的第四十二位。看一眼「花间灵蛇」的卡面，没有任何阴暗潮湿的角落：正午金灿灿的阳光直晒下来，大朵热带红花开得肆无忌惮，通体透亮斑斓的灵蛇昂着头缠在花枝最显眼的高处。这幅画面的精髓就两个字——亮相。",
+          "放到现实生活里，这就是天生的镜头感与表现张力。你极懂怎么把一件普通小事讲出画面感，也知道怎么穿搭、怎么递话能瞬间抓住全场视线。但长期晒在聚光灯下的代价是耐不住冷清：一旦周围没人接茬捧场，或者日子掉进日复一日的机械重复，你心里那股劲儿立马就像断了电一样蔫下去。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "档案项",
             "乙巳"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "42 / 60"
             ],
             [
-              "日主",
-              "乙 · 阴木"
+              "卡片称号",
+              "花间灵蛇"
             ],
             [
-              "日支",
+              "日支生肖",
               "巳 · 蛇"
             ],
             [
-              "地支本气",
-              "火"
+              "画面底色",
+              "盛夏繁花与琉璃彩鳞"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲思背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 有人回应，越说越有趣",
+        "title": "2. 进门五分钟热翻全场，情绪变天却比夏雨还急",
         "paragraphs": [
-          "讲到一半，有个人笑得直拍桌子，你连他拍桌子的动作都学进去了。你很享受这种你来我往。",
-          "换到安静的场合，刚讲两句没人接话，你就想换个故事。说不定有人还在等着听橘子后来卖给了谁。"
+          "你身上有股讨人喜欢的灵动劲儿，脑子转得快、审美格调高，稍微带点人来疯。越是人多热闹的场合你状态越满，几句俏皮话就能把陌生人逗得心花怒放，哪怕不在文艺圈混，在公司或朋友圈里也是妥妥的气氛担当和颜值门面。",
+          "可熟人最清楚你的脾气有多像七八月的雷阵雨。顺心被捧着的时候你大方又明媚，一旦感觉被人冷落、场面无聊或者期待落空，脸色说沉就沉，甚至原地炸毛甩脸子。别把别人一时的疲惫安静当成对你的怠慢，学会自己给自己续电，才不用天天坐情绪过山车。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 沉默也坐得住",
+        "title": "3. 上头时把恋爱谈成电影，平淡期最怕三分钟热度",
         "paragraphs": [
-          "一起坐长途车，平常最爱听你说话的人戴上了耳机。你突然觉得一路上那些有趣的事都没处讲了。",
-          "到了站，他把一边耳机递给你：“这首歌我想让你听听。”这回换你来听。"
+          "温吞寡淡的相亲式恋爱根本入不了你的眼。你一旦看对眼上头，情话、仪式感、浪漫惊喜全套拉满，能把每个约会都经营得像电影高潮镜头一样让人晕眩。被热恋期的你喜欢上，谁都会觉得自己捡到了宝贝。",
+          "你的感情死穴全在新鲜感退潮之后。等激情期一过，每天面对买菜付账、各自加班的柴米油盐，你心里那点嫌无聊的痒劲儿就开始冒头，态度冷得让伴侣怀疑人生；有时你只顾按自己喜欢的隆重排场制造惊喜，却不管低调的伴侣在众人围观下有多局促。在没有烟花的普通周二晚上依然算数，才叫真本事。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 第二次排练",
+        "title": "4. 最适合吃台前曝光与审美表达的饭，切忌赚快钱不留底",
         "paragraphs": [
-          "第一次试讲满屋叫好，第二次只剩自己对着计时器，讲到一半就想另起炉灶。",
-          "把听众追问过的那一段单独拎出来。要是只给当时举手的那个人再讲一遍，你会举个什么例子？"
+          "把你关在没人看见的后勤格子间里天天填死表格，纯属暴殄天物。你天生适合吃传播、审美与注意力的饭：时尚消费、品牌公关、演艺直播、视觉创意、活动策划或者高客单销售，凡是需要把东西包装得迷人又好卖的赛道，你一上手就比别人灵光。",
+          "搞钱上你最容易栽在「只追风口不攒家底」上。流量和场面钱来得快，你花在撑排场、买开心和换赛道上的钱往往更快。趁着年富力强聚光灯还在你身上，赶紧把台前名气沉淀成别人抢不走的硬手艺、代表作和死期存款，风停的时候你才不会慌。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 乙巳和乙亥放在一起看",
+        "title": "5. 乙巳对比乙亥：花间灵蛇与深海灵猪的内外反差",
         "paragraphs": [
-          "两边的日主都是阴木。差别在后一个字，巳对应蛇，本气属火，亥对应猪，本气属水。",
-          "深海灵猪把故事留在心里，多养些日子。花间灵蛇喜欢趁着座上有人，讲出来听听回声。"
+          "同样带着细腻敏锐的艺术触觉，乙巳（花间灵蛇）和乙亥（深海灵猪）活出了截然相反的朝向。深海灵猪在幽暗极光之海里伴着浮木畅游，满脑子奇思妙想全藏在私人梦境里，恨不得关起门躲开所有嘈杂人群，生怕俗世惊扰了内心的灵感。",
+          "花间灵蛇则偏要爬到阳光最烈的那枝红花上亮出彩鳞。你的灵感必须跟人群碰撞、被眼睛看见、听到现场回响才算真正活过来。深海灵猪要防的是躲在梦里一辈子不肯落地，而花间灵蛇要修的是当看客散尽、房间安静下来时，自己一个人也能待得踏实。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 挑一处自己还喜欢的",
+        "title": "6. 新鲜劲退潮想撂挑子时，先硬扛完无聊的七十二小时",
         "paragraphs": [
-          "翻出一段你曾经很喜欢、后来搁在一旁的录音。关掉评论，自己从头听听，在哪儿你又忍不住笑了？",
-          "要是愿意，就从那里续上一小段，先讲给自己听。"
+          "下次不管是做项目、练手艺还是谈恋爱，只要你心里冒出「好没劲、想换个新的折腾」或者因为没人夸就想甩脸子的念头，给自己立一条死规矩：先闭嘴硬扛七十二小时，把手里答应过别人的那件枯燥小事不打折扣地交差。哪怕全程没有一个人给你鼓掌点赞，也亲手把收尾做漂亮，专治三分钟热度。",
+          "每逢拿到奖金、提成或项目热钱的当天，先趁脑子没热把固定比例的钱转进轻易动不了的储蓄账户，剩下的再去买漂亮衣服、组局庆祝。把台前的风光一笔笔锁成底气，你往后挑剧本才真有自由。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是乙巳日柱",
+        "title": "7. 蛇年出生不代表乙巳日，看准公历日期别乱补时辰",
         "paragraphs": [
-          "用公历生日就能查当天是否为乙巳日。这里的蛇对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「花间灵蛇」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "别把生肖属蛇和乙巳日混为一谈。年份生肖一年才换一次，日柱却是六十天一轮、一天一个样地往前推，必须用完整的公历出生年月日去查才能对上号。如果家里长辈记不清你出生的具体钟点，留空不填才最稳妥，完全没必要瞎编一个时间去凑数。",
+          "历法换算依据的是香港天文台公开的传统六十甲子纪日规则，而「花间灵蛇」的画像不是给你贴什么花心或吃青春饭的宿命标签，而是帮你一眼看穿自己爱热闹、怕平淡的出厂习性。把镜头感用在刀刃上，把耐心补齐，好牌就能打到最后。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const yiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "关系相处与合盘指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

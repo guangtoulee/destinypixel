@@ -1,23 +1,23 @@
 import type { JournalTranslation } from "../journal";
-// Individually authored from the bilingual Wu Chen notes; scenes are illustrative.
+
 export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Wu Chen Day Pillar (戊辰): The Imperial Dragon",
     "description": "Wu Chen Day Pillar · The Imperial Dragon. When everyone turns to you for a decision, whose voice is still missing?",
     "topic": "The Imperial Dragon",
-    "introduction": "“So are we agreed?” The family falls quiet and looks your way. The Imperial Dragon has been drinking tea through the entire debate. You set down the cup. “Can Auntie even get out on Saturday?”",
-    "takeaway": "When everyone turns to you for a decision, whose voice is still missing?",
+    "introduction": "You rarely raise your voice in a crowded room, yet conversations naturally tilt toward your end of the table before any vote gets called. On the surface, The Imperial Dragon looks unhurried, genial, and easy to negotiate with—right up until someone tries to pry their fingers onto the core steering wheel. Underneath that steady, broad-shouldered calm sits a deep strategist who plays for lasting dominion, protects insiders fiercely, and struggles to admit when a fortress built for yesterday needs a window opened today.",
+    "takeaway": "Heavy walls matter because real life can thrive safely inside them. The Imperial Dragon levels up when strength means trusting other people to move the furniture rather than treating every household or team choice as executive turf.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A gate in the wall",
+        "title": "1. Coiled gold on stone ramparts: quiet gravity that outlasts noise",
         "paragraphs": [
-          "Wu Chen (戊辰) is number 5 in the sixty-day cycle. The Day Master is Yang Earth (戊). The Dragon branch (辰) has Earth as its main element. Earth appears twice in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "Packed earth builds up in layers under the Imperial Dragon. From the top of a thick wall it can keep a whole town safe. A good town also needs a gate."
+          "Wu Chen (戊辰) sits at position five of the traditional sixty-day calendar cycle. Picture a commanding golden dragon coiled across ancient palace stone foundations: nothing flashes nervously, nothing scrambles for cheap attention, and everything radiates weight built to outlast ten passing storms. DestinyPixel captures that heavy, enduring presence in our official character card, The Imperial Dragon.",
+          "People who confuse loud bluster with power often misjudge your mild opening manner. You see zero need to bark orders when patience, deep pockets of endurance, and structural positioning settle the outcome anyway. The real tension inside this card is never fragility—it is mistaking a stronghold worth defending for a monument where not a single brick may ever shift."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick facts",
             "Wu Chen"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "5 / 60"
             ],
             [
-              "Day Master",
-              "戊 · Yang Earth"
+              "Character card",
+              "The Imperial Dragon"
             ],
             [
-              "Day branch",
+              "Day animal",
               "辰 · Dragon"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Ancient palace walls & coiled dragon"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: traditional sixty-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: traditional Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A memory for practical details",
+        "title": "2. Personality: easygoing smile outside, iron grip on the wheel underneath",
         "paragraphs": [
-          "You remember which building has no lift and who gets tired on a long drive. People listen because they’ve seen how much trouble that memory saves.",
-          "The relative who dreaded travel last year might be itching for a holiday now. A good memory can make it easy to forget to ask again."
+          "Around colleagues and old friends, you project reassuring weight. You let excitable talkers vent first, keep your cards close to your chest, and rarely waste breath arguing over petty ego scraps. That unreadable composure gives you natural executive gravity: when chaos breaks out, people instinctively look to the calmest anchor in the room.",
+          "Behind that genial facade, though, sits an unapologetic boss mentality. You can yield generously on minor perks, yet on final direction and core authority you refuse to budge half an inch. Once you lock onto a principle or strategy, ten oxen cannot drag you off your spot—turning admirable steadfastness into suffocating rigidity whenever fast-moving conditions demand a nimble U-turn."
         ]
       },
       {
         "id": "love",
-        "title": "3. Choosing a home",
+        "title": "3. Love: standing like a mountain without buying out your partner's vote",
         "paragraphs": [
-          "You bring a tape measure to the viewing. The old dining table will fit by the window. You even come back to listen to rush-hour traffic. That’s a lot of love in the details.",
-          "Your partner prefers the smaller flat above the market because they could buy fresh flowers every day. That pleasure deserves a place in the decision too."
+          "Once The Imperial Dragon claims you as family, your safety net becomes ironclad. You show love by shouldering heavy real-world burdens without complaining—handling emergencies, backing long-term stability, and standing squarely in front whenever trouble knocks. Saying 'do not worry, I have got this covered' is your native romantic dialect.",
+          "The catch arrives when reliable shelter quietly demands total obedience as rent. Look closely at how you react when a partner declines your arrangement or picks a messier route of their own: if saying no to your help makes them look ungrateful in your eyes, protection has slipped into takeover. Real devotion leaves room for two steering hands, not one benevolent monarch and a passenger."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. How open is the question?",
+        "title": "4. Relationship trap: immovable granite and solo executive decrees at home",
         "paragraphs": [
-          "“Let’s talk it over,” you say, unfolding a detailed furniture plan for the first flat.",
-          "If the drawing can change, pass the pencil across. If the table is the one thing you can’t bear to lose, tell the story behind it."
+          "Watch how domestic blowups actually start: aiming to make life smoother for both of you, you quietly research a neighborhood move, a major purchase, or a holiday schedule, vet all the numbers yourself, and drop a ninety-percent finished decision onto the dinner table. You expect gratitude for doing the heavy lifting; your partner feels reduced to rubber-stamping a memo where their daily preferences were treated as footnotes—and when they push back, you harden into immovable granite.",
+          "Winning standoffs by out-stubborning the person you love leaves your palace cold and silent. Put raw options on the table *before* locking your mind: lay out budget, non-negotiables, and trade-offs side by side while choices are still genuinely open. And when you catch yourself bulldozing ahead out of habit, admit plainly that you treated their agreement like a formality instead of hiding behind how hard you researched."
         ]
       },
       {
         "id": "career",
-        "title": "5. A new crew in an old theater",
+        "title": "5. Career: built for big-ticket coordination, heavy assets, and core teams",
         "paragraphs": [
-          "Somebody has to know which door leaks and which light tends to fail. The real test comes when the crew changes and the audience still gets seated on time.",
-          "Watch from the back row the first night a younger colleague takes charge. They may have a perfectly good reason to move the ticket desk."
+          "Chasing quick nickels or hustling tiny short-term gigs bores The Imperial Dragon to tears. You are wired to command heavy resources, long timelines, and complex human machinery: real estate and infrastructure, institutional management, capital allocation, large-scale operations, and executive team leadership all reward your appetite for pulling scattered pieces into one durable platform.",
+          "Your professional blind spot is mistaking sheer mass for invincibility. Because your tried-and-true playbook worked for five straight years, you can dismiss nimble newcomers or shifting customer habits until turning the ship takes twice the cost. Pair your steady hand on major assets with trusted lieutenants whose explicit job is challenging legacy assumptions before concrete sets too hard."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. The Golden Serpent next door",
+        "title": "6. How The Imperial Dragon differs from The Golden Serpent",
         "paragraphs": [
-          "Ji Si follows Wu Chen in the cycle. At a family dinner the Imperial Dragon checks whether the table is big enough.",
-          "The Golden Serpent might spot two estranged relatives side by side and pull up a chair to sit between them."
+          "Carrying Chen (辰) on your day card has nothing to do with being born in a Dragon year—and neighboring day pillars play completely different games even when both understand power. Compare Wu Chen (戊辰, The Imperial Dragon) with the very next day card in the cycle, Ji Si (己巳, The Golden Serpent): one holds ground through unmistakable structural gravity, long-horizon control, and fortress building, while the other works rooms through fluid diplomacy, social intuition, and polished presentation.",
+          "Reading Ji Si alongside Wu Chen highlights two opposite ways people handle pressure—digging deeper foundations versus gliding effortlessly across shifting social currents. Neither style ranks higher in wealth or relationship worth; notice which reflex takes over when your pride gets tested rather than locking yourself inside one rigid label."
         ],
         "sources": [
           {
@@ -98,26 +98,26 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. An afternoon left open",
+        "title": "7. Invite someone in before the blueprint dries into concrete",
         "paragraphs": [
-          "Leave one afternoon blank on the family itinerary. Perhaps there are four hours between lunch and the train. Work out where to leave the bags and keep the rest of the afternoon free.",
-          "Ask the quietest person at the table where they’d like to go. How close was your guess?"
+          "Pick one upcoming plan at home or work where your instinct is to figure out every detail privately first and announce the finished answer—whether it is restructuring a project workflow, booking a shared trip, or reorganizing household finances. Bring the unfinished question to your partner or teammate forty-eight hours earlier than usual, name your one true non-negotiable requirement, and deliberately hand final say over one meaningful piece of the plan to them.",
+          "Pay close attention to the urge in your chest to correct their choice back toward your private blueprint—and let their version stand anyway. You will quickly discover that an alliance grows far sturdier when the people inside it help build the rooms instead of merely living under your roof."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Wu Chen birthday",
+        "title": "8. Check your exact calendar date and leave the boss badge at the door",
         "paragraphs": [
-          "A Dragon year alone can’t tell you whether you were born on a Wu Chen day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Imperial Dragon and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Enter your full Gregorian birthday into our free finder to verify whether your day card is Wu Chen (戊辰); the lookup follows civil calendar dates without inventing unknown birth hours. If your birth fell close to midnight, bring verified clock time and birthplace coordinates into a full chart calculation so solar-time boundaries are checked cleanly.",
+          "Historical calendar references above document the sixty-day cycle framework, while The Imperial Dragon portrait sharpens practical themes of quiet command, big-resource stewardship, fierce protection, and softening stubbornness at home. Use the card to spot where your grip gets too tight—and let real dialogue decide how two people share the wheel."
         ],
         "sources": [
           {
-            "label": "What is a Day Pillar?",
+            "label": "What is a Day Pillar and how date lookup works",
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationship compatibility",
+            "label": "Character dynamics and relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "戊辰日柱：皇陵金龙",
     "description": "戊辰日柱 · 皇陵金龙。一家人都等你拿主意的时候，谁的意见还没听见？",
     "topic": "皇陵金龙",
-    "introduction": "「那就这么办了？」饭桌上各说各话的人忽然都望向你。皇陵金龙刚才一直在喝茶，连筷子都没放下。你搁下杯子，先问了一句「小姨周六出得了门吗？」",
-    "takeaway": "一家人都等你拿主意的时候，谁的意见还没听见？",
+    "introduction": "一屋子人吵得面红耳赤时，你往往是那个端着茶杯不紧不慢、连嗓门都不怎么拔高的人；可怪就怪在，最后拍板定调的眼神，全场总会下意识往你这边看。戊辰「皇陵金龙」平时看着厚道沉稳、什么都好商量，唯独谁想伸手抢走核心方向盘的时候，才会领教到什么叫城府深不见底的掌盘狠劲。你天生扛得住大事、护得住自己人，最险的暗礁，却是把一座值得守的城池守成了半块砖都不准挪动的死规矩。",
+    "takeaway": "地基打得再厚实，也是为了让人在里头活得舒坦。皇陵金龙真正的破局，是学会把家里的老板架子卸在门外，让身边人也有挪一把椅子的拍板权。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 城墙和城门",
+        "title": "1. 厚重城垣上的盘踞金龙：不靠嗓门镇场子的定盘星",
         "paragraphs": [
-          "戊辰在六十甲子中排第5。戊属阳土，是这一日的日主。辰对应龙，本气属土。单看这两项，土与土相逢。传统八字还会结合季节和其余三柱来读。",
-          "厚土一层一层夯实，才筑得起高墙。皇陵金龙伏在墙头，守住了一方安稳。画这座城的时候，还得给人留扇能进出的门。"
+          "戊辰排在传统六十甲子历法循环的第五位。画面是一条气势沉凝的金龙稳稳盘踞在巍峨厚重的石筑宫垣之上：不乍呼、不乱窜，风吹雨打几个季节过去，脚下的基石依然纹丝不动。DestinyPixel 用「皇陵金龙」这张角色卡，把这份天生自带压舱石分量的稳重气场立在了明处。",
+          "习惯只看谁跳得高、叫得响的人，头一回打交道很容易把你的宽厚当成老实没脾气。其实你心里明镜似的：能靠底盘实力和长线布局稳赢的牌，犯不着在嘴皮子上争高低。这张卡真正的张力从来不是软弱，而是容易把「守得住家底」硬生生拧成「老规矩一步都不能改」。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "戊辰"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "5 / 60"
             ],
             [
-              "日主",
-              "戊 · 阳土"
+              "卡片称号",
+              "皇陵金龙"
             ],
             [
-              "日支",
+              "日支生肖",
               "辰 · 龙"
             ],
             [
-              "日支本气",
-              "土"
+              "画面底色",
+              "厚重城垣与盘踞金龙"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：传统六十甲子历法说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：中国传统自然哲学背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 心里有一本老账",
+        "title": "2. 性格反差：看着宽厚不争高低，骨子里核心控制权半寸不让",
         "paragraphs": [
-          "谁家没有电梯，哪位老人坐不了长途车，你都记得。大家愿意听你一句，多少跟这些年你替他们省过的麻烦有关。",
-          "只是去年怕坐车的人，今年也许很想出趟远门。旧经验太管用，有时就忘了再问一次。"
+          "在熟人和下属眼里，皇陵金龙自带一股不怒自威的定力。别人慌成一团时你照样气定神闲，脸上喜怒不形于色，谁也摸不透你肚子里藏了几手后招。你懒得在鸡毛蒜皮的小便宜上跟人计较，甚至挺乐意给身边人留足面子，让人觉得你这靠山又厚道又稳当。",
+          "可一旦触碰到核心决策权，你骨子里真大佬的霸道劲儿就全露出来了。小事怎么都行，大方向必须听你的；只要是你心里认准了的死理，十头牛一块儿拽都拉不回头。这份笃定在打硬仗时是主心骨，可赶上风向突变需要掉头的时候，太稳太固执就会让你错过最轻巧的转身窗口。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 把家安在哪里",
+        "title": "3. 恋爱模式：天塌下来有你顶着，但护短不等于接管对方人生",
         "paragraphs": [
-          "看房时你带了卷尺，知道那张旧餐桌得靠窗放，还特意下楼听了听早高峰的车声。爱一个人的心思，都用在这些地方了。",
-          "他喜欢的却是另一间小房子，推开门便是菜场，能天天去买鲜花。这份喜欢也有分量。"
+          "跟皇陵金龙谈恋爱，安全感绝对是实打实顶满的。你一旦把对方划进「自己人」的圈子，护短护得毫不含糊：遇到难事你第一个冲上去扛雷，买房安家、长远保障你早就默默盘算妥当，最爱用一句「别怕，天塌下来有我顶着」给足伴侣底气。",
+          "但这里头最容易走偏的一步，就是把「我罩着你」悄悄变成了「什么都得按我的办」。仔细瞧瞧当伴侣不想按你的安排走、想自己折腾一回时你的脸色——如果对方一拒绝你的好意就被你扣上「不知好歹」的帽子，那份厚重的爱意就会压得人喘不过气。好的肩膀是让人靠着歇脚的，不是把人圈起来听令的。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 商量还有没有用",
+        "title": "4. 相处死穴：别在家里开董事会，吵起架来软硬不吃最憋屈",
         "paragraphs": [
-          "两套房子都看完，你说「咱们商量一下」，手里却拿着给第一套房画好的家具摆放图。",
-          "要是那张图还能改，不妨把铅笔递过去。要是确实舍不得，就说说那张旧桌子对你有多重要。"
+          "家里最伤和气的导火索，往往出在你「好心办霸道事」上：比如为了换房子、买大件或定全家行程，你一个人闷头查完所有资料、算清全部利弊，直接把敲定九成的现成方案拍到饭桌上等对方点头。你觉得自己把苦活累活全干了，伴侣却觉得自己的喜好、朋友和生活习惯成了可有可无的批注；等对方一提反对意见，你立马变成一块油盐不进的顽石，软硬不吃死扛到底。",
+          "在爱人面前靠比谁骨头硬赢下争吵，赢了道理也把家冻成了冷宫。下次遇上两个人的大事，在方案还没定型前就把底牌摊开：预算多少、底线在哪、还剩哪些活口一起商量，让对方从头参与拍板。要是你习惯性先斩后奏跑快了，干脆利落认一句「是我急着拍板，没先问过你的心意」，半点不丢你当家人的威信。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 把老地方交给新人",
+        "title": "5. 职场与搞钱：小打小闹入不了眼，天生适合控大盘、管重资源",
         "paragraphs": [
-          "管一座老剧场，哪盏灯容易坏、哪个门下雨会漏，得有人记得清楚。换一班人，观众照样能准点入座，才见这份功夫。",
-          "头一回让年轻人带班，坐到最后一排看看。只要开场顺利，检票的桌子挪到哪边，也许可以听他的。"
+          "倒腾仨瓜俩枣的零碎快钱，根本提不起皇陵金龙的兴致。你的胃口和耐力天生冲着重资产、长周期与大盘子去：地产基建、大型工程统筹、企业核心管理、资本与供应链整合、公共机构与平台型业务，越是需要镇得住场子、拢得住各路人马的大项目，越能让你吃上厚实的大肉。",
+          "事业上唯一要防的暗亏，是守成守得太死。过去五年屡试不爽的老打法，容易让你对新冒出来的轻巧玩法嗤之以鼻，等到大船真搁浅了再想调头就费老劲了。在核心班子里故意留一两个敢跟你说逆耳真话的敏捷派副手，逼着自己定期给老城墙开扇透气窗，你的基业才能一直活络下去。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 隔壁的流金灵蛇",
+        "title": "6. 皇陵金龙与流金灵蛇：挨着的两张卡，完全不同的掌局法",
         "paragraphs": [
-          "戊辰之后是己巳。皇陵金龙去张罗一场家宴，先看桌子坐不坐得下。",
-          "流金灵蛇进门，可能先发现有两个久没来往的人并肩坐着，顺手过去添了把椅子。"
+          "日柱里带个辰字，说的是你出生那一天的历法坐标，跟属龙那年出生可不是一码事。把戊辰「皇陵金龙」跟紧挨着它的下一张卡己巳「流金灵蛇」摆在一块儿看特别有意思：皇陵金龙靠的是不动如山的底盘、重资源控场和硬气兜底；流金灵蛇靠的则是滴水不漏的社交身段、察言观色的灵巧和人脉流转。",
+          "对照这两张卡，你能一眼看清两种截然不同的处世兵器——一个是筑起高墙稳坐中军帐，一个是顺着风向把全场哄得妥妥帖帖。两套活法没有高低贵贱之分，也不替谁的财运或姻缘排座次；看看自己在压力袭来时下意识先攥紧控制权还是先护住体面，比死抠标签管用得多。"
         ],
         "sources": [
           {
@@ -225,26 +225,26 @@ export const wuChenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 留一个空白的下午",
+        "title": "7. 趁方案还没冻成水泥，先留一块拍板权给身边人",
         "paragraphs": [
-          "下次排全家的假期，有半天先别填。比如周六吃过午饭，离晚上的火车还有四个钟头。先看看行李能存在哪儿，去哪里玩就留到那天再定。",
-          "问问平时最少提意见的那个人想去哪儿。真去了再看，跟你原来的安排差得远不远。"
+          "挑一件这礼拜家里或团队里正要定的实事——不管是改一条工作流程、敲定周末怎么安排，还是添置一件大东西。打破你平时「自己先在肚子里盘算成熟再拿出来走过场」的习惯，故意提前两天把还没定死的半成品摆上桌面，只划清一条你绝对不能退的核心底线，把剩下那一半怎么选的决定权实打实交到对方手里。",
+          "当对方选的路子跟你心里那套标准答案不一样时，盯紧胸口那股想伸手纠正的冲动，硬忍住别插手，就按人家的意思办一回。你会发现，肯让身边人亲手挪动屋里的摆设，这座城池不仅不会塌，反而比你一个人死扛热闹温暖得多。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是戊辰日",
+        "title": "8. 先按公历生日核准日柱，进家门记得卸掉老板牌",
         "paragraphs": [
-          "龙年出生的人，日柱未必是戊辰。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「皇陵金龙」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "想确认自己是不是戊辰日柱，在免费查询工具里输入完整公历生日就能核对；工具不会瞎猜未知的出生时辰。要是你出生在深夜零点交界附近，想细看完整出生图谱时记得结合准确钟点与出生地经度比对口径，别为了凑霸气称号凭空编个时间。",
+          "上方天文台与哲学资料提供了历法与传统自然观背景，而皇陵金龙画像聚焦的是你现实里的控盘魄力、重资产眼光与固执霸道的相处盲区。看感情合不合拍，别指望一张卡片替你包办输赢，回家少端半分总裁架子、多听半句枕边人的真心话才是正经事。"
         ],
         "sources": [
           {
-            "label": "日柱是什么，怎样按日期查询",
+            "label": "日柱是什么：按公历生日查你的专属卡片",
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "性格画像与感情相处适配指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

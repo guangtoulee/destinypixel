@@ -5,19 +5,19 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ren Zi Day Pillar (壬子): The Tsunami Rat",
     "description": "Ren Zi (壬子) pairs Yang Water with the Rat branch. The Tsunami Rat hears one piece of news and sees a dozen possibilities. Which one would you like to see through?",
     "topic": "The Tsunami Rat",
-    "introduction": "A friend mentions a vacant shop by the station. Before dinner’s over you’ve pictured a breakfast counter, a tiny theater and a place to wash your hair before the early train.",
-    "takeaway": "The Tsunami Rat hears one piece of news and sees a dozen possibilities. Which one would you like to see through?",
+    "introduction": "Forty-ninth in the sixty-day cycle, Ren Zi surges onto the map as The Tsunami Rat: a fierce deep-blue water rat riding fearlessly atop a hundred-foot ocean wave beneath storm-charged skies. On the surface you glide into any room like everybody's easiest, quickest-witted friend; one layer down sits a bottomless engine of ambition that wants every prize on the table at once. Your gift is thriving inside fast, chaotic currents where timid players freeze; your hazard is chronic restlessness that eyes the next wave before finishing the one beneath your feet.",
+    "takeaway": "Speed and appetite let you catch huge waves early. Picking one harbor and holding your word after the adrenaline drops is what keeps your ship from capsizing.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Ren Zi and the five elements",
+        "title": "1. Riding the crest of a hundred-foot storm wave",
         "paragraphs": [
-          "Ren Zi is number 49 in the sixty-day cycle. 壬 is Yang Water, the Day Master. 子 is the Rat branch. Its main element is Water. Water appears twice in this pairing.",
-          "The Tsunami Rat is DestinyPixel’s illustrated card for Ren Zi. The big wave is an artistic image. Water appears twice in the calendar pair."
+          "Ren Zi holds position forty-nine in the sixty-day calendar cycle. On the DestinyPixel card, The Tsunami Rat balances wide-eyed atop a towering wall of dark ocean water while lightning and spray whip across the horizon. Nothing in this visual sits still—it is pure velocity, scale, and thrill-seeking nerve.",
+          "In real-world personality, that towering wave translates into lightning adaptability and enormous appetite. You slip effortlessly through different social strata, spot emerging openings before rules are even written, and suffocate inside small, repetitive boxes. The danger is obvious too: a wave with zero breakwater floods everything in reach, including your own focus and promises."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Ren Zi"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "49 / 60"
             ],
             [
-              "Day Master",
-              "壬 · Yang Water"
+              "Character card",
+              "The Tsunami Rat"
             ],
             [
-              "Day branch",
+              "Day animal",
               "子 · Rat"
             ],
             [
-              "Principal branch element",
-              "Water"
+              "Visual mood",
+              "Storm ocean & towering wave"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: 60-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. How far a rumor travels",
+        "title": "2. Breezy crowd-pleaser outside, insatiable hunter of the next big game inside",
         "paragraphs": [
-          "You talk to people in all sorts of jobs. Yesterday a driver mentioned nowhere was open for breakfast. Today you remember the empty shop.",
-          "By the third promising lead it’s easy to forget you’d already promised to go see the first place."
+          "Watch you work a room and everything looks effortless. You joke easily, adapt to street vendors and boardroom executives alike, and absorb fresh information like a sponge. Nobody mistakes you for stiff or narrow-minded, yet very few people realize your brain is already three moves ahead calculating where the biggest leverage sits.",
+          "Your lifelong struggle is an appetite that refuses to feel full. The instant you win a target—a job, a city, a crowd's admiration—the thrill drops to zero and boredom claws at your chest. Chasing ten horizons simultaneously leaves a trail of half-built castles unless you force yourself to stay and deepen what you started."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · A change of scene",
+        "title": "3. All-in pursuit at high tide, wandering eyes when calm water arrives",
         "paragraphs": [
-          "You’re tired of dates at the same noodle shop. He’s surprised. He thought you loved the broth.",
-          "“I do. Could we ride to the end of the line and walk back this time? We’ll stop for noodles when we’re hungry.”"
+          "Bland, predictable partners never stand a chance with you. You gravitate straight toward sharp minds, untamed independence, and people with a touch of mystery. When the chase ignites, you come on like a tidal wave—attentive, inventive, fearless, and ready to hand over the moon before midnight.",
+          "Your relationship wrecking ball swings in once domestic calm replaces the chase. Six months of ordinary dinners and your restless radar starts whispering that someone more exciting must be waiting around the next corner. Using fresh crushes or constant drama as an antidote to everyday boredom shreds trust fast—real mastery is keeping one promise steady after the storm settles."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · What’s missing from the story?",
+        "title": "4. Built for fast information gaps, wrecked by reckless leverage at the peak",
         "paragraphs": [
-          "You hear the station is busy at dawn. Spend a morning there and you may find the passengers leaving through a different exit.",
-          "Which door do they use? Are they already carrying breakfast? These details tell you more than a head count."
+          "Punching a fixed clock for flat wages drains the life right out of your eyes. You thrive where velocity, cross-border flow, and sharp information arbitrage decide the winners: international trade, logistics networks, data and platform growth, venture dealmaking, and fast-shifting frontier markets. The choppier the water, the sharper your instincts get.",
+          "Your financial cliff edge appears right in the middle of a winning streak. Drunk on momentum, you love stretching capital thin across five new bets at once with heavy leverage—assuming cash velocity will never stall. One sudden liquidity freeze can wipe out three years of wins overnight, so ring-fence unleveraged reserves while the tide is high."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ren Zi and Geng Zi",
+        "title": "5. Ren Zi vs. Geng Zi: The Tsunami Rat and The Bell Rat",
         "paragraphs": [
-          "Both are Rat days. The branch keeps its Water association. It’s the Day Master that changes from Yang Water in Ren Zi to Yang Metal in Geng Zi.",
-          "The Bell Rat checks the exact wording. The Tsunami Rat connects it with something heard last week."
+          "Put Ren Zi (The Tsunami Rat) next to Geng Zi (The Bell Rat) and you see two razor-bright minds running completely opposite plays. The Bell Rat sits beneath a crystal-clear frozen pool striking a submerged bronze chime—obsessed with surgical precision, logical flaw-hunting, and cutting sloppy arguments to ribbons.",
+          "The Tsunami Rat cares far more about scale, momentum, and riding macro currents than winning a debate on technicalities. Where The Bell Rat risks isolating people with biting verbal precision, your danger is spreading too wide too fast—promising five harbors at once and anchoring securely in none."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. A place for new ideas",
+        "title": "6. Kill three side distractions and cap your leverage before launching anything new",
         "paragraphs": [
-          "Look down that growing list on your phone. Is someone waiting for you on one of those plans? The person showing you the shop could probably use a call.",
-          "Put the new idea at the end and ask, “What time tomorrow?”"
+          "Audit your open tabs in work and personal life tonight: before allowing yourself to chase one shiny new venture, trip, or social distraction, force yourself to close or kill three half-finished commitments first. Give your main project or relationship ninety uninterrupted days without scouting an exit hatch whenever a dull week hits.",
+          "In money decisions, set a hard ceiling on borrowed leverage and speculative side bets during boom months, keeping enough cold cash on shore that a sudden wave reversal never sinks your hull."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Why a Rat birth year does not automatically make you a Ren Zi day",
         "paragraphs": [
-          "To check for a Ren Zi day, use the year, month and day of your birth in the Gregorian calendar. The Rat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Tsunami Rat scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in the Year of the Rat does not mean Ren Zi is your Day Pillar. Because the sixty-day cycle advances day after day across every month and year without resetting on New Year's Day, only your complete Gregorian birth date identifies your true day pair. Keep an unknown birth hour blank rather than guessing.",
+          "The calendar sequence comes from traditional sexagenary timekeeping documented by the Hong Kong Observatory, while The Tsunami Rat portrait reflects real behavioral habits in plain language—neither a prediction of guaranteed riches nor an excuse for broken commitments. Channel that massive wave into one chosen channel and watch how far it carries you."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "壬子日柱详解：海啸神鼠",
     "description": "壬子日柱，阳水配子（鼠）。海啸神鼠听到一条新消息，就能想到好几条路。眼下最想走完的是哪一条？",
     "topic": "海啸神鼠",
-    "introduction": "朋友说车站旁空出一间铺子。饭还没吃完，你已经想到早餐店、小剧场，甚至一间专门给赶早车的人洗头的店。",
-    "takeaway": "海啸神鼠听到一条新消息，就能想到好几条路。眼下最想走完的是哪一条？",
+    "introduction": "壬子排在六十甲子第四十九位，官方卡片称号是「海啸神鼠」：狂风暴雨的浩瀚大洋浪尖上，一只深蓝神鼠稳踏百米惊涛迎风冲刺，眼神里烧着藏不住的兴奋与野心。初见面谁都夸你机灵随和、跟谁都能聊成自来熟；可往深处看一寸，你骨子里是个永远喂不饱的大玩家，哪有风浪就往哪钻。你的王牌是极快的脑子与借势破局的胆魄；要命的坑则是定性不足胃口太大，手里的还没捂热就盯着下一波浪头。",
+    "takeaway": "敢踏百米巨浪抢风口是你天生的本事，等风平浪静时还能按住蠢蠢欲动的心守住一口港湾，才不至于顺风起高楼、逆风翻了船。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 壬子的五行怎么看",
+        "title": "1. 狂风大洋之巅脚踏百米巨浪的深蓝神鼠",
         "paragraphs": [
-          "壬子排在六十甲子的第49位。壬属阳水，叫作日主。子对应鼠，本气属水。日主和日支本气都属水。",
-          "「海啸神鼠」是 DestinyPixel 给这张卡起的名字。大浪是卡里的想象，两处水说的是五行，跟人的运气好坏无关。"
+          "壬子位于六十日循环的第四十九位。看一眼「海啸神鼠」的像素卡，整幅画面都在剧烈翻涌：乌云压顶、白浪滔天，身形矫健的深蓝灵鼠非但没躲进洞里避风，反而直接踩在最高那道浪脊上借力狂飙。没有半点安分守己的静态，全是速度、吞吐量与搏浪的野性。",
+          "落到真人性格上，这就是极致的灵活度与扩张欲。你适应新环境快得吓人，三教九流都能搭上话，别人吓得腿软的乱局在你眼里全是漏出来的机会。但巨浪没有堤坝拦着也最危险：一旦顺风顺水没人踩刹车，你那股什么都想抓一把的贪多劲儿，很容易把自己的精力和承诺一块冲垮。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "档案项",
             "壬子"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "49 / 60"
             ],
             [
-              "日主",
-              "壬 · 阳水"
+              "卡片称号",
+              "海啸神鼠"
             ],
             [
-              "日支",
+              "日支生肖",
               "子 · 鼠"
             ],
             [
-              "地支本气",
-              "水"
+              "画面底色",
+              "暴风大洋与百米惊涛"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲思背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 从一句闲话想到很远",
+        "title": "2. 桌上最好聊的机灵鬼，心底却是永远嫌不够的野心家",
         "paragraphs": [
-          "你爱跟各行各业的人闲聊。昨天听司机说清早没地方吃饭，今天就想起那间空铺子。",
-          "新消息一多，前几天认真约好要去看的地方，反倒没人去了。"
+          "你在社交场上简直像水一样丝滑无孔不入。不端架子、接梗极快、眼观六路耳听八方，第一次见面的人都会觉得你既聪明又好相处。可别人以为你只是爱热闹，却不知道你脑子里那台算盘一秒钟都没停过，早把场上的资源流向和下一步大棋摸了个通透。",
+          "真正折腾你的是那颗永远填不满的胃口。没拿到手的东西你日思夜想全力猛扑，可真拿到手不过三天，兴奋感断崖下跌，你立马觉得眼前的池子太小太闷，又开始四处张望哪儿有更新鲜刺激的大局。摊子越铺越多、坑越挖越散，最后常败在收不住尾上。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 想换个地方，还是想换种过法",
+        "title": "3. 专挑聪明带劲的人猛烈进攻，最怕日子一平淡就心猿意马",
         "paragraphs": [
-          "每回约会都去同一家面馆，你提不起劲。他挺吃惊，以为你最爱那里的汤。",
-          "“面还想吃。这回咱们坐到终点站，沿路走回来，饿了再进去？”熟悉的人也能陪你试条新路。"
+          "木讷老实的乖乖牌很难勾起你的兴致，你专挑脑子快、有个性、甚至带点神秘感抓不住的聪明人下手。一旦猎奇心与好胜心被点着，你追人的攻势猛得像海啸扑岸——随叫随到、惊喜不断，恨不得一夜之间把全世界最好玩的东西全捧到对方面前。",
+          "可感情最怕从冲浪变成泡温水。等热恋拉扯的刺激劲一退，进入天天大眼瞪小眼的家常日子，你骨子里不安分的痒劲儿就犯了，总怀疑外头是不是还有更带劲的灵魂在等你。别把逃避平淡包装成追寻真爱，风平浪静时管得住眼神、扛得住承诺，才配得上你当初吹过的牛。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 消息还差哪一半",
+        "title": "4. 天生吃信息差与高流速大盘的饭，严防顺风贪多断了现金流",
         "paragraphs": [
-          "听说附近早班车多，你想赶在开春前把早餐摊支起来。到车站站一早上才看见，有的是下车的人，多数往另一条街走。",
-          "从哪扇门出去、手里有没有早餐，这些都比“人很多”更有用。"
+          "把你按在死工资死工位上熬年头，不出半年你就能憋出病来。你的主场全在高流速、跨地域、吃信息差与资源调度的动荡赛道：跨境贸易电商、供应链物流、数据流量平台、风险投资撮合或新兴市场开荒。越是规则还没焊死的蓝海风口，你借势起飞的速度越惊人。",
+          "搞钱上你最容易摔跟头的时刻，恰恰是连战连捷的顺风期。赚了几笔快钱就觉得自己无所不能，恨不得把所有利润加上高杠杆同时砸进五个新盘子；一旦外头风向急转、回款卡壳，资金链说断就断。顺风局越猛越要强制锁死一笔不动现金，留足救生艇才不怕大浪拍顶。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 壬子和庚子放在一起看",
+        "title": "5. 壬子对比庚子：海啸神鼠与金钟灵鼠的两种绝顶聪明",
         "paragraphs": [
-          "这两天的日支都是子，生肖同为鼠，本气属水。再看前一个字，壬属阳水，庚属阳金。",
-          "金钟灵鼠要先听准那一句话，海啸神鼠关心它跟上周的哪条消息连得上。"
+          "把壬子（海啸神鼠）和庚子（金钟灵鼠）放在一块对比，同样是脑子快过闪电的鼠系高手，聪明劲的用法却天差地别。金钟灵鼠潜入冰冷澄澈的深潭敲响青铜钟，眼里揉不得半点逻辑漏洞，擅长挑刺拆招、一针见血破除虚妄，像把锋利无比的解剖刀。",
+          "海啸神鼠则懒得在细枝末节上跟人辩输赢，你盯的是大洋面上的潮汐风口与吞吐规模，信奉先把盘子做大、把势借足再说。金钟灵鼠要防的是嘴太碎太毒把同路人全噎跑，而海啸神鼠要防的是野心太大刹不住船，把一手好牌浪成了烂尾楼。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 新主意先记在哪里",
+        "title": "6. 开新坑前先砍掉三个半截摊子，顺风局先锁死现金底仓",
         "paragraphs": [
-          "打开手机里那份越写越长的计划，看看哪一件已经有人在等你。约好看铺子的人，大概比下一个点子更需要你回个电话。",
-          "把新想法写在末尾，先问一句：“明早几点见？”"
+          "今晚就把你手头铺开的业务点子、社交饭局和待办事项全摊在纸上：立下一条硬规矩，每当你心痒想扑向一个新风口或新圈子之前，必须先亲手结清或砍掉手头三个半死不活的旧摊子。选定一件核心正事和一段认真的关系，老老实实深耕满九十天，绝不中途找借口换赛道解闷。",
+          "每逢大笔进账到手的顺风月份，先按铁比例把无杠杆净现金划进隔离账户，严禁拿保命底仓去加码赌下一波浪头，给自己的野心修一道冲不垮的防波堤。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是壬子日柱",
+        "title": "7. 属鼠年份不等于壬子日，查清完整公历生日别瞎猜时辰",
         "paragraphs": [
-          "用公历生日就能查当天是否为壬子日。这里的鼠对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「海啸神鼠」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "别以为自己属鼠就是壬子日，出生年份的生肖和出生当天的日柱完全不在一个格子上。六十甲子日复一日连续往前滚，不管属什么生肖的人都有可能赶上壬子日出生，必须输入完整的公历年月日去查才算数。如果出生具体钟点记不清，直接留空别乱编。",
+          "日期换算依托香港天文台记录的传统六十甲子纪日体系，而「海啸神鼠」这张画像既不是预言你必定暴富，也不是替见异思迁开脱。看清自己敢搏大浪又容易贪多失控的出厂底色，把满身精力收束进一条主航道，你才能真正乘风破浪。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const renZiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "关系相处与合盘指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

@@ -5,19 +5,19 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Gui You Day Pillar (癸酉): The Crystal Rooster",
     "description": "Gui You Day Pillar · The Crystal Rooster. An eye for flaws can also spot the detail that makes a photograph worth keeping.",
     "topic": "The Crystal Rooster",
-    "introduction": "Everyone likes the picture on the left. The Crystal Rooster saves the one on the right too. It’s slightly out of focus, but Grandpa is laughing and holding on to the edge of Grandma’s sleeve.",
-    "takeaway": "An eye for flaws can also spot the detail that makes a photograph worth keeping.",
+    "introduction": "Somebody walks in wearing a rehearsed smile, and within three seconds your X-ray eyes have already clocked the crooked seam and the hollow compliment—yet nobody guesses how badly the heart behind your frosty expression fears being let down. Faceted like spotless crystal under cold morning dew, The Crystal Rooster pairs surgical discernment with intense private longing. Your picky eye prints real money wherever millimeter precision counts; your peace at home arrives the night you put down the detective magnifying glass and ask for warmth straight out.",
+    "takeaway": "Crystal clarity spots every hairline crack, yet catching a flaw never automatically explains the motive behind it. The Crystal Rooster shines brightest when precision serves high-value craft while love gets room to breathe without cross-examination.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Turning a crystal",
+        "title": "1. Morning dew on faceted crystal: spotless refraction and zero tolerance for fakes",
         "paragraphs": [
-          "Gui You (癸酉) is number 10 in the sixty-day cycle. The Day Master is Yin Water (癸). The Rooster branch (酉) has Metal as its main element. Metal generates Water in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "Turn a crystal a little. The brightest facet goes dark and a fine pattern inside comes into view. That’s where the rooster’s eye comes to rest."
+          "Gui You (癸酉) completes the first ten pairs of the traditional sixty-day calendar cycle. Across languages, DestinyPixel renders the same Rooster day card (酉) as 水晶神凰 in Chinese and The Crystal Rooster in English—both evoking a translucent, sharply cut figure catching crisp light from every angle.",
+          "Treat that mineral-clear artwork as a portrait of heightened discrimination rather than a medical label or a sentence of lonely romance. You naturally notice subtle shifts in quality, tone, and sincerity long before anyone else in the room senses something off—a rare gift that cuts cleanly outward when aimed at craft, and inward when aimed at unverified fears."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick facts",
             "Gui You"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "10 / 60"
             ],
             [
-              "Day Master",
-              "癸 · Yin Water"
+              "Character card",
+              "The Crystal Rooster"
             ],
             [
-              "Day branch",
+              "Day animal",
               "酉 · Rooster"
             ],
             [
-              "Principal branch element",
-              "Metal"
+              "Visual mood",
+              "Clear dew & faceted crystal"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: traditional sixty-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: traditional Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. The older version",
+        "title": "2. Personality: scalpel-sharp tongue outside, tender heart terrified of disappointment",
         "paragraphs": [
-          "You remember the heavy bowls at a neighborhood café, down to the chipped blue rims. The new set looks lovely. It’s also hot to hold.",
-          "“I miss the old bowls” sounds like nostalgia. Mention the thickness of the rim and the owner knows exactly what you mean."
+          "Fake flattery, sloppy workmanship, and pretentious posturing die an instant death around you. One crisp sentence from your mouth can expose the exact weak spot everyone else tiptoed around for an hour. Because your taste is immaculate and your posture cool, outsiders quickly label you untouchable and icy.",
+          "Close friends eventually discover the twist underneath that frost: you put on armor first so nobody gets the chance to betray your trust first. Because you invest deeply once you care, pre-emptive coldness feels safer than risking unreturned devotion—even though that exact shield often scares away the steady warmth you secretly crave."
         ]
       },
       {
         "id": "love",
-        "title": "3. A change of plans",
+        "title": "3. Love: electric devotion without dragging six-month-old receipts into tonight",
         "paragraphs": [
-          "Dinner becomes lunch without explanation. You recognize the tone from another day when your partner was in a hurry to leave.",
-          "“Do you have plans this afternoon? I was hoping for more time together.” A familiar tone can bring back an old evening. Leave room to hear about today."
+          "Lukewarm, purely convenient relationships bore The Crystal Rooster to tears; you want unmistakable, soul-deep commitment where loyalty feels rare and clear. Yet watch what happens when your partner moves a Tuesday dinner to Thursday: disappointment instantly links tonight's reschedule to three older letdowns from six months back, and before they even explain, you are prosecuting an entire case about fading love.",
+          "A changed plan is a concrete event, not automatically a sinister motive. Name the original agreement and what the shift cost your evening, then actually hear their answer before passing sentence. Checking whether recurring flakiness needs a firmer notice rule is healthy; turning every hiccup into a detective interrogation exhausts both hearts."
         ]
       },
       {
         "id": "career",
-        "title": "4. Choosing a portrait",
+        "title": "4. Career and money: cash in where millimeter flaws are worth real money",
         "paragraphs": [
-          "Eliminating the shots with closed eyes takes minutes. Choosing the most familiar expression from the last three may take a conversation with an old friend.",
-          "The family album and a poster outside the concert hall call for different pictures. It helps to know where the portrait will hang."
+          "The exact pickiness that frustrates casual acquaintances becomes a high-margin moat inside precision industries. Quality auditing, aesthetic medicine, luxury and fine-art appraisal, specialized diagnostics, editorial calibration, precision instruments, and boutique advisory all pay handsomely for eyes that catch the half-millimeter error everybody else missed.",
+          "Notice too how shifting your own viewing angle changes what the crystal reveals: just like light hitting the same window at dawn versus dusk, distinguishing flaws inherent in the work from quirks of your own strict taste makes your judgment twice as respected by clients and peers."
         ]
       },
       {
         "id": "boundaries",
-        "title": "5. When is a reply late?",
+        "title": "5. Work boundaries: razor-high standards still need a clean stopping rule",
         "paragraphs": [
-          "You answer messages the same day. Someone takes two days to reply and already you feel slighted.",
-          "There’s a useful distinction between missing an agreed Wednesday deadline and taking time over a reply that never had one."
+          "Left unchecked, perfectionism quietly hijacks momentum: you spend two extra nights polishing one paragraph or recalibrating one minor detail while three bigger deliverables sit waiting in the queue—or nitpick teammates so relentlessly that talented collaborators freeze up around you. Draw an explicit line before starting between true launch blockers and version-two refinements.",
+          "Remember that top experts get paid well not merely for spotting more defects than everyone else, but for ranking which two defects actually threaten the outcome and naming the cleanest next step. Knowing when good enough is ready to ship turns razor discernment into sustainable income rather than midnight exhaustion."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Looking at a scratch",
+        "title": "6. How The Crystal Rooster differs from The Spring Monkey",
         "paragraphs": [
-          "Gui You and Ren Shen both pair Metal with Water. The Crystal Rooster changes the angle of the light to judge the depth of a scratch.",
-          "The Spring Monkey might take the box apart to find out what made the mark."
+          "Compare Gui You (癸酉, The Crystal Rooster) with its immediate neighbor at position nine, Ren Shen (壬申, The Spring Monkey). Both cards see straight past surface noise with unsettling clarity, yet their everyday questions diverge sharply: The Spring Monkey investigates how the whole machine runs and asks whether a practical fix fits the evidence, whereas The Crystal Rooster zeroes in on subtle discrepancies and asks how to deliver exact, fair feedback without assuming bad faith.",
+          "In real life those two habits sometimes overlap, yet they point to different blind spots—handing out premature action checklists versus keeping an unforgiving magnifying glass trained on every crack. Keep whichever insight helps you soften unnecessary friction today."
         ],
         "sources": [
           {
@@ -98,26 +98,26 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Look through the album again",
+        "title": "7. Lock old receipts in a drawer and ask directly for tonight's warmth",
         "paragraphs": [
-          "Choose a picture you couldn’t bear to delete. Where does your eye go first? Cover that spot with a finger for a moment. Would you keep the picture if that little piece were missing?",
-          "Point it out to the person in the picture. All they’ve ever noticed might be the crooked collar."
+          "Next time a delayed reply, a rescheduled dinner, or an imperfect first draft triggers your urge to cross-examine motives or pull up an incident from last autumn, enforce a strict twenty-four-hour statute of limitations: limit your sentence exclusively to what happened today, view the moment once from a more generous angle, and ask plainly for the reassurance or firm reschedule time you want tonight.",
+          "Dropping the prosecutor tone never lowers your standards—it simply stops your own protective frost from locking out the exact tenderness you wanted all along."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Gui You birthday",
+        "title": "8. Verify your exact birth date and separate calendar pairs from permanent labels",
         "paragraphs": [
-          "A Rooster year alone can’t tell you whether you were born on a Gui You day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Crystal Rooster and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in a Rooster year never makes your day card Gui You (癸酉); enter your complete Gregorian birthday into our free finder, which uses civil calendar dates without fabricating unknown birth hours. Near midnight boundaries, compare date-only lookup against a full calculation using verified clock time and birthplace coordinates.",
+          "The calendar and philosophical sources above establish the traditional sixty-day cycle framework, while The Crystal Rooster portrait explores razor-sharp precision, high-standard niche income, stopping rules for perfectionism, and trading detective suspicion for direct closeness."
         ],
         "sources": [
           {
-            "label": "What is a Day Pillar?",
+            "label": "What is a Day Pillar and how date lookup works",
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character dynamics and relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "癸酉日柱：水晶神凰",
     "description": "癸酉日柱 · 水晶神凰。看得细的人，既能挑出一处瑕疵，也更容易发现一张照片里最舍不得删的地方。",
     "topic": "水晶神凰",
-    "introduction": "两张照片摆在一起，大家都选了左边。水晶神凰却把右边那张留了下来。画面稍微有点虚，爷爷笑的时候，手还牵着奶奶的一截袖子。",
-    "takeaway": "看得细的人，既能挑出一处瑕疵，也更容易发现一张照片里最舍不得删的地方。",
+    "introduction": "别人顶着一脸精心排练过的假笑刚进门三秒钟，你那双透视眼就已经把衣服上歪了半寸的线头和话里的虚情假意看穿了——可外人谁也猜不到，你冷着脸一针见血的冰壳底下，藏着一颗比谁都怕一腔真心错付的软心肠。癸酉「水晶神凰」就像清冽晨露映照下棱角分明的水晶，眼光刁钻、讲究到骨子里。别人瞧不见的毫厘瑕疵正是你的生财密码；而你在家过得舒坦的那一天，往往是从收起侦探放大镜、不翻半年前旧账直接开口讨个拥抱开始的。",
+    "takeaway": "水晶再通透，照出裂纹也不等于猜对了人家的动机。水晶神凰最舒服的身段，是把手术刀般的挑剔留给赚钱的硬活儿，给枕边人留一点不用挨审的温度。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 换个角度看水晶",
+        "title": "1. 晨露映照的剔透水晶：眼里容不下假货，每一面都折射清光",
         "paragraphs": [
-          "癸酉在六十甲子中排第10。癸属阴水，是这一日的日主。酉对应鸡，本气属金。单看这两项，金生水。传统八字还会结合季节和其余三柱来读。",
-          "水晶转过一点，刚才亮得刺眼的那一面暗下来，里面细细的纹路现出来了。神凰的眼睛就停在那儿。"
+          "癸酉排在传统六十甲子历法循环的第十位。中文角色卡定名为「水晶神凰」，英文卡名为 The Crystal Rooster，两套艺术名字对应的都是同一个日支生肖鸡（酉）——像一件切面干净利落的水晶雕件，哪怕一缕微光扫过去，真假优劣都折射得分毫不差。",
+          "这幅剔透冷冽的画面，讲的是你天生过人的辨识力与分寸感，绝不替谁贴病理标签或断定感情必定坎坷。别人含糊带过的细节差异，落进你眼里就像黑纸上的白点一样扎眼；把这股锐气使在专业手艺上是千金难买的好眼力，使在自己人身上瞎琢磨可就成了累心的枷锁。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "癸酉"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "10 / 60"
             ],
             [
-              "日主",
-              "癸 · 阴水"
+              "卡片称号",
+              "水晶神凰"
             ],
             [
-              "日支",
+              "日支生肖",
               "酉 · 鸡"
             ],
             [
-              "地支本气",
-              "金"
+              "画面底色",
+              "清冽晨露与剔透水晶"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：传统六十甲子历法说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：中国传统自然哲学背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 记得原来那一版",
+        "title": "2. 性格反差：嘴像手术刀一样一针见血，冰壳下其实极度怕被辜负",
         "paragraphs": [
-          "你还记得那家小店从前用的碗，粗瓷，蓝边缺了一小口。新碗整齐光亮，端起汤来却烫手。",
-          "「还是旧的好」说出来像念旧。提到碗沿的厚度，老板立刻听明白了。"
+          "敷衍走过场的客套话、粗制滥造的烂活儿，在水晶神凰跟前根本活不过三秒。全场人都在和稀泥打太极的时候，你冷冷丢出一句大实话就能精准切中要害。因为你平时讲究体面、气场清冷，不熟的人总觉得你高冷难接近、不好伺候。",
+          "只有真正走进你心里的人才懂那层硬壳是怎么来的：你不过是极度缺乏安全感，生怕掏出一百分真心被人随手糟蹋，干脆先摆出冷脸把距离拉开。明明渴望滚烫的温暖，嘴上却先竖起冰刺防身——看懂了这层嘴硬心软，才算真正认识了这只神凰。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 改约那天",
+        "title": "3. 恋爱模式：嫌平淡如水没滋味，但别拿侦探放大镜翻陈年旧账",
         "paragraphs": [
-          "对方把晚餐改成午饭，你注意到他连理由都没说。上回他想早点走，也是这副口气。",
-          "熟悉的语气容易勾起旧事。问问「下午有安排吗？我还想跟你多待一会儿」，也给他机会说说今天的事。"
+          "凑合搭伙、温吞得像白开水一样的恋爱，水晶神凰谈三天就嫌没劲；你骨子里渴望那种带着偏爱与唯一感、眼神都拉丝的深刻默契。可一旦动了真感情，你的死穴立马冒头：伴侣临时把周二晚饭改到周四，你心头一凉，瞬间把半年前三次没接电话的旧账全翻出来串成证据链，人家还没开口解释，你已经在心里判了对方「变心敷衍」的死罪。",
+          "临时改约只是一件刚发生的具体事，还不等于背后的坏动机。先讲清原本约好了什么、改期打乱了你什么心情，再听对方把实情说完。如果对方确实老放鸽子，就正经立个提前打招呼的规矩；别在「盲目轻信」和「天天像福尔摩斯审犯人」之间走极端，累坏了伴侣更折磨你自己。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 替人选照片",
+        "title": "4. 职场与搞钱：你的「挑剔」就是印钞机，毫厘瑕疵里全是专家钱",
         "paragraphs": [
-          "摄影师交来一百多张底片，挑掉闭眼的很快。剩下三张，到底哪一张最像本人，得听听跟他熟的人怎么说。",
-          "一张合影留给家里人看，和印在台前的海报上，用处不同，选法也不同。"
+          "平时让普通人觉得压力山大的挑刺眼力，放对行业就是谁也抢不走的金饭碗。精密品控质检、高端医美审美、珠宝艺术品鉴定、财务法务审计、精密仪器调试与专项顾问咨询，别人肉眼根本瞧不出来的半毫米偏差，恰恰是客户心甘情愿付高价请你的理由。",
+          "干活时再多留一分换位眼力就更无敌了：就像同一个窗框在清晨和傍晚光线下倒影完全不同，分清哪些确实是物件本身的硬伤、哪些只是你个人偏好的特定角度，你的专业意见在团队里会更有分量。"
         ]
       },
       {
         "id": "boundaries",
-        "title": "5. 什么算失礼",
+        "title": "5. 收手边界：高标准也得设个刹车线，别把搭档全挑跑了",
         "paragraphs": [
-          "你习惯当天回信，遇到隔两天才回复的人，心里先扣了分。",
-          "有件事值得分开看。约好周三答复却失约，和压根没说过哪天回信，差别很大。"
+          "眼光太毒的人最容易掉进一个效率黑洞：为了死磕一段话里一个词的顺畅度反复返工十二遍，结果真正卡脖子的主线进度全停摆了；或者对合作方吹毛求疵到极致，搞得身边搭档个个噤若寒蝉不敢交活。开工前先白纸黑字划条硬线：哪些是上线前必须零差错的生死线，哪些是下一版再慢慢打磨的锦上添花。",
+          "记住，市场给顶尖专家开高薪，从来不只是买你「挑出了一百个毛病」，而是买你「挑完之后排清轻重缓急、给出最利落的下一步改法」。懂得知止收手，你的高标准才是赚钱利器，而不是拖垮自己的无底洞。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 同样一处划痕",
+        "title": "6. 水晶神凰与源泉灵猴：挨着的两张清醒卡，显微镜与系统图大不同",
         "paragraphs": [
-          "癸酉与壬申都是金生水。水晶神凰会换个方向照照，看这道痕到底有多深。",
-          "源泉灵猴可能转身去找装水晶的盒子，想知道是什么擦伤了它。"
+          "把第十位癸酉「水晶神凰」和第九位壬申「源泉灵猴」摆在一起对照，特别能看清两种聪明人的分水岭。两张卡都极度清醒、不吃忽悠那一套，但源泉灵猴拿的是广角系统图，追问的是「整套机器怎么运转、眼下需不需要甩个解决方案」；水晶神凰拿的则是高倍显微镜，盯的是「承诺和现实差了哪一寸、怎么把真实偏差公道地点破而不乱猜人心」。",
+          "现实生活里这两种毛病偶尔会串门，但底色截然不同：一个是太理智没情调急着修故障，一个是太敏感重细节容易翻旧账。认领最戳你的那一条去松绑，比死背概念有用得多。"
         ],
         "sources": [
           {
@@ -225,26 +225,26 @@ export const guiYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 再翻一下相册",
+        "title": "7. 把半年前的旧账锁进抽屉，今晚想要拥抱就直接开口要",
         "paragraphs": [
-          "挑一张舍不得删的照片，看看最先吸引你的是什么。把手指放在那个地方，想想如果恰好少了这一小块，你还会不会留着它。",
-          "把这一处指给照片里的人看。说不定他一直只看到自己没整理好的领子。"
+          "下回伴侣回消息慢了、临时改了约，或者同事交上来一版带毛边的初稿，当你脑子里刚想调出三个月前的旧账一块儿算总账时，给自己立一条铁打的「二十四小时追诉期」：嘴上只准谈今天发生的这一件事，逼自己换个善意角度多看一眼，然后直接说出你今晚真正想要的动作——不管是敲定明晚补吃大餐的准点，还是干脆利落讨一个抱抱。",
+          "收起审讯桌上的强光灯半点不会降低你的身价，反而能替你把那层误伤自己人的冰壳敲开一道暖缝。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是癸酉日",
+        "title": "8. 按公历生日查准日柱，别拿属鸡年份套癸酉日",
         "paragraphs": [
-          "鸡年出生的人，日柱未必是癸酉。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「水晶神凰」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "鸡年出生不等于癸酉日出生；在免费工具里输入完整公历生日即可按民用日期核对，未知时辰就老实留空别瞎编。若出生在午夜零点交界附近，排算完整个人出生图谱时记得用准确钟点与出生地经度比对计算口径。",
+          "上方的天文台与哲学资料锚定了六十甲子历法与传统自然观背景，而水晶神凰画像拆解的是你精准挑剔的生财眼力、懂得知止的工作边界，以及在感情里放下放大镜直接要温暖的破局之道。"
         ],
         "sources": [
           {
-            "label": "日柱是什么，怎样查询",
+            "label": "日柱是什么：按公历生日查你的专属卡片",
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "性格画像与感情相处适配指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

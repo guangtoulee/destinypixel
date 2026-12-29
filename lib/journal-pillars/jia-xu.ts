@@ -5,19 +5,19 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Jia Xu Day Pillar (甲戌): The Sacred Dog",
     "description": "Jia Xu Day Pillar · The Sacred Dog. After years of lighting the way for others, you might like a seat by the fire yourself.",
     "topic": "The Sacred Dog",
-    "introduction": "The Sacred Dog is still at the gate. Last winter a newcomer walked twice round the courtyard before finding the right door. Ever since, you’ve gone out ten minutes early to switch on the light.",
-    "takeaway": "After years of lighting the way for others, you might like a seat by the fire yourself.",
+    "introduction": "Picture a scarred guardian hound keeping lone night watch beside a steady bonfire while everyone else has gone indoors. People with the Jia Xu (甲戌) day pillar—The Sacred Dog—are the ones still standing on the rubble rebuilding brick by brick long after fair-weather friends have scattered. Your word is iron and your conscience runs deep, yet you turn your own life needlessly heavy by strapping other people's unfinished duties onto your back and quietly brooding at midnight that nobody truly understands the weight you carry.",
+    "takeaway": "Loyalty shines brightest when it protects something alive rather than proving how much silent misery you can haul uphill alone.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A watch by the fire",
+        "title": "1. The lone guardian beside an unextinguished fire",
         "paragraphs": [
-          "Jia Xu (甲戌) is number 11 in the sixty-day cycle. The Day Master is Yang Wood (甲). The Dog branch (戌) has Earth as its main element. Wood regulates Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "What does the dog see in the firelight? Familiar faces and a place to come home to. The flame represents something worth protecting. The Day Master remains Wood."
+          "Jia Xu sits at position eleven in the sixty-day cycle, captured in the portrait of The Sacred Dog (圣火神犬): a steadfast hound guarding a living flame across dry, rugged ground. Nothing about this card is flashy or opportunistic. Where slicker types chase quick applause and vanish at the first sign of trouble, you plant your feet hardest right when the roof caves in. Friends, relatives, and coworkers quickly learn that once you give your nod, wild horses cannot drag you away from your post.",
+          "That same backbone carries an obvious trap: mistaking exhaustion for virtue. Because you can endure harsh seasons without complaining, people around you quietly hand over messes that were never yours to fix. Over time, keeping the watch stops feeling like a warm choice and starts feeling like solitary confinement. Reading this portrait well means honoring your rare dependability while refusing to treat self-inflicted heaviness as a badge of honor."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Jia Xu"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "11 / 60"
             ],
             [
-              "Day Master",
-              "甲 · Yang Wood"
+              "Character card",
+              "The Sacred Dog"
             ],
             [
-              "Day branch",
+              "Day animal",
               "戌 · Dog"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Lone bonfire over rugged stone"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Keeping the list",
+        "title": "2. Everyone leans on your shoulders, nobody sees you sigh",
         "paragraphs": [
-          "Ten years of annual gatherings and you still have the first guest list. You know who moved away and who owes the group a song.",
-          "“Same place as usual,” somebody says. You know it closed last year. Guess who’s about to spend an afternoon finding another room."
+          "In any circle, you are the designated adult in the room—the friend who shows up at the hospital at two in the morning, the colleague who quietly cleans up a botched handover so the whole team does not sink. You despise flaky promises and cheap excuses. When you respect a person or a cause, you pour out years of unglamorous effort without asking for a parade, which gives you a quiet gravitas that loud talkers can never fake.",
+          "Yet behind closed doors, a stubborn loneliness creeps in. You hate asking for help because leaning on someone else feels like breaking rank, then you resent the fact that nobody notices how tired you are. Worse, you routinely volunteer to carry baggage nobody even asked you to pick up. Dropping tasks that belong to capable adults is not betrayal; it is the only way you stop turning yourself into a grim night watchman."
         ]
       },
       {
         "id": "love",
-        "title": "3. Three weekends of packing",
+        "title": "3. Devotion through storms—and the trap of saint-level standards",
         "paragraphs": [
-          "After three weekends helping your partner move, it’s your turn to sort out the flat. They’ve arranged a game with friends.",
-          "You wish they’d thought to offer. “That bookcase wore me out. Could you give me a hand on Sunday?” lets them hear what you need."
+          "In romance, you are fiercely, almost stubbornly loyal. Fair-weather dating disgusts you; once you claim someone as yours, bad luck, lean bank accounts, or rough life chapters will not scare you out the door. You show love by holding the roof up—paying bills on time, remembering family duties, and standing shoulder to shoulder when life turns ugly. For a partner who values rock-solid security over smooth sweet talk, your steadiness feels priceless.",
+          "Your relationship blind spot is turning home into a courtroom of moral duty. Because you hold yourself to grueling principles, you unconsciously measure your partner against the same saintly yardstick—keeping silent tallies of everything you sacrificed, then radiating heavy disappointment when they just want a lazy, carefree Saturday. Unspoken self-sacrifice is not a contract the other person signed. Ask plainly for the help or warmth you want, and let ordinary evenings stay light, playful, and imperfect."
         ]
       },
       {
         "id": "career",
-        "title": "4. Ten years of storytelling",
+        "title": "4. Slow-cooked reputation beats fast-money gambling every time",
         "paragraphs": [
-          "An elderly speaker can no longer make the walk. Someone suggests moving the event to his garden. He’d rather hear young people talk about the new subway.",
-          "Take a recorder and trade stories between the two places. An old gathering gets a new subject."
+          "Quick-flip speculation, hype cycles, and slick sales theater go completely against your grain. Whenever you try chasing overnight windfalls, you end up paying tuition to sharper sharks. Your real earning power is slow-cooked: it comes from industries where people hand over major responsibility only to someone whose character has been tested over years—healthcare operations, eldercare, property stewardship, education, public institutions, compliance, or mission-driven enterprises.",
+          "In those arenas, your refusal to cut corners compounds like clockwork. Clients, boards, and senior partners eventually realize you are the one person who will not bolt with the cash or fudge the numbers when pressure spikes. That earned trust becomes your moat, opening doors to long-term equity, stewardship roles, and steady, recession-proof wealth that outlasts flashier peers."
         ]
       },
       {
         "id": "commitment",
-        "title": "5. A favor that lasted a year",
+        "title": "5. Stop rescuing sinking ships out of pure guilt",
         "paragraphs": [
-          "You agreed to open up once. A year later the key is still in your pocket.",
-          "Who lives nearby and could take a turn? You love these people. Arriving first every time is another matter."
+          "A trustworthy reputation only pays off when your commitments have clear walls around them. Your biggest financial and career leak is soft-hearted liability—co-signing a desperate relative's loan, absorbing a lazy partner's missed quota, or staying three years too long at a failing outfit purely because leaving feels disloyal. Quiet endurance never fixes a broken agreement; it just hides the rot until you are the one left holding the bill.",
+          "Before you take on any heavy obligation, spell out in plain daylight what you own, when you will review progress, and where your responsibility stops. And when conditions shift so badly that an old promise no longer makes sense, speak up early and renegotiate face to face instead of grinding yourself into dust. Honest boundaries protect your good name far better than martyrdom ever will."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Two kinds of devotion",
+        "title": "6. Jia Xu beside Jia Chen: lone watchman versus open-sea builder",
         "paragraphs": [
-          "Jia Xu and Jia Chen both pair Wood with Earth. The Azure Dragon wants to carry the stories farther afield.",
-          "The Sacred Dog wonders whether the first listeners can still find their way home."
+          "People often lump Jia Xu (甲戌, The Sacred Dog) together with Jia Chen (甲辰, The Azure Dragon) because both carry heavy responsibility on wide shoulders, yet their energy in a room could hardly feel more different. The Azure Dragon looks outward like a flagship breaking open new waters—rallying teams, expanding territory, and drawing energy from visible momentum and collective ambition.",
+          "The Sacred Dog looks inward toward the watchfire, guarding promises, standards, and people who might otherwise be left behind when the crowd moves on. Where The Azure Dragon risks overextending its fleet across too many fronts, The Sacred Dog risks locking itself inside an old fortress long after the war is over. Knowing that difference helps you step outside the gate and breathe fresh air instead of standing guard forever."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Try a different seat",
+        "title": "7. Put down one bag nobody asked you to carry",
         "paragraphs": [
-          "Ask a friend to open up and walk in with the guests for once. Listen from the hallway before you walk in. Does anyone recognize your footsteps and call out your name?",
-          "From the back row, whose voice are you most looking forward to hearing?"
+          "Tonight, write down three recurring obligations currently eating your evenings or weekends, and audit each one honestly: who explicitly asked you to own this, and what happens if you hand fifty percent of it back to the adults involved? Pick one unasked-for burden this week and return it with a calm, matter-of-fact sentence instead of a dramatic speech.",
+          "Notice what happens when the sky does not fall. Leaving room in your schedule for an unhurried meal, a joke with your partner, or an hour with zero duty attached does not make you selfish—it keeps the warmth inside your loyalty alive."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Jia Xu birthday",
+        "title": "8. Checking your real day pillar without guesswork",
         "paragraphs": [
-          "A Dog year alone can’t tell you whether you were born on a Jia Xu day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Sacred Dog and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in a Dog year does not make you a Jia Xu day pillar; the sixty-day cycle rolls forward continuously across the Gregorian calendar regardless of your birth-year animal. Look up your exact year, month, and day first, and never invent a random birth hour if you do not know yours—around the late-night day boundary, verify with actual recorded time and birthplace rather than picking whichever card sounds nobler.",
+          "Historical calendar references establish how the sixty-day cycle is counted, while this portrait translates traditional imagery into sharp, everyday observations about work, money, and intimacy. Treat it as a clear mirror for spotting where loyalty serves you and where over-responsibility drains you, never as a rigid script handed down at birth."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "How two people's rhythms click or clash in relationships",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "甲戌日柱：圣火神犬",
     "description": "甲戌日柱 · 圣火神犬。守了好几年的一盏灯，偶尔也可以把钥匙交给朋友，自己坐进去听一回故事。",
     "topic": "圣火神犬",
-    "introduction": "人都散了，圣火神犬还在门口等。去年有人头一次来，绕着院子走了两圈才找到地方。从那以后，每次聚会你都提早十分钟出去亮灯。",
-    "takeaway": "守了好几年的一盏灯，偶尔也可以把钥匙交给朋友，自己坐进去听一回故事。",
+    "introduction": "想象一片热闹散尽的荒原上，所有人都躲进屋里避风了，只有一只伤痕累累的猎犬还蹲在篝火旁守夜——这就是甲戌「圣火神犬」最扎心的底色。你这人重情重义、一诺千金，遇到真塌下来的烂摊子，别人早跑没影了，偏偏你咬碎牙也要留下来一砖一瓦往回垒。可你活得实在太沉重，总爱把八竿子打不着的责任往自己肩上揽，等夜深人静累到喘不上气时，又一个人叹气觉得全世界都没人懂你。",
+    "takeaway": "守火是为了让日子暖起来，不是为了比赛谁更能挨冻受累；卸下没人逼你背的包袱，你的义气才不至于熬成苦情戏。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 火边的守夜人",
+        "title": "1. 荒原篝火旁，那个死活不肯撤退的守夜人",
         "paragraphs": [
-          "甲戌在六十甲子中排第11。甲属阳木，是这一日的日主。戌对应狗，本气属土。单看这两项，木克土。传统八字还会结合季节和其余三柱来读。",
-          "神犬守着一小堆火。火光里有它熟悉的人，也有等它回去的地方。画里的火是它珍爱的东西，日主仍然属木。"
+          "甲戌排在六十甲子的第十一位，卡片画像是「圣火神犬」：干燥粗粝的旷野岩石上，一只目光沉静的猎犬守着长明不灭的火种。你身上半点油滑投机的劲儿都没有，平时不爱抢风头、不会说漂亮场面话，可真到了项目爆雷、家里出事的节骨眼上，你比谁都扛得住事。身边人摸透你的脾气后都知道，只要你点了头答应下来的事，就算刮台风下刀子你也会死磕到底。",
+          "但这副硬骨头最容易掉进一个坑：把受苦受累当成了道德勋章。因为你太能扛、太少喊疼，周围人不知不觉就把本该他们自己收拾的烂摊子顺手推给你；你嘴上不拒绝，心里却越积越沉，最后把好好的人生过成了孤胆戍边。读懂这张卡，不是夸你多能吃苦，而是提醒你先把自己的日子过舒坦，再去管别人的瓦上霜。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "甲戌"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "11 / 60"
             ],
             [
-              "日主",
-              "甲 · 阳木"
+              "卡片称号",
+              "圣火神犬"
             ],
             [
-              "日支",
+              "日支生肖",
               "戌 · 狗"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "旷野岩石与守夜长明火"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲学的背景脉络",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 还记得头一次",
+        "title": "2. 人人都爱靠你的肩膀，却没人看见你夜里叹气",
         "paragraphs": [
-          "说好一年聚一次，转眼就过了十年。你留着第一回的名单，知道谁搬了家，谁还欠着大家一首歌。",
-          "有人说「老地方见」，你却知道那家店去年就关了。找新地方的事，又落在你身上。"
+          "在朋友堆和职场里，你永远是那个兜底的靠谱大人。半夜两点有人急诊需要搭把手，或者团队交接出了大篓子没人敢认，站出来顶缸的十有八九是你。你骨子里瞧不上言而无信和甩锅逃跑的人，只要心里认准了一段交情或一份事业，哪怕没有鲜花掌声，你也能闷头干上好几年，这种厚重感是光靠嘴皮子混圈子的人一辈子学不来的。",
+          "可关起门来，你心里的苦水往往没处倒。你自尊心强、脸皮又薄，哪怕累到极限也开不了口求别人帮一把，总觉得一伸手就像认输失职；等别人真把你当成铁打的金刚、连句嘘寒问暖都省了，你心里又委屈得不行。别再主动替成年人背因果了——不属于你的锅干脆利落放回桌上，天塌不下来，你也能喘口活气。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 总有一个周末空出来",
+        "title": "3. 跌进谷底也不撒手，但别拿圣人标尺勒死枕边人",
         "paragraphs": [
-          "恋人忙着搬家，你连着三个周末都去帮忙。到了自己要收拾屋子那天，他偏偏约了人打球。",
-          "你盼他也能主动来。说一句「上回搬书柜累坏我了，这周日你来帮我搭把手吧」，让他知道你也需要人陪。"
+          "谈起恋爱来，你的死心眼简直像古装剧里走出来的。你最烦那种顺境腻歪、逆境跑路的速食感情；一旦把对方划进自己人的圈子，就算对方失业低谷、家里一团乱麻，你也绝不会在这个时候抽身走人。你的爱全写在实打实的担当里：扛房贷、顾长辈、顶风冒雨去接人，对渴望安稳踏实的伴侣来说，你就是最让人安心的避风港。",
+          "但你感情里最大的死穴，就是道德感太重、活得太紧绷。你对自己狠，不知不觉也拿圣人的标尺去量伴侣，默默替对方放弃了一堆爱好和休息时间，转头就在心里攒一本苦情账，觉得「我都为你付出到这份上了，你怎么好意思贪玩偷懒」。没商量过的自我牺牲不是对方欠你的债！想要陪伴或分担家务就直接开口提要求，别把热乎的婚姻过成严肃的道德修道院。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 故事会办到第十年",
+        "title": "4. 快钱风口与你无缘，你吃的是长线人品这碗硬饭",
         "paragraphs": [
-          "从前讲故事的老人走不动了。有同事提议把聚会搬到他家院子里，他却想听年轻人讲讲新开的地铁。",
-          "你带个录音机过去，把两边的故事换着听。一场老活动就有了新内容。"
+          "千万别眼红别人炒概念、追风口一夜暴富，那种短平快的投机局根本不是你的主场，你一脚踩进去多半是给油滑老手交学费。你的真身价全都是拿时间「熬」出来的——医疗康养、不动产运营、公共服务、教育培训、合规风控或者长周期实业管理，越是牵涉重大托付、越需要绝对信得过的人看守家底的领域，越能放大你的本事。",
+          "在这些慢赛道里，你不走捷径、不昧良心的硬派作风就是最稀缺的招牌。头两年看着不如会吹牛的人风光，可熬过几个周期后，老板、客户和合伙人心里都跟明镜似的：大风大浪来的时候，别人会卷款跑路或糊弄交差，唯独你稳如磐石。靠厚道口碑攒下来的长线托付与核心股权，才是你最稳当、谁也抢不走的铁饭碗。"
         ]
       },
       {
         "id": "commitment",
-        "title": "5. 临时帮忙帮了一年",
+        "title": "5. 讲义气可以，千万别烂好心替人兜底背黑债",
         "paragraphs": [
-          "起初你只答应替朋友开一次门。一年过去，钥匙还在你口袋里。",
-          "问问谁住得近，排个轮值表。你喜欢的是那群人，未必喜欢每次都头一个到。"
+          "靠人品吃饭的人，最怕栽在「不好意思拒绝」和「烂好心兜底」这两件事上。亲戚哭穷让你担保签字、合伙人烂账让你先垫上、明明公司早就千疮百孔了你却因为一句老交情死撑着不走——你这辈子漏财受累，十次有九次都是因为把义气用错了地方，拿自己的真金白银去填别人的无底洞。",
+          "真正的靠谱，是硬话说在前头、权责划在明处。合作之前把交付标准、止损红线和各自负责的边界白纸黑字钉死；万一外部行情变了、原定计划实在撑不下去，哪怕提前摊牌重新谈条件，也比硬撑到崩盘再一起陪葬强百倍。守住边界的厚道才值钱，没有底线的兜底只会把你自己拖垮。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 两种长久的打算",
+        "title": "6. 甲戌对比甲辰：守火的孤胆卫士，与破浪的开疆旗舰",
         "paragraphs": [
-          "甲戌与甲辰同为木与土的组合。苍龙出海想把故事带到更远的地方。",
-          "圣火神犬惦记的是，最早来听的人还认不认得回来的路。"
+          "很多人看甲戌（圣火神犬）和甲辰（苍龙出海）觉得都挺能扛事，其实两者的劲儿完全往两个方向使。苍龙出海天生往外看，像一艘破浪远航的旗舰，擅长搭台子、拉队伍、开新局，越是在宽阔水面上带着一帮人往前冲越有精神。",
+          "圣火神犬则是往里守，眼睛盯着脚下那团不能灭的火种，操心的是规矩破没破、老伙计有没有掉队、答应过的承诺兑没兑现。苍龙出海怕的是摊子铺太大收不拢，圣火神犬怕的却是仗早就打完了，自己还一个人锁在旧城楼里不肯下班。看清这层差别，你才舍得偶尔推开城门出去晒晒太阳。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 换个座位",
+        "title": "7. 今晚就挑一件没人求你扛的差事卸下来",
         "paragraphs": [
-          "下次请一个朋友替你开门，自己跟大家一道进去。从门外听见那一屋子熟悉的声音时，留意一下，有没有谁还没见到你就喊出了你的名字。",
-          "坐到最后一排，你最期待听见谁的声音？"
+          "今晚拿张纸，把最近压得你下班后还在叹气的三件烦心事列出来，挨个问自己一句实在话：这事儿到底是谁亲口拜托我负责的？如果我把其中一半还给本来就该管这事的成年人，天真的会塌吗？这周就挑出一件你自己主动揽过来的包袱，用平平常常的一句话交还回去，不解释、不愧疚，也不用演苦情戏。",
+          "留出半天没有任何任务指标的空白时间，跟伴侣吃顿不用聊正事的晚饭，或者干脆睡个懒觉。你会发现少操一份闲心，身边人反而跟你更亲近了，你心里的那团火也烧得更亮堂。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是甲戌日",
+        "title": "8. 查准你的公历生日，别把画像当成终身军令状",
         "paragraphs": [
-          "狗年出生的人，日柱未必是甲戌。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「圣火神犬」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "属狗的人不代表日柱就是甲戌；六十甲子按公历日子一天天往下轮转，跟出生那年的生肖完全是两码事。查询时输入准确的公历年月日即可，如果不知道确切出生时间就留空，千万别为了凑一张听着威风的卡片去瞎猜时辰；碰到子夜换日的临界点，再结合真凭实据的出生时间与地点核对。",
+          "香港天文台与哲学百科的公开文献交代了这套历法计数的来龙去脉，而眼前的动物画像则是把古老符号翻译成能照见职场与感情习惯的一面镜子。拿它来提醒自己少背冤枉债、多过轻松日子就够了，任何日历符号都不是发给你的终身苦役令。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const jiaXuDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "两个人在亲密关系里怎么看相处节奏",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

@@ -5,19 +5,19 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Yi Wei Day Pillar (乙未): The Willow Ram",
     "description": "Yi Wei (乙未) pairs Yin Wood with the Goat branch. The Willow Ram quietly takes care of the hard parts. What makes it easier to trust another pair of hands?",
     "topic": "The Willow Ram",
-    "introduction": "You gladly let a friend help wrap the presents. After she goes home you unwrap two boxes to redo the corners. There’s a little crease in the paper you suspect nobody else can see.",
-    "takeaway": "The Willow Ram quietly takes care of the hard parts. What makes it easier to trust another pair of hands?",
+    "introduction": "Thirty-second in the sixty-day calendar cycle, Yi Wei paints the portrait of The Willow Ram: pliable green willow branches sinking deep, stubborn roots into dry ground beside a patient mountain sheep. On first meeting, you seem gentle, accommodating, and refreshingly free of sharp elbows. Step behind the curtain, though, and an invisible alarm clock keeps you grinding twice as hard as everyone else—not out of vanity, but so you never get caught without solid ground beneath your feet.",
+    "takeaway": "Your quiet perfectionism builds rare trust in tough crafts, yet real freedom arrives only when you stop carrying every stray chore on your own back.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Yi Wei and the five elements",
+        "title": "1. Tough roots under a soft coat at position thirty-two",
         "paragraphs": [
-          "Yi Wei is number 32 in the sixty-day cycle. 乙 is Yin Wood, the Day Master. 未 is the Goat branch. Its main element is Earth. Wood controls Earth. Think of willow roots reaching into loose soil and holding it together.",
-          "The Willow Ram is DestinyPixel’s illustrated card for Yi Wei. The willow’s branches bend easily while its roots hold fast in the sand."
+          "Yi Wei marks day thirty-two in the sixty-day calendar sequence, pairing our character card The Willow Ram (沙柳灵羊) with the calendar Sheep. Remember that day pillars track individual days rather than birth years—you do not need to be born in a Sheep year to carry this card, only on a Gregorian calendar date where the sixty-day count lands on Yi Wei.",
+          "Desert willow looks delicate enough to snap in a gust, yet it survives arid winds that topple rigid trees because its roots grip every grain of soil and refuse to let go. That natural contrast captures your real-life temperament better than any polite compliment: agreeable manners outside, fierce crisis awareness and bone-deep endurance underneath."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Yi Wei"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "32 / 60"
             ],
             [
-              "Day Master",
-              "乙 · Yin Wood"
+              "Character card",
+              "The Willow Ram"
             ],
             [
-              "Day branch",
-              "未 · Goat / Sheep"
+              "Day animal",
+              "未 · Sheep"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Supple desert willow & a steady ram on dry ground"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical natural imagery background",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Particular in quiet ways",
+        "title": "2. Easygoing manners masking a spinning top that never dares to rest",
         "paragraphs": [
-          "Either route sounds fine. So does either date. Then you spend an evening enlarging hotel photos to see if there’s a rail your father can hold on the stairs.",
-          "Your friends think you can’t decide and send a cheaper option. Once they hear about the handrail, there are four of you looking for it."
+          "People love working and living around you at first because you rarely pick ego fights or demand the spotlight. When a plan shifts or a messy detail falls through the cracks, you quietly bend, absorb the impact, and patch the gap before anyone else even notices trouble was brewing. Your resilience is never loud, yet you outlast flashier talents year after year.",
+          "The hidden cost is chronic over-carrying driven by deep-seated unease. You hustle relentlessly not primarily to dominate a scoreboard, but because falling behind feels terrifying. Convinced that anything left to someone else will come back broken, you scoop up big responsibilities and tiny errands alike until your shoulders ache and rest feels like a guilty crime."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · When a reminder starts to sting",
+        "title": "3. Devoted caretaker love—tripped up when hidden worry turns into check-in patrols",
         "paragraphs": [
-          "On the third reminder about his passport he puts his bag on the table. “Do you want to pack it for me?”",
-          "“I’m still thinking about that train we missed. I’ve been on your case all morning, haven’t I?” Now you can talk about how early to leave."
+          "Fall into a committed relationship with The Willow Ram and your partner gets wholehearted, practical devotion. You remember dietary quirks, pack spare remedies before trips, smooth over household friction, and gladly take the rougher seat yourself so the person you love stays comfortable. Your affection lives in a hundred tangible daily rescues.",
+          "Your relationship blind spot flares up the deeper your attachment grows: the more you care, the less secure you feel. An unanswered message after dinner or a slight shift in your partner's tone sets off a spiral of catastrophic guessing, tempting you to hover, double-check whereabouts, and suffocate the room with anxious questions. Loosening your fingers does not make love vanish—it stops a warm home from feeling like a guard post."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Who gets the last stitch?",
+        "title": "4. Earning durable wealth through intricate craft—if you stop doing everyone's homework",
         "paragraphs": [
-          "You know how much room a costume needs at the cuff for the actor to lift an arm. The new tailor likes to pin it up and try it on first.",
-          "Watch the actor reach above her head. If the cuff sits well and the seam holds, the tailor can finish the job their way."
+          "Loud bluffing and hollow pitch-deck jobs feel unnatural to you; you shine wherever patience, precision, and repeat trust command real money. Specialized technical craft, clinical care, meticulous accounting, academic or product research, bespoke tailoring, and long-cycle client stewardship fit you like a glove because you willingly polish fine details that impatient rivals quit on.",
+          "What caps your income and seniority is refusing to delegate. If you rewrite every junior teammate's draft at midnight out of distrust, you trap yourself forever as an exhausted chief mechanic instead of rising to lead the workshop. Reserve your personal touch for the critical twenty percent that truly defines quality, and let seventy-point routine chores stand without your rescue."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Yi Wei and Xin Wei",
+        "title": "5. Compare Yi Wei with Xin Wei: pliant willow roots versus crisp desert standards",
         "paragraphs": [
-          "Both are Goat days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Wood in Yi Wei to Yin Metal in Xin Wei.",
-          "Picture a pot on a windowsill. The Oasis Ram steadies its chipped rim. The Willow Ram loosens the soil around the roots."
+          "Compare Yi Wei (The Willow Ram) with fellow Sheep-day card Xin Wei (The Oasis Ram) and two distinct survival styles emerge on dry terrain. The Oasis Ram protects its peace through sharp discernment and firm personal standards—knowing quickly what looks shoddy, drawing clean lines, and refusing to absorb other people's clutter.",
+          "The Willow Ram survives by bending and rooting deeper: adapting around obstacles, nurturing long-term bonds, and coaxing results out of stubborn conditions piece by piece. Borrow a page from The Oasis Ram whenever people mistake your gentle flexibility for an invitation to dump extra burdens onto your desk."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Agree on what matters",
+        "title": "6. Daily habits to put down stray baggage without losing your edge",
         "paragraphs": [
-          "Next time you’re cooking together, hand over a dish you usually make. Mention any ingredients the family can’t eat, then go wash the fruit.",
-          "At dinner you might find yourself asking, “How did you get that flavor?”"
+          "Practice a clean hand-off window once every single day: pick one delegated work item or one favor you just did for someone at home, finish your part clearly, and impose a strict three-hour ban on nudging, checking progress, or redoing it behind their back—spending that freed time strictly on your own rest.",
+          "When a delayed text triggers dark relationship scenarios in your head, put your phone in another room for thirty minutes before typing a word. Separating real facts from tired imagination protects both your dignity and the warmth you worked so hard to build."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Checking your date accurately and keeping self-care in the picture",
         "paragraphs": [
-          "To check for a Yi Wei day, use the year, month and day of your birth in the Gregorian calendar. The Goat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Willow Ram scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "A Sheep birth year does not automatically produce a Yi Wei day pillar. Use your full Gregorian birth date to confirm where your birthday lands in the sixty-day cycle, and keep an unknown birth hour unmarked rather than inventing a time—day-level lookup stays honest only when anchored to verified dates.",
+          "Calendar records from the Observatory verify how days cycle, while The Willow Ram portrait shines a frank spotlight on diligence, detail mastery, and worry-driven control. Read it to protect your own energy boundaries, never as a rule telling you to swallow unfair workloads in silence."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "乙未日柱详解：沙柳灵羊",
     "description": "乙未日柱，阴木配未（羊）。沙柳灵羊愿意把难处留给自己。有人伸手帮忙时，怎样才能放心交出去？",
     "topic": "沙柳灵羊",
-    "introduction": "同伴说帮你包礼物，你笑着把纸递过去。等人走了，你又拆开两个盒子，重新折了一遍角。那道斜出来的边，别人可能根本没看见。",
-    "takeaway": "沙柳灵羊愿意把难处留给自己。有人伸手帮忙时，怎样才能放心交出去？",
+    "introduction": "排在六十甲子第三十二位的乙未，对应的是「沙柳灵羊」：迎风弯腰却在干硬沙地里死死扎根的韧柳，配上一只看着温顺敦厚的灵羊。外人初见你，多半觉得你脾气软和、好商量、从不锋芒毕露抢风头；只有你自己心里清楚，肚子里藏着一只二十四小时不肯停的警钟。你拼命干活不是为了踩着别人出风头，而是怕自己没底气掉队，不知不觉把大事小情全揽上肩，活成了停不下来的陀螺。",
+    "takeaway": "死磕细节的韧劲是你安身立命的金字招牌，但学会把七十分的杂事放手交给别人，你才不至于在半山腰先累垮自己。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 乙未的五行怎么看",
+        "title": "1. 六十甲子第三十二位：荒原韧柳与温顺外表下的硬劲",
         "paragraphs": [
-          "乙未排在六十甲子的第32位。乙属阴木，叫作日主。未对应羊，本气属土。木克土，可以想想柳根伸进土里、把泥沙拢在一起的样子。",
-          "「沙柳灵羊」是 DestinyPixel 给这张卡起的名字。柳条顺着风弯，根却在沙里扎得很深。"
+          "乙未在六十甲子日历循环里排第三十二位，卡片称号是「沙柳灵羊」，日历生肖对应羊。老规矩先说清楚：查出来是乙未日，跟是不是羊年出生两码事，六十天一轮的纪日一年要转六圈多，任何生肖年份出生的人都有可能拿到这张卡。",
+          "沙地里的柳枝看着细软，风一吹就低头，可狂风刮倒大树也拔不起它，全靠底下盘根错节、一寸寸往干土深处钻的狠劲。用这幅自然画面看你最准不过：表面温吞客气不惹事，骨子里危机感极重，认准要守住的摊子，咬紧牙关也能一针一线磨出结果。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "乙未"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "32 / 60"
             ],
             [
-              "日主",
-              "乙 · 阴木"
+              "卡片称号",
+              "沙柳灵羊"
             ],
             [
-              "日支",
+              "日支生肖",
               "未 · 羊"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "荒原扎根的柔韧沙柳与沉稳灵羊"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然意象背景参考",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 好商量的人也有讲究",
+        "title": "2. 拼命不是为了压人一头，是怕没底气才把所有事往肩上扛",
         "paragraphs": [
-          "路线怎么走、哪天出发，你都说行。到了订房这一步，你把几家店的楼梯照片一张张放大，想看看老人能不能扶着上楼。",
-          "同伴以为你选不定，换了家更便宜的。早些说出“我得找个有扶手的”，大家都能帮上忙。"
+          "在熟人圈和团队里，你往往是最让人省心的那个人。你不爱吹牛抢功，遇到突发状况也不会当众炸毛，而是默默弯下腰把漏掉的窟窿补齐。别人熬不住的漫长磨合期，你总能耐着性子一点点把生硬的局面盘活，韧性比谁都长。",
+          "亏就亏在你是标准的操心命，心里安全感门槛太高。稍微闲下来半天你就犯嘀咕，总怕哪儿出了岔子没人兜底；交代给别人的活儿你横竖不放心，非得亲自盯、亲自改才踏实。结果别人轻轻松松准点下班，你却被无数细枝末节绑在原地，硬把自己熬得身心俱疲。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 关心问到第几遍",
+        "title": "3. 恋爱秒变贴身管家，最忌越在乎越盯梢把家熬成查岗哨所",
         "paragraphs": [
-          "他出趟门，你问了三次带没带证件。第三次他把背包往桌上一放，说：“要不你来装？”",
-          "“我怕又赶不上车，催得你烦了吧。”原来让你放不下的，是上回两个人一路跑到站台的狼狈。"
+          "沙柳灵羊一旦认准一个人，疼人的方式实在到骨子里。你不擅长讲天花乱坠的情话，却能把对方的换季衣物、胃口忌口、出门带伞这些琐碎事全打理得妥妥帖帖，哪怕自己省吃俭用吃点苦，也想把安稳舒心的日子留给伴侣。",
+          "可感情里的死穴也出在这份过度的牵挂上：你越在乎谁，心里就越没底。伴侣晚回一条消息、临时加个班，你脑子里就已经开始翻来覆去演坏结果，忍不住连环追问行踪、反复确认对方吃没吃你带的饭。原本满心是疼爱，追问多了却变成了让人喘不过气的盯梢；把手松开三分，给彼此留出呼吸的空当，你的好才不会被焦虑冲抵掉。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 交给别人做的那一段",
+        "title": "4. 吹牛画饼的虚活别碰，靠精细手艺吃饭但千万戒掉事必躬亲",
         "paragraphs": [
-          "做一套戏服，你知道袖口该放宽多少，演员举手时才不会勒。新来的裁缝喜欢先上针试一遍，顺序跟你不同。",
-          "等演员举过手再看。袖口合适，针脚牢靠，这回就让那位裁缝自己收针。"
+          "那种靠喝酒吹牛、空手套白狼赚快钱的场子完全不适合你，去了也浑身别扭。老天爷赏你的饭碗，在精细手艺、专业技术、医疗照护、财税合规、深度研究与高信任度服务业里。别人嫌繁琐撂挑子的细活，你能抠到滴水不漏，靠口碑就能攒下铁打的回头客。",
+          "想往更高台阶走，最该砍掉的就是「谁干都不如我干」的包办执念。如果下属交上来的七十分初稿你都要熬夜替他重做一遍，你一辈子都只能当最累的救火队长。把死磕的劲头留给最值钱的两成核心工序，其余常规杂活学会立好标准放手让人练，你的天花板才能真正打开。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 乙未和辛未放在一起看",
+        "title": "5. 与辛未荒漠金羊对照：柔枝扎根的韧与守住体面的刚",
         "paragraphs": [
-          "这两天的日支都是未，生肖同为羊，本气属土。再看前一个字，乙属阴木，辛属阴金。",
-          "荒漠金羊在意器物原来的样子，沙柳灵羊多看一眼它放在哪儿还能长。像同一盆花，一个护住盆沿，一个给根松土。"
+          "同样带着羊的沉稳底色，把乙未「沙柳灵羊」和辛未「荒漠金羊」摆在一起对比很有意思。荒漠金羊像风沙里擦得锃亮的金器，天生讲究体面与分寸，看不顺眼的粗活和越界请求会干脆利落地挡在门外，绝不委屈自己的标准。",
+          "沙柳灵羊则是借柔克刚的路数：不硬顶、不翻脸，顺着地势把根须悄悄扎进深处，靠日复一日的耐心把荒地养成绿洲。当你发现身边人把你的好脾气当成理所当然的免费劳力时，不妨向荒漠金羊借一点干脆亮底线的硬气。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 试着只看结果",
+        "title": "6. 每天练一次「交手不回头」：给紧绷神经松绑的实操小动作",
         "paragraphs": [
-          "下次两个人一起备饭，挑一道常由你做的菜交给对方。把家里人不能吃的东西说清楚，自己去洗水果。",
-          "上桌时尝一口，也许你会想问：“你这个味儿是怎么调出来的？”"
+          "从今天起每天挑一件分派出去的工作或替家人备好的小事，把你该做的部分利落交接完之后，强制设定三小时的「免盯梢静默期」——期间不发消息追问进度、不偷偷返工检查，把省下来的时间老老实实拿去散步或喝茶歇肩。",
+          "感情里只要察觉自己因为一条晚回的消息又开始胡思乱想，先把手机放到另一个房间晾满半小时再开口。把脑补的恐慌和眼前的事实劈开看，家里瞬间就能少掉八成冤枉仗。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是乙未日柱",
+        "title": "7. 核对完整公历生日，别把操心劳碌当成天经地义的宿命",
         "paragraphs": [
-          "用公历生日就能查当天是否为乙未日。这里的羊对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「沙柳灵羊」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "属羊不等于乙未日出生，确认日柱必须按完整公历出生年月日排算；要是家里人记不清你出生的具体几点钟，保留时辰未知即可，没必要瞎猜硬凑，单看日柱画像足以看清你日常处事的主轴。",
+          "天文台资料提供准确的历法坐标，沙柳灵羊的画像则是帮你点破「外柔内紧、死磕细节」的脾性特征。读懂它，是为了提醒你心疼自己的肩膀、学会借力松手，绝不是劝你在消耗你的关系或岗位里一味苦熬。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const yiWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

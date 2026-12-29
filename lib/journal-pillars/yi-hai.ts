@@ -1,24 +1,23 @@
 import type { JournalTranslation } from "../journal";
 
-// Independently revised from the user-owned PR12 editorial draft; PR12 remains untouched.
 export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Yi Hai Day Pillar (乙亥): The Driftwood Boar",
     "description": "Yi Hai Day Pillar · The Driftwood Boar. Choosing one ending can take longer than dreaming up ten beginnings.",
     "topic": "The Driftwood Boar",
-    "introduction": "You have a folder called “Beginnings.” A letter, two songs, half a travel diary. The Driftwood Boar loves the moment after the first line when a story could still go anywhere.",
-    "takeaway": "Choosing one ending can take longer than dreaming up ten beginnings.",
+    "introduction": "Imagine luminous timber gliding across a midnight ocean, feeling every hidden swell miles before waves break on shore. People born on a Yi Hai (乙亥) day—The Driftwood Boar—carry an almost eerie sixth sense for human moods alongside a disarmingly soft, dreamy heart. You read rooms without a word being spoken, yet you also love floating untethered inside your own imagination, turning slippery and hard to pin down the instant ugly bills, blunt deadlines, or loud domestic arguments knock on the door.",
+    "takeaway": "Deep currents carry rare creative gifts, provided you drop anchor long enough to finish the work and answer the hard message before diving out of sight.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A piece of driftwood",
+        "title": "1. Glowing timber drifting across a deep midnight sea",
         "paragraphs": [
-          "Yi Hai (乙亥) is number 12 in the sixty-day cycle. The Day Master is Yin Wood (乙). The Pig branch (亥) has Water as its main element. Water nourishes Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "A glimmer rises and falls on dark water. Each current carries the wood toward a stretch of shore it could never have found on its own."
+          "Yi Hai occupies the twelfth spot in the sixty-day calendar cycle, pictured on its card as The Driftwood Boar (深海灵猪): a gentle nocturnal creature moving with glowing timber across dark, fathomless water. Unlike rigid bulldozers who force every outcome through brute muscle, you move by feel, timing, and atmosphere. You catch subtle shifts in a person's voice or a market's mood long before spreadsheet thinkers notice anything has changed.",
+          "Floating effortlessly has a catch, though: a current can carry you for miles without ever landing you on dry ground. Left unchecked, your gift for staying open to ten sparkling possibilities turns into a habit of dodging concrete commitments. The art of living well with this temperament is building one solid dock for your best ideas instead of drifting forever between unfinished daydreams."
         ],
         "table": {
           "headings": [
-            "Part",
+            "Quick look",
             "Yi Hai"
           ],
           "rows": [
@@ -27,104 +26,104 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "12 / 60"
             ],
             [
-              "Day Master",
-              "乙 · Yin Wood"
+              "Character card",
+              "The Driftwood Boar"
             ],
             [
-              "Day branch",
+              "Day animal",
               "亥 · Pig / Boar"
             ],
             [
-              "Principal branch element",
-              "Water"
+              "Visual mood",
+              "Luminous driftwood on deep dark sea"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Easily transported",
+        "title": "2. X-ray intuition wrapped in a soft, wandering spirit",
         "paragraphs": [
-          "A friend tells you about two years on an island. By the time you get home you know exactly where you’ll eat noodles by the pier.",
-          "Tomorrow someone describes mountain life and you start looking up trails. A good storyteller can lend you a whole other life."
+          "Spend ten minutes around you and people feel noticeably lighter. You rarely judge, bark orders, or elbow for dominance, which makes guarded strangers spill secrets they never meant to share. Underneath that gentle exterior sits razor-accurate radar—you spot fake smiles, hidden agendas, and unspoken heartbreak in seconds, absorbing textures and stories that feed a vivid inner cinema.",
+          "Your headache begins when everyday friction demands blunt confrontation. Because harsh noise drains you fast, you default to nodding politely on the surface while quietly checking out inside, leaving drawers stuffed with brilliant half-built concepts and friends wondering what you actually wanted. Naming one plain preference out loud saves you weeks of private drifting."
         ],
         "table": {
           "headings": [
-            "What people notice",
-            "What may happen next"
+            "What people see first",
+            "The hidden trap underneath"
           ],
           "rows": [
             [
-              "You sense the mood has shifted",
-              "You may take it as fact without asking"
+              "Instant radar for subtle mood shifts",
+              "Swallowing silent conclusions without checking facts"
             ],
             [
-              "New ideas light you up",
-              "A drawer full of unfinished openings"
+              "Effortless sparks of fresh imagination",
+              "Ten gorgeous openings sitting unfinished in folders"
             ],
             [
-              "People find you easy to be around",
-              "Your real opinion often goes unsaid"
+              "Soothing, agreeable warmth in company",
+              "Smiling yes in the room while planning a quiet exit"
             ]
           ]
         }
       },
       {
         "id": "love",
-        "title": "3. Anywhere with you",
+        "title": "3. Craving wordless soul chemistry over flashy status",
         "paragraphs": [
-          "“I’ll come wherever you want to go.” It sounds lovely. After planning three holidays your partner might wonder where you’d like to take them.",
-          "Send the picture of the pier you’ve kept all this time. Maybe they’d love a bowl of noodles too."
+          "Flashy bragging and loud status displays leave you cold; you fall for soulful eyes, gentle humor, and that rare electricity where two people sit in silence without feeling awkward. When romance clicks, your warmth can melt concrete—you listen without keeping score, pick up on tiny emotional bruises, and spin ordinary rainy nights into pure poetry. Three good dates in, your imagination has already furnished an entire shared life.",
+          "Trouble creeps in when you expect telepathy to handle Tuesday chores as smoothly as midnight talks. No matter how deep the chemistry runs, your partner cannot read your mind when dinner plans or family boundaries sting you. Translating a vague ache into one clear, actionable request does not ruin the magic; it keeps real intimacy from drowning in silent disappointment."
         ],
         "sources": [
           {
-            "label": "How BaZi compares two people",
+            "label": "How birth-date portraits compare two partners",
             "href": "/learn/bazi-love-compatibility"
           }
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. The unanswered invitation",
+        "title": "4. The vanishing act that drives plain-spoken partners crazy",
         "paragraphs": [
-          "You’d love to go if you can get away. You open the message four times and still haven’t answered.",
-          "“I need to swap shifts. Can I tell you tomorrow night?” Now your friend can work out how many tickets to buy today."
+          "Your single deadliest habit in love is diving underwater the second reality gets loud. The moment a partner brings up rent hikes, wedding timelines, or an uncomfortable argument, your chest tightens, you open the text, and then you go completely radio-silent for forty-eight hours. Inside your head, you are simply catching your breath so you do not say anything hurtful; on their end, you just pulled a disappearing act and left them holding the crisis alone.",
+          "Contrast that reflex with Yi Chou (乙丑, The Lotus Ox), who stays planted in the chair saying nothing while keeping an internal ledger—you slip out the side door altogether. Breaking that cycle takes one ten-second rule before you retreat: send a firm return timestamp like 'My head is overloaded tonight; let us talk this through tomorrow at eight,' and show up at eight sharp. A promised return turns panic-inducing ghosting into a pause your partner can actually trust."
         ],
         "sources": [
           {
-            "label": "How Water and Wood read in relationship compatibility",
+            "label": "Reading different relationship rhythms together",
             "href": "/journal/five-elements-relationship-compatibility"
           },
           {
-            "label": "Compare two birth charts for free",
+            "label": "Compare two birth dates for free",
             "href": "/compatibility"
           }
         ]
       },
       {
         "id": "career",
-        "title": "5. An ending for the travel piece",
+        "title": "5. Built for creative magic, allergic to punch-clock cages",
         "paragraphs": [
-          "A fisher teaches you the names of the catch. A shopkeeper remembers moving house. You have material for a book and space for a page.",
-          "Follow the noodle stall from dawn until closing. When the last customer sets down a bowl, you have an ending."
+          "Rigid nine-to-five cubicles packed with petty politics and mindless spreadsheets grind your spirit down to dust. You were built to earn from imagination, taste, and human resonance—screenwriting, visual arts, music and sound, game worlds, brand storytelling, counseling, or holistic healing. Frequently your best breaks arrive through unexpected synchronicity because people remember how your work made them feel.",
+          "Still, raw inspiration evaporates without a container and a closer. Because haggling over deposits, late invoices, and legal clauses makes you squirm, pair up early with a hard-headed producer, agent, or operations partner—or enforce non-negotiable upfront payment templates yourself. Shipping one finished piece on schedule beats nursing a hundred flawless masterpieces inside daydreams."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. At sea or among flowers",
+        "title": "6. Yi Hai beside Yi Si: deep-sea receiver versus front-stage bloom",
         "paragraphs": [
-          "Yi Hai and Yi Si share Yin Wood. The Driftwood Boar lets the current take it a little farther.",
-          "The Blooming Serpent catches a scent and picks out one flower among hundreds."
+          "Compare Yi Hai (乙亥, The Driftwood Boar) with Yi Si (乙巳, The Blooming Serpent) and you see two wildly different ways creative sensitivity meets the world. The Blooming Serpent turns every inner spark outward into vivid color, social magnetism, and unmistakable public flair—it wants its craft seen, talked about, and staged under bright lights.",
+          "The Driftwood Boar works like a deep-sea hydrophone, soaking up atmospheres in quiet solitude before deciding whether to surface at all. Where The Blooming Serpent has to watch out for burning through energy just to keep an audience dazzled, The Driftwood Boar has to guard against hiding underwater so long that brilliant work and honest replies never reach dry land."
         ],
         "sources": [
           {
@@ -135,18 +134,18 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Open the folder",
+        "title": "7. Ship one rough draft and send one timestamped reply",
         "paragraphs": [
-          "Choose the piece you’d most like a friend to read. Try writing the last line first. For the travel diary it could be a ship’s horn. The letter might end with a simple invitation to come back next summer.",
-          "Leave a gap in the middle if you need to. At least you know where the boat is headed."
+          "Pick one creative draft, proposal, or practical message you have been dodging all week because finishing it feels heavy or imperfect. Lock a twenty-five-minute timer tonight, bring one concrete piece of it across the finish line without polishing it to death, and put it directly into the hands of the person waiting—or send an exact hour tomorrow when your full answer will land.",
+          "Watch how fast the fog in your chest clears once an open loop touches dry ground. Momentum never comes from waiting until you feel fearless; it comes from proving to yourself that landing on shore does not trap your freedom."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Yi Hai birthday",
+        "title": "8. Verify your exact birth date before claiming the portrait",
         "paragraphs": [
-          "A Pig year alone can’t tell you whether you were born on a Yi Hai day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Driftwood Boar and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in the year of the Pig does not give you a Yi Hai day pillar; the sixty-day cycle marches independently through every Gregorian month and year. Enter your full birth date to check accurately, and leave an unknown birth hour blank rather than guessing a convenient time just to land on a poetic card—near midnight boundaries, rely only on documented birth time and location.",
+          "Public observatory tables anchor the calendar math, while this character guide distills real-world patterns around intuition, creative work, and avoidance under pressure. Use it to build sturdier habits around money and tough conversations, never as an excuse to drift away when real life asks for an answer."
         ],
         "sources": [
           {
@@ -169,19 +168,19 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "乙亥日柱：深海灵猪",
     "description": "乙亥日柱 · 深海灵猪。在许多种可能里选一个结尾，有时比想出十个开头还费劲。",
     "topic": "深海灵猪",
-    "introduction": "你电脑上有个文件夹叫「开头」。一封信、两首歌、半本海边小城的游记。深海灵猪喜欢那种感觉，第一行刚写完，后面的故事还可以往任何地方去。",
-    "takeaway": "在许多种可能里选一个结尾，有时比想出十个开头还费劲。",
+    "introduction": "想象漆黑安静的深海海面上，一段泛着微光的浮木顺着暗流轻轻摇晃，海面下几里外的风浪还没起，它早就先一步感应到了水纹变化——这就是乙亥「深海灵猪」最传神的写照。你心肠软、脾气柔，看人识局全凭一股准得吓人的第六感；可你骨子里也真爱「飘」着，满脑子浪漫奇思妙想，唯独一撞上催账单、谈婚期或者硬碰硬吵架这些柴米油盐的硬茬，立马犯迷糊想潜进海底躲清静。",
+    "takeaway": "暗流给了你万里挑一的灵气与共情力，但再美的浮木也得挑一处码头靠岸；把作品交出去、把难回的话给个准信，你的才华才不会白白漂走。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 海上的一段浮木",
+        "title": "1. 暗海微光里的浮木：灵气满分，落地看心情",
         "paragraphs": [
-          "乙亥在六十甲子中排第12。乙属阴木，是这一日的日主。亥对应猪，本气属水。单看这两项，水生木。传统八字还会结合季节和其余三柱来读。",
-          "深海里一点微光，随浪忽高忽低。浮木遇见不同的水流，兴许会漂到自己从没想过的岸边。"
+          "乙亥排在六十甲子的第十二位，卡片画像是「深海灵猪」：幽深静谧的夜海之中，灵猪伴着发光的浮木随波游弋。跟那些非要拿铁锤砸开局面的硬派狠人完全不同，你活得全凭直觉、气味与分寸感。饭局上谁心里藏着事、合作方嘴上客气底下是不是想变卦，别人看报表还没咂摸出味来，你一眼扫过去心里早就有了八九分底。",
+          "但顺水漂流最要命的毛病，就是漂上三年五载也未必能踩上一块实心陆地。你对新鲜灵感来者不拒，脑子里每天能冒出十个绝妙开头，偏偏一到要钉死进度、签字担责的时候就本能发怵。读懂这张卡，就是要在保留你那份通透灵气的同时，逼自己给好点子修一座能停靠的实心码头。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "乙亥"
           ],
           "rows": [
@@ -190,104 +189,104 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "12 / 60"
             ],
             [
-              "日主",
-              "乙 · 阴木"
+              "卡片称号",
+              "深海灵猪"
             ],
             [
-              "日支",
+              "日支生肖",
               "亥 · 猪"
             ],
             [
-              "地支本气",
-              "水"
+              "画面底色",
+              "深海暗流与微光浮木"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲学的背景脉络",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 很容易听入迷",
+        "title": "2. 开了透视般的第六感，配上一颗总想神游的心",
         "paragraphs": [
-          "朋友说起在海岛住过的两年，回家路上你就想好了，到岛上第一件事是去码头吃面。",
-          "隔天别人说起山里的日子，你又开始查山路。光听人讲，你已经跟着过了好几种生活。"
+          "跟你待上一刻钟，再紧绷的人都会不自觉松下肩膀。你不爱说教、不抢风头，眼神里带着一股天然不设防的温柔，刚认识不久的朋友都忍不住把压箱底的心事往你这儿倒。而在那副好说话的软脾气底下，藏着一台灵敏到吓人的雷达——谁在虚情假意、哪段关系快要变天，你不用听解释就能摸得门儿清，转头全化成了脑海里翻涌的画面与故事。",
+          "你真正吃亏的地方，是一遇正面交锋就想缩回壳里。刺耳的争执和催逼会瞬间抽干你的电量，于是你当面笑眯眯点头答应，心里早就偷偷买好了撤退的船票；结果电脑文件夹里躺满了惊艳的半成品，身边人也摸不准你到底哪句是真心话。把真实的喜好干脆说出口，能替你省掉大半夜里独自纠结的内耗。"
         ],
         "table": {
           "headings": [
-            "别人看到的",
-            "接下来可能发生的"
+            "别人第一眼看到的你",
+            "背后最容易踩进的坑"
           ],
           "rows": [
             [
-              "你很快察觉气氛变了",
-              "你可能没问一句就当真了"
+              "空气一变就秒懂别人情绪",
+              "一句不问就自己脑补完结局"
             ],
             [
-              "你容易被新点子点燃",
-              "抽屉里有很多没写完的开头"
+              "新灵感新脑洞信手拈来",
+              "抽屉里堆满没收尾的绝妙开头"
             ],
             [
-              "你让人觉得很好相处",
-              "你的真实意见常常没说出口"
+              "脾气柔和跟谁都处得舒服",
+              "当面客气点头转头悄悄躲远"
             ]
           ]
         }
       },
       {
         "id": "love",
-        "title": "3. 两个人都说随便",
+        "title": "3. 看不上俗气排场，一门心思找灵魂共振",
         "paragraphs": [
-          "「你想去哪儿我都陪你。」听起来很甜。连续几个假期都由对方做决定，他也想知道，你有没有特别想带他去的地方。",
-          "把手机里存了好久的码头照片发过去。说不定他也馋那碗面。"
+          "砸钱炫耀和油腻套路在你这儿根本不好使，能让你瞬间上头的，永远是眼神干净、有内在厚度、两个人并排坐着不说话也觉得自在的灵魂默契。一旦动了真心，你的温柔能把硬汉都化开：不翻旧账、不压迫人，连对方自己没察觉的疲惫你都能轻轻接住，把平平淡淡的下雨天过成电影镜头。往往才约会三次，你脑子里连以后家里养什么猫、厨房摆什么杯子都演完了。",
+          "可日子终归要落回地面，再神的默契也替不了大白话沟通。你总盼着伴侣不用你张嘴就能猜透你的小委屈，猜不中就觉得「原来你根本不懂我」，悄悄往后退半步。把「今晚聚餐我被晾在一边有点失落，下次挨着我坐好不好」直截了当讲出来，一点都不破坏浪漫，反而是在给真心修护栏。"
         ],
         "sources": [
           {
-            "label": "八字合盘在比较什么",
+            "label": "双人关系合盘究竟在比对什么",
             "href": "/learn/bazi-love-compatibility?locale=zh"
           }
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 消息搁到第二天",
+        "title": "4. 一遇矛盾就潜水断联，最能把急脾气伴侣逼疯",
         "paragraphs": [
-          "一句邀请，答应了怕没空，不答应又怕扫兴。手机翻开好几次，最后连一句收到都没发。",
-          "「我得先换班，明晚告诉你。」等你答复的人也就知道票先买几张了。"
+          "感情里你最要命的雷区，就是一撞上现实硬矛盾就当「潜水失踪户」。伴侣发消息来商量涨房租、见双方父母，或者语气冲了点找你理论，你胸口一闷，点开消息看了一眼，干脆把手机反扣过来两天两夜不吭声。在你看来这叫「先静一静免得吵伤感情」，可在对方眼里，你这就是凭空人间蒸发，把火烧眉毛的烂摊子全丢给对方一个人干着急。",
+          "拿乙丑（泥沼清莲牛）来比最清楚：泥沼清莲牛生气时是人还稳稳坐在屋里，闷声不响在心里记小账本；你深海灵猪则是直接推门跳进海里找不着影儿。想破这个死局其实只差十秒钟：潜水前先发一句带钟点的准信——「我现在脑子太乱，明早九点前一定认真回你」，然后九点前准时露面。给个返航时间，逃避就变成了让人放心的暂停。"
         ],
         "sources": [
           {
-            "label": "五行相生相克在感情里怎样看",
+            "label": "不同性格节奏在感情里怎么磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           },
           {
-            "label": "免费对比两个人的出生图谱",
+            "label": "免费比对两个人的生日画像",
             "href": "/compatibility?locale=zh"
           }
         ]
       },
       {
         "id": "career",
-        "title": "5. 给游记找个结尾",
+        "title": "5. 打卡坐班磨灭灵气，你天生吃的是才华与共情饭",
         "paragraphs": [
-          "真到海边采访，渔民教你认鱼，店主讲起搬家的旧事，素材多得一篇写不完。",
-          "单写面摊从天亮到收摊的几个钟头呢？等最后一位客人把碗放下，文章也就有了结尾。"
+          "天天早上九点打卡、开蠢会、填死板表格的格子间，待久了真会把你的灵气磨成死灰。你天生就是靠想象力、审美感知与深度共情搞钱的苗子——故事编剧、视觉插画、音乐影像、游戏世界观策划、心理咨询或是身心疗愈，越需要点亮别人情绪和梦境的行当，你做起来越像呼吸一样自然，还常因为作品打动人心而撞上意想不到的贵人运。",
+          "但仙气当不了合同，搞艺术的人最怕在谈钱签字时抹不开面子。你一聊报价、催尾款、抠违约条款就头疼想让步，所以要么早早找个精明强悍的经纪人或商务搭档替你盯盘算账，要么逼自己立死「先收定金再开工」的硬规矩。哪怕先交出一份八十分的完稿换回真金白银，也强过在梦里憋一百个没落地的神作。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 花间还是海上",
+        "title": "6. 乙亥对比乙巳：深海收音的梦行者，与花间亮剑的舞台派",
         "paragraphs": [
-          "乙亥和乙巳都属阴木。深海灵猪让水流带着自己多看一段。",
-          "花间灵蛇循着一缕香气钻进花丛，很快就挑中了一朵。"
+          "把乙亥（深海灵猪）和乙巳（花间灵蛇）摆在一起看特别有意思：两边都是嗅觉敏锐、灵气十足的创作者底子，可活法简直一个在水底、一个在聚光灯下。花间灵蛇天生要把内心的漂亮想法亮出来，讲究表达、身段与场面感，恨不得每一分才华都在热闹人群里开出花来。",
+          "深海灵猪却像一台沉在海底的收音器，先把周围所有的微妙情绪悄悄吸进心里慢慢酿，至于要不要浮出水面给人看，全看当天的安全感够不够。花间灵蛇得防着为了撑场面把自己烧得太累，你深海灵猪则得防着在水底下躲太久，连属于自己的掌声和真话都错过了上岸的船期。"
         ],
         "sources": [
           {
@@ -298,18 +297,18 @@ export const yiHaiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 打开那个文件夹",
+        "title": "7. 今晚就给一件悬着的事修个小码头",
         "paragraphs": [
-          "挑最想让朋友读的一篇，先写最后一句。游记的末尾可以只有一声船笛，信写到最后，也许只有一句「明年夏天再来吧」。",
-          "中间空着也没关系，至少你知道船准备靠在哪儿了。"
+          "打开你手机或电脑里拖了一礼拜都没敢碰的那件事——不管是写了一半的方案草稿、没报价的合作询问，还是那条看完一直没回的现实消息。今晚定个二十五分钟的闹钟，别追求完美修饰，先把最核心的一小块敲定发出去；要是真没想好全盘答案，就明确发一句明天几点几分给出准话。",
+          "等点击发送的那一秒你会惊讶地发现，压在胸口好几天的闷气瞬间散了一大半。让你自由的从来不是一直飘在海中央，而是知道自己随时能稳稳靠岸。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是乙亥日",
+        "title": "8. 核准公历出生日，别拿飘忽当逃避现实的挡箭牌",
         "paragraphs": [
-          "猪年出生的人，日柱未必是乙亥。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「深海灵猪」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "属猪不代表你就是乙亥日柱；六十甲子按公历日期一天天循环推进，跟出生年份的生肖各算各的账。用完整的公历生日一查便知，如果拿不准出生时辰就老老实实留空，别为了挑一张喜欢的文艺卡片去瞎编钟点；遇到深夜换日的交界时刻，再按确切的出生时间与城市做严谨核对。",
+          "天文台历表与哲学文献提供了这套古老周期的客观标尺，而这篇画像聊的是直觉天赋、创作落地与关系里的退缩习惯。把它当成老友给你提个醒的备忘录，用来补齐谈钱与沟通的短板，可别拿「我天生爱飘」当成逃避账单和冷落爱人的免死金牌。"
         ],
         "sources": [
           {

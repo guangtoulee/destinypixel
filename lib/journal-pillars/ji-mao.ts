@@ -5,19 +5,19 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ji Mao Day Pillar (己卯): The Meadow Rabbit",
     "description": "Ji Mao Day Pillar · The Meadow Rabbit. What do you put back the moment the guests leave?",
     "topic": "The Meadow Rabbit",
-    "introduction": "As the last guest leaves, the Meadow Rabbit takes a chipped mug out of the cupboard. The white china looked lovely on the table. For a cup of tea on the sofa, the old mug fits just right.",
-    "takeaway": "What do you put back the moment the guests leave?",
+    "introduction": "Picture a lush, sunlit spring meadow tended by a sleek rabbit whose manners feel effortless—until you notice every path, fence line, and prime patch of clover has been quietly measured to the millimeter. People born on a Ji Mao (己卯) day—The Meadow Rabbit—carry top-tier social intelligence, soothing warmth, and unmistakable aesthetic taste. Everyone relaxes in your company, often mistaking your gentle smile for pushover softness right up until they discover you protected every boundary and closed the deal on your exact terms without raising your voice once.",
+    "takeaway": "Velvet diplomacy and sharp taste open rich doors; pairing that grace with plain-spoken honesty saves you from passive-aggressive knots at home and messy favors at work.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Paths in the grass",
+        "title": "1. Spring breeze on the face, precision scale in the pocket",
         "paragraphs": [
-          "Ji Mao (己卯) is number 16 in the sixty-day cycle. The Day Master is Yin Earth (己). The Rabbit branch (卯) has Wood as its main element. Wood regulates Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "The rabbit disappears among spring flowers. From a distance the meadow is a wash of green. Up close there’s a whole network of familiar paths."
+          "Ji Mao sits at position sixteen in the sixty-day calendar cycle, captured on its card as The Meadow Rabbit (春原灵兔): an alert, graceful figure moving through cultivated green pasture in full spring bloom. Nothing about your approach to life is crude or heavy-handed. Where blunt types kick doors down and leave splinters everywhere, you read the room's temperature in five seconds and guide people where you want them to go while making them feel genuinely cared for.",
+          "Underneath that breezy hospitality sits a remarkably sober calculator. You know exactly what favors cost, who pulls their weight, and where your own interests stand. Having a sharp inner ledger is not a flaw—it keeps you from getting exploited—yet wrapping every hard boundary inside three layers of polite cotton can backfire when a situation calls for one clean, unmistakable yes or no."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Ji Mao"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "16 / 60"
             ],
             [
-              "Day Master",
-              "己 · Yin Earth"
+              "Character card",
+              "The Meadow Rabbit"
             ],
             [
-              "Day branch",
+              "Day animal",
               "卯 · Rabbit"
             ],
             [
-              "Principal branch element",
-              "Wood"
+              "Visual mood",
+              "Sunlit spring pasture with neat paths"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A room that feels easy",
+        "title": "2. Velvet gloves over an unblinking eye for boundaries",
         "paragraphs": [
-          "You test the lamps and move the chair that bumps against the table. Everyone remarks on how comfortable the room feels.",
-          "Then a friend swaps seats. A word about that chair could save you an evening of watching their knees."
+          "Friends and clients love inviting you everywhere because you elevate the mood instantly. You remember birthdays, choose restaurants with effortless flair, smooth over awkward silences, and never embarrass anyone in public. People walk away thinking you are the sweetest soul on earth—and your warmth truly is real, right up to the line where someone tries taking advantage of you.",
+          "Cross that line, and acquaintances meet the hidden iron inside the velvet glove. You rarely explode or curse; you simply smile, pivot smoothly, and quietly cut off future access while keeping the surface cordial. The one trap to watch is getting so addicted to pleasant surfaces that you hesitate to deliver necessary bad news promptly, letting awkward obligations drag on weeks longer than a crisp early refusal would have taken."
         ]
       },
       {
         "id": "love",
-        "title": "3. The laugh at dinner",
+        "title": "3. Cozy, high-ritual romance—derailed by smiling riddles",
         "paragraphs": [
-          "Your partner tells a funny story at your expense. You laugh along and feel embarrassed all the way home. They have no idea.",
-          "“I felt awkward stopping you in front of everyone. Could we keep that story between us?” Now neither of you has to interpret the laugh."
+          "Dating you feels comforting, tasteful, and deeply attentive. You care about atmosphere, shared rituals, good food, and emotional tone, noticing when your partner needs encouragement before they even ask. You make daily domestic life look and feel enviable without turning love into high-drama chaos.",
+          "Your relationship landmine is allergic avoidance of blunt conflict—which comes out sideways as smiling passive-aggression. When a partner disappoints you or tramples a weekend plan, you hate having an ugly argument, so you smile politely while dropping razor-thin sarcastic hints, sighing meaningfully, and expecting a blunt-minded partner to decode eighteen layers of subtext. That guessing game drives straightforward lovers up the wall. Drop the polite riddles and state your real request in one plain sentence."
         ]
       },
       {
         "id": "career",
-        "title": "4. A sign at the garden gate",
+        "title": "4. Turning aesthetic taste and social bridges into premium margins",
         "paragraphs": [
-          "Your map of the community garden has beautiful lettering. On opening day someone carries a heavy pot around the garden looking for the tap.",
-          "Enlarge the water symbol and step outside to check again. A good map should get that pot watered sooner."
+          "Brute-force manual grinding wastes your best gifts; your money grows where curation, presentation, and human matchmaking create outsized value. Public relations, brand design, interior and lifestyle aesthetics, luxury retail, agency brokerage, hospitality, cultural production, and partnership development all reward your knack for taking ordinary raw material and packaging it into something people gladly pay a premium to own.",
+          "Because people trust your taste and enjoy dealing with you, referrals flow naturally across your network. To protect your margins, lock down commercial terms in writing before turning on the charm—when friends and repeat clients assume your friendly smile means endless free revisions or discounted favors, clear upfront rate cards do the heavy lifting without forcing you to play bad cop mid-project."
         ]
       },
       {
         "id": "presentation",
-        "title": "5. Leave the scraps out",
+        "title": "5. Pair beautiful packaging with crystal-clear limits",
         "paragraphs": [
-          "You fold away half a dozen fabric samples to clear the table. Next morning it takes an hour to match the colors again.",
-          "Give unfinished work a surface of its own. Tell everyone to leave it alone and enjoy the extra hour of sleep."
+          "Polished presentation is a superpower only when the boundaries underneath are just as clear as the aesthetics on top. When you soften a deadline warning into 'Maybe we can still take another look at timing,' clients hear 'Friday still works,' while you meant 'Monday at the earliest.' Over-softening critical constraints creates the exact messy friction you were trying to avoid.",
+          "Practice keeping your warm tone while sharpening the factual edge: 'I want this to look exceptional, so Monday noon is our earliest delivery—and extra rounds beyond two carry a separate fee.' Notice how clean terms delivered with a calm smile actually earn deeper respect from serious buyers than vague agreeableness ever could."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. The same dinner",
+        "title": "6. Ji Mao beside Ji Si: sunlit garden diplomat versus high-stakes operator",
         "paragraphs": [
-          "Ji Mao and Ji Si share Yin Earth. The Meadow Rabbit softens the lamplight before anyone arrives.",
-          "The Golden Serpent notices the quiet guest and picks up the story they were trying to tell."
+          "Place Ji Mao (己卯, The Meadow Rabbit) beside Ji Si (己巳, The Golden Serpent) and you see two socially adept operators working completely different temperatures. The Golden Serpent moves with cool, magnetic poise through high-leverage deals, reading power shifts and playing long strategic games behind a mysterious gleam.",
+          "The Meadow Rabbit wins through disarming everyday warmth, lifestyle taste, and making people feel right at home inside a curated space. Where The Golden Serpent must guard against calculation crowding out spontaneous trust, The Meadow Rabbit must guard against hiding real disagreement behind polite smiles until frustration leaks out as barbed hints."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. A table for one",
+        "title": "7. Trade three polite hints for one direct request tonight",
         "paragraphs": [
-          "If nobody were coming over, where would you eat tonight? Which bowl would you reach for? Look in the cupboard for the dish you always admire and put back because it feels too grand for supper alone.",
-          "Your favorite things can come out on an ordinary Wednesday too."
+          "Catch yourself the very next time you feel tempted to drop a subtle sigh, an ironic joke, or a roundabout hint because a partner, friend, or client crossed your preference. Pause for three breaths, strip off every layer of indirect cushioning, and deliver the exact request in plain, friendly daylight—naming the date, price, or household change you actually want.",
+          "Pay attention to the relief on both sides of the table when nobody has to play detective. Warm manners paired with unmistakable candor make you twice as formidable and ten times easier to love."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Ji Mao birthday",
+        "title": "8. Check your exact Gregorian birthday before reading motives into cards",
         "paragraphs": [
-          "A Rabbit year alone can’t tell you whether you were born on a Ji Mao day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Meadow Rabbit and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in a Rabbit year does not mean your day pillar is Ji Mao; the sixty-day cycle turns independently day by day across the Gregorian calendar. Look up your full birth date first, keep any unknown birth hour blank rather than guessing, and consult exact recorded time and birthplace only around late-night day transitions.",
+          "Observatory tables and classical philosophy texts establish the sixty-day calendar structure, while this portrait examines real-world habits around taste, social grace, and indirect conflict. Use it to sharpen how clearly you ask for what you want—never as a weapon to accuse anyone of hidden agendas."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "How two people's rhythms click or clash in relationships",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "己卯日柱：春原灵兔",
     "description": "己卯日柱 · 春原灵兔。把一切收拾得体面的人，也会盼着有个地方，可以照自己的喜好过日子。",
     "topic": "春原灵兔",
-    "introduction": "客人刚走，春原灵兔从柜子里拿出一只带缺口的杯子，给自己倒了杯茶。那一套白瓷是为了待客好看。真要捧在手里，还是这只旧杯子最舒服。",
-    "takeaway": "把一切收拾得体面的人，也会盼着有个地方，可以照自己的喜好过日子。",
+    "introduction": "想象阳光暖融融的春日草甸上，一只毛色发亮的灵兔慢条斯理打理着花草，看着温顺讨喜、毫无攻击性，走近了才发现哪块地长什么草、哪条小道归谁走，早被它拿尺子量得清清楚楚——这就是己卯「春原灵兔」最传神的反差。你是见人三分笑的社交高手，说话熨帖、情商在线，谁跟你相处都觉得如沐春风；可谁要是把你的客气当成了好欺负的软柿子，很快就会发现你心里那把算盘打得比谁都精，笑着就把利益边界划得明明白白。",
+    "takeaway": "好人缘配好品味是你点石成金的招财招牌，但谈生意先立硬规矩、谈恋爱少绕弯子搞暗示，你这把温柔刀才不会割伤自家人。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 草地里的小路",
+        "title": "1. 春风拂面的草甸主人：脸上三分软，心里一杆秤",
         "paragraphs": [
-          "己卯在六十甲子中排第16。己属阴土，是这一日的日主。卯对应兔，本气属木。单看这两项，木克土。传统八字还会结合季节和其余三柱来读。",
-          "春草长得旺，灵兔从花丛里钻过去，脚下有一条常走的小路。站在远处只见满眼绿，近看才知道这里有自己的章法。"
+          "己卯排在六十甲子的第十六位，卡片画像是「春原灵兔」：草木葱茏的春原之上，灵兔神态安然地穿梭在打理得井井有条的花丛间。你办事从来不爱使蛮力、更讨厌脸红脖子粗地拍桌子硬刚；进了一个屋子五秒钟，你就能摸准全场人的脾气喜好，顺着毛捋两句就把尴尬化成谈笑风生。",
+          "但这层春风般软和的外皮底下，藏着一颗极清醒、极讲性价比的实在脑子。谁帮过你、谁想白占便宜、哪笔投入划不划算，你心里那本账一清二楚。精明有边界本来是大本事，唯一容易翻车的地方，是你太爱维持场面上的和气，该一刀切断的烂事抹不开面子拖泥带水，反倒给自己惹来一堆粘手麻烦。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "己卯"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "16 / 60"
             ],
             [
-              "日主",
-              "己 · 阴土"
+              "卡片称号",
+              "春原灵兔"
             ],
             [
-              "日支",
+              "日支生肖",
               "卯 · 兔"
             ],
             [
-              "地支本气",
-              "木"
+              "画面底色",
+              "暖阳春原与精巧花径"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲学的背景脉络",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 事先悄悄排好了",
+        "title": "2. 丝绒手套包着铁算盘，笑着就把界限划清了",
         "paragraphs": [
-          "请朋友来家里吃饭，你提前试过灯光，把容易撞膝盖的椅子挪走。大家都说坐得很自在。",
-          "有人顺手换了座位，你却有点着急。要是那把椅子有毛病，直接提醒一句比整晚盯着他坐得稳不稳轻松。"
+          "不管是朋友攒局还是商务洽谈，有你在场气氛就掉不下来。你挑的餐厅总是有品又不喧宾夺主，递话接茬让人浑身舒坦，绝对不会当众让任何人下不来台。认识你的人十个有九个夸你温柔体贴好说话——只要别人守规矩，你给出去的善意与照顾也确实诚心实意。",
+          "可一旦有人不知趣越了界、想伸手白占你的资源或时间，就会撞上丝绒手套底下那层硬铁皮。你绝不会撒泼翻脸，只会客客气气笑着打个太极，转头不动声色把对方移出核心合作圈，连场面都没破一分。你唯一要防的短板，是为了顾全人情面子把拒绝说得太委婉，结果让听不懂潜台词的人纠缠不休。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 在外面给足面子",
+        "title": "3. 恋爱氛围感拉满，千万别拿笑眯眯的阴阳怪气折磨伴侣",
         "paragraphs": [
-          "伴侣在朋友面前说起你出过的糗，你跟着笑了。一路回家越想越尴尬，他却没看出哪里不对。",
-          "「刚才当着大家我没好意思拦你。那段以后咱俩私下讲吧。」谁都不用回头去猜那一笑。"
+          "跟你谈恋爱真是一件挺享受的事。你懂生活情调、重仪式感，穿衣打扮和家里布置都透着舒服的审美，还特别擅长捕捉伴侣的情绪起伏，几句软话就能把对方在外头受的毛躁抚平。你把柴米油盐过得有滋有味，从不搞鸡飞狗跳的泼妇骂街。",
+          "但你在亲密关系里最让人头皮发麻的死穴，就是讨厌正面撕破脸，一有不满就自动切换成「笑着搞暗示」模式。明明周末不想接待亲戚、或者嫌伴侣忘了纪念日，你嘴上不说破，偏要端着笑脸甩两句带刺的玩笑话「反正我在这个家也没什么发言权嘛」，指望直肠子伴侣顺着十八道弯猜出你的真诉求。猜不透你就暗暗扣分，把大活人逼到抓狂。记住：想要什么直接给明牌，直球沟通比弯弯绕绕省心一万倍。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 花园门口的一块牌子",
+        "title": "4. 好品味加好人缘就是印钞机，把普通牌打出高级溢价",
         "paragraphs": [
-          "你替社区花园画了地图，颜色温柔，花名也好看。第一天却有人抱着花盆绕了一圈，没找到水龙头。",
-          "把水滴的图案画大些，再站到门外看一遍。漂亮的地图也要让人腾得出手浇花。"
+          "下苦力拼体力的粗活完全浪费了你的老天爷赏饭。你天生吃的是审美溢价与人脉撮合这碗巧饭：公关传播、品牌视觉与空间设计、买手策展、高端服务、文化经纪或是商业居间撮合，同样一件平平无奇的东西，经你的手重新包装定调、再牵对两头的人脉，身价立马能翻上好几番。",
+          "因为跟你打交道太舒服，老客户带新客户的转介绍几乎不断流。但做熟人生意和人缘生意最怕「抹不开情面算糊涂账」——朋友笑着求你顺手改两版、熟客默认好说话就能压价拖款。聪明做法是把硬邦邦的报价单、修改次数和付款节点印成公司标准流程摆在最前头，让规矩替你唱黑脸，你只管笑眯眯把专业活儿干漂亮。"
         ]
       },
       {
         "id": "presentation",
-        "title": "5. 有些地方用不着收拾",
+        "title": "5. 话可以说得软和，底线与期限一个字都不能含糊",
         "paragraphs": [
-          "为了让桌面清爽，你把做了一半的布样统统叠起来。第二天又得花一小时重配颜色。",
-          "留张桌子给没做完的事。家里人知道这里不能动，你也能多睡一会儿。"
+          "得体的包装只有在条件透明的时候才叫加分项；如果为了气氛好看把硬话全藏起来，最后一定变成扯皮烂账。比如周五根本交不了货，你怕扫兴说了句「时间上咱们再尽量往前赶赶看」，客户听进去的是「周五有戏」，等开了天窗反而把你积攒的好口碑砸个稀碎。",
+          "练一手「软语气配硬数字」的真功夫：「为了让成片质感达到咱们要的水准，最快下周一中午十二点交初稿，超出两次大改咱们按补充工时另算。」你会发现，声音越温和、边界越钉死，真正有实力的大客户反而越拿你当专家敬着。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 同一顿晚饭",
+        "title": "6. 己卯对比己巳：春原上的温柔外交官，与名利场里的流金操盘手",
         "paragraphs": [
-          "己卯和己巳都属阴土。春原灵兔在客人到来前，把桌边的灯光调得柔和些。",
-          "流金灵蛇在入座以后发现谁还没说上话，顺着他的话头聊下去。"
+          "把己卯（春原灵兔）和己巳（流金灵蛇）摆在一起看，两位都是人情练达、审美挑剔的高手，使劲的路子却大不相同。流金灵蛇带着一股神秘高冷的掌控感，擅长在筹码密集的牌桌上审时度势，走一步算三步。",
+          "春原灵兔则赢在毫无防备感的日常亲和力，擅长搭一座舒服漂亮的花园请大家进来坐着把事办成。流金灵蛇要防的是算计感太重让人不敢交底；你春原灵兔要防的则是把真心不赞同的事全藏在客气笑脸底下，攒到最后变成带刺的冷风。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 按自己喜欢的样子",
+        "title": "7. 今晚就把一句拐弯抹角的暗示，改成大白话直球",
         "paragraphs": [
-          "假如今晚一个客人也没有，你想在哪儿吃饭，用哪一只碗？打开橱柜，看看有没有一只盘子你每回都觉得好看，却总嫌一个人用太隆重。",
-          "把自己最喜欢的那套拿出来，平常的星期三也用得上。"
+          "从今晚开始盯紧自己的嘴边话：只要察觉自己心里有点不痛快、正准备叹口气甩出一句「随便你吧，你开心就好」或者带刺的软玩笑时，立刻在舌尖刹住车。深吸一口气，把外头裹着的三层客套棉花全剥掉，温和但直白地讲出你真正想要的那个具体安排、价格或者休息时间。",
+          "留意一下桌对面那个人瞬间松下来的表情——不用逼着身边人天天猜灯谜之后，你的温柔才真正既体面又有力量。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是己卯日",
+        "title": "8. 查准公历生日，别拿日柱卡片去揣测谁有心机",
         "paragraphs": [
-          "兔年出生的人，日柱未必是己卯。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「春原灵兔」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "属兔的人不等于日柱就是己卯；六十甲子按公历日期一天天往下排，跟出生年份的生肖各走各的线。用完整准确的公历年月日一查就清楚，不清楚出生时辰就留空别瞎凑；只有在午夜换日交界处出生的朋友，才需要结合真实记录的钟点与城市做核对。",
+          "天文台历表与哲学文献交代了这套六十日周期的历法底座，而这篇画像聊的是审美变现、人情边界与回避冲突的沟通习惯。拿它来提醒自己少兜圈子、多给准话就够了，任何日历符号都不是用来给谁扣「笑面虎」帽子的工具。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const jiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "两个人在亲密关系里怎么看相处节奏",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

@@ -5,19 +5,19 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Jia Yin Day Pillar (甲寅): The Forest Tiger",
     "description": "Jia Yin (甲寅) pairs Yang Wood with the Tiger branch. The Forest Tiger often picks the trail at a fork. What might the person out front discover by speaking last?",
     "topic": "The Forest Tiger",
-    "introduction": "You’ve led this walk so many times you know the turns without reading the signs. Today a seven-year-old at the fork wants to know where the other path goes.",
-    "takeaway": "The Forest Tiger often picks the trail at a fork. What might the person out front discover by speaking last?",
+    "introduction": "Picture an apex tiger prowling through old-growth timber where every trunk shoots straight toward the sky. That double dose of upright, unyielding force is the signature of Jia Yin. People born on this day walk into rooms with unmistakable presence: protective, decisive, and allergic to being bossed around. Your magnetism comes from daring to carry heavy weight up front; your lifelong friction comes from treating every well-meant correction like an attack on your throne.",
+    "takeaway": "True command is measured by how far your pack goes, not by winning every argument at the table. Hold fast to your mission, stay loose on the route.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Jia Yin and the five elements",
+        "title": "1. Old-growth timber and the tiger on patrol",
         "paragraphs": [
-          "Jia Yin is number 51 in the sixty-day cycle. 甲 is Yang Wood, the Day Master. 寅 is the Tiger branch. Its main element is Wood. Both characters belong to Wood, which inspired the forest in the picture.",
-          "The Forest Tiger is DestinyPixel’s illustrated card for Jia Yin. There’s room in a forest for a tiger and many well-worn trails."
+          "Jia Yin sits at position 51 in the sixty-day calendar cycle, pairing the image of towering forest timber with the fearless drive of the Tiger. Nothing about this pairing tiptoes or hedges. It projects raw forward momentum, territorial pride, and a spine that would rather snap than bow to petty authority.",
+          "Landing on this card does not hand anyone an automatic CEO badge or an effortless life. What the portrait captures is a distinct temperament under pressure: you thrive when staking out fresh ground on your own terms, and you stumble hardest when pride convinces you that changing course equals admitting defeat."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Jia Yin"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "51 / 60"
             ],
             [
-              "Day Master",
-              "甲 · Yang Wood"
+              "Character card",
+              "The Forest Tiger"
             ],
             [
-              "Day branch",
+              "Day animal",
               "寅 · Tiger"
             ],
             [
-              "Principal branch element",
-              "Wood"
+              "Visual mood",
+              "Towering canopy & prowling tiger"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: sixty-day calendar cycle reference",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. When you know the way",
+        "title": "2. Built like a pillar, allergic to a leash",
         "paragraphs": [
-          "It’s a pleasure to travel with someone who remembers the route and keeps an eye on the weather. You’re used to people waiting for your call.",
-          "The minute you say left, though, a friend who wanted to see birds by the creek slips the binoculars back into her bag."
+          "Friends and colleagues instinctively look to you when chaos hits because you do not flinch or pass the buck. You speak plainly, stand up for your people without calculating the cost, and carry an old-school sense of honor. Once you claim someone as part of your circle, you will shield them from heavy weather without uttering a single complaint.",
+          "Flip that coin over and your stubbornness can clear a room. Because submission is missing from your vocabulary, even gentle pushback can trigger your claws. When things are going your way, confidence quietly hardens into tunnel vision—you stop hearing warnings and charge headfirst into brick walls just to prove nobody can steer you."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · Back at home",
+        "title": "3. Fierce shelter outside, commander mode at home",
         "paragraphs": [
-          "You’ve measured the furniture and drawn up a floor plan. Your partner stops in the doorway. “Where does my easel go?”",
-          "One less cupboard frees up the window. How much light is enough? Give the painter the pencil."
+          "Lukewarm, clingy romance bores you; you respect partners with their own backbone and competence. When you fall for someone, your devotion is rock-solid and tangible—you handle crises, shoulder major bills, and build a fortress where your partner never has to fear outside storms.",
+          "Trouble brews the moment you forget to take off your boss hat at the front door. Turning the living room into a one-voice headquarters exhausts the very person you are trying to protect. When your partner disagrees with your plan, they are sharing a life with you, not staging a mutiny—drop the executive tone and actually listen before laying down the law."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Last to speak",
+        "title": "4. Built to call the shots, tested by sharp advice",
         "paragraphs": [
-          "As soon as you say “I’m leaning toward…” somebody starts writing down the decision. You’d actually like to hear the other ideas.",
-          "Ask whoever drives the route most often to go first. Your favorite shortcut may have gone one way yesterday."
+          "Your earning power unlocks when your hands are on the steering wheel: founding a company, spearheading a new business unit, leading turnarounds, or competing in arenas where nerve wins territory. Micromanagers and rigid office politics suffocate you fast; you make real money by fighting at the front and owning the outcome.",
+          "Your costliest career trap is surrounding yourself with yes-people during a winning streak. Raw courage opens markets, yet blind stubbornness shatters good momentum when conditions shift. Keep blunt, level-headed advisers close—and treat their pushback as radar rather than disrespect."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Jia Yin and Jia Shen",
+        "title": "5. Jia Yin and Jia Shen: deep forest versus sheer cliff",
         "paragraphs": [
-          "The Day Master stays the same, Yang Wood. Look at the animal to spot the change. The Tiger branch carries Wood and the Monkey carries Metal.",
-          "The Ironwood Ape searches a cliff for the next handhold. The Forest Tiger knows a path by the shape of the trees."
+          "Compare The Forest Tiger with Jia Shen, The Ironwood Ape, and you see two unbending spirits shaped by completely different terrain. The Forest Tiger stands on home turf surrounded by dense woodland, moving with open authority and preferring direct, head-on advances. The Ironwood Ape clings to a wind-lashed rock face, forced by constant external friction to master agile pivots under extreme pressure.",
+          "Their blind spots mirror each other cleanly. The Ironwood Ape risks staying permanently tensed for battle even in peacetime, whereas The Forest Tiger risks growing too comfortable with its own authority and brushing aside vital course corrections."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Wait for the last answer",
+        "title": "6. Speak last at the table once this week",
         "paragraphs": [
-          "Next time you plan a day out, hear everyone’s suggestions before offering yours. If a place is new to you, ask what drew them to it.",
-          "You might like to see the creek too."
+          "Pick one decision this week—a project meeting at work or weekend plans at home—and enforce a simple rule on yourself: speak last. Even when someone pitches an idea you instantly dislike, hold your tongue for ten full seconds and ask what problem they are trying to solve before offering your verdict.",
+          "Waiting three extra minutes will not dent your authority by an inch, yet it regularly uncovers blind spots nobody dared mention when you charged out front. A leader who can absorb a smarter angle becomes twice as formidable."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Being born in a Tiger year is not the same as Jia Yin",
         "paragraphs": [
-          "To check for a Jia Yin day, use the year, month and day of your birth in the Gregorian calendar. The Tiger here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Forest Tiger scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Your birth year animal does not decide your day card; the sixty-day cycle rotates one step every calendar day. Enter your full birth date—year, month, and day—to check your exact pillar, and leave the birth hour blank if you do not know it for certain rather than guessing.",
+          "A single day card acts like a high-contrast character sketch rather than a sealed verdict on your life. Season of birth and surrounding time markers shift how this energy plays out, while the Hong Kong Observatory reference below documents the historical calendar mechanics behind the cycle."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Birthday portraits and relationship dynamics",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "甲寅日柱详解：丛林战虎",
     "description": "甲寅日柱，阳木配寅（虎）。丛林战虎习惯在岔路口替大家拿主意。有时候，走在前面的人最后开口，反而能发现一条新路。",
     "topic": "丛林战虎",
-    "introduction": "你带大家爬过这座山好多次，在哪儿拐弯都不用看路牌。今天队里有个七岁的小孩，走到岔口，偏想知道另一条路通向哪里。",
-    "takeaway": "丛林战虎习惯在岔路口替大家拿主意。有时候，走在前面的人最后开口，反而能发现一条新路。",
+    "introduction": "莽莽深林里拔地而起的参天巨树，底下还巡视着一只威风凛凛的猛虎——这就是甲寅自带的出场气势。生在这一天的人，往那儿一站就有股镇得住场子的顶梁柱威压，讲义气、敢扛事，字典里压根没有服软两个字。你最迷人的是天塌下来敢第一个顶上去护住自己人；最扎手的也是这副又臭又硬的脾气，谁敢对你指手画脚，你当场就能亮出爪子。",
+    "takeaway": "真正镇得住山头的猛虎，不靠嗓门压倒所有人，而靠认准方向后还能听进逆耳真话。守住你的主心骨，松开非得按你第一套方案走的死规矩。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 甲寅的五行怎么看",
+        "title": "1. 深林巨木配猛虎，一股宁折不弯的硬劲",
         "paragraphs": [
-          "甲寅排在六十甲子的第51位。甲属阳木，叫作日主。寅对应虎，本气属木。两个字都属木，正好呼应了这张卡的树林。",
-          "「丛林战虎」是 DestinyPixel 给这张卡起的名字。树林里有虎，也有一条条踩出来的小径。"
+          "甲寅排在六十甲子日历循环的第 51 位，画面里是扎根深山的参天大树与昂首巡山的猛虎。两股往上硬顶、绝不拐弯的生命力叠在一起，透出来的就是敞亮、直接、领地意识极强的硬朗底色。",
+          "当然，抽到这张卡片不代表老天爷直接给你发了一张总裁聘书。它真正戳中的是你遇到压力时的本能反应：自己握着方向盘开荒时猛劲十足，可一旦顺风顺水太久，就容易把调整路线当成丢面子，宁肯硬撞南墙也不肯踩一脚刹车。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "甲寅"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "51 / 60"
             ],
             [
-              "日主",
-              "甲 · 阳木"
+              "卡片称号",
+              "丛林战虎"
             ],
             [
-              "日支",
+              "日支生肖",
               "寅 · 虎"
             ],
             [
-              "地支本气",
-              "木"
+              "画面底色",
+              "参天密林与巡山猛虎"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期参考",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：东方传统自然意象哲学",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 熟门熟路的时候",
+        "title": "2. 天生带头大哥相，吃软不吃硬的急先锋",
         "paragraphs": [
-          "身边有人愿意记路、看天色，出门确实省心。你也习惯了大家走着走着就等你发话。",
-          "可你一说走左边，刚才还想去溪边看鸟的人，悄悄把望远镜收回了包里。"
+          "遇上棘手烂摊子，身边人第一反应往往是往你身后靠。因为你不爱玩阴的，说话做事直来直去，认定是自己人就会把胸脯拍得震天响，吃亏扛雷全往自己肩上揽。这种不藏私的担当，让你走到哪儿都自带一股让人信服的大哥大姐气场。",
+          "可你的暗面反差同样明显：骨子里受不了半点管束和质疑。别人好声好气商量还能听两句，要是用命令口气压你，你立刻就能顶回去。最怕顺境里自信过了头，把固执当魄力，身边人稍微泼点冷水提醒风险，你第一反应不是查漏补缺，而是觉得对方在灭自己威风。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 回了家谁做主",
+        "title": "3. 外面替你挡尽风雨，回家别端主管架子",
         "paragraphs": [
-          "你把家具尺寸量好，位置标在图上，回家就准备动手。爱人站在门口问：“那我的画架放哪儿？”",
-          "少买一个柜子，窗边就空出一块地方。可这件事得让拿画笔的人自己来比画。"
+          "感情里你既慕强又护短，那种哭哭啼啼、毫无主见的对象根本入不了你的眼，反倒是有骨气、在自己领域闪闪发光的人最能勾住你。一旦把对方划进领地，你就是最靠谱的挡风墙，扛事、买单、撑腰从不含糊。",
+          "但无数丛林战虎栽就栽在把家里也搞成一言堂。习惯了在外面拍板定案，回到家连周末去哪儿、家里买什么都要按你的剧本走，伴侣反驳半句你就黑脸辩到底。亲密关系不是上下级开会，把当主管的派头留在公司门外，学会闭嘴把伴侣的话听完，比你买多少贵重礼物都管用。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 开会换个顺序",
+        "title": "4. 握住方向盘打天下，最忌刚愎自用撞南墙",
         "paragraphs": [
-          "带熟了一个小组，你刚说“我倾向于”，有人已经在记结论了。你其实很想知道大家怎么想。",
-          "先请最常跑那段路的人讲讲近况。或许你熟悉的那个路口，昨天刚改了单行线。"
+          "你的钱基本都是靠一股不服输的霸气硬打下来的。创业当一把手、带独立团队开疆拓土、接手烂摊子扭亏为盈，或者去竞争极烈的前线赛场真刀真枪拼业绩，越让你自己说了算，你的能量爆得越猛。寄人篱下看微操型上司的脸色，只会把你憋出内伤。",
+          "搞钱路上最大的坑，是顺风局里听不进劝。单凭一股猛劲能帮你撕开第一道口子，可市场风向一变，死抱第一套方案不撒手就会把好局活活打碎。身边一定要留一两个敢当面怼你的冷静军师，听得进逆耳实话，你的江山才坐得稳。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 甲寅和甲申放在一起看",
+        "title": "5. 甲寅与甲申：主场深林，对上风口绝壁",
         "paragraphs": [
-          "两边的日主都是阳木。差别在后一个字，寅对应虎，本气属木，申对应猴，本气属金。",
-          "绝壁神猿在峭壁间找下一个着手处，丛林战虎走惯林间小径，更容易凭记忆认路。"
+          "把丛林战虎和甲申日的绝壁神猿放在一起看，同样是一身傲骨不肯低头，所处的地形却截然不同。丛林战虎站在自家莽莽深林里，根基稳、底气足，习惯了正面平推、自己立规矩；绝壁神猿却悬在陡峭崖壁与高压风口上，四面都是硬仗，逼着自己练出一身绝处逢生、灵活拆招的硬功夫。",
+          "两张卡的软肋也正好互为镜子：绝壁神猿要防的是弦绷得太紧、在太平日子里也把身边人当对手；丛林战虎要防的则是主场待得太顺、把别人的善意提醒当成冒犯。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 把选择留到最后",
+        "title": "6. 这周开会或商量家事，刻意最后一个发言",
         "paragraphs": [
-          "下次家里商量周末去哪儿，等每个人都说过一遍再提你的去处。听见一个陌生的地名时，先问他为什么想去。",
-          "说不准你也很想去看看那条溪。"
+          "这周挑一次工作讨论或者和伴侣商量出游安排的场合，给自己立一条硬规矩：全程先闭嘴，留到最后一个再拍板。哪怕中途听到你特别想当场打断的方案，也强迫自己先默数五秒钟，追问一句对方最看重哪一点，把人家的逻辑完完整整听到底再开口。",
+          "晚三分钟亮底牌，你的威信半点不会掉，反而能白捡好几个你冲在最前头时看不见的盲区。真正厉害的掌舵人，从来不是事事都得按自己第一反应办，而是谁的招数更准就敢用谁的。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是甲寅日柱",
+        "title": "7. 属虎不等于甲寅日，看清日历与画像边界",
         "paragraphs": [
-          "用公历生日就能查当天是否为甲寅日。这里的虎对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「丛林战虎」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "很多人以为虎年出生就是甲寅，其实年份生肖和出生日柱是两套独立轮转的刻度，六十甲子每天往前走一格。查自己的日柱卡片必须输入完整的出生年月日；如果拿不准具体出生在几点钟，直接留空就行，千万别凭印象乱填一个时辰凑数。",
+          "单看出生这一天，就像拿到一张高反差的性格速写，能一眼照见你的发力爽点与习惯性死穴，而出生季节与完整时间坐标还会带来不同的冷暖细微差别。下面附有香港天文台的历法说明供核对周期，把这张画像当成日常避坑的参照镜，远比拿标签给自己设限更有用。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const jiaYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "生日画像怎么看相处磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

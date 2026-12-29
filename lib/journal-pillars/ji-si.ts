@@ -1,22 +1,23 @@
 import type { JournalTranslation } from "../journal";
+
 export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
   "en": {
     "title": "Ji Si Day Pillar (己巳): The Golden Serpent",
     "description": "Ji Si Day Pillar · The Golden Serpent. Making room for other voices comes easily. Saying “I’d rather stay home” can take practice.",
     "topic": "The Golden Serpent",
-    "introduction": "A guest tries three times to join the conversation. The Golden Serpent reaches for the teapot and turns to him. “Did they ever fix that bridge back home?” At last the table settles down to listen.",
-    "takeaway": "Making room for other voices comes easily. Saying “I’d rather stay home” can take practice.",
+    "introduction": "Walk into a stiff room full of strangers and within ten minutes you have already read the pecking order, rescued an awkward pause, and left everyone convinced you are the most gracious person at the table. The Golden Serpent carries natural polish and radar-sharp social intelligence—paired with ferocious pride that refuses to let anyone witness a single tired, broke, or messy crack. Winning the room comes effortlessly to you; letting one trusted person backstage after the lights go down is the part that terrifies you.",
+    "takeaway": "Polished charm opens every front door in town, yet stage lighting gets exhausting to sleep under. The Golden Serpent finds real peace when saving face stops mattering more than letting someone close see you unvarnished.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Gold in motion",
+        "title": "1. Liquid gold on sun-warmed stone: poised, magnetic, never caught messy",
         "paragraphs": [
-          "Ji Si (己巳) is number 6 in the sixty-day cycle. The Day Master is Yin Earth (己). The Snake branch (巳) has Fire as its main element. Fire gives rise to Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "A glint of fire runs down the serpent’s scales. One turn and the gold appears somewhere else. The name describes that sheen. The calendar pair brings together Earth and Fire."
+          "Ji Si (己巳) holds position six in the traditional sixty-day calendar cycle. Picture a sleek serpent gleaming like warm liquid gold across sun-heated garden stone: smooth in every turn, alert to subtle warmth in its surroundings, and composed enough to make effort look completely invisible. Earlier DestinyPixel notes sketched a Golden Snake, while our official character card refines the portrait as The Golden Serpent.",
+          "Do not confuse that golden sheen with shallow vanity alone—it reflects heightened awareness of presentation, atmosphere, and dignity. You instinctively understand how tone, timing, and visual polish shape human trust. The tension begins only when protecting that gleaming exterior starts costing you honest breathing room behind closed doors."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick facts",
             "Ji Si"
           ],
           "rows": [
@@ -25,68 +26,68 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "6 / 60"
             ],
             [
-              "Day Master",
-              "己 · Yin Earth"
+              "Character card",
+              "The Golden Serpent"
             ],
             [
-              "Day branch",
+              "Day animal",
               "巳 · Snake"
             ],
             [
-              "Principal branch element",
-              "Fire"
+              "Visual mood",
+              "Warm liquid gold & sunlit stone"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: traditional sixty-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: traditional Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Where to sit",
+        "title": "2. Personality: master diplomat in public, fiercely guarded about every flaw",
         "paragraphs": [
-          "You take a moment at the door to see who knows whom before choosing a chair. Soon even the newest guest is laughing.",
-          "On the ride home a friend asks about the fish. You realize you spent dinner passing the plate and never tasted it."
+          "Your social EQ operates three gears faster than most rooms. You remember names, spot who feels left out at the corner of a banquet table, and rephrase sharp truths so smoothly that tough negotiations glide past friction without bruised egos. Knowing how to read an audience does not make you fake—at its best, your tact is genuine generosity in motion.",
+          "The exhausting flip side is treating dignity like an armor plate you can never unbuckle. You would rather swallow staggering stress in private than look unprepared, short on cash, or emotionally rattled in front of acquaintances. After a dazzling evening where everybody praised your poise, pause and check: did you take great care of the room while leaving zero space for anyone to know how you are actually holding up?"
         ]
       },
       {
         "id": "love",
-        "title": "3. Good company",
+        "title": "3. Love: proud to walk beside them—provided the mask comes off at home",
         "paragraphs": [
-          "At dinner one of you tells the story and the other supplies the funniest detail. At home you collapse on the sofa, too tired to entertain another soul.",
-          "Try a squeeze of the hand before dinner ends. “Walk me home the long way?” The quiet stretch together might be what you’ve looked forward to all evening."
+          "Let us be honest: aesthetics, presence, and graceful manners carry real weight when The Golden Serpent picks a partner. You want someone who holds their own at any dinner table—through sharp style, dignified bearing, or unmistakable competence—because walking into the world beside an impressive teammate genuinely turns you on.",
+          "Trouble creeps in when you keep performing for an invisible audience even after locking your own apartment door. If you hide financial anxiety, exhaustion, or hurt feelings from your partner just to look effortlessly put-together, you end up living like an exquisite porcelain mannequin. Real tenderness only lands once you risk showing a messy human crack without rehearsing your lines first."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. When politeness sounds like a yes",
+        "title": "4. Relationship trap: trading away your partner's weekend just to save face",
         "paragraphs": [
-          "“Any day is fine” sounded perfectly clear to you. You meant any day except Sunday. Of course they picked Sunday.",
-          "“I want to spend that day with Dad. How about Saturday?” That saves a whole afternoon of smiling and checking the time."
+          "Watch this classic domestic collision: a host invites both of you to a last-minute dinner, turning them down on the spot feels socially awkward, so you flash a warm smile and accept on behalf of two people. When your exhausted partner protests at home because they had blocked the evening to rest, you snap that canceling now will embarrass you in front of your circle—quietly turning your urge to look gracious into an unpaid obligation your partner never signed up for.",
+          "Saving face outside while burning trust inside is a losing trade every single time. Clean up the over-promise where it started: admit straight out to your partner that you answered without checking first, and handle the rescheduling call yourself instead of making them play the villain. Next time, one breezy line—'let me check our home calendar before confirming'—protects your social polish and your partner's peace in the same breath."
         ]
       },
       {
         "id": "career",
-        "title": "5. Two shops and a band",
+        "title": "5. Career and money: turn social capital into deals without funding a costly facade",
         "paragraphs": [
-          "One shop worries about the neighbors. The other has already booked a band for their joint event. You can hear what’s at stake for each owner.",
-          "Put the agreed finish time on the invitation. Otherwise you may spend the week carrying two different stories back and forth."
+          "Your network is a live revenue engine whenever you work where trust, taste, and relationship brokering close high-value deals. Luxury and high-ticket sales, public relations, brand partnerships, private client advisory, diplomatic coordination, and hospitality curation let The Golden Serpent monetize the exact charm and situational reading nobody can teach out of a textbook.",
+          "Keep a cold eye on one dangerous money leak: burning hard-earned profit to prop up an expensive storefront. Picking up every group tab, upgrading status symbols ahead of cash flow, or saying yes to prestige projects with terrible margins drains real wealth fast. Let your reputation rest on deals closed and promises delivered, not on picking up checks to look untouchable."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Two serpents at the same party",
+        "title": "6. How The Golden Serpent differs from The Molten Serpent",
         "paragraphs": [
-          "Ji Si and Xin Si share the Fire branch. The Golden Serpent notices how the guests are getting along.",
-          "The Molten Serpent might read the toast aloud in the kitchen, listening for the words that still need work."
+          "Sharing the Snake character Si (巳) on two day cards never turns two people into clones—and neither card has anything to do with being born in a Snake year. Compare Ji Si (己巳, The Golden Serpent) with Xin Si (辛巳, The Molten Serpent): The Golden Serpent wins through warm, receptive diplomacy, relationship weaving, and making every guest feel effortlessly met, whereas The Molten Serpent runs on razor-edged refinement under high heat, sharper self-reinvention, and far less patience for smoothing every ruffled feather.",
+          "Reading both Snake portraits side by side clears away lazy stereotypes about charm or secrecy. Notice whether your instinct in a tense room is cushioning friction so connections stay intact or sharpening standards until weak links drop away—neither habit settles marriage compatibility on its own, yet both reveal how you manage pride under pressure."
         ],
         "sources": [
           {
@@ -97,26 +98,26 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Choose a dish",
+        "title": "7. Drop one unpolished truth into a safe conversation this week",
         "paragraphs": [
-          "Next time you have the menu, order something you’d genuinely love to eat. Once you’ve checked what everyone can eat, mention the sweet and sour ribs you were hoping for while there’s still room on the order.",
-          "When it arrives, take a helping while it’s hot."
+          "Before walking into your next catch-up with a partner or close friend, notice your automatic habit of curating an upbeat, friction-free highlight reel of your week. Deliberately leave one real, unvarnished detail unedited—admit a project has you nervous, decline a social plan plainly because you are wiped out, or ask for small practical backup without wrapping the request in ten layers of charming disclaimers.",
+          "Pay attention to what shifts in the room when you stop managing everyone's impression for five minutes straight. Most of the time, dropping twenty percent of your armor makes the people who actually matter lean closer rather than think less of you."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Ji Si birthday",
+        "title": "8. Verify your exact birth date and separate calendar cards from social masks",
         "paragraphs": [
-          "A Snake year alone can’t tell you whether you were born on a Ji Si day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Golden Serpent and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Look up your full Gregorian birth date in our free finder to check whether your day card is Ji Si (己巳); being born in a Snake year alone tells you nothing about your day pillar, and the date-only lookup never invents unknown birth hours. Near midnight boundaries, compare civil-date lookup with a full time-and-city chart calculation using real clock records.",
+          "Calendar and philosophical sources above establish the traditional sixty-day cycle context, while The Golden Serpent portrait explores social intelligence, relationship-driven income, and the courage to take off the flawless host mask at home. Judge real relationships by what two people can say honestly when no guests are watching."
         ],
         "sources": [
           {
-            "label": "What is a Day Pillar?",
+            "label": "What is a Day Pillar and how date lookup works",
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationship compatibility",
+            "label": "Character dynamics and relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -131,19 +132,19 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "己巳日柱：流金灵蛇",
     "description": "己巳日柱 · 流金灵蛇。让别人开口很有一套的人，轮到自己说「我不想去」，也可能要费点劲。",
     "topic": "流金灵蛇",
-    "introduction": "席间有人第三次想插话，又把嘴闭上了。流金灵蛇接过茶壶，转头问他「你刚才说老家那座桥，后来修好了没有？」一桌人终于安静下来听他讲。",
-    "takeaway": "让别人开口很有一套的人，轮到自己说「我不想去」，也可能要费点劲。",
+    "introduction": "推门进一间满是生面孔的屋子，不出十分钟，你就能把场上的深浅脉络摸个透亮，顺手替冷场的角落解了围，让一桌子人散场时都念着你的妥帖与周到。己巳「流金灵蛇」天生自带一股体面贵气与高段位情商，唯独把「面子」两个字看得比天还大——宁可关起门来咬碎牙往肚里咽，也绝不肯在外人跟前露出一丝一毫没钱、没底或狼狈的破绽。搞定全场对你来说易如反掌，难的是散场回家关上门以后，敢不敢在最亲的人面前把那层金光闪闪的戏服脱下来。",
+    "takeaway": "场面上的圆融能替你敲开无数扇大门，可一直顶着舞台追光灯睡觉谁都扛不住。流金灵蛇真正活得松快的那一天，是不再为了撑外头的面子，委屈里头最亲的人。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 金光从哪里来",
+        "title": "1. 暖阳热石上的流金灵蛇：姿态优雅，半点狼狈不肯沾身",
         "paragraphs": [
-          "己巳在六十甲子中排第6。己属阴土，是这一日的日主。巳对应蛇，本气属火。单看这两项，火生土。传统八字还会结合季节和其余三柱来读。",
-          "火光掠过蛇鳞，一转身，金色就换了地方。流金说的是这层光泽。看五行，还得看土和火。"
+          "己巳排在传统六十甲子历法循环的第六位。画面是一条身姿柔滑、泛着温润金泽的灵蛇，从容游走在被暖阳晒透的庭院石阶上：一举一动舒展得体，既懂得借周围的温度熨帖自己，又把所有发力的痕迹藏得干干净净。DestinyPixel 早期草稿曾用金色小蛇作记号，如今正式定名为「流金灵蛇」。",
+          "可别把这身流金质感简单看成爱慕虚荣，它骨子里是对分寸、气氛与体面感的极高敏锐度。你天生明白一句话怎么递过去最让人受用、一个场子怎么搭最显档次。唯一的紧绷感，全出在把这层漂亮外壳护得太死——连喘口气都怕折了排面。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "己巳"
           ],
           "rows": [
@@ -152,68 +153,68 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "6 / 60"
             ],
             [
-              "日主",
-              "己 · 阴土"
+              "卡片称号",
+              "流金灵蛇"
             ],
             [
-              "日支",
+              "日支生肖",
               "巳 · 蛇"
             ],
             [
-              "地支本气",
-              "火"
+              "画面底色",
+              "暖阳热土与流金灵蛇"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：传统六十甲子历法说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：中国传统自然哲学背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 一把空椅子",
+        "title": "2. 性格反差：接人待物圆融妥帖，背地里死撑体面不露软肋",
         "paragraphs": [
-          "你进门先看看谁跟谁熟，再挑一把椅子坐下。没过多久，第一次来的客人也跟着笑了起来。",
-          "回家的车上，朋友问那道鱼好不好吃，你才想起自己一直忙着给人夹菜，连一口都没尝。"
+          "论起在人堆里转圜的本事，流金灵蛇比普通人快出三个档位。谁在饭局角落插不上话、哪句实话直说会伤和气需要换个软垫子递过去，你眼皮一抬就安排得明明白白。会看风向说话绝不等于虚伪，你把场面烘托得人人舒坦，本身就是一种极稀缺的教养与体贴。",
+          "真正把你累垮的，是随时随地都在管理别人眼里的自己。哪怕手头紧了、心里慌了、身体快熬不住了，只要出了门你照样衣冠楚楚、谈笑风生，半句软话都不肯漏。每次撑完一场人人夸你得体的聚会，不妨摸着良心问一句：今晚我把所有人都照顾周全了，可全场有哪怕一个人知道我真实的疲惫吗？"
         ]
       },
       {
         "id": "love",
-        "title": "3. 别人都说般配",
+        "title": "3. 恋爱上头点：带出去必须有排面，关上门千万别当精致假人",
         "paragraphs": [
-          "一起出门，你们一个讲故事，一个补上最有趣的细节。回到家却各自靠着沙发刷手机，谁也累得不想再招呼人。",
-          "偶尔在外面就拍拍对方的手，说「我想走了，陪我绕点路回去吧」。那段没旁人的路，可能比饭局更让你期待。"
+          "打开天窗说亮话，流金灵蛇挑对象，颜值身段、穿搭品味或者拿得出手的谈吐气场，总得占一样。你就是喜欢那种并肩走进任何场合都让你脸上有光、接得住场面的伴侣——审美和体面合拍，对你的吸引力是实打实的。",
+          "可感情里最大的死结，是你进了自家卧室还不肯卸妆。生怕露出一点脆弱、焦虑或捉襟见肘的样子就会掉价，于是对枕边人也端着无懈可击的得体微笑，活得像尊挑不出错的橱窗假人。没人能跟一尊精致瓷器谈一辈子恋爱，敢在爱人面前露一回怯、叹一口真气，人家才找得到心疼你的地方。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 客气话容易被当真",
+        "title": "4. 相处死穴：别为了在外人面前充好人，把伴侣的休息日卖了",
         "paragraphs": [
-          "「哪天都行」说出口时，你心里想的是除了周日。偏偏对方定了周日。",
-          "再说一句「那天我想陪我爸，周六我来找你吧」，省得见面时一边笑一边看表。"
+          "看看家里最容易翻脸的一幕：朋友当面热情邀约周末聚餐，你觉得当场推辞太驳面子、显得小家子气，嘴角一弯就替两个人满口应了下来。回家伴侣一听就炸了——人家早就排好了周末在家歇口气，一提不想去，你反倒急了，埋怨现在改口让你在圈子里怎么抬头做人。一句为了撑场面的顺口答应，转头就成了逼伴侣买单的硬差事。",
+          "拿家里人的委屈去换外人眼里的大方，这笔账怎么算都是赔本买卖。真答应快了，先老老实实跟伴侣认账：「怪我好面子，没问过你就替你拍了板。」接着自己出面去跟朋友改期，别把黑锅甩给伴侣背。下回再遇上饭局邀约，一句笑眯眯的「我先回去跟家里对一下日程再给你准信」，既不失礼数，又护住了自家人的清静。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 把难听的话说清楚",
+        "title": "5. 职场与搞钱：人脉圈子就是提款机，切忌把真利润全砸在排场上",
         "paragraphs": [
-          "两家店合办活动，一家怕吵到邻居，一家已经请了乐队。你能听出各自着急的地方，也知道先找谁谈。",
-          "散场时间写进邀请函再发出去。光靠你在两边传话，过几日很可能又有两种说法。"
+          "只要站在需要靠信任、审美与人情撮合拍板的赛道上，你的朋友圈就是活生生的摇钱树。高端销售、品牌公关、商务拓展、大客户顾问、时尚美业与高端服务定制，最能让你如鱼得水——别人啃不下来的冷脸客户，你三言两语摸准脾气就能把好人缘兑成真金白银的订单。",
+          "赚钱路上最该拉响警报的，是「为了撑门面烧干真家底」。抢着买最贵的单、入不敷出也要换顶级行头，或者为了混进某个光鲜圈子接一堆赔本赚吆喝的虚活儿，最容易让你看着风光、账上空空。记住，真正让高端圈子高看你一眼的永远是你兜里硬气的现金流和办成事的本事，不是打肿脸充出来的排场。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 两条蛇的不同讲究",
+        "title": "6. 流金灵蛇与金火灵蛇：同带巳蛇，身段与锋芒大不相同",
         "paragraphs": [
-          "己巳和辛巳都遇上火。流金灵蛇在意的是这一席人坐得舒不舒服。",
-          "金火灵蛇也许会把开场白读出声，听听哪几个字还值得推敲。"
+          "日柱里同带一个巳字，既不代表属蛇那年出生，更不会把两个大活人刻成同一个模子。拿己巳「流金灵蛇」跟辛巳「金火灵蛇」对照着看就很清楚：流金灵蛇赢在温润圆融的接住全场，擅长顺着人情铺台阶、把生硬交易谈成舒服交情；金火灵蛇则带着烈焰淬炼出来的锐利棱角，更讲究高压底下的自我重塑与挑剔标准，可没那么多耐心替所有人打圆场。",
+          "把这两条灵蛇摆在一块儿，就明白不能见着蛇卡就贴同一个标签。不妨对照看看你在局促场合里的第一反应：是下意识先调和气氛护住体面，还是先亮出锋利标尺筛掉不合格的人？两种路数各有千秋，哪一张卡也不能单独拿来给婚姻打保票。"
         ],
         "sources": [
           {
@@ -224,26 +225,26 @@ export const jiSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 给自己挑一道菜",
+        "title": "7. 这礼拜找个放心的人，故意留一句不加包装的大实话",
         "paragraphs": [
-          "下次点菜，趁菜单还在你手上，先点一道自己想吃的。想吃了很久的那盘糖醋排骨，大可排在「大家有什么忌口」之后，早一点端上来。",
-          "上桌的时候别忘了趁热尝一口。"
+          "下回跟伴侣或铁杆好友见面之前，先按住你那套驾轻就熟的「报喜不报忧、把一切都修饰得体体面面」的本能。故意挑一件眼下没那么光鲜的真实小事不加修剪地讲出来——大方承认某单业务让你心里没底，因为真累了干脆推掉一场可去可不去的应酬，或者不垫十句客套话直接开口请对方帮个小忙。",
+          "仔细留意当你连续五分钟不再费劲经营完美印象时，屋里的空气发生了什么变化。你会惊讶地发现，卸掉两成金光闪闪的防备，真正疼你的人非但不会看轻你，反而终于敢往你身边再靠拢半步。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是己巳日",
+        "title": "8. 按公历生日查清日柱，别把社交名声当成整个人生",
         "paragraphs": [
-          "蛇年出生的人，日柱未必是己巳。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「流金灵蛇」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "在免费工具里输入完整公历生日即可核对己巳日柱；属蛇的出生年份推不出这一天是不是己巳，工具也不会替你编造未知的出生时辰。如果你出生在午夜零点交界附近，想排算完整出生图谱时请拿准确钟点与出生地经度去比对口径，别靠猜时间凑卡片。",
+          "上方的天文台与哲学资料说明了六十甲子历法与传统自然观框架，而流金灵蛇画像拆解的是你长袖善舞的人脉财路与好面子硬撑的感情软肋。衡量一段感情值不值得托付，别看发在朋友圈里有多养眼，要看关起门来没观众的时候两个人能不能说句大实话。"
         ],
         "sources": [
           {
-            "label": "日柱是什么，怎样查询",
+            "label": "日柱是什么：按公历生日查你的专属卡片",
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "性格画像与感情相处适配指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

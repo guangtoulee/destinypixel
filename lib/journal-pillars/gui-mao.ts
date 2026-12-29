@@ -5,19 +5,19 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Gui Mao Day Pillar (癸卯): The Dewy Rabbit",
     "description": "Gui Mao (癸卯) pairs Yin Water with the Rabbit branch. The Dewy Rabbit notices when someone feels awkward. When it’s your turn, what could you say before slipping away?",
     "topic": "The Dewy Rabbit",
-    "introduction": "Everyone laughs except the man by the window. He stirs the ice in his glass. You ask about his new kitten and he comes alive, scrolling through a whole screenful of pictures.",
-    "takeaway": "The Dewy Rabbit notices when someone feels awkward. When it’s your turn, what could you say before slipping away?",
+    "introduction": "Fortieth in the sixty-day calendar cycle, Gui Mao steps lightly into view as The Dewy Rabbit: clear morning dew resting on tender spring leaves beside a watchful, soft-footed rabbit. Walk into any room and you register whose mood is slightly off before a single word drops—your gentle presence feels like an easy spring breeze. Underneath that disarming warmth, though, sits a hair-trigger escape reflex: catch the faintest whiff of harsh confrontation or awkward money friction, and your first instinct is to slip back into your burrow and turn invisible.",
+    "takeaway": "Your fine-grained sensitivity is pure gold in creative and human-centered work—back it up with written contract terms and one honest sentence instead of disappearing when talks get hard.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Gui Mao and the five elements",
+        "title": "1. Morning dew on spring leaves at position forty of the cycle",
         "paragraphs": [
-          "Gui Mao is number 40 in the sixty-day cycle. 癸 is Yin Water, the Day Master. 卯 is the Rabbit branch. Its main element is Wood. Water nourishes Wood. A drop on a leaf adds a point of light to this scene.",
-          "The Dewy Rabbit is DestinyPixel’s illustrated card for Gui Mao. A single drop of dew catches the light on a blade of grass."
+          "Gui Mao marks position forty on the sixty-day calendar wheel, pairing our official character card The Dewy Rabbit (雨露灵兔) with the calendar Rabbit. Keep day and year separate: being born in a Rabbit year does not establish a Gui Mao day, since the sixty-day count advances day after day across every Gregorian calendar year.",
+          "Look closely at fresh dawn droplets clinging to young green foliage while a quiet rabbit listens with both ears tuned. Nothing in that scene barges or shouts, yet every vibration in the grass registers instantly. That natural picture captures your real-life gift and tension alike: extraordinary perceptual fineness paired with low armor against blunt collisions."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Gui Mao"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "40 / 60"
             ],
             [
-              "Day Master",
-              "癸 · Yin Water"
+              "Character card",
+              "The Dewy Rabbit"
             ],
             [
-              "Day branch",
+              "Day animal",
               "卯 · Rabbit"
             ],
             [
-              "Principal branch element",
-              "Wood"
+              "Visual mood",
+              "Fresh morning dew on tender leaves & a watchful rabbit"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical natural imagery background",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. The brief silence",
+        "title": "2. Effortless emotional radar paired with a bolt-for-the-exit reflex",
         "paragraphs": [
-          "Changing the subject comes easily. It’s harder to leave the party without replaying the joke on the way home, wondering who upset him.",
-          "He may simply have missed the punch line. A friendly question can tell you more than an evening spent guessing."
+          "People open up to you twice as fast as they do to louder personalities because you actually catch nuances—the hesitation before a 'yes,' the color tone that calms a space, the small kindness that rescues an awkward guest. Your taste and empathy never feel forced or theatrical.",
+          "Your trouble starts the moment voices rise or demands turn pushy. Allergic to direct head-on clashes, you smile politely on the outside while quietly planning your escape hatch—postponing hard replies, dodging awkward calls, and hoping uncomfortable tension evaporates on its own while unaddressed problems quietly snowball."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · A little time to think",
+        "title": "3. Tender everyday devotion derailed by vanishing acts during conflict",
         "paragraphs": [
-          "After a quarrel you put your phone face down to give yourself time to think. Someone else is still looking at that last message at midnight.",
-          "“I’m having trouble putting this into words. Can we talk on our way to breakfast tomorrow?” Now you both know when you’ll pick it up again."
+          "In love, you crave quiet soul-level resonance—someone perceptive enough to catch half-spoken jokes and gentle enough not to trample subtle feelings. When you care for someone, you weave affection into thoughtful everyday details that make home feel calm, tasteful, and deeply restorative.",
+          "Your deadliest relationship habit is ghosting into silence the second conflict turns real. Hurt by a careless remark or overwhelmed by an argument, you say 'it's fine,' mute your phone, and vanish into your shell—secretly hoping your partner reads your mind while leaving them frantic against a locked door. Even when flooded, send one clear anchor sentence naming when you will return to talk instead of disappearing."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Where a newcomer hesitates",
+        "title": "4. Turning aesthetic and human empathy into profit—with firm ink on your contracts",
         "paragraphs": [
-          "Showing someone a ticket machine, you see their finger hover. Instead of tapping for them, you ask what they think the two options mean.",
-          "They sound almost identical. A few words of clearer labeling could help everyone in line."
+          "Brutal boiler-room sales wars wear you down for nothing; your natural sensitivity converts straight into high value in visual and product design, writing and editorial craft, user experience research, brand storytelling, hospitality aesthetics, and thoughtful advisory roles where reading unspoken human needs sets great work apart.",
+          "Where money slips out of your hands is embarrassment around pricing and scope creep. When a difficult client demands five extra unpaid revisions, hiding from your inbox only wrecks your sleep and your margin. Let written contracts do the tough talking upfront: lock fees, revision caps, and kill-fee milestones into your template before lifting a finger."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Gui Mao and Gui You",
+        "title": "5. Compare Gui Mao with Gui You: nurturing morning dew versus cool crystal discernment",
         "paragraphs": [
-          "The Day Master stays the same, Yin Water. Look at the animal to spot the change. The Rabbit branch carries Wood and the Rooster carries Metal.",
-          "The Crystal Rooster gathers light in a crystal. The Dewy Rabbit leaves moisture on the grass. Who’s looking out for you today?"
+          "Set Gui Mao (The Dewy Rabbit) beside fellow keen-observer card Gui You (The Crystal Rooster) and you see high sensitivity pointing in two opposite directions. The Crystal Rooster turns subtle perception into crisp, self-protective boundaries—spotting discrepancies immediately and keeping cool distance until facts check out.",
+          "The Dewy Rabbit turns perception into softening warmth, absorbing moods around it and smoothing rough edges so trust grows naturally. Borrowing a slice of The Crystal Rooster's crisp boundary reflex stops pushy people from mistaking your gentleness for a blank check."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. An unfinished message",
+        "title": "6. Replace the disappearing act with one calm, time-stamped boundary sentence",
         "paragraphs": [
-          "Is there a message you’ve opened half a dozen times, worried you won’t get the answer right? The sender might just want to know it reached you.",
-          "“I saw this. I need to think it over. I’ll get back to you by Friday.” Pick a day you can manage."
+          "Whenever conflict at home or pushback from a client triggers your urge to mute notifications and vanish, forbid yourself from going dark without notice: send one honest sentence right away—such as 'I need tonight to clear my head, let us talk tomorrow at seven'—so space never looks like abandonment.",
+          "At work, build a written rate and revision-limit sheet once while calm, and paste those exact clauses into every new agreement so you never have to improvise awkward money pushback under pressure."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Confirming your calendar card and reading sensitivity as a skill, not fragility",
         "paragraphs": [
-          "To check for a Gui Mao day, use the year, month and day of your birth in the Gregorian calendar. The Rabbit here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Dewy Rabbit scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in a Rabbit year does not establish a Gui Mao day; check your complete Gregorian birth date against the sixty-day calendar cycle, and keep any unknown birth hour blank rather than guessing.",
+          "Observatory tables verify the sixty-day calendar sequence, while The Dewy Rabbit portrait reflects common habits around fine perception, conflict avoidance, and quiet creativity. Treat it as practical coaching to voice your boundaries clearly—never as a label condemning you to fragility."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "癸卯日柱详解：雨露灵兔",
     "description": "癸卯日柱，阴水配卯（兔）。雨露灵兔听得出别人的为难。自己心里不舒服，除了悄悄走开，还可以怎么说？",
     "topic": "雨露灵兔",
-    "introduction": "满桌人都笑了，只有靠窗那位低头搅了搅杯里的冰。你接过话头，问他新养的小猫怎么样了。他抬起头，给你看了一整屏照片。",
-    "takeaway": "雨露灵兔听得出别人的为难。自己心里不舒服，除了悄悄走开，还可以怎么说？",
+    "introduction": "排在六十甲子第四十位的癸卯，对应角色卡「雨露灵兔」：春晓嫩绿叶片上挂着清亮晨露，旁边蹲着一只耳朵机警、眼神温润的灵兔。你表面温柔体贴得像阵春风，一进屋就能凭直觉摸准谁今天情绪不对劲，跟你在块儿谁都觉得舒服放松。可这份柔软底下藏着极度怕硬碰硬的退缩本能：只要稍微闻到半点火药味或者尴尬冲突，你的第一反应不是迎上去把话说开，而是赶紧找条退路缩回洞里装看不见。",
+    "takeaway": "老天爷赏你的细腻共情与审美是极值钱的饭碗，把报价边界写进合同、闹矛盾时留句准话别玩人间蒸发，温柔才真正有底气。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 癸卯的五行怎么看",
+        "title": "1. 六十甲子第四十位：春晓晨露嫩叶与机警灵兔的清润画面",
         "paragraphs": [
-          "癸卯排在六十甲子的第40位。癸属阴水，叫作日主。卯对应兔，本气属木。水生木，落在草叶上的水珠正好给这张画添了一点光。",
-          "「雨露灵兔」是 DestinyPixel 给这张卡起的名字。一滴露水很小，落在草尖上却亮得显眼。"
+          "癸卯位列六十甲子纪日循环的第四十格，对应官方角色卡「雨露灵兔」，日历生肖为兔。先把日历规矩讲明白：出生在癸卯日跟是不是属兔的年份两码事，六十日循环按公历天天往前走，任何年份出生的人，只要公历生日那天对上第四十格，拿到的就是这张卡。",
+          "清晨草叶上一点晶莹剔透的露珠，配上一只竖着耳朵听风吹草动的灵兔——没有半点张牙舞爪的压迫感，却对周遭最细微的温度变化敏感到了极点。这幅自然画面把你的本事和软肋全照出来了：感知力灵气逼人，唯独正面撞上粗暴冲突时壳太薄。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "癸卯"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "40 / 60"
             ],
             [
-              "日主",
-              "癸 · 阴水"
+              "卡片称号",
+              "雨露灵兔"
             ],
             [
-              "日支",
+              "日支生肖",
               "卯 · 兔"
             ],
             [
-              "地支本气",
-              "木"
+              "画面底色",
+              "春晓晨露滋润嫩叶与温和机警的灵兔"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然意象背景参考",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 注意到那一小会儿的安静",
+        "title": "2. 一秒读懂人心的天生灵气，亏在一遇硬仗就想缩回壳里躲清静",
         "paragraphs": [
-          "饭桌上换个话题，你做得很自然。难的是回家路上还在猜，是谁那句话惹他不高兴了？",
-          "也有可能他只是没听清那个笑话。看到一个人低头，和知道他为什么低头，中间还隔着一句问候。"
+          "身边人都爱找你倾诉心事，因为你的眼睛和耳朵太毒又太暖——别人嘴上说着没事，那半秒钟的停顿和眼神躲闪根本瞒不过你；挑颜色、顺文字、布置空间时，你随手点拨一处小细节就能让质感往上跳一级。",
+          "可你最吃亏的地方就是骨子里太怵正面交锋。遇到难缠的人拍桌子施压，或者一件事眼看要撕破脸谈条件，你面上客客气气点着头，心里早就开始找逃生通道：消息拖着不回、电话假装没看见，总盼着躲过这两天风波就能自动翻篇，结果小疙瘩往往因为拖延滚成了大麻烦。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 晚点再谈也有个约定",
+        "title": "3. 贪恋心有灵犀的细腻默契，死穴是一闹矛盾就切断联系玩消失",
         "paragraphs": [
-          "吵完架你把手机扣在桌上，想等心里平静些再回。对方看着发出去的最后一句，等到半夜。",
-          "“我现在说不清楚，明早去买早点的时候咱们聊聊，好吗？”留给自己一晚，也让对方知道还有下文。"
+          "粗枝大叶、扯着嗓门嚷嚷的人很难走进你心里，你最贪恋那种不用把话说尽就能懂你半句潜台词的默契伴侣。一旦爱上一个人，你会把温柔藏进无数生活褶皱里，把两个人的小窝拾掇得清清爽爽、处处妥帖。",
+          "感情里最能把伴侣逼疯的死穴，是你一闹矛盾就玩人间蒸发。心里受了委屈或者吵架吵不过，你嘴上丢下一句「没事」，转头就不接电话、不回消息，把自己关起来谁也不见——心里既怕正面吵崩，又暗暗盼着对方能自己猜透你为什么难过。记住，没人天生会读心术，哪怕当下情绪撑不住不想吵，也先发一句「我今晚先静一静，明晚八点咱们平心静气聊」，别用无声消失去消耗爱你的人。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 看见新手停在哪儿",
+        "title": "4. 审美与共情力天生赏饭吃，把报价和改稿边界写死在合同里",
         "paragraphs": [
-          "教人用自助机，对方手指在屏幕上悬了好一会儿。你没替他按，问了句：“这儿你觉得该选哪个？”",
-          "原来两个选项名字太像。改动几个字，后面排队的人都省了事。"
+          "千万别逼自己去干那种狼性陌拜、天天跟人红脸抢单的硬推销，那不是你的战场。老天爷赏你的饭碗全在审美、文字与人心体验上：视觉与产品设计、内容写作、用户体验研究、品牌故事策划、美学空间与温和咨询。别人做不出来的细腻灵气，在你手里信手拈来。",
+          "职场上你亏钱全亏在「不好意思谈钱」和「躲着难缠客户走」。甲方得寸进尺免费讨要八回改稿，你抹不开面子加价，只敢暗地里边改边叹气。破解办法极其简单：趁着心平气和时做一份标准报价单与合同模板，把定金比例、免费修改次数和超时费用白纸黑字写死在前头，让条款替你挡子弹。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 癸卯和癸酉放在一起看",
+        "title": "5. 与癸酉水晶神凰对照：春露润物的柔与水晶鉴人的冷",
         "paragraphs": [
-          "两边的日主都是阴水。差别在后一个字，卯对应兔，本气属木，酉对应鸡，本气属金。",
-          "水晶神凰像把光收在晶面里，雨露灵兔把那点水留给草木。想一想，你今天也有人照顾吗？"
+          "同样拥有极高敏锐度，把癸卯「雨露灵兔」和癸酉「水晶神凰」放在一块儿看，面对外界的姿态截然不同。水晶神凰像一面剔透的棱镜，察觉到别人言行不一时第一反应是冷静竖起防线，把界限划得清清楚楚，绝不让自己吃亏。",
+          "雨露灵兔则是先把柔和善意递出去，宁可自己往后退半步也不愿把场面搞僵。你的温润亲和力能攒下极好的人缘，只要在别人越界占便宜的关头，向水晶神凰借三分「礼貌但寸步不让」的冷清醒，你的才华才不会被烂人烂事白白消耗。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 给那条搁着的消息回个音",
+        "title": "6. 用一句带时间点的准话代替装消失：两条护身又护财的练习",
         "paragraphs": [
-          "看看有没有一条消息，你点开好几次又退出来，生怕答得不好。对方此刻最想知道的，可能只是你看见了没有。",
-          "“看到了，我得再想想，周五前给你回音。”选个自己做得到的时间。"
+          "下次在感情或合作里遇到让你胸口发紧、本能想关机躲起来的冲突时，逼自己先发出一句带明确时间点的准话——比如「我现在情绪有点乱，今晚先歇一下，明天下午三点我主动找你聊」——严禁一声不吭直接断联。",
+          "在电脑桌面上备好一份写明报价、交付范围与最多修改次数的标准合作说明，谈任何新活儿前先发文档再聊交情，彻底免掉临时抹不开面子开口要钱的尴尬。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是癸卯日柱",
+        "title": "7. 按公历生日核准日柱，敏感细腻是天赋不是脆弱标签",
         "paragraphs": [
-          "用公历生日就能查当天是否为癸卯日。这里的兔对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「雨露灵兔」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "兔年出生不代表就是癸卯日，日柱是按公历完整出生日期在六十甲子日历里逐日推算出来的。查询时填准公历年月日，不清楚具体出生时辰就如实留空，不必凭空猜测。",
+          "天文台历法表用来校准纪日坐标，雨露灵兔的画像则帮你照见高敏审美天赋与遇事躲闪的习惯。把细腻留给作品与值得的人，学会坦然把难听的边界话说在明处，温柔的人照样能站得稳稳当当。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const guiMaoDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

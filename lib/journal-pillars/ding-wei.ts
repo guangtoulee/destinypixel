@@ -5,19 +5,19 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ding Wei Day Pillar (丁未): The Candle Ram",
     "description": "Ding Wei (丁未) pairs Yin Fire with the Goat branch. The Candle Ram remembers everyone’s little comforts. How do you talk about the care that goes unnoticed?",
     "topic": "The Candle Ram",
-    "introduction": "The screens are down, the melon’s chilling and the fan is going. Someone walks in and says, “Lovely and cool today.” You wish they knew how hot the room was an hour ago.",
-    "takeaway": "The Candle Ram remembers everyone’s little comforts. How do you talk about the care that goes unnoticed?",
+    "introduction": "Forty-fourth in the sixty-day cycle, Ding Wei appears as The Candle Ram: a gentle-eyed ram keeping steady night watch beside an undying lantern in a desert oasis under quiet stars. At first glance, you look like the softest, most accommodating person in the room—always noticing whose cup is empty or who needs a warm bowl of soup. Look closer and there is ten tons of stubborn iron underneath, paired with a razor-fine memory that keeps a silent ledger whenever your sacrifices go unappreciated.",
+    "takeaway": "Care given freely warms a whole house; care given on a hidden tab turns into resentment. Ask plainly for what you need instead of waiting for people to read your mind.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Ding Wei and the five elements",
+        "title": "1. An undying oasis lantern guarded through the desert night",
         "paragraphs": [
-          "Ding Wei is number 44 in the sixty-day cycle. 丁 is Yin Fire, the Day Master. 未 is the Goat branch. Its main element is Earth. Fire generates Earth. One way to picture it is the ash left in a hearth.",
-          "The Candle Ram is DestinyPixel’s illustrated card for Ding Wei. One candle on a summer evening lights the face beside you."
+          "Ding Wei sits at position forty-four in the sixty-day calendar cycle. On the DestinyPixel card, The Candle Ram stands calmly beside a warm glowing lantern in the middle of a cool desert oasis after sundown. Wind blows across the dunes outside, yet that small flame refuses to flicker out—steady, sheltered, and stubbornly alive.",
+          "In everyday character, that oasis lantern shows up as patient endurance wrapped in soft manners. You rarely bark orders or shove for center stage, yet once you decide something is right, ten oxen pulling backward cannot move you an inch. Your warmth is real, and so is the quiet pride that bruises deeply when people treat your care like free wallpaper."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Ding Wei"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "44 / 60"
             ],
             [
-              "Day Master",
-              "丁 · Yin Fire"
+              "Character card",
+              "The Candle Ram"
             ],
             [
-              "Day branch",
+              "Day animal",
               "未 · Goat / Sheep"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Starry oasis & undying lantern"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: 60-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Who looks after you?",
+        "title": "2. Soft-spoken caretaker outside, unbending iron spine underneath",
         "paragraphs": [
-          "People stay late at your place. There’s a blanket for a sleepy child and hot tea for anyone who feels the chill.",
-          "When the last guest leaves, the sink is full of cups. Tonight you wish somebody had stayed."
+          "People routinely misread your gentle tone as pushover softness—a mistake they only make once. You spot microscopic details everyone else misses, worry ahead for the whole group, and quietly fix frayed edges before trouble even hits the table. Behind that mild smile sits fierce personal pride and standards you refuse to water down for anyone.",
+          "Your exhausting habit is carrying too much in silence while secretly grading everyone else's gratitude. You volunteer for extra trouble, stay up late perfecting every corner, and then simmer with bitter disappointment when nobody notices how tired you are. That mix of stubbornness and thin-skinned sensitivity drains you faster than any outside rival."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · When you say it’s fine",
+        "title": "3. Full-service domestic devotion derailed by silent martyr tabs",
         "paragraphs": [
-          "He offers to help. You tell him you’re fine. By the time he sits down to watch the game, the dishes are clattering.",
-          "“I’d love to catch the second half with you. Could you wash while I put away the leftovers?”"
+          "Fall in love and you turn into an all-seeing household guardian. You remember how your partner takes their tea, when their stomach acts up, and which jacket they need before the weather drops. Your love lives in warm meals, ironed collars, and thousand-piece everyday thoughtfulness rather than flashy speeches.",
+          "The landmine explodes when unasked devotion turns into emotional debt collection. You do ten things your partner never requested, wait for a matching wave of tenderness, and spiral into sulking sighs and repetitive nagging the moment they respond casually. Nobody likes discovering they owe a bill they never signed—state your request up front before lifting a finger."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Care in the details",
+        "title": "4. Built to monetize fine craft, ruined by swallowing unpaid chores",
         "paragraphs": [
-          "On a shirt you’ll take time to see whether the label scratches the neck. The wearer may never guess it took three attempts.",
-          "Allow time for fittings and alterations on the next job. A comfortable collar takes as long as it takes."
+          "Loud, sloppy volume games waste your best advantage. You make real, durable money where patience, tactile polish, and trusted repeat service set the price: specialty dining and hospitality, bespoke design, precision manufacturing, clinical or wellness care, and high-craft studio work. Your reputation grows slowly and then locks in loyal clients for years.",
+          "Your biggest career leak is playing the silent office fixer. Because you hate seeing sloppy work, you quietly scoop up other people's unfinished messes and grind through thankless overtime while feeling too proud to demand proper credit or higher fees. Price your craft clearly on the invoice and stop rescuing lazy teammates for free."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ding Wei and Yi Wei",
+        "title": "5. Ding Wei vs. Yi Wei: The Candle Ram and The Willow Ram",
         "paragraphs": [
-          "Both are Goat days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Fire in Ding Wei to Yin Wood in Yi Wei.",
-          "The Willow Ram watches a tree take root. The Candle Ram brings a chair for a friend who’s come to sit beneath it."
+          "Set Ding Wei (The Candle Ram) beside Yi Wei (The Willow Ram) and two very different desert survivors step into focus. The Willow Ram marches across scorching open dunes with green shoots curling from its horns—restless, anxious about falling behind, and driven to keep climbing and proving its resilience under harsh sun.",
+          "The Candle Ram guards the night oasis rather than racing the open sand. Your instinct is to cultivate warmth, refine a craft to perfection, and hold a trusted circle together. Where The Willow Ram burns out from nonstop forward anxiety, your test is letting go of stored grievances so your lantern warms you too instead of just feeding everyone else."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Share one job",
+        "title": "6. Ask out loud before you over-give and keep score",
         "paragraphs": [
-          "Pick a household job you usually do alone. Before you start, ask which half someone else would be willing to take on regularly.",
-          "Once they’ve chosen, cross that half off your list."
+          "Catch yourself the next time you are about to stay up late doing an unasked favor for your partner, family, or team while already feeling slightly tired and underappreciated. Pause right there and run one honest check: if nobody thanks me or even notices tomorrow morning, will I feel bitter? If the answer is yes, put half the task down immediately and ask the other person directly to split the load with you tonight.",
+          "When something genuinely hurts your feelings, drop the heavy sighs and roundabout hints. State what you want in one plain sentence—whether it is help with dinner, twenty minutes of undivided attention, or credit on a deliverable—and give people a fair shot at showing up for you."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Why a Sheep birth year does not equal a Ding Wei day",
         "paragraphs": [
-          "To check for a Ding Wei day, use the year, month and day of your birth in the Gregorian calendar. The Goat here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Candle Ram scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in the Year of the Goat or Sheep does not mean Ding Wei is your Day Pillar. The sixty-day cycle advances one pair per calendar day without pausing at year boundaries, so only your full Gregorian birth date identifies your true Day Pillar. If your exact birth hour is unknown, leave it blank rather than guessing.",
+          "The calendar sequence comes from traditional sexagenary timekeeping documented by the Hong Kong Observatory, while The Candle Ram portrait holds up a candid mirror to your habits in work and love. Use it to protect your fine craftsmanship and retire your inner scorekeeper—not as a fixed script forcing you into a caretaker role forever."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丁未日柱详解：夏夜神羊",
     "description": "丁未日柱，阴火配未（羊）。夏夜神羊记得家里每个人的小习惯。那些没人留意的辛苦，怎么说出来才好？",
     "topic": "夏夜神羊",
-    "introduction": "家里人一推门，纱窗关好了，西瓜切好放进冰箱，风扇也转着。有人随口说了句“今天可真舒服”，你突然很想让他知道，刚才屋里有多热。",
-    "takeaway": "夏夜神羊记得家里每个人的小习惯。那些没人留意的辛苦，怎么说出来才好？",
+    "introduction": "丁未排在六十甲子第四十四位，官方卡片称号是「夏夜神羊」：茫茫大漠绿洲的静谧夏夜里，一只眼神温润的灵羊静静守着一盏风吹不灭的长明古灯。初打交道的人都以为你是个没脾气的软柿子，谁冷了饿了你总是第一个递上热汤。可真把你惹毛了大家才发现，你温顺皮囊底下藏着死不低头的铁骨头，外加一本细得像筛子的委屈账——付出一分没听到回响，能自己在心里闷出内伤。",
+    "takeaway": "心甘情愿的照顾是热乎气，暗中标好价码等回报的付出迟早熬成怨气。想要什么直接张嘴要，别闷头受累还怪身边人眼瞎。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 丁未的五行怎么看",
+        "title": "1. 大漠夏夜里死守长明古灯的温润灵羊",
         "paragraphs": [
-          "丁未排在六十甲子的第44位。丁属阴火，叫作日主。未对应羊，本气属土。火生土，想想烛台旁炭火燃尽留下的灰。",
-          "「夏夜神羊」是 DestinyPixel 给这张卡起的名字。夏夜里的一点烛火，正好照见身边的人。"
+          "丁未位于六十日循环的第四十四位。翻开「夏夜神羊」的像素卡，夜色下的沙漠绿洲安静得能听见风声，灵羊不声不响卧在古灯旁，护着那一豆暖黄火苗在夜风里稳稳亮着。没有张牙舞爪的威慑，却有股熬得过漫长黑夜的韧劲。",
+          "落到真人脾性上，这就是典型的外柔内刚。你说话慢声细气、待人周到体贴，极少在台面上跟人红脸抢风头；但凡事你心里早有一把死尺子，认准的理十头牛都拽不回来。你给出去的温度是真心的，可一旦别人把你的体贴当成免费空气，你心里的寒气也是真能攒上好几年。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "档案项",
             "丁未"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "44 / 60"
             ],
             [
-              "日主",
-              "丁 · 阴火"
+              "卡片称号",
+              "夏夜神羊"
             ],
             [
-              "日支",
+              "日支生肖",
               "未 · 羊"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "大漠夏夜与长明古灯"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲思背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 谁替你想着",
+        "title": "2. 看着好说话爱操心，骨子里又倔又细极怕不被领情",
         "paragraphs": [
-          "大家爱在你家坐到深夜。小孩困了有薄毯，怕凉的人手里有热茶。",
-          "等最后一个客人走了，水池里全是杯子。今晚你挺希望有个人能留下。"
+          "你是天生的细节捕手兼操心命。一桌人吃饭谁忌口、项目交接哪个边角没封好，别人粗心大意滑过去的地方全逃不过你的眼睛。你习惯不声不响把漏洞补齐，把周围人照顾得妥妥帖帖，看着温顺好相处，实则自尊心极强，原则底线寸步不让。",
+          "最消耗你元气的，是那套「不说破却等别人懂」的拧巴劲。你不好意思开口提要求，总盼着自己多干一点、别人能自觉记你的好；一旦对方粗线条没察觉你的辛苦，你嘴上不说，心里那本委屈账瞬间翻倍，越想越心酸，硬生生把好心办成了自我折磨。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 两个人都说没关系",
+        "title": "3. 贴身管家式的满分体贴，最怕变成苦情碎碎念",
         "paragraphs": [
-          "他问要不要帮忙，你说不用。等他真去看球了，你把碗摞得叮当响。",
-          "“我还想跟你一起看下半场。你来洗碗，我把剩菜收起来，行吗？”"
+          "一谈起恋爱，你恨不得把伴侣的衣食冷暖全包圆了。换季提前备好衣服、胃不舒服熬好热粥、连对方随口提过一句的小习惯都能记好几年。你的爱不在嘴皮子上，全融在一日三餐实打实的烟火细节里。",
+          "可你的感情雷点也全埋在这份过度包办里。人家压根没求你熬夜收拾屋子、没求你委曲求全迁就，你自个儿咬牙干完了，转头就在心里掐表等对方感动；对方反应稍微冷淡半拍，你就开始拉长脸生闷气，或是翻出半年前的旧账没完没了碎碎念。收起苦情管家的架势，累了就直接指派伴侣一块干活，两个人才过得松快。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 手艺里的体贴",
+        "title": "4. 靠精细手艺和口碑磨出真金，切忌闷头揽杂活不谈钱",
         "paragraphs": [
-          "做一件贴身衣服，领后那块布标会不会扎，是你愿意多花时间试的事。穿的人未必知道那里来回改过三次。",
-          "下回排工期，把试穿和修改的时间也写上。细活儿得有人肯等。"
+          "扯着嗓子忽悠快钱的粗放买卖你干不来也不屑干。你天生适合吃精细活、耐心活和长期口碑的饭：特色餐饮烘焙、空间与器物设计、精密制造品控、专业医护康养或高复购定制服务。别人嫌麻烦熬不住的细节，恰恰是你筑起护城河的摇钱树。",
+          "职场上你最吃亏的毛病是「烂好人包揽狂」。看不惯别人活干得糙，你就默默把烂摊子全接过来自己磨，累得半死还羞于开口谈加薪、谈署名、谈分成，久而久之全公司都把你的兜底当成理所当然。记住手艺越精越要明码标价，不属于你的杂活趁早推回去。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丁未和乙未放在一起看",
+        "title": "5. 丁未对比乙未：夏夜神羊与沙柳灵羊的两种韧劲",
         "paragraphs": [
-          "这两天的日支都是未，生肖同为羊，本气属土。再看前一个字，丁属阴火，乙属阴木。",
-          "沙柳灵羊惦记院里的树能不能扎稳根，夏夜神羊记得树下乘凉的人还缺把椅子。"
+          "把丁未（夏夜神羊）和乙未（沙柳灵羊）放一块看，虽然都带着不服输的温润韧性，累心的地方却大不相同。沙柳灵羊是顶着烈日风沙在大漠里赶路的急行军，满脑子怕掉队、怕不够好，整天盯着还没拿下的进度条焦虑死磕。",
+          "夏夜神羊则不爱盲目赶路，更擅长在夜色绿洲里守住一盏灯、把眼前的一方天地打磨出温度。沙柳灵羊容易把自己逼到紧绷透支，而夏夜神羊最大的功课是扔掉心里那本厚厚的委屈账——守灯是为了照亮自己喜欢的生活，不是为了熬干自己去换别人一句夸奖。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 把一件事分开做",
+        "title": "6. 伸手替人兜底之前，先问自己没句谢字认不认",
         "paragraphs": [
-          "挑件平时一个人默默做完的家务。趁还没开始忙，问问家里人，哪一半他愿意接过去，以后也归他管？",
-          "等他选完，把那一半从自己的清单上划掉。"
+          "下次你又想默默替伴侣、家人或同事多揽一摊分外活的时候，手伸出去前先停三秒问自己一句狠话：如果明早忙完这活，对方连句谢谢都没有、甚至压根没看出来，我会不会窝一肚子火？只要答案是「会」，立刻把活砍掉一半，当场张嘴喊对方过来一块分担，绝不闷头独吞。",
+          "心里真有委屈或需要帮忙的那一刻，戒掉叹气、甩脸色和拐弯抹角的暗示。直接用一句不带刺的大白话派活：「我今天太累了，晚饭碗你来洗，顺便陪我聊二十分钟。」把需求摊在明处，身边人才接得住你的真心。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是丁未日柱",
+        "title": "7. 属羊年份不等于丁未日，输入完整公历生日才算数",
         "paragraphs": [
-          "用公历生日就能查当天是否为丁未日。这里的羊对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「夏夜神羊」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "很多人以为属羊就是丁未日，其实出生年份的生肖和出生当天的日柱完全是两套坐标。六十甲子按天循环推进，不管你属什么生肖，都有可能出生在丁未这一天，必须用完整公历年月日核对才准确。出生钟点如果不清楚，留空不填就好，别硬猜。",
+          "这套历法推算源自香港天文台记载的传统六十甲子纪日体系，而「夏夜神羊」的画像不是让你一辈子当受气包管家，而是帮你看清自己手巧心细又爱憋闷气的底色。留住打磨细节的硬手艺，戒掉暗自记账的玻璃心，你的日子比谁都温润踏实。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const dingWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "关系相处与合盘指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

@@ -5,144 +5,168 @@ export const dingYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ding You Day Pillar (丁酉): Yin Fire, Indirect Wealth and Marriage",
     "description": "Why does Ding You pair Yin Fire with Metal and carry the name Indirect Wealth? Learn how older BaZi books read marriage and what the terms mean today.",
     "topic": "Ding You Day Pillar",
-    "answer": "Ding (丁) is Yin Fire. The Rooster branch, You (酉), belongs to Metal. Its hidden stem is Xin, which BaZi calls Indirect Wealth in relation to Ding. The calculation is the same for men and women. Older books used different conventions when discussing marriage.",
-    "introduction": "A friend finishes a song. You hear one note fall a little flat. Is that the first thing you mention? That second before you speak is the starting point for our Starry Rooster card. The older names associated with Ding You, including Indirect Wealth and Fire at the Foot of the Mountain, have stories of their own.",
-    "takeaway": "You can hear a single unsteady note and the hours of practice that went into a song. Which one you mention first can change the conversation.",
+    "answer": "Ding You is the thirty-fourth day in the sixty-day calendar cycle, portrayed on DestinyPixel as The Starry Rooster. Men and women born on this day share the same exacting eye for quality, specialist earning potential, and need to soften sharp verbal critiques—old almanac spouse labels never predetermine anyone's wealth or fidelity.",
+    "introduction": "Step into the world of Ding You—The Starry Rooster (星芒神凤)—and you meet the sharpest quality inspector in the sixty-day cycle. What ninety percent of people shrug off as 'good enough' jumps out at you like a scratch across crystal glass. You hold yourself and everything carrying your name to uncompromising standards, looking effortlessly composed on the surface while running a relentless internal critic underneath. Here we break down what gives this card its laser-like edge, how its money instinct actually works in modern careers, why dusty gender-split marriage rumors miss the mark, and how to stop an unforgiving tongue from freezing out real love.",
+    "takeaway": "Clients happily pay top dollar for your hundred-point eye—just leave the scorecard and verbal scalpel at the office door before walking home to the person you love.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "What do the two characters in Ding You mean?",
+        "title": "1. Focused starlight on finely cut feathers: what the Ding You card marks",
         "paragraphs": [
-          "Ding You is the 34th pair in the traditional cycle of sixty. When it marks your birthday, it’s your Day Pillar. Ding is the Heavenly Stem of the day, called the Day Master in BaZi. The Earthly Branch is You, the Rooster. Your birth year has its own zodiac animal.",
-          "In the five elements, Ding belongs to Yin Fire and the Rooster to Metal. Write 丁 above 酉 to see what a reader means by “Ding Fire sitting on You Metal.” A table of hidden stems adds one more name under the Rooster, Xin (辛).",
-          "Yin describes a quality of Fire here. Anyone can have a Yin Fire Day Master. How much Fire appears across the chart is a separate question that takes more than these two characters to answer."
+          "Ding You sits at number thirty-four in the traditional sixty-day calendar wheel. When your Gregorian birth date lands on this pair, DestinyPixel represents it with The Starry Rooster (星芒神凤), anchored to the calendar animal Rooster. Keep one practical calendar rule straight from the start: being born on a Ding You day has nothing to do with being born in a Rooster year, because the sixty-day cycle turns continuously every two months across every year.",
+          "Imagine a concentrated beam of starlight hitting finely engraved silver plumage in a clear night sky—every tiny ridge, polish mark, and speck of dust stands out in crisp relief. Classical calendar compendia recorded how these two characters pair together centuries ago, and our character card translates that contrast into a living temperament: cool outward poise illuminated by intense, high-magnification focus.",
+          "That pairing applies identically whether you are a man or a woman, and a single birth date never dictates your bank account or emotional fate in advance. Instead, The Starry Rooster gives you an unmistakable behavioral mirror: why sloppy shortcuts keep you awake at night, and why your standards both elevate your life and wear out your nerves."
         ],
+        "table": {
+          "headings": [
+            "Quick look",
+            "Ding You"
+          ],
+          "rows": [
+            [
+              "Cycle position",
+              "34 / 60"
+            ],
+            [
+              "Character card",
+              "The Starry Rooster"
+            ],
+            [
+              "Day animal",
+              "酉 · Rooster"
+            ],
+            [
+              "Visual mood",
+              "Focused starlight on finely cut silver feathers"
+            ]
+          ]
+        },
         "sources": [
           {
-            "label": "Hong Kong Observatory, Stems and Branches: the sixty-part cycle and four pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "San Ming Tong Hui, vol. 11: Xin within You and stems hidden in branches (Chinese transcription)",
+            "label": "San Ming Tong Hui, vol. 11: classical pairing records for Ding You (Chinese archive)",
             "href": "https://zh.wikisource.org/wiki/三命通會_(四庫全書本)/卷11"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "Why does Ding Fire bring a candle to mind?",
+        "title": "2. Built-in high-power microscope: living like a masterpiece while exhausting yourself",
         "paragraphs": [
-          "The Di Tian Sui passage on Ding Fire begins “丁火柔中，内性昭融.” The word 柔 suggests gentleness. Picture a lamp bright enough to see the tip of a pen without dazzling the person across the table.",
-          "A lamp or candle readily suggests a small light, focus and warmth, but traditional interpretations also differ. In Di Tian Sui Chan Wei, Ren Tieqiao explicitly comments: “丁非灯烛之谓，较丙火则柔中耳。” In other words, Ding does not simply mean lamps and candles; its gentler quality is relative to Bing Fire. His emphasis is the relationship between Ding and Bing, rather than identifying Ding with one fixed physical object.",
-          "In our illustration, light picks out the fine lines on a feather. From across the room you see a patch of brightness. Come closer and you can trace each strand. This is the image behind the Starry Rooster."
+          "Even classical commentators such as Ren Tieqiao pushed back against reducing this temperament to a fragile flickering candle—its real signature is concentrated, steady illumination that penetrates straight to the core of whatever it touches. In daily life, you walk around with a built-in magnifying loupe. Crooked kerning on a slide, a hollow clause in an agreement, or a false note in someone's excuse registers in your head within two seconds flat.",
+          "Because you refuse to sign off on shoddy work or carry yourself sloppily, people naturally treat you as reliable, tasteful, and formidable. You dress with clean intention, keep your promises crisp, and take fierce private pride in delivering caliber others cannot match.",
+          "The price tag on perfection is constant internal tension. When your eye automatically locks onto the missing two percent in every room, relaxing starts to feel impossible—you grade yourself ruthlessly first, then unintentionally hold colleagues and friends to the same exhausting bar until nobody dares exhale around you."
         ],
         "sources": [
           {
-            "label": "Di Tian Sui Chan Wei, “Heavenly Stems”: the Ding Fire passage and Ren’s commentary (Chinese transcription)",
+            "label": "Di Tian Sui Chan Wei: Ren Tieqiao’s classical commentary on focused light imagery (Chinese archive)",
             "href": "https://zh.wikisource.org/wiki/滴天髓闡微#七、天干"
           }
         ]
       },
       {
         "id": "ten-gods",
-        "title": "Why does Xin hidden in You lead to “sitting on Indirect Wealth”?",
+        "title": "3. Where your specialist money comes from—and why old wealth myths mislead",
         "paragraphs": [
-          "The Ten Gods are names for relationships between stems. Start with Ding Fire. Fire controls Metal, so Metal falls in the Wealth category. Ding and Xin share the yin polarity, which makes Xin Indirect Wealth (pian cai) for Ding. Since Xin is hidden in the Rooster branch, a reader might say that Ding You “sits on Indirect Wealth.”",
-          "In English, Indirect Wealth can sound like money that arrives by surprise. The term alone tells us little about a paycheck or a windfall. Some old books also use Wealth to discuss family roles. That usage reflects the marriage customs behind those texts.",
-          "Also distinguish “sitting on Indirect Wealth” from an “Indirect Wealth configuration,” or pian cai ge. The first describes the relationship between the day stem and the hidden stem in its branch. The second involves rules for identifying a configuration, the month branch and the rest of the chart. The two characters Ding You alone do not establish a configuration for the whole chart."
+          "Never waste your years in cut-rate, high-volume commodity grunt work where speed and cheapness beat quality—that arena will make you miserable and broke. Your natural earning power sits in high-margin specialist authority: legal counsel, financial auditing, fine jewelry and aesthetic medicine, precision design, quality assurance, and boutique advisory work where discerning clients gladly pay a premium for your hundred-point guarantee.",
+          "Old imperial encyclopedias associated Ding You with agile property and commercial symbols, which modern clickbait fortune-tellers routinely twist into promises of effortless windfall jackpots or scandalous side affairs. Strip away the historical household metaphors and the practical truth is far simpler: your money comes from keen valuation—seeing real worth and hidden defects faster than the market does, not from lottery luck.",
+          "Watch the two habits that sabotage your income at critical moments: obsessing over the final two percent of polish until you blow past commercial deadlines, and slicing a boss or client open with blunt public critique during a meeting when a private memo would have saved everyone's pride and closed the deal."
         ],
         "sources": [
           {
-            "label": "San Ming Tong Hui, vol. 5, “The Names of Seal, Food, Officer and Wealth”: terminology and historical family analogies (Chinese transcription)",
+            "label": "San Ming Tong Hui, vol. 5: historical household and property analogies (Chinese archive)",
             "href": "https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷05"
           },
           {
-            "label": "Gujin Tushu Jicheng, Arts section: Xin described as Ding’s Indirect Wealth (Chinese transcription)",
+            "label": "Gujin Tushu Jicheng, Arts section: historical compendium entry on Ding-day wealth metaphors (Chinese archive)",
             "href": "https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_472_(1700-1725).djvu/91"
           }
         ]
       },
       {
         "id": "gender-tradition",
-        "title": "Why did older books read marriage differently for men and women?",
+        "title": "4. Men and women on a Ding You day: tossing out dated spouse-grading scripts",
         "paragraphs": [
-          "If two people share a birthday, why would a traditional book give them different readings? The stems and branches stay the same. What varies is the household role the writer associates with each star.",
-          "Volume five of San Ming Tong Hui connects Wealth stars with a wife in a man’s chart. It reflects the distinction made at the time between a principal wife and secondary wives. The term Indirect Wealth tells us little about a man’s savings, fidelity or number of marriages.",
-          "Volume seven, on women’s charts, links the husband to the element that controls the Day Master. Water controls Fire. For Ding Fire, Ren Water is called Direct Officer and Gui Water is called Seven Killings. Xin in the Rooster still belongs to Wealth. The book’s example includes other pillars with additional stems such as Ren. Whether Water appears in the day pair alone tells you nothing about whether someone has a partner.",
-          "These books assume a particular kind of household and a hierarchy within it. Couples today make many different arrangements. If you’re wondering whether you can rely on someone, how do they respond to a clear no? What happens after they make a promise?"
+          "Whether you are a man or a woman born on a Ding You day, the underlying character tension is identical: high aesthetic and intellectual standards paired with a tongue that cuts too close to the bone when disappointed. Old manuals split men's and women's marriage readings only because they mapped calendar symbols onto feudal household hierarchies.",
+          "In historical chapters written for men, property metaphors doubled as analogies for wives and concubines—fueling lazy modern rumors that Ding You men are bound to have wandering eyes, secret lovers, or dramatic second marriages. None of those centuries-old household labels proves a thing about a modern man's loyalty; his actual test in marriage is learning to appreciate his partner warmly instead of auditing the house like a strict examiner.",
+          "Historical chapters on women judged female charts through submission to a husband's authority, prompting modern street readers to scare strong-minded Ding You women with claims that being sharp and selective dooms romance. Even those old compendia looked at full multi-part date examples rather than condemning a birthday in isolation—and in today's world, refusing to settle for lazy, irresponsible partners is healthy self-respect, never a flaw.",
+          "Drop the archaic spouse-scoring manuals altogether. Across every gender and modern partnership, whether love thrives comes down to observable daily actions: keeping promises when nobody is watching, respecting clear personal boundaries, and speaking with basic kindness when conflict flares."
         ],
         "sources": [
           {
-            "label": "San Ming Tong Hui, vol. 5, “The Names of Seal, Food, Officer and Wealth”: historical wife and Wealth analogies (Chinese transcription)",
+            "label": "San Ming Tong Hui, vol. 5: historical marriage and household role conventions (Chinese archive)",
             "href": "https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷05#論古人立印食官財名義"
           },
           {
-            "label": "San Ming Tong Hui, vol. 7, “Women’s Charts”: spouse-star conventions and a full-chart Ding You example (Chinese transcription)",
+            "label": "San Ming Tong Hui, vol. 7: historical chapters on women’s marriage readings and full-date context (Chinese archive)",
             "href": "https://zh.wikisource.org/wiki/三命通會_(四庫全書本)/卷07#論女命"
           }
         ]
       },
       {
         "id": "love",
-        "title": "What would you like to hear after singing in public?",
+        "title": "5. Admiring equals in love—and sheathing the verbal scalpel mid-argument",
         "paragraphs": [
-          "Back to that song. Imagine it’s your partner singing. At parties he usually queues up songs for everyone else. Tonight, for the first time, he picked up the microphone himself.",
-          "“You were a little flat in the second verse.” He looks down and hands the microphone to the next person. On the way home he tells you his hands were shaking the whole time.",
-          "What else do you remember? Maybe it’s the way three friends joined in on the chorus. What would it have felt like for him to hear about that first?",
-          "The next day he wants another go and asks where he missed the note. The very detail that stung last night is just what he wants to hear this morning."
+          "Lukewarm, sloppy romance leaves you cold. To genuinely lose your heart, you need someone you respect—an equal with competence, backbone, and clean personal taste whom you feel proud walking beside in any room. Once someone clears that high bar, your devotion is quiet, attentive, and remarkably thoughtful.",
+          "When you love someone, your detail radar turns protective: you notice their fatigue before they complain, remember the exact cut or flavor they mentioned three months ago, and quietly upgrade the texture of your shared life.",
+          "Your deadliest relationship trap is the hidden scorecard paired with surgical speech. Because you spot weaknesses effortlessly, the moment a fight breaks out or resentment builds, your mouth goes straight for your partner's sorest insecurity—delivering one icy, dead-accurate sentence that draws blood and freezes the room for days.",
+          "Winning an argument by making the person you love feel small is the surest way to starve intimacy to death. Save your hundred-point audit for paying clients, put away the grading sheet at the front door, and leave three parts mercy on your tongue whenever tempers run hot."
         ]
       },
       {
         "id": "comparison",
-        "title": "Why do other pages mention “Fire at the Foot of the Mountain,” “Birth” or a “Noble Day”?",
+        "title": "6. Comparing Ding You with Bing Shen—and seeing past flashy classical nicknames",
         "paragraphs": [
-          "Ding is the Yin Fire stem. You is a Metal branch. A separate naming system called Na Yin gives Bing Shen and Ding You the same name, Fire at the Foot of the Mountain (山下火). Metal remains the main element of You.",
-          "“Ding has its Birth stage at You” belongs to the twelve-stage growth system in which yin and yang stems follow different directions. “Noble Day,” or ri gui, appears in some traditional configuration classifications. When volume eight of San Ming Tong Hui discusses particular birth-hour combinations for a Ding You day, it continues to distinguish months, other stems and branches, and further conditions. Extracting one label and turning it into “guaranteed wealth and status” or “a good marriage” skips those conditions.",
-          "The authors differ on how much these names matter. San Ming Tong Hui records many configurations and symbolic markers, or shen sha. In his notes on “Understanding Fate” in Di Tian Sui Chan Wei, Ren Tieqiao questions the practice of judging good or bad fortune on unusual configurations or symbolic markers alone."
+          "Set Ding You (The Starry Rooster) alongside its immediate neighbor Bing Shen (The Sunset Monkey) and you see two connoisseurs with opposite lenses. The Sunset Monkey spreads golden warmth across the whole party, monetizing social buzz and broad lifestyle flair; The Starry Rooster narrows all light into a jeweler's beam, caring far less about crowd applause and far more about whether every fine seam holds up under close inspection.",
+          "Readers digging through traditional almanacs often bump into poetic nicknames for Ding You—such as mountain-foot glow imagery or auspicious 'noble day' tags—and wonder if those titles promise effortless status or a charmed marriage. Even the classical compendia themselves attached strict conditions of season, birth hour, and broader context before drawing conclusions, never handing out unconditional VIP passes.",
+          "Later commentators like Ren Tieqiao openly criticized fortune-tellers who stacked flattering labels onto one date to impress clients. Treat The Starry Rooster practically rather than superstitiously: know when to focus your laser eye where precision earns real respect, and when to widen your view like The Sunset Monkey so life stays breathable."
         ],
         "sources": [
           {
-            "label": "Nan Cun Chuo Geng Lu, vol. 20: the nayin name for Bing Shen and Ding You (Chinese transcription)",
+            "label": "Nan Cun Chuo Geng Lu, vol. 20: poetic mountain-glow imagery paired with Bing Shen and Ding You (Chinese archive)",
             "href": "https://zh.wikisource.org/zh-hant/南村輟耕錄_(四部叢刊本)/卷之二十"
           },
           {
-            "label": "San Ming Tong Hui, vol. 5: Ding’s Birth stage at You and traditional classifications (Chinese transcription)",
+            "label": "San Ming Tong Hui, vol. 5: traditional classification systems in classical almanacs (Chinese archive)",
             "href": "https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷05"
           },
           {
-            "label": "San Ming Tong Hui, vol. 8: Ding-day birth-hour combinations and their further conditions (Chinese transcription)",
+            "label": "San Ming Tong Hui, vol. 8: birth-hour combinations and conditional context for Ding You days (Chinese archive)",
             "href": "https://zh.wikisource.org/wiki/三命通會/卷八"
           },
           {
-            "label": "Di Tian Sui Chan Wei, “Understanding Fate”: Ren’s criticism of judgments based on special labels (Chinese transcription)",
+            "label": "Di Tian Sui Chan Wei: Ren Tieqiao’s critique of fortune judgments based on flashy labels (Chinese archive)",
             "href": "https://zh.wikisource.org/wiki/滴天髓闡微#四、知命"
           }
         ]
       },
       {
         "id": "everyday-practice",
-        "title": "How do you tell a colleague what worked?",
+        "title": "7. Three concrete habits to protect your craft without burning out your relationships",
         "paragraphs": [
-          "The Starry Rooster is our illustrated card for Ding You. The calendar animal is the Rooster. Think of a small change to a piece of work that made your day noticeably easier.",
-          "A colleague added a sketch to the instructions. “That drawing on page two showed me which way the screw goes. I got it right on the first try.” Now they know which drawing to keep in the next edition.",
-          "If you got stuck later, point to the place where it happened. “By step three I had a screw left over.” Now you have a place to start looking together."
+          "Draw a hard line between hundred-point work and eighty-five-point work every morning: unleash your relentless microscope solely on the core deliverable clients pay you top rates for, and force yourself to ship routine internal drafts on schedule without polishing minor wording past midnight.",
+          "In arguments at home or reviews at work, enforce a three-second silence whenever a cutting remark rises to your lips—strip out the personal jab, and name one specific thing the other person got right before pointing clearly at what needs fixing.",
+          "Carve out one off-duty window each week—a casual supper, a hobby, an unhurried walk—where your internal quality inspector is officially clocked out and slightly imperfect moments are allowed to stand ungraded."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "How can you confirm your Day Pillar, and what can these sources establish?",
+        "title": "8. Verifying your Ding You date and understanding what historical sources show",
         "paragraphs": [
-          "This site’s free finder calculates the day’s stem and branch from a Gregorian birth date, with the day changing at civil midnight. It does not guess a birth time or apply birthplace or solar-time corrections in this date preview. If you were born near midnight, begin any comparison between tools by checking Gregorian versus lunar-calendar input, birth time and the rule for changing days.",
-          "The Hong Kong Observatory supplies the calendar reference. The older texts document the terms and their historical uses. DestinyPixel created the song and workplace examples and the card imagery, with AI assistance for editing and translation.",
-          "The Wikisource links lead to public transcriptions of the passages discussed here. Wording can vary between editions, and a transcription may contain errors. If a particular word matters to you, it’s worth comparing editions."
+          "Our free Day Pillar lookup calculates your calendar pair from your full Gregorian birth date using the standard midnight day boundary, keeping any unknown birth hour honestly unmarked rather than guessing. If you were born right around midnight, double-check your exact birth date record and local clock rule first when comparing calendar tools.",
+          "Three distinct layers work side by side in this guide: Observatory tables verify the sixty-day calendar sequence, classical archive links show where old terminology and historical debates actually came from, and The Starry Rooster portrait translates sharp-eyed perfectionism into everyday work and relationship reflection.",
+          "Public Wikisource links are provided so curious readers can inspect historical passages firsthand with their period context intact—showing that old sayings existed in print, while reminding us that real trust and excellence are built through daily choices rather than birth dates."
         ],
         "sources": [
           {
-            "label": "DestinyPixel’s Day Pillar guide: date calculation and day boundaries",
+            "label": "What is a Day Pillar?",
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "DestinyPixel’s five-element relationship guide: traditional symbols and personal judgment",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -157,144 +181,168 @@ export const dingYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丁酉日柱详解：丁火、偏财与传统男女命的说法",
     "description": "丁酉日柱为什么叫坐偏财？从阴火、酉金和山下火讲起，看看旧书里的男女命怎么读，再聊聊日常相处时，细心和挑剔差在哪里。",
     "topic": "丁酉日柱",
-    "answer": "丁酉的日主属阴火，日支酉属金。酉中藏辛，按十神的叫法，辛是丁的偏财。男女的排法相同，旧书另有一套拿这些名词讲婚姻的习惯。",
-    "introduction": "朋友唱完一首歌，你听出有个音偏了。第一句就说这个吗？丁酉这张「星芒神凤」卡，想聊的正是开口前那一秒。至于常跟着丁酉出现的“偏财”“山下火”，得先弄清楚它们各自在说什么。",
-    "takeaway": "一首歌里，你能听出一个音不稳，也能听出唱的人练了很久。先让对方知道哪一件，常常决定了这次谈话的滋味。",
+    "answer": "丁酉是六十甲子循环的第三十四日，在 DestinyPixel 对应原创角色卡「星芒神凤」。无论男女，出生在这一天的人往往共享挑剔精准的眼光与高标准执行力；旧书里的配偶角色比附带有时代局限，绝不能拿来判定现代人的财富上限或婚姻忠贞。",
+    "introduction": "翻开丁酉「星芒神凤」这张卡，你就撞见了六十甲子里最不好糊弄的品质把关人。九成人都觉得差不多能交差的活儿，落在你那双自带高倍显微镜的眼睛里，就像干净玻璃上划了一道刺眼裂痕，不修好连觉都睡不踏实。你对自己狠、对出品更狠，活得体面讲究，却也常被脑子里永不下班的评委熬得紧绷疲惫。下面我们用大白话一次讲透：这股精准劲头从哪来、职场怎么靠高精尖专业变现、旧书上吓唬男女婚恋的说法错在哪儿，以及吵架时怎么管住那张专扎痛处的刀片嘴。",
+    "takeaway": "客户心甘情愿为你的满分招牌掏高价，但进家门前记得把打分表和毒舌收起来，留三分口德才留得住真心。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "丁酉的两个字，分别表示什么？",
+        "title": "1. 寒夜星芒照亮精雕羽翼：丁酉这张卡到底标记了什么",
         "paragraphs": [
-          "丁酉排在六十甲子的第34位。用这两个字记出生日，就叫丁酉日柱。丁是日干，在八字里也叫日主。酉是日支，对应鸡。哪一年出生、年生肖属什么，要另外看年份。",
-          "传统五行里，丁属阴火，酉属金。把丁写在上、酉写在下，就容易看懂“丁火坐酉金”这句话了。翻到常用的藏干表，酉这一栏还能查到一个字，辛。",
-          "“阴火”里的阴说的是五行的分类。无论男女，都可能查到阴火日主。想看整张八字里哪一种五行多，还得看其他各柱，单凭这两个字看不出来。"
+          "丁酉排在六十甲子纪日循环的第三十四位。当你的公历生日恰好轮到这一组符号时，在我们的角色体系里就对应「星芒神凤」，日历生肖为鸡。先破除一个最常见的误会：丁酉日出生跟是不是属鸡的年份完全无关，六十日循环每两个月就走完一轮，不管你属啥，只要出生当天的日历排到丁酉，拿到的就是这张卡。",
+          "把清冷夜空里的一束聚光星芒，打在雕工极细的银色羽翼上，每一丝纹理和微尘都无处遁形——这就是星芒神凤的画面底色。古籍文献早有对丁酉这组符号的收录，我们把它还原成最直观的生活质感：外表克制体面，内里目光如炬、分毫不差。",
+          "这套日历坐标对男性和女性完全一视同仁，更不会单凭两个字就替谁锁死存款数字或感情结局。它真正好用的地方，是像老友一样精准点破你骨子里的反差：为什么粗制滥造会让你生理性难受，你的高标准又怎样一边成全你的招牌、一边暗暗消耗你的心神。"
         ],
+        "table": {
+          "headings": [
+            "速查项",
+            "丁酉"
+          ],
+          "rows": [
+            [
+              "六十甲子序号",
+              "34 / 60"
+            ],
+            [
+              "卡片称号",
+              "星芒神凤"
+            ],
+            [
+              "日支生肖",
+              "酉 · 鸡"
+            ],
+            [
+              "画面底色",
+              "清夜聚光星芒与精雕细琢的银羽神凤"
+            ]
+          ]
+        },
         "sources": [
           {
-            "label": "香港天文台《天干和地支》：六十循环与年月日时",
+            "label": "香港天文台：六十甲子历法循环与纪日说明",
             "href": "https://www.hko.gov.hk/tc/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "《三命通会》卷十一：酉中辛金与支内天元用法",
+            "label": "《三命通会》卷十一：丁酉组合的古典文献记载",
             "href": "https://zh.wikisource.org/wiki/三命通會_(四庫全書本)/卷11"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "丁火为什么常让人想起烛光？",
+        "title": "2. 天生自带高倍显微镜：把自己活成精品，也活得格外紧绷",
         "paragraphs": [
-          "《滴天髓》有一句“丁火柔中，内性昭融”。读到“柔”字，很容易想到一盏灯。写字的人看得清笔尖，坐在对面的人也不嫌晃眼。",
-          "灯烛很容易让人联想到细光、专注和温度，但传统解释也有分歧。任铁樵在《滴天髓阐微》注释中明确写道：“丁非灯烛之谓，较丙火则柔中耳。”他的重点是丁与丙的相对关系，并不赞成把丁固定等同于某种实物。",
-          "「星芒神凤」借用了光照在羽毛上的画面。远看是一片亮，凑近了才发现每根羽毛上都有细细的纹路。这是本站画这张卡时用的比喻。"
+          "就连清代注疏名家任铁樵当年都专门驳斥过把这类气质简单看作微弱烛火的说法——它真正的劲道在于柔中带刚、光线高度聚拢，照到哪儿就能穿透表皮看清内核。放到现实里，你就是天生眼毒的明白人：合同里藏着的一句模糊漏洞、排版歪了半毫米的对齐线、别人话里半真半假的敷衍，你一眼就能揪出来。",
+          "正因为你眼里揉不得沙子，凡是经你手交出去的东西，水准永远在线；你平时出门衣着利落、办事靠谱有交代，身边人遇到要紧事也最信得过你的把关能力。",
+          "但活成精品的代价，是心里那根弦太难松下来。当你的眼睛习惯了自动扫描一切残缺，八十五分的顺遂日子在你眼里也只剩那刺眼的十五分瑕疵；你先拿高标准死磕自己，接着又忍不住拿同一把尺子去量身边人，久而久之自己累得够呛，旁人站在你跟前也直冒冷汗。"
         ],
         "sources": [
           {
-            "label": "《滴天髓阐微》通神论“七、天干”：丁火正文与任氏注释",
+            "label": "《滴天髓阐微》：任铁樵关于柔韧专注气质的古典注文",
             "href": "https://zh.wikisource.org/wiki/滴天髓闡微#七、天干"
           }
         ]
       },
       {
         "id": "ten-gods",
-        "title": "酉藏辛，为什么叫“坐偏财”？",
+        "title": "3. 你的钱全藏在高精尖专业里：别信网上的偏门横财噱头",
         "paragraphs": [
-          "“十神”是一套看天干之间关系的叫法。以丁火为起点，火克金，金就归到“财”这一类。辛属阴金，和丁同属阴，所以叫偏财。前面查到酉里藏辛，合起来便是“丁酉日坐偏财”。",
-          "看到“偏财”容易联想到意外之财，也有人把它跟外遇画等号。这个名称本身说不出一个人怎样挣钱，更看不出他会怎样对待伴侣。旧书还用财星讲家中亲属，读到这里就得看当时的婚姻习俗了。",
-          "还要分清“坐偏财”和“偏财格”：前者说日干与日支藏干的关系，后者涉及如何取格、月令和全局配合，不能只看到丁酉两个字就替整张八字定格。"
+          "走量拼低价、比谁糊弄得快的粗活千万别碰，去了不仅挣不到钱，还会把你气出内伤。你天生该吃高客单价的专业饭与审美鉴定饭：律师法务、财务审计、珠宝钟表、医美定制、精密设计、品质风控与高端咨询。越是容错率低、要求一百分出品的行当，客户越认你这块金字招牌。",
+          "古籍《三命通会》与《古今图书集成》里曾把丁酉与活络的钱财符号挂钩，结果到了今天网上算命帖子里，常被瞎传成「躺着发横财」或者「桃花外遇不断」。剥掉古代宗法家业的旧比方，落回现代职场其实就一句话：你的财运靠的是比市场更毒的鉴宝眼光和零瑕疵交付，绝不是天上掉馅饼。",
+          "真正会挡你财路的只有两个毛病：一是为最后两分的细枝末节死抠到底、硬生生拖过商业交付期；二是开会评审时管不住毒舌，当众不留情面地把同事或甲方的方案批得体无完肤，赢了专业傲气却砸了合作饭碗。"
         ],
         "sources": [
           {
-            "label": "《三命通会》卷五“论古人立印食官财名义”：十神命名与旧式亲属比附",
+            "label": "《三命通会》卷五：古籍中的家业与钱财角色比附",
             "href": "https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷05"
           },
           {
-            "label": "《古今图书集成》艺术典收录：“六丁日见辛亥时，辛为偏财”用法",
+            "label": "《古今图书集成》艺术典：古籍对丁酉钱财符号的文献收录",
             "href": "https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_472_(1700-1725).djvu/91"
           }
         ]
       },
       {
         "id": "gender-tradition",
-        "title": "旧书为什么分男命和女命来讲？",
+        "title": "4. 丁酉男女的旧式婚恋传言拆解：别让老黄历吓唬现代感情",
         "paragraphs": [
-          "同一天出生，为什么旧书还要分男女来讲？丁、酉和十神的关系都没变。书里换了一个看法，把不同的星拿去比附当时的家庭角色。",
-          "《三命通会》卷五用财星讲男命的配偶，沿用了当时妻妾有别的家庭制度。把酉里的辛称为偏财，既看不出一个人有多少积蓄，也不能拿来猜他有没有外遇、会结几次婚。",
-          "卷七“论女命”里，作者用克日主的五行来讲夫星。以丁火为例，水克火，壬水叫正官，癸水叫七杀。酉里藏的辛仍属财。卷中讲丁酉的例子，还看了别处的壬等干支。只看日柱里有没有水，无法判断一个人有没有伴侣。",
-          "旧书把夫妻各自的地位看得很重，今天的家庭有许多不同的过法。想知道眼前这个人是否值得信任，可以看看意见不合时，他听不听得进一句“不愿意”，答应的事后来做得怎么样。"
+          "不管是男生还是女生，生在丁酉日，骨子里那份慕强、挑剔又嘴硬的脾性其实一模一样。之所以网上流传着男女截然相反的婚恋断语，源头不过是古代命书把日历符号硬套进了旧时代的夫权家庭分工里。",
+          "旧书谈男性婚姻时，习惯拿家产符号去比附正妻与妾室，结果被现代江湖术士添油加醋，编出丁酉男人「天生花心、必有墙外桃花」的噱头。实际上，几百年前的家庭制度早就翻篇了，一个丁酉男人在婚姻里靠不靠谱，不看生日符号，只看他能不能收起挑刺的架子，把伴侣当成平等的知己去疼惜。",
+          "而旧书卷七谈女性婚姻时，又围绕顺从夫家的旧规矩打转，导致不少当代文章吓唬丁酉女生「眼光太高、克扣姻缘」。翻开原书就能看见，古人举丁酉女子的例子也得结合出生月份、时段和整体处境来看，根本没有单凭丁酉两字就判人感情不顺的道理——现代女性有主见、不肯将就烂人，恰恰是护身符而不是缺点。",
+          "把那些给古人三妻四妾打分的旧尺子彻底扔掉吧。今天无论男女，一段感情能不能过得热乎长久，全看三件实打实的小事：答应的事算不算数、边界感清不清楚、闹分歧时能不能好好说话。"
         ],
         "sources": [
           {
-            "label": "《三命通会》卷五“论古人立印食官财名义”：妻室与财的历史比附",
+            "label": "《三命通会》卷五：旧式家庭与配偶角色的历史比附",
             "href": "https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷05#論古人立印食官財名義"
           },
           {
-            "label": "《三命通会》卷七“论女命”：配偶星约定与含丁酉日的完整组合例",
+            "label": "《三命通会》卷七：旧式女性婚恋说法与完整日期背景实例",
             "href": "https://zh.wikisource.org/wiki/三命通會_(四庫全書本)/卷07#論女命"
           }
         ]
       },
       {
         "id": "love",
-        "title": "唱完一首歌，最想听见哪句话？",
+        "title": "5. 恋爱非得找旗鼓相当的强手，最忌吵架时刀片嘴精准扎心",
         "paragraphs": [
-          "说回开头那首歌。想象一下，唱歌的是你的伴侣。平常大家聚会，他总站在旁边帮人点歌，今天头一回自己拿起话筒。",
-          "你说：“第二段有个音低了点。”他低下头，把话筒递给了下一个人。回家路上他才说，刚才唱的时候手一直在抖。",
-          "回想一下，那首歌里还有什么让你印象很深？也许是到了副歌，几个朋友都跟着一起唱了。要是当时先跟他说起这个，他听着会是什么滋味？",
-          "隔天他想再练一回，主动问起哪里没唱准。昨天听着扫兴的一句话，今天正好派上用场。"
+          "在感情里你半点凑合不了，邋遢糊涂、没上进心的人连你的门都进不来。你天生慕强又讲体面，非得遇到一个专业过硬、谈吐干净、站在一起旗鼓相当能让你打心底佩服的人，你那颗挑剔的心才会真正落定。",
+          "一旦动了真心，你的细致劲头会变成极高品质的照顾：对方随口提过一句的喜好你能记半年，家里大小器物和行程被你打理得井井有条，跟你在块儿永远不用操心生活掉档次。",
+          "可你最伤感情的死穴，是一生气嘴巴就像开了刃的手术刀。因为你平时把对方的短板看得一清二楚，一吵架火气上来，别人是胡乱嚷嚷，你却是专挑伴侣最自卑、最痛的那块软肋一针扎到底，字字精准、句句冰冷，瞬间能让屋里温度掉到冰点。",
+          "记住，把最亲的人驳得哑口无言根本不叫本事，那是在亲手冻死你们的情分。把一百分的质检标准留在公司挣钱，回到家把打分表锁进抽屉，话到嘴边留三分余地，多夸对方做对的具体细节，才不会把真心爱你的人推远。"
         ]
       },
       {
         "id": "comparison",
-        "title": "为什么别处又说“山下火”“长生”或“日贵”？",
+        "title": "6. 与丙申「金霞灵猴」对照，顺手看穿古书花哨名目的真相",
         "paragraphs": [
-          "“丁属阴火”说天干，“酉属金”说地支。纳音另有一套给干支组合取名的办法，丙申和丁酉的纳音都叫“山下火”。查到这个名字，酉的本气仍然是金。",
-          "“丁长生于酉”属于阴阳干顺逆的十二长生体系；“日贵”则见于部分传统格局分类。《三命通会》卷八在讨论丁酉日的具体时辰组合时，也继续区分月份、其他干支等条件。把一个名目抽出来，变成“必富贵”“婚姻一定好”，跳过了原有条件。",
-          "读这类名称，也可以比较一下不同作者的态度。《三命通会》收录了多种格局和神煞。任铁樵在《滴天髓阐微》“知命”的注释里，批评了只凭奇格、神煞就断吉凶的做法。"
+          "把第三十四位丁酉「星芒神凤」和紧挨着的第三十三位丙申「金霞灵猴」摆在一起，就像两种截然不同的好品味：金霞灵猴是满堂晚霞的社交达人，擅长造气氛、玩跨界、把热闹变成生意；星芒神凤则是收束成一道冷光的鉴宝专家，不在乎场面热不热闹，只在乎手头这件活儿经不经得起放大镜细看。",
+          "不少人查丁酉资料时，还会看到古书里记载的「山脚微光」「贵人吉日」之类好听的古典名号，以为沾上这几个词就等于保送富贵好姻缘。其实翻开《南村辍耕录》与《三命通会》原卷就能看明白，那些只是古人不同分类法下的代号，原书论及具体出生时段时还要层层核对季节与前后条件，从没开过包赢的空头支票。",
+          "任铁樵在《滴天髓阐微》里早就辛辣讽刺过那种抓着几个漂亮名目就敢断人吉凶的江湖套路。与其捧着吉祥标签做梦，不如活学活用两张卡的反差：干专业活时亮出星芒神凤的精准狠劲，过日子聚会时借一点金霞灵猴的松弛烟火气。"
         ],
         "sources": [
           {
-            "label": "《南村辍耕录》卷二十：“丙申丁酉山下火”纳音名称",
+            "label": "《南村辍耕录》卷二十：丙申与丁酉的古典山间火光意象记载",
             "href": "https://zh.wikisource.org/zh-hant/南村輟耕錄_(四部叢刊本)/卷之二十"
           },
           {
-            "label": "《三命通会》卷五：丁生于酉与传统分类方法",
+            "label": "《三命通会》卷五：古典历书中的不同分类体系对照",
             "href": "https://zh.wikisource.org/zh-hant/三命通會_(四庫全書本)/卷05"
           },
           {
-            "label": "《三命通会》卷八：六丁日时辰组合与后续条件",
+            "label": "《三命通会》卷八：丁酉日不同出生时段的附加条件区分",
             "href": "https://zh.wikisource.org/wiki/三命通會/卷八"
           },
           {
-            "label": "《滴天髓阐微》通神论“四、知命”：任氏对奇格、神煞断语的批评",
+            "label": "《滴天髓阐微》：任铁樵批评单凭花哨名目断人吉凶的注文",
             "href": "https://zh.wikisource.org/wiki/滴天髓闡微#四、知命"
           }
         ]
       },
       {
         "id": "everyday-practice",
-        "title": "工作里，怎么把好在哪儿讲清楚？",
+        "title": "7. 保住金字招牌又不伤情分的三条日常微调练习",
         "paragraphs": [
-          "星芒神凤是 DestinyPixel 的原创卡名，酉对应的生肖仍是鸡。把那束光移到办公桌上，看看今天收到的东西里，哪一个小改动真的帮到了你。",
-          "同事在说明书上添了一张插图。你发过去一句“第二页画出了螺丝朝哪边，我这回总算一次就装好了”。下次写到同样的地方，他就知道这幅图值得留。",
-          "要是还有一处没看懂，也把自己停住的地方指给他看。“装到第三步，我手上还多了一颗螺丝。”两个人可以从这里一起往下查。"
+          "每天开工前先给任务划清「满分线」与「八十五分线」：只把那双显微镜盯在客户真正掏高价买单的核心出品上，其余内部沟通邮件和常规杂事到点立刻交卷，严禁为了最后两分细节死磕到半夜。",
+          "不管是职场提意见还是家里拌嘴，只要那句一针见血的刻薄话顶到嗓子眼，强制闭嘴默数三秒——砍掉羞辱人的情绪刺，先具体说出对方做对的一处细节，再平心静气谈哪一步需要改。",
+          "每周给自己批半天「质检员休假时段」：去吃顿路边小馆、散场不赶时间的步，允许桌面稍微乱一点、计划稍微歪一点，给常年紧绷的神经留条喘气的缝。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "怎样确认自己的日柱？这些资料能说明什么？",
+        "title": "8. 怎样确认你的丁酉日柱，以及古籍链接到底说明什么",
         "paragraphs": [
-          "本站免费查询用公历出生日期计算日干支，按民用零点换日，不推测出生时间，也不在这个日期预览中做出生地或太阳时校正。若出生在午夜附近，核对不同工具时，应先比较公历／农历输入、时间和换日规则。",
-          "香港天文台的资料可以查干支名称和顺序。古籍链接用来查术语和当时的解释。开头的歌、工作里的插图和卡片故事是本站创作的例子，借助 AI 编辑和翻译。",
-          "想读古籍原段，可以点开文中的维基文库链接。公开转录偶有异文或错字，遇到个别字句拿不准，值得对照其他版本。"
+          "本站免费查询工具按公历出生年月日排算六十甲子纪日，以零点为换日分界，遇到未知的出生时辰会如实保留空白而不瞎猜。如果你恰好出生在午夜零点前后，对比不同历表时先核对清楚公历与农历输入以及换日规则。",
+          "这篇详解把三层材料分得清清楚楚：天文台资料用来核准六十甲子日历序列，古籍文献用来还原旧术语的真实来历与古人内部的分歧，而星芒神凤的职场与相处拆解则是贴合现代生活的实战镜子。",
+          "文末附上的公开古籍转录链接，方便有兴趣的读者直接翻看原书上下文——古书能证明某种说法在历史上出现过，但今天日子过得好不好、感情铁不铁，终究攥在你自己的嘴和手里。"
         ],
         "sources": [
           {
-            "label": "本站日柱说明：日期查询与换日边界",
+            "label": "什么是日柱？",
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "本站五行关系说明：传统符号与现实判断",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

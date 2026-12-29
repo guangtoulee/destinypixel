@@ -5,19 +5,19 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Xin Wei Day Pillar (辛未): The Oasis Ram",
     "description": "Xin Wei Day Pillar · The Oasis Ram. A distinction that sounds fussy in a meeting can be perfectly clear to the fingertips.",
     "topic": "The Oasis Ram",
-    "introduction": "The Oasis Ram spends most of the meeting mending a loose button. Then someone suggests the cheaper paper would do just as well. Two samples come out of a bag and onto the windowsill. “Here, feel these.”",
-    "takeaway": "A distinction that sounds fussy in a meeting can be perfectly clear to the fingertips.",
+    "introduction": "At first handshake, people routinely mistake your soft-spoken grace and refined taste for greenhouse fragility—until a real storm hits and ten oxen cannot drag you off the road you chose. Like finely cut gold gleaming out of dry desert sand, The Oasis Ram pairs delicate surface poise with wild-grass survival grit. You refuse to bow and scrape for approval, guard your inner circle like a lion, and wrestle hardest with a razor-edged tongue that stabs right where it hurts whenever you feel wronged.",
+    "takeaway": "Harsh terrain never cheapens a well-cut gem. The Oasis Ram hits full stride when fierce personal standards fuel independent craft without locking out smart allies—or drawing blood at home during a five-minute hurt.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A glint in the sand",
+        "title": "1. Finely cut gold in dry desert sand: delicate sheen, unbreakable spine",
         "paragraphs": [
-          "Xin Wei (辛未) is number 8 in the sixty-day cycle. The Day Master is Yin Metal (辛). The Goat branch (未) has Earth as its main element. Earth gives rise to Metal in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "A gust lifts the sand. A glint of gold catches the curve of a horn. In a landscape of similar colors even a small shift in light is easy to see."
+          "Xin Wei (辛未) occupies position eight in the traditional sixty-day calendar cycle. Earlier creative notes pictured a polished gemstone resting in dry desert earth; DestinyPixel brings the day animal forward as The Oasis Ram—an image of refined beauty surviving calmly across unforgiving terrain without losing its clean edge.",
+          "Do not read that jewel-in-the-sand picture as an entitlement claim or a sentence of lonely hardship. It captures a distinct human contrast: polite, tasteful restraint on the outside backed by stubborn self-direction underneath that zero peer pressure can bend once your mind is set."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick facts",
             "Xin Wei"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "8 / 60"
             ],
             [
-              "Day Master",
-              "辛 · Yin Metal"
+              "Character card",
+              "The Oasis Ram"
             ],
             [
-              "Day branch",
-              "未 · Goat / Sheep"
+              "Day animal",
+              "未 · Ram"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Polished gold in dry desert sand"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: traditional sixty-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: traditional Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Easygoing about most things",
+        "title": "2. Personality: polite greenhouse poise outside, desert-weed toughness inside",
         "paragraphs": [
-          "You’ll eat anywhere your friends suggest. Shopping for a desk chair takes three stores and a careful test of where your elbows come to rest.",
-          "Your companions can’t predict which details matter. A little warning lets them decide whether to stay for store number four."
+          "You carry an unmistakable eye for proportion, texture, and quiet quality long before trends catch on. In social settings you rarely brawl for volume—you smile politely, let loud talkers finish, and quietly walk your own road anyway. Anyone expecting an easy pushover hits solid bedrock the first time they try bullying you out of a conviction.",
+          "The friction begins when guarding your taste turns every differing opinion into a personal assault. Someone preferring another style does not scratch the value of what you built; loosening your defensive grip lets fresh ideas enter the studio without dulling your signature edge."
         ]
       },
       {
         "id": "love",
-        "title": "3. An almost invisible repair",
+        "title": "3. Love: ferocious defender of your partner—without fighting every war solo",
         "paragraphs": [
-          "It takes weeks to match the thread on your partner’s worn leather bag. Once you mend the strap, even they can barely find the seam.",
-          "There’s one bit of crooked stitching they’d like to keep. Their father put it there on his first attempt at a repair."
+          "Inside close relationships, The Oasis Ram is unapologetically protective. You can gripe playfully about your partner behind closed doors, yet if an outsider dares disrespect or shortchange them, you step to the front line first without blinking. Your loyalty shows up in fierce partisan backing and thoughtful everyday care.",
+          "Keep two guardrails in sight: before charging out to settle scores on a partner's behalf, check whether they actually want an avenger or simply a quiet listener tonight. And inside your own home, remember that disagreeing with one of your choices never cancels devotion—a loving partner can admire your craft while still disliking one draft."
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. A remark that lands badly",
+        "title": "4. Relationship trap: surgical barbs in the heat of hurt, silent regret five minutes later",
         "paragraphs": [
-          "“You should have replaced that ages ago.” You meant to spare them trouble. It sounded like a judgment about hanging on to old things.",
-          "“What do you love about it?” The answer might change your plans for the repair."
+          "Here is the thorny-rose reflex that bruises good relationships: you stay up four nights pouring heart and soul into an unfinished project, your partner drops a careless offhand critique, and instant hurt triggers your sharpest weapon. Out flies a surgical, heart-piercing jab aimed straight at their deepest insecurity—leaving the room frozen while you retreat into the next room, already regretting how hard you swung.",
+          "Repair starts by separating the cutting sentence from the raw feeling underneath. Own your blow cleanly without excuses—admit that attacking their taste or competence crossed the line—and then state what you actually needed: encouragement while a rough draft is still fragile, with real critique saved for Friday when the work is ready."
         ]
       },
       {
         "id": "career",
-        "title": "5. The fold test",
+        "title": "5. Career and money: own a sharp craft so you never have to kiss rings",
         "paragraphs": [
-          "An invitation looks beautiful against a window. Fold it once to see whether the edge cracks. A bookbinder learns to anticipate what the recipient’s hands will do.",
-          "Send a folded sample along with the proof. Your client can feel the difference you took such care to find."
+          "Playing servile office politics or smiling on command for capricious bosses makes your skin crawl. The Oasis Ram thrives wherever undeniable craft, specialized technical skill, or sharp aesthetic taste lets you stand on your own name: independent design, aesthetics and beauty studios, bespoke craft, specialized consulting, editorial curation, and boutique creative practice.",
+          "Your biggest commercial ceiling comes from confusing aloofness with integrity. Trying to handle product craft, sales distribution, and bookkeeping solo just because commercial partners feel less refined than you caps your income fast. Guard final quality control fiercely, while letting business-minded allies carry the commercial megaphone."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Two views of open country",
+        "title": "6. How The Oasis Ram differs from The Dusty Ram",
         "paragraphs": [
-          "Xin Wei and Ji Wei share the same animal. The Oasis Ram notices a darker patch of sand underfoot.",
-          "The Dusty Ram climbs the ridge to look for shelter for the flock. Two different views of the same terrain."
+          "Sharing the Ram character Wei (未) across two day cards never produces identical temperaments—and neither card is determined by being born in a Sheep or Goat year. Compare Xin Wei (辛未, The Oasis Ram) with Ji Wei (己未, The Dusty Ram): The Oasis Ram leads with jewel-cut aesthetic precision, selective boundaries, and a sharp verbal edge when cornered, whereas The Dusty Ram leans into broad, weathered open-country endurance and plainspoken persistence.",
+          "Reading both Ram portraits side by side helps clarify whether your stubbornness shows up more around defending refined personal standards or grinding patiently through heavy terrain. Neither portrait ranks whose life is tougher or scores someone's worthiness as a spouse."
         ],
         "sources": [
           {
@@ -98,26 +98,26 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Try it as you’d use it",
+        "title": "7. Bite back the surgical comeback for sixty seconds when pride stings",
         "paragraphs": [
-          "Cover the labels on two things you’ve been choosing between. Try each one as you would on a weekday morning. For a mug, try it half full and pick it up with one hand while you’re sitting at your desk.",
-          "Which difference would you still appreciate five mornings a week?"
+          "The very next time a partner or colleague makes a clumsy comment that stings your pride and loads a razor-sharp insult onto the tip of your tongue, hold total silence for sixty full seconds before answering. Drop the counter-attack aimed at their intelligence or taste, and name the vulnerable truth directly instead: tell them this piece of work feels tender right now and ask to postpone blunt feedback until tomorrow afternoon.",
+          "Notice how much clean self-respect you keep when you protect your boundary without drawing blood from someone on your own team. Real strength never needs a cruel last word to prove its edge."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Xin Wei birthday",
+        "title": "8. Check your exact birth date and use the card as a lens, not armor",
         "paragraphs": [
-          "A Goat year alone can’t tell you whether you were born on a Xin Wei day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Oasis Ram and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Look up your complete Gregorian birth date in our free finder to verify whether your day card is Xin Wei (辛未); a Sheep or Goat birth year never identifies your day pillar, and the lookup never invents an unknown birth hour. Around midnight boundaries, verify exact clock time and birthplace longitude in a full chart calculation.",
+          "The calendar and philosophical references above anchor the sixty-day cycle framework, while The Oasis Ram portrait highlights resilient independence, craft-driven income, fierce partner loyalty, and disarming sharp verbal reflexes before they wound people you love."
         ],
         "sources": [
           {
-            "label": "What is a Day Pillar?",
+            "label": "What is a Day Pillar and how date lookup works",
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationship compatibility",
+            "label": "Character dynamics and relationship compatibility guide",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "辛未日柱：荒漠金羊",
     "description": "辛未日柱 · 荒漠金羊。有些讲究说起来显得固执。把两件东西摆在一块，手指先明白了其中的区别。",
     "topic": "荒漠金羊",
-    "introduction": "开会时，荒漠金羊一直坐在角落缝袖口的纽扣。直到有人说「用便宜一点的纸也一样」，他才抬头，从包里拿出两张样纸，摊在窗边给大家摸。",
-    "takeaway": "有些讲究说起来显得固执。把两件东西摆在一块，手指先明白了其中的区别。",
+    "introduction": "头一回打照面，十个人里有八个会把你斯文讲究的做派当成温室里经不起风吹的娇花——直到真撞上硬茬，他们才见识到什么叫十头牛都拽不回头的硬骨头。辛未「荒漠金羊」就像风沙砾石里磨出来的一块精雕金宝：表面客客气气不爱跟人红脸争辩，骨子里却长着荒漠野草般踩不死的韧劲与主见。你这辈子最受不了仰人鼻息看脸色，护起自己人来敢拼命，唯独受了委屈急眼时那张比刀子还毒的嘴，常常专挑亲近人的心窝子扎完又躲起来独自后悔。",
+    "takeaway": "风沙再粗粝，也磨不掉真金宝的成色。荒漠金羊最漂亮的活法，是用毒辣眼光打磨安身立命的硬手艺，同时在气头上管住那句伤自己人的狠话。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 沙里有一点亮",
+        "title": "1. 荒漠风沙里的雕琢金宝：外表斯文讲究，内里野草般抗造",
         "paragraphs": [
-          "辛未在六十甲子中排第8。辛属阴金，是这一日的日主。未对应羊，本气属土。单看这两项，土生金。传统八字还会结合季节和其余三柱来读。",
-          "风卷起沙子，羊角上露出一线金光。在这片颜色相近的荒漠里，亮一点、暗一点，都看得特别清楚。"
+          "辛未排在传统六十甲子历法循环的第八位。早期创作底稿用干涸沙土里嵌着的宝石来描摹这组符号，如今 DestinyPixel 正式将角色定名为「荒漠金羊」——一头站在粗粝沙海绿洲旁、角如流金般精致考究的灵羊，风沙越大，那身干净棱角反而越醒目。",
+          "可别把宝石意象理解成天生娇贵或命里注定吃苦。它戳中的是你身上最迷人的反差感：平时待人接物温润体面、极讲审美分寸，一旦涉及你认准的底线与方向，天王老子来劝也别想让你违心低头。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "辛未"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "8 / 60"
             ],
             [
-              "日主",
-              "辛 · 阴金"
+              "卡片称号",
+              "荒漠金羊"
             ],
             [
-              "日支",
+              "日支生肖",
               "未 · 羊"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "荒漠风沙与雕琢金宝"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：传统六十甲子历法说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：中国传统自然哲学背景",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 平时挺随和的一个人",
+        "title": "2. 性格反差：绝不是好拿捏的花瓶，认定的路谁劝都没用",
         "paragraphs": [
-          "朋友聚餐，点什么你都随意。可要是挑把写字用的椅子，你会连跑三家店，坐上去试试胳膊放在哪儿。",
-          "外人很难猜到你到底在意哪件事。早点告诉同行的人，他们也好决定要不要陪你再逛一家。"
+          "荒漠金羊骨子里藏着一套极挑剔的私人审美与是非标尺。一处配色、一件器物的质感、一件事该办到什么成色，根本不用等外人拍手叫好，你自己心里早有定数。平时在饭局上你不爱抢话争输赢，看着温顺好说话，谁要是真拿你当软柿子捏一把，当场就会撞上铁板。",
+          "容易拧巴的地方，是把「别人看法跟我不一致」直接当成了「别人在糟蹋我珍惜的东西」。允许外人用粗糙一点的眼光路过你的作品，你的好品味一分钱都不会少，心胸反而宽敞得多。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 修好的旧皮包",
+        "title": "3. 恋爱模式：护短护到骨子里，但别替伴侣包打每一场仗",
         "paragraphs": [
-          "恋人的皮包背带快断了，你找了好久才配到一样颜色的线。修好以后，连他自己都找不到接缝。",
-          "也有些旧痕他想留下。那道歪歪扭扭的针脚，是他爸爸头一回给他补的。"
+          "在感情里，荒漠金羊是出了名的「护短狂魔」。关起门来你自己怎么挑伴侣的小毛病都行，一旦外头有人敢欺负、怠慢你的另一半，你绝对是第一个炸毛冲上去跟人拼命的那一个。记得对方的不易、关键时刻坚定站在自己人身边，是你的深情底色。",
+          "但疼人也得留两分清醒边界：替伴侣出头讨公道之前，先问清人家今晚是想要你冲出去撕破脸，还是只想安安静静靠着你歇口气。而在家里头，意见不合更不等于背叛感情——伴侣可以真心佩服你的才华，同时觉得你今天这版草图差点意思，没必要拿事事顺从来检验真心。"
         ]
       },
       {
         "id": "love-friction",
-        "title": "4. 说到心疼的地方",
+        "title": "4. 相处死穴：受了委屈嘴比刀子还毒，扎完心窝子又躲着后悔",
         "paragraphs": [
-          "「这东西早该换了。」原想替他省事，一出口却像嫌弃他舍不得扔。",
-          "再问一句「你最喜欢它哪里？」听完那段往事，怎么修这只包就有了答案。"
+          "看看你在亲密关系里最伤元气的名场面：你熬了四个通宵心血做出来的半成品，本来盼着伴侣夸两句，结果对方没看懂随口挑了个刺。你心头一酸自尊受了伤，张嘴就甩出一句带倒刺的毒话嘲讽人家「土得没品位、懂个什么」，一刀精准扎在对方最痛的软肋上；等把人彻底气冷了脸不再接话，你又一个人躲回屋里又委屈又后悔。",
+          "把说过头的狠话圆回来，得先把「嘴毒伤人」和「心里委屈」拆成两件事办。第一步不找借口先认错：「刚才嘲讽你没品位那句话太刻薄了，是我不对。」第二步再把软肋亮出来：「这稿子还没磨好我心里没底，今晚就想听句打气的话，等周五定稿了你再帮我挑毛病行不行？」少逞一时口舌之快，疼你的人才敢一直留着。"
         ]
       },
       {
         "id": "career",
-        "title": "5. 选纸的人",
+        "title": "5. 职场与搞钱：天生受不了仰人鼻息，靠硬核手艺与毒辣审美立户",
         "paragraphs": [
-          "请柬用纸迎着窗看很漂亮，折一道试试，才知道边上会不会裂。做装帧的人，得替收信的人先动一次手。",
-          "把打样寄给客户时，附一张折过的样纸。这样他花时间挑的东西，自己也能摸到。"
+          "让你天天在酒桌上赔笑脸、看喜怒无常的老板脸色讨饭吃，简直比杀了你还难受。荒漠金羊天生适合走「手艺人单干或精品工作室」的路子：独立设计、高端美业、珠宝与器物定制、专项技术顾问、视觉创意与审美买手，只要手里攥着一门别人抄不走的绝活，不用求爷爷告奶奶照样有人捧着钱上门。",
+          "挡住你做大生意的往往是一股清高气——嫌懂销售推广的人太俗气、嫌谈商业分成太铜臭，结果从手艺打磨到引流记账全靠自己一个人死扛，活活累出瓶颈。把核心品控死死攥在自己手里，同时大方找个懂市场运营的拍档替你吆喝变现，清高和赚钱从来不冲突。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 同走一片旷野",
+        "title": "6. 荒漠金羊与旷野神羊：同带未羊，精致锋芒与旷野厚重两码事",
         "paragraphs": [
-          "辛未和己未都以羊为伴。荒漠金羊留意脚下哪一处沙子颜色深些。",
-          "旷野神羊走上高坡，想看看羊群可以在哪里过夜。一近一远，眼里装的风景也不同。"
+          "日柱里同带一个未字，既不等于羊年出生，更不会把两个人的脾气刻成一个模子。拿辛未「荒漠金羊」和己未「旷野神羊」放在一块儿比就格外鲜明：荒漠金羊像沙海里打磨出棱角的金宝，讲究独门审美、清晰边界，急了眼嘴上带刺；旷野神羊则带着开阔荒原上的敦厚耐力，更吃苦耐劳、朴实沉稳，少了那股精雕细琢的挑剔劲儿。",
+          "对照这两只羊的脾气，能帮你看清自己骨子里的倔劲到底使在了哪儿——是死守个人手艺与审美标准不妥协，还是闷头在漫长硬仗里死磕耐力？卡片对比是为了把处事习惯看准，可不是拿来给谁的命苦不苦、配不配结婚打分的。"
         ],
         "sources": [
           {
@@ -225,26 +225,26 @@ export const xinWeiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 把区别摆出来",
+        "title": "7. 狠话顶到舌尖时先闭嘴六十秒，把软肋直接讲成实在需求",
         "paragraphs": [
-          "找两件你犹豫了很久的东西，遮住标签，把平时会做的动作试一遍。比如挑杯子时装上半杯水，试试坐在书桌旁单手拿起它是什么感觉。",
-          "如果一周要用五天，哪一处差别会让你天天都高兴？"
+          "下回伴侣或搭档哪句没过脑子的话戳痛了你的面子、你舌尖上那句专门扎人心窝子的反击已经上膛的时候，硬逼自己先闭紧嘴巴默数六十秒。把攻击对方眼光或能力的那句毒话彻底咽回去，直接讲出眼下真正的脆处——坦白告诉对方这件作品现在还太嫩，你今晚需要的是打气撑腰，具体修改意见留到明晚再聊。",
+          "试过一次你就会明白，不靠扎伤自己人来找回场子，你那身讲究与傲骨半点没丢，反而保住了家里最金贵的那份心疼。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是辛未日",
+        "title": "8. 按公历生日查准日柱，别让一张卡片把整个人生关进去",
         "paragraphs": [
-          "羊年出生的人，日柱未必是辛未。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「荒漠金羊」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "在免费工具里输入完整公历生日即可查验自己是不是辛未日柱；羊年出生跟辛未日完全是两回事，工具也不会替你编造未知的出生时辰。若出生在午夜零点交界附近，排算完整个人出生图谱时记得结合准确钟点与出生地经度比对口径。",
+          "上方的天文台与哲学资料提供了六十甲子历法与传统自然观依据，而荒漠金羊画像聚焦的是你外柔内刚的骨气、靠手艺自立的财路，以及收起嘴上倒刺护住真心人的相处智慧。"
         ],
         "sources": [
           {
-            "label": "日柱是什么，怎样查询",
+            "label": "日柱是什么：按公历生日查你的专属卡片",
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "性格画像与感情相处适配指南",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

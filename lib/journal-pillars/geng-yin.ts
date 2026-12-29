@@ -5,19 +5,19 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Geng Yin Day Pillar (庚寅): The Battle Tiger",
     "description": "Geng Yin Day Pillar · The Battle Tiger. An old rule can spark an irresistible question. What was it meant to do in the first place?",
     "topic": "The Battle Tiger",
-    "introduction": "The second form asks for the same details as the first. Everyone starts copying. The Battle Tiger raises a hand. “Who gets this copy?” The clerk thinks for a moment and turns to ask a colleague.",
-    "takeaway": "An old rule can spark an irresistible question. What was it meant to do in the first place?",
+    "introduction": "Picture a battle-ready tiger bursting straight through tangled jungle brush with cold steel glinting on its claws. Born on a Geng Yin day, you cannot stand red tape, timid excuses, or fake office politeness: while everyone else tiptoes around a broken rulebook, you kick the door open, clear a fresh trail, and worry about bruised egos later.",
+    "takeaway": "Your raw nerve opens doors nobody else dares knock on; pair that charge with fine-print patience at work and a ten-second cool-down before speaking in anger at home.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. A fork in the woods",
+        "title": "1. Cold steel cutting through wild forest growth",
         "paragraphs": [
-          "Geng Yin (庚寅) is number 27 in the sixty-day cycle. The Day Master is Yang Metal (庚). The Tiger branch (寅) has Wood as its main element. Metal cuts Wood in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "The tiger pushes a low branch aside. Half an old trail comes into view. One spring is enough for the forest to reclaim a path few people use."
+          "Geng Yin stands at position twenty-seven in the sixty-day calendar cycle. The card drops an armored, sharp-clawed tiger right into a dense, living forest—unyielding edge meeting untamed growth head-on. Nothing about this animal waits around for a committee vote.",
+          "That collision of sharp resolve and wild vitality defines how you move through life. You bring electric momentum to stalled rooms, speaking plainly and acting fast, though your blunt force can rattle people who mistook disagreement for an all-out war."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Profile",
             "Geng Yin"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "27 / 60"
             ],
             [
-              "Day Master",
-              "庚 · Yang Metal"
+              "Character card",
+              "The Battle Tiger"
             ],
             [
-              "Day branch",
+              "Day animal",
               "寅 · Tiger"
             ],
             [
-              "Principal branch element",
-              "Wood"
+              "Visual mood",
+              "Sharp steel & untamed jungle"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: The 60-pair calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: Classical Chinese natural phases",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. “We’ve always done it this way”",
+        "title": "2. Trailblazing nerve with a short fuse",
         "paragraphs": [
-          "Most people take that as the end of the meeting. You’re ready to ask a veteran colleague for the full story.",
-          "Sometimes you can drop a step. Sometimes you discover that the copy everyone leaves behind was meant to go home with the customer."
+          "You have zero patience for 'we have always done it this way.' When a workflow is wasteful or a deal is stuck, you go straight for the bottleneck with disarming candor. People admire your guts because you never hide behind vague corporate jargon or push tough calls onto juniors.",
+          "Your blind spot is mistaking every pushback for cowardice or hostility. When adrenaline spikes, your voice hardens before your brain finishes listening, scorching allies who were actually trying to point out a real ditch ahead. Aim your blade at the broken process, never at the teammate carrying the warning."
         ]
       },
       {
         "id": "love",
-        "title": "3. When the argument is over",
+        "title": "3. All-in protective love that burns hot in arguments",
         "paragraphs": [
-          "After half an hour hearing about the pleasures of a long trip, your partner still wants to stay home. You’re about to try a different angle.",
-          "“I understand. I’d just like to rest at home this time.” Let that answer stand and you can start planning the holiday."
+          "You do not play coy mind games in romance. When someone catches your eye, you pursue straight up, stand fiercely in front of them when trouble comes knocking, and prefer a partner with genuine spirit over an overly submissive yes-person.",
+          "Where love gets damaged is your volume and force mid-argument. Even when your heart means well, losing your cool and hammering your point home like a cross-examination makes your partner feel cornered rather than protected. Respect a partner's 'no' without treating it as a challenge to overpower, and step outside to drop your pulse before finishing a heated talk."
         ]
       },
       {
         "id": "career",
-        "title": "4. Test the shorter form",
+        "title": "4. Built for zero-to-one launches and cutthroat markets",
         "paragraphs": [
-          "You’d like to retire the extra form. The clerk worries about losing names on busy days. The debate lasts all week.",
-          "On a quiet afternoon, try ten sample entries side by side. If a detail keeps slipping through, circle the spot together."
+          "Cushy maintenance jobs where nothing changes year after year suffocate your spirit. You earn your biggest rewards out on the frontier: zero-to-one startups, competitive enterprise sales, market expansion, turnaround management, litigation, and commercial deal-breaking where sheer nerve wins territory.",
+          "Never charge into contract signing solo on pure adrenaline, though. Because you move fast and hate nitpicking paperwork, hidden clauses and operational traps are where you leak money. Partner up with a cool-headed, detail-obsessed second-in-command who audits the fine print after you win the room."
         ]
       },
       {
         "id": "competition",
-        "title": "5. Before the race",
+        "title": "5. Setting a clear finish line before the fight takes over",
         "paragraphs": [
-          "You usually race your friend over the last mile. Today he stops on the bridge to watch the sunset.",
-          "You thought the race was already on. He thought you were out for a ride."
+          "Healthy competition sharpens your best instincts, yet your competitive drive hates turning off once blood is up. Notice the exact moment when the business goal has already been won, yet your ego still wants one extra round just to prove the other side lost.",
+          "Winning an argument at the cost of burning down tomorrow's alliance is a terrible trade. Decide upfront what victory actually requires—market share, a signed deliverable, a clear boundary—and the second you hit that mark, sheathe the claws and let everybody keep their dignity."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. Two tigers on the trail",
+        "title": "6. Geng Yin vs. Wu Yin: Two Tigers in the wild",
         "paragraphs": [
-          "Geng Yin and Wu Yin share the Tiger branch. The Mountain Tiger climbs for a view of the whole slope.",
-          "The Battle Tiger gets close enough to find the loose end in a tangle of vines."
+          "Both Geng Yin and Wu Yin carry the formidable Tiger animal, yet their posture in the forest could not look more different. Wu Yin, The Mountain Tiger, crouches atop massive stone—self-reliant, heavy-footed, and reluctant to ask anyone for backup until carrying the whole mountain alone wears them down.",
+          "As The Battle Tiger, you never sit still on the ridge; you charge straight into the thicket to clear a new road. Where The Mountain Tiger has to learn how to accept bounded help, your mastery lies in knowing which brush isn't worth slashing so your strength lands only where it counts."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Find the person who remembers",
+        "title": "7. Run the ten-second cool-down and test one alternate angle",
         "paragraphs": [
-          "Choose a step that annoys you every time. Ask someone who remembers when it began. For a household rule that goes back a generation, ask the person who first moved into the house.",
-          "What used to go wrong? Could it still happen today?"
+          "Whenever a sluggish colleague, a stubborn system, or a domestic disagreement makes heat rush straight to your jaw, enforce a strict physical rule: drink half a glass of cold water or step onto the balcony for ten slow breaths before answering, then ask one genuine question about what constraint you might have missed.",
+          "And before signing or shipping your next bold move at work, hand the draft to the pickiest detail person you trust and ask them to find two blind spots your speed skipped over."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Geng Yin birthday",
+        "title": "8. Checking your Day Pillar on the calendar",
         "paragraphs": [
-          "A Tiger year alone can’t tell you whether you were born on a Geng Yin day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Battle Tiger and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in the Year of the Tiger does not mean your Day Pillar is Geng Yin; the sixty-day calendar cycles forward every single day regardless of your birth year. Check your exact Gregorian birth date, leave unknown birth hours blank, and verify local midnight conventions if you were born near the day change.",
+          "The Hong Kong Observatory and philosophy sources below explain the classical sixty-pair calendar and its traditional nature motifs. Use The Battle Tiger as a candid mirror for channeling bold drive constructively—never as an excuse for rough temper."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Natural rhythms and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "庚寅日柱：林中战虎",
     "description": "庚寅日柱 · 林中战虎。碰上一条沿用很久的老规矩，你最想知道的往往是，当初为什么要这么办？",
     "topic": "林中战虎",
-    "introduction": "报名表上有一栏，填完还得原样再抄到另一张纸上。大家都低头写，林中战虎举手问「第二张最后交给谁？」窗口里的人想了想，转头也去问了同事。",
-    "takeaway": "碰上一条沿用很久的老规矩，你最想知道的往往是，当初为什么要这么办？",
+    "introduction": "密不透风的莽莽丛林里，一只利爪带锋的猛虎迎面劈开乱枝、直冲向前。生在庚寅日的人骨子里就带着这股悍气：最看不惯墨守成规、官僚推诿和弯弯绕绕的假客套，别人瞻前顾后不敢碰的硬骨头，你冲上去就是一顿猛啃，先把路趟出来再说。",
+    "takeaway": "敢打敢冲能帮你抢下别人不敢碰的头彩，但签约前找细心人盯紧暗坑、吵架前先闭嘴凉十秒，你的猛劲才不会误伤自己人。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 林中的岔路",
+        "title": "1. 利刃入深林：不服旧规矩的破局悍将",
         "paragraphs": [
-          "庚寅在六十甲子中排第27。庚属阳金，是这一日的日主。寅对应虎，本气属木。单看这两项，金克木。传统八字还会结合季节和其余三柱来读。",
-          "猛虎拨开斜伸的树枝，前头露出半条旧路。有些路走的人少了，过一个春天就会被草木盖住。"
+          "庚寅排在六十甲子日历循环的第二十七位。卡面画的是一只锋芒毕露的战虎闯进生机勃勃的密林：一边是快刀斩乱麻的硬朗锋刃，一边是盘根错节的丛林枝蔓，从不等人开会批条子，上来就靠真本事开路。",
+          "这幅画面直接点透了你的行事作风。你是个天生的行动派破局者，说话直来直去、办事雷厉风行；唯独劲儿使太猛时，容易把正常的意见分歧也当成拦路虎一块儿劈，无意中震伤旁边好心提醒你的盟友。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "庚寅"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "27 / 60"
             ],
             [
-              "日主",
-              "庚 · 阳金"
+              "卡片称号",
+              "林中战虎"
             ],
             [
-              "日支",
+              "日支生肖",
               "寅 · 虎"
             ],
             [
-              "地支本气",
-              "木"
+              "画面底色",
+              "寒锋利爪与莽莽深林"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：古典自然意象与循环传统",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 听见一句「一直这样」",
+        "title": "2. 专治拖延烂摊子，唯独火气上来容易误伤友军",
         "paragraphs": [
-          "别人听到这里就散会了。你倒来了精神，想请老同事把这件事从头讲一遍。",
-          "弄清来龙去脉，有时能省去一道手续。有时才知道，那张一直没人拿的复写纸，原来是留给客人带回去的。"
+          "你最烦听人拿「以前一直都这么办」当挡箭牌。遇到流程卡死、团队互相踢皮球的僵局，你敢当众把窗户纸捅破，直接拎出核心病灶快刀动手术。大家服你，是因为你不藏私心、不玩阴招，有硬仗永远第一个往上顶。",
+          "短板就在这根一点就着的急脾气。一旦有人提出反对意见，你第一反应常觉得对方没胆量、拖后腿，嗓门和火气先压了过去，等事后踩了坑才发现人家当时是在提醒你前面有暗沟。记住：用锋芒去砍烂流程，别去砍递消息的自己人。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 说服不了的时候",
+        "title": "3. 爱得滚烫又护短，千万别拿大嗓门把爱人吓退",
         "paragraphs": [
-          "你把长途旅行的好处说了半小时，爱人还是想留在家里。你正准备换个角度再讲一遍，他叹了口气。",
-          "「我知道你讲得有道理。我这次就是想在家歇着。」听懂这一句，这个假期才好安排。"
+          "你谈恋爱从不搞欲擒故纵的虚招，看准了就大大方方追，喜欢有骨气、接得住你直球的伴侣。真把对方划进自己人的圈子，你护短又仗义，外头天大的风雨你都敢拍着胸脯挡在最前面。",
+          "可感情里最伤人的是你上头时的压迫感。哪怕心眼不坏，一吵架激动起来嗓门压人、硬话连珠炮似的往外砸，甚至连伴侣周末想安静歇一天、不陪你去折腾高强度活动，你都要强行说服到底，把家里搞得像辩论战场。学会尊重伴侣说「不」的权利，火气顶到嗓子眼时先出门吹三分钟冷风，降完温再回来好好说话。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 试一回新办法",
+        "title": "4. 安稳养老岗会把你憋废，去红海开荒记得配个细心军师",
         "paragraphs": [
-          "你想给报名处减张表。负责核对的人怕忙起来漏了名字，两边争了几天。",
-          "找个不忙的下午，请他跟你一起试填十份。真有一处容易出错，坐在一起拿笔圈出来就行。"
+          "一眼望到退休的清闲坐班岗对你来说简直是坐牢。你天生该去硝烟味浓的前线抢肉吃：从零到一创业开荒、大客户攻坚销售、新市场拓荒、危机扭亏或争议谈判，越是竞争激烈的红海，越能激出你的赚钱爆发力。",
+          "但猛虎冲锋最怕踩猎人挖好的细坑。你性子急、烦琐碎条文，往往仗打赢了、单子谈成了，却在合同细则、法务条款或交付核算上漏掉大窟窿。拍板签字前一定配个心细如发的搭档替你过一遍筛子，一猛一细搭班子，财才留得住。"
         ]
       },
       {
         "id": "competition",
-        "title": "5. 比赛前先约好",
+        "title": "5. 开战前先画好收兵线，别赢了口舌输了大局",
         "paragraphs": [
-          "骑车出门，你爱和朋友比最后一公里谁先到。今天他把车停在桥上，想看落日。",
-          "你以为比赛早就开始了，他以为今天是出来兜风。"
+          "良性竞争能让你状态拉满，但你一打顺手就容易停不下来。留心那个危险拐点：明明业务目标已经拿下了，你心里那股好胜劲儿却还不肯收，非要再追着碾压一轮、逼对方低头认输才痛快。",
+          "为了争一口面子上的输赢，把日后还要合作的盟友彻底得罪光，是最赔本的买卖。每次交锋前先给自己定死收兵线——拿到份额、签下节点就立刻收爪敬茶，给别人留台阶，就是给你自己留后路。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 山上的虎，林中的虎",
+        "title": "6. 对比戊寅：林中战虎与岩上伏虎",
         "paragraphs": [
-          "庚寅和戊寅都配虎。岩上伏虎找个高处，把山势看清楚。",
-          "林中战虎走近了看，那团挡路的藤蔓到底从哪里解得开。"
+          "庚寅和戊寅的牌面动物都是威风凛凛的虎，骨子里都不肯久居人下。但戊寅是「岩上伏虎」，像盘踞在高山巨石上的山君，沉稳孤傲、习惯万事自己硬扛，最需要学的是别死要面子，累了敢开口接纳别人有边界的搭手。",
+          "你这只「林中战虎」却一刻都不肯在石头上干坐，你见着密林就想冲进去劈出一条新道。岩上伏虎修的是肯让人帮，而你修的是懂得挑仗打——不是每丛灌木都值得你挥刀硬砍，顺着纹理借力开路才更省力。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 去问最早做这件事的人",
+        "title": "7. 火顶脑门先灌半杯凉水，硬推之前先问一句漏了啥",
         "paragraphs": [
-          "挑一道你每次都觉得麻烦的手续，打听一下头一回用它是什么时候。如果是家里用了好多年的规矩，饭后也可以问问最早搬进来的那个人。",
-          "当年最怕出什么差错？今天还会发生吗？"
+          "这周只要碰到别人推进慢、流程卡壳或是家里意见不合，感觉太阳穴一跳、硬话马上要冲出口的瞬间，硬性执行十秒物理降温：先喝半杯凉水或走到窗边深呼吸十下，回来第一句话不准反驳，只问对方「是不是有个我没看见的难处卡着了」。",
+          "工作上拍板下一个急活之前，主动把方案递给身边最爱抠细节的人，诚心请对方帮你挑出两个冲太快漏掉的隐患，把暗坑堵在出发之前。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是庚寅日",
+        "title": "8. 查准日柱日历：虎年出生不等于庚寅日",
         "paragraphs": [
-          "虎年出生的人，日柱未必是庚寅。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「林中战虎」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "出生年份属虎只代表年份属相，而庚寅日柱是按公历每一天六十轮一循环独立推算的。核对时请输入完整的公历出生年月日；吃不准出生时辰就留空，只有在午夜交界前后出生才需结合出生地点核实换日时间。",
+          "下方香港天文台与哲学百科链接说明了六十甲子历法与古典自然意象的渊源。把「林中战虎」当成帮你校准火候的老友镜子：留住敢为天下先的虎胆，收住伤人的急火，没有你闯不过去的关。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const gengYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "自然气场与亲密关系相处之道",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

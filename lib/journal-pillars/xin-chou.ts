@@ -5,19 +5,19 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Xin Chou Day Pillar (辛丑): The Pearl Ox",
     "description": "Xin Chou (辛丑) pairs Yin Metal with the Ox branch. The Pearl Ox keeps years of practice out of sight. The best way to show what you’ve learned may be a single repair.",
     "topic": "The Pearl Ox",
-    "introduction": "A friend picks up the album she left with you a few days ago. She’s halfway through the family pictures when she stops. Where’s the crease that used to run through her mother’s eyebrow?",
-    "takeaway": "The Pearl Ox keeps years of practice out of sight. The best way to show what you’ve learned may be a single repair.",
+    "introduction": "At position thirty-eight in the sixty-day calendar cycle, Xin Chou appears as The Pearl Ox: a steady, mud-splashed ox quietly guarding a luminous pearl tucked deep inside cool earth. Meet you casually and you look mild, patient, and refreshingly low-key, never elbowing to grab the microphone. Look closer and there is rare capability locked behind ten heavy vault doors: when someone offers sudden warmth, your first reflex is to quietly audit what they want, never showing half a real card until you have watched their actions across seasons.",
+    "takeaway": "Deep, quiet craft builds thick reserves, yet you must claim visible credit at work and speak doubts aloud at home before silent standoffs freeze out real allies.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Xin Chou and the five elements",
+        "title": "1. A luminous pearl sealed inside cool earth at day thirty-eight",
         "paragraphs": [
-          "Xin Chou is number 38 in the sixty-day cycle. 辛 is Yin Metal, the Day Master. 丑 is the Ox branch. Its main element is Earth. Earth generates Metal here. Earth belongs to the branch and Metal to the Day Master.",
-          "The Pearl Ox is DestinyPixel’s illustrated card for Xin Chou. A pearl kept in shadow asks you to come closer to see its luster."
+          "Xin Chou sits at step thirty-eight of the sixty-day calendar sequence, pairing our official character card The Pearl Ox (怀珠神牛) with the calendar Ox. Keep the calendar rule clear: an Ox birth year does not make you a Xin Chou day person, because the sixty-day cycle marches day after day across every Gregorian year independently.",
+          "Picture a gleaming pearl resting untouched beneath cool, heavy soil beside an unhurried ox. Nothing glitters loudly on the surface, yet real substance sits protected inside. That contrast captures your everyday rhythm: understated manners, deep private standards, and a stubborn refusal to open up before trust is thoroughly earned."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Xin Chou"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "38 / 60"
             ],
             [
-              "Day Master",
-              "辛 · Yin Metal"
+              "Character card",
+              "The Pearl Ox"
             ],
             [
-              "Day branch",
+              "Day animal",
               "丑 · Ox"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Luminous pearl tucked in cool dark earth & a steady ox"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical natural imagery background",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Work that almost disappears",
+        "title": "2. Honest, low-key exterior concealing serious talent and hair-trigger skepticism",
         "paragraphs": [
-          "The better the repair, the less it shows. Someone remarks on how well the photo has aged. You smile, remembering how many other pictures you checked to get that eyebrow right.",
-          "Sometimes you wish they’d ask. Yet the moment anyone thanks you, you’re the first to wave it away."
+          "You have zero patience for loud self-promotion. While flashier peers brag about ten percent progress, you quietly master the hardest technical knots behind closed doors until your craft is airtight. Friends who finally pass your multi-year trust filter discover a remarkably loyal, thoughtful confidant who remembers small details and never betrays a secret.",
+          "The shadow side of ten steel vault doors is chronic suspicion. Because you assume hidden motives lurk behind sudden friendliness, you replay offhand remarks in your head, keep everyone at arm's length, and rarely ask for help even when overloaded—turning healthy caution into an exhausting solitary fortress."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · Taking your time",
+        "title": "3. Slow-burn devotion threatened by silent betrayal movies in your head",
         "paragraphs": [
-          "When your partner invited you to meet the family, you said maybe another time. Weeks later you’re wondering why he never asked again. He thinks you’d like a little longer.",
-          "“I was nervous last time. Will your sister be around this weekend?” You can take your time and still let him know you’d like to go."
+          "Fast, loud whirlwind romances scare you right off. You test the ice ten times, observe whether someone's Tuesday habits match their Sunday promises, and only unlock your heart once safety feels undeniable. Once committed, though, you stay steady through lean seasons without complaint.",
+          "Your relationship landmine is silent suspicion paired with icy standoffs. If your partner replies two hours late or sounds distracted after work, your mind scripts an entire betrayal drama in silence—and instead of asking one direct question, you pull a cold face and freeze the house for days, forcing them to guess their crime. Put away the silent punishment and ask plain questions out loud before resentment rots real love."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · Save the before picture",
+        "title": "4. Compounding wealth in quiet high-barrier niches—stop letting loud amateurs steal credit",
         "paragraphs": [
-          "A watchmaker hands over the worn gear in a paper envelope and points out the missing teeth. Suddenly the customer can see where the hours on the invoice went.",
-          "With permission, a pair of photos could do the same for your work the next time someone asks what a repair involves."
+          "Noisy glad-handing sales floors drain you fast; you accumulate thick, durable wealth in high-barrier specialist fields where quiet rigor wins: archival restoration, deep R&D, compliance and risk auditing, actuarial modeling, tax and legal advisory, and behind-the-scenes technical consulting.",
+          "Where you lose out financially is hiding finished gems in the corner waiting for a wise patron to magically notice. In modern organizations, invisible excellence gets pocketed by louder talkers. Attach clear metrics and your own name to every tough problem you solve—claiming fair credit is basic professional self-defense, not bragging."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Xin Chou and Yi Chou",
+        "title": "5. Compare Xin Chou with Yi Chou: hidden pearl reserve versus lotus rising through mud",
         "paragraphs": [
-          "Both are Ox days. The branch keeps its Earth association. It’s the Day Master that changes from Yin Metal in Xin Chou to Yin Wood in Yi Chou.",
-          "The Lotus Ox suggests a shoot just breaking the surface. The Pearl Ox holds something precious in a hand that’s been closed for a long time."
+          "Set Xin Chou (The Pearl Ox) beside fellow winter-Ox card Yi Chou (The Lotus Ox) and two distinct ways of handling inner strength come into focus. The Lotus Ox pushes steadily upward out of cold mud into open air, pairing diplomatic grace on the surface with unbreakable resolve underneath.",
+          "The Pearl Ox tucks its finest value inward rather than growing toward the stage, prioritizing privacy and flawlessness inside a protective shell. Letting even a deliberate sliver of light hit that hidden pearl ensures your best work and warmest feelings do not stay buried underground."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Tell one small story",
+        "title": "6. Two concrete habits: leave visible receipts at work and ask straight questions at home",
         "paragraphs": [
-          "The next time someone asks how you did it, tell them about the part you enjoyed figuring out. Which old photograph finally gave you the missing half of that eyebrow?",
-          "They just might know the name of someone else in the picture you’ve always wondered about."
+          "Every time you finish solving a thorny behind-the-scenes task at work, write a crisp three-bullet summary of the obstacle, fix, and measurable result and send it directly to stakeholders—refusing to let quiet competence vanish without a signature.",
+          "The next time an unanswered text or odd glance from your partner sets off dark guessing inside your chest, ban the two-day silent freeze: ask one calm, direct factual question within the hour and listen to the actual answer before writing a mental verdict."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Verifying your Gregorian birth date without treating caution as permanent armor",
         "paragraphs": [
-          "To check for a Xin Chou day, use the year, month and day of your birth in the Gregorian calendar. The Ox here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Pearl Ox scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in an Ox year never automatically makes your day card Xin Chou; check your full Gregorian birth date against the sixty-day cycle, and leave any unrecorded birth hour blank rather than guessing.",
+          "Observatory tables verify the calendar count, while The Pearl Ox portrait shines a frank light on deep craft, slow trust, and silent standoffs. Use it to crack open one window at a time—never as proof that the world cannot be trusted."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "辛丑日柱详解：怀珠神牛",
     "description": "辛丑日柱，阴金配丑（牛）。怀珠神牛把功夫藏得很深。想让人看见这些年的心血，可以从一处修过的细节说起。",
     "topic": "怀珠神牛",
-    "introduction": "朋友把旧相册递给你，过几天拿回来，翻到那张全家福才愣了愣。原先横过母亲眉梢的那道折痕，去哪儿了？",
-    "takeaway": "怀珠神牛把功夫藏得很深。想让人看见这些年的心血，可以从一处修过的细节说起。",
+    "introduction": "排在六十甲子第三十八位的辛丑，对应角色卡「怀珠神牛」：湿冷泥地里稳稳卧着一头敦厚神牛，怀里却严严实实护着一颗温润放光的明珠。外人初见你，多半觉得你老实、慢热、好说话，从不往前台抢麦克风；可真正走近了才知道，你肚子里藏着硬核真本事，心口更锁着十道厚防盗门。别人突然对你好三分，你第一反应不是乐开花，而是暗暗盘算对方到底图什么，没摸透底细前绝不露半张真底牌。",
+    "takeaway": "闷头深耕的硬本事能让你攒下厚实家底，但职场该亮招牌时别太低调，家里有疑惑当面问清别搞沉默冷战，日子才不会越过越闷。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 辛丑的五行怎么看",
+        "title": "1. 六十甲子第三十八位：寒泥深藏明珠与沉稳神牛的反差",
         "paragraphs": [
-          "辛丑排在六十甲子的第38位。辛属阴金，叫作日主。丑对应牛，本气属土。这一组是土生金，从日支的土看到日主的金。",
-          "「怀珠神牛」是 DestinyPixel 给这张卡起的名字。一颗珠子收在暗处，得凑近了才看得见光。"
+          "辛丑排在六十甲子纪日循环的第三十八位，对应官方角色卡「怀珠神牛」，日历生肖为牛。先把日历常识摆在明面：生在辛丑日跟属不属牛没有绑定关系，六十日循环按公历一天天往前推，不管你哪一年出生，只要生日那天落在第三十八格，拿到的就是这张卡。",
+          "不起眼的冷湿厚土底下藏着一颗干净透亮的珍珠，旁边守着一头步子极稳的牛——这幅自然画面把你「外头不显山露水、里头极有成算」的底色画透了。日历符号当然不会替谁在地下埋金子，但它一眼就点破了你为什么最烦浮夸作秀，凡事非要攒足十成把握才肯松口。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "辛丑"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "38 / 60"
             ],
             [
-              "日主",
-              "辛 · 阴金"
+              "卡片称号",
+              "怀珠神牛"
             ],
             [
-              "日支",
+              "日支生肖",
               "丑 · 牛"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "冷湿厚土深藏明珠与沉稳内敛的神牛"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然意象背景参考",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 耐得住别人看不见的功夫",
+        "title": "2. 肚子里全是真本事，亏在防备心太重总把善意挡在门外",
         "paragraphs": [
-          "修得越好，越像什么也没动过。听见人夸照片保存得真好，你笑了一下，没说自己找了多少张旧照来对那半道眉毛。",
-          "偶尔也盼着有人追问一句。可每回别人刚要夸，你自己就先摆手说了声“小事”。"
+          "你最看不上那种干了三分活就敲锣打鼓吹十成牛的浮躁做派。别人忙着在台前混脸熟，你却能耐住寂寞关起门死磕硬骨头，手头功夫磨得扎实漂亮。谁要是能熬过你漫长的考察期、真正走进你的内圈，就会发现你重情守秘、做事极有分寸，是顶靠谱的知交。",
+          "但十道防盗门锁久了，累的还是你自个儿。你内心戏太多、疑心太重，别人随口一句无心话你能翻来覆去琢磨半宿是不是话里有话；明明累到快撑不住也绝不开口求人，生怕欠人情或露了软肋，硬把自己关在密不透风的壳里独自死扛。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 慢慢熟起来",
+        "title": "3. 慢热试探十回才敢交心，死穴是脑补背叛大戏拉脸搞冷战",
         "paragraphs": [
-          "约你去见家人，你说下次吧。等了几周对方再没提，你又猜他改主意了。他以为你还不想去，准备多等一阵。",
-          "“上回我是有点紧张。你姐姐周末还在家吗？”慢一点也可以让人知道你想往哪儿走。"
+          "一见钟情式的猛烈追求在你这儿多半得碰壁——越是上来就拍胸脯说狠话的人，你心里警报拉得越响。你非得在漫长的日常里反复观察对方说话算不算数、遇事稳不稳当，确认十拿九稳安全了，才会把怀里最软的真心掏出来，踏踏实实护着对方过日子。",
+          "你在感情里最折磨人的死穴，是疑心病加上闷不吭声的冷战。伴侣晚回两小时消息、接电话走开两步，你脑子里就已经把一出隐瞒背叛的大戏从头演到了尾；偏偏你还不肯直接开口问，而是瞬间拉下脸、一言不发把屋里空气冻成冰窖，逼着对方猜自己到底犯了什么忌讳。记住，心里犯嘀咕当面一句准话问清楚，别让闷头猜忌把好端端的真心捂馊了。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 留一张动手以前的照片",
+        "title": "4. 最适合深耕冷门硬核专才饭，千万别把功劳藏角落便宜外行人",
         "paragraphs": [
-          "修表的师傅把换下的齿轮装在小纸袋里，递给客人看磨损的地方。以前你觉得多此一举，现在知道这是让人看懂一笔工钱。",
-          "你手里也许有这样一处细节。征得同意后，留张前后对照，下一回有人问起就好讲了。"
+          "让你去热闹场子里端酒杯搞人脉推销，浑身骨头都得别扭散架。你天生适合闷声发大财的冷门高门槛赛道：文物与精密修复、深度研发、合规风控、精算评估、幕后专业咨询与档案技术。越是需要沉下心坐十年冷板凳的专才活儿，你越能筑起别人抄不走的护城河。",
+          "职场最吃亏的毛病，是你老指望酒香不怕巷子深，干完漂亮活儿往角落一放等着伯乐自己来翻。现代职场里，你不署名、不汇报，功劳转头就被嘴皮子溜的外行人揣进了兜里。每次啃下硬骨头，老老实实写三行清晰成果发到关键决策人眼前，大大方方亮招牌拿回报，半点不丢人。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 辛丑和乙丑放在一起看",
+        "title": "5. 与乙丑泥沼清莲牛对照：破泥绽放的韧与深藏怀珠的稳",
         "paragraphs": [
-          "这两天的日支都是丑，生肖同为牛，本气属土。再看前一个字，辛属阴金，乙属阴木。",
-          "泥沼清莲牛像刚从泥里探头的新芽，怀珠神牛像掌心握了很久、一时还舍不得摊开的珠子。"
+          "同样带着冬牛耐得住寒凉的定力，把辛丑「怀珠神牛」和乙丑「泥沼清莲牛」摆在一起看，发力方向一外一内。泥沼清莲牛是身在寒泥却拼命往上拔节开花，外表温润得体，骨子里憋着一股非要在明面上活出漂亮姿态的硬气。",
+          "怀珠神牛则是把最值钱的宝贝往怀里收，宁可外头看着普通低调，也要把核心底牌护得严严实实。你那份沉得住气的内功没人比得上，只要在合适的人跟前主动把壳开一道透光的缝，明珠才不至于一辈子埋在暗处蒙尘。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 这次让人多知道一点",
+        "title": "6. 职场亮留痕、家里直开口：打破闷葫芦局面的两条日课",
         "paragraphs": [
-          "下次听到“你怎么弄好的”，挑一个最费事、也最有意思的地方讲给人听。比如那张全家福，你最后靠哪张旧照补全了眉毛？",
-          "对方听完，也许认得照片里另一个你叫不上名字的人。"
+          "每次在幕后悄悄解决掉一个棘手难题后，强制自己补发一段三句话的简明复盘给团队或主管，写清「卡点在哪、怎么修好的、省了多少工时」，不让真本事白白隐身成无人知晓的义务劳动。",
+          "在感情里只要察觉自己又因为一条没及时回的消息开始黑脸生闷气，立刻喊停两天的沉默冷战，一小时内发一句平心静气的大白话直接问清缘由，听完真实回答再做判断。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是辛丑日柱",
+        "title": "7. 按公历生日核准卡片，谨慎是铠甲不该变成囚笼",
         "paragraphs": [
-          "用公历生日就能查当天是否为辛丑日。这里的牛对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「怀珠神牛」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "牛年出生不等于辛丑日，日柱只看公历出生那一天对应六十甲子循环里的哪一格。查询时输入完整公历年月日即可，记不清具体出生时辰就如实留空，不靠瞎猜凑数。",
+          "天文台历法表用来校准纪日顺序，怀珠神牛的画像则帮你照见深厚专才潜力与多疑慢热的防卫习惯。护好底牌的同时学会大大方方亮出价值、直接沟通心意，这颗明珠才能真正照亮你的好日子。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const xinChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

@@ -123,11 +123,14 @@ test("the 75 original receipts and the December portrait revisions match their e
       } else {
         assert.equal(actual, original, article.slug + "/" + locale);
       }
-      assert.equal(journalArticleSchema(article, locale)[0].dateModified, article.pillar ? (locale === "ru" ? "2026-12-21" : "2026-12-24") : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: incorrect revision date`);
+      const expectedModified = article.pillar
+        ? (locale === "ru" ? "2026-12-21" : "2026-12-24")
+        : (article.slug === "how-to-connect-three-tarot-cards" && locale !== "ru" ? "2026-12-29" : editions[article.slug][locale].dateModified);
+      assert.equal(journalArticleSchema(article, locale)[0].dateModified, expectedModified, `${article.slug}/${locale}: incorrect revision date`);
     }
   }
   assert.equal(revisions.length, 180);
-  assert.equal(digest(revisions.sort()), "355f26fdeb1be30cf278196ca13e269190a960c1c878d5f9bb598c01708a66b5");
+  assert.equal(digest(revisions.sort()), "7694b08858ff1f81810d849367e2d6bc06119f7e243e46c14e141fcb192770af");
 });
 
 test("the four legacy birthday tables keep 32 rows and their sources without duplicating new people", () => {

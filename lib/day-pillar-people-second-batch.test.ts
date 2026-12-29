@@ -144,13 +144,16 @@ test("all 75 receipts check out, including pillar translations and citations aft
       const previousCitations = schema.citation.filter(url => !(hadFirstBatch ? newSourceUrls : allSourceUrls).has(url));
       assert.equal(digest(previousCitations), editions[article.slug][locale].citationSha256, `${article.slug}/${locale}: previous citation order/duplicates changed`);
       const edited = editedSlugs.includes(article.slug);
-      assert.equal(schema.dateModified, article.pillar ? (locale === "ru" ? "2026-12-21" : "2026-12-24") : editions[article.slug][locale].dateModified, `${article.slug}/${locale}: wrong edition date`);
+      const expectedModified = article.pillar
+        ? (locale === "ru" ? "2026-12-21" : "2026-12-24")
+        : (article.slug === "how-to-connect-three-tarot-cards" && locale !== "ru" ? "2026-12-29" : editions[article.slug][locale].dateModified);
+      assert.equal(schema.dateModified, expectedModified, `${article.slug}/${locale}: wrong edition date`);
       const newPeople = copy.sections.flatMap(section => section.people ?? []).filter(person => newIds.has(person.id));
       assert.equal(newPeople.length, edited ? 1 : 0, `${article.slug}/${locale}: new person outside approved scope`);
     }
   }
   assert.equal(revisions.length, 180);
-  assert.equal(digest(revisions.sort()), "6a505cd7212ad2386f914639619a56466c0d15b28736bd79d750fe4b3f89c6a7");
+  assert.equal(digest(revisions.sort()), "46a35ae872dc53bdc809c89486d5938e51c59078884bf93170413a207e56982e");
 });
 
 test("all four editions each show 68 distinct people across all 60 pillars and four-language legacy data brings the total to 70", () => {

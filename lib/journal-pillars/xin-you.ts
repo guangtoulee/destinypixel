@@ -5,19 +5,19 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Xin You Day Pillar (辛酉): The Diamond Rooster",
     "description": "Xin You (辛酉) pairs Yin Metal with the Rooster branch. The Diamond Rooster notices fine differences. Would another pass make the work better, or is it ready for someone to see?",
     "topic": "The Diamond Rooster",
-    "introduction": "You slide two invitations across the table. Your friends struggle to tell them apart. Then you cover the bottom line with your hand and everyone sees how much easier one is to read.",
-    "takeaway": "The Diamond Rooster notices fine differences. Would another pass make the work better, or is it ready for someone to see?",
+    "introduction": "Picture a multi-faceted diamond catching cold studio light beside a proud phoenix-rooster with every feather set in razor-sharp order. Xin You carries effortless refinement—you spot a crooked seam, a sloppy argument, or a cheap shortcut from across the street. People admire your polish without guessing how ruthlessly you grade yourself behind closed doors. Your gift is uncompromising quality that commands top dollar; your trap is letting perfectionism delay launches at work and slice tender pride at home.",
+    "takeaway": "High standards build luxury; endless nitpicking freezes life out of the room. Ship great work on schedule, and praise three real strengths before correcting one flaw.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Xin You and the five elements",
+        "title": "1. Multi-faceted diamond clarity and razor precision",
         "paragraphs": [
-          "Xin You is number 58 in the sixty-day cycle. 辛 is Yin Metal, the Day Master. 酉 is the Rooster branch. Its main element is Metal. Metal in both places inspired the gleam of a cut gem.",
-          "The Diamond Rooster is DestinyPixel’s illustrated card for Xin You. A small shift in angle changes which facet of a diamond catches the light."
+          "Xin You holds position 58 in the sixty-day calendar cycle, pairing cut-gem brilliance with the crisp, exacting alertness of the Rooster. Nothing blurry or half-baked survives long inside this frame—every contour asks for clarity, proportion, and finish.",
+          "Landing on a diamond card does not confer automatic aristocracy or superior worth over messier mortals. What it spotlights is a high-definition eye: you elevate everything you touch when channeling discernment into craft, and you exhaust everyone around you when treating minor human imperfections like moral failures."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Xin You"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "58 / 60"
             ],
             [
-              "Day Master",
-              "辛 · Yin Metal"
+              "Character card",
+              "The Diamond Rooster"
             ],
             [
-              "Day branch",
+              "Day animal",
               "酉 · Rooster"
             ],
             [
-              "Principal branch element",
-              "Metal"
+              "Visual mood",
+              "Cut diamond fire & poised phoenix-rooster"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: sixty-day calendar cycle reference",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A fraction of an inch",
+        "title": "2. Effortless poise backed by uncompromising self-discipline",
         "paragraphs": [
-          "A picture hangs crooked. A collar sits unevenly. Straightening either in passing gives you real pleasure.",
-          "By midnight you’ve moved that line of type a dozen times. Someone needs the address tomorrow. How will you know when you’re done?"
+          "Mediocrity physically bothers your senses. Whether dressing for a meeting, structuring a deck, or plating dinner, you instinctively edit out clutter until the result looks crisp and intentional. You refuse to cut corners even when nobody is watching, earning quiet respect as the person whose work never embarrasses the room.",
+          "That same high-resolution lens turns lethal when aimed at flaws. Disappointment sharpens your tongue into a scalpel—one cool, pinpoint remark from you can deflate someone's confidence in three seconds flat. Meanwhile, chasing the last five percent of perfection regularly traps you in exhausting late-night loops."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · The part they chose for you",
+        "title": "3. Velvet-rope devotion threatened by pinpoint critiques",
         "paragraphs": [
-          "You reach for a yellow leaf on a bouquet. The person who brought it is waiting for you to recognize the two flowers in the middle, the ones you photographed on a trip.",
-          "“You remembered that hillside.” The leaf can wait until you find a vase."
+          "Very few people make it past your velvet rope; you hold out for a rare blend of visual grace, sharp intellect, and self-respect, preferring solitude over settling. Once someone wins your heart, you curate an exquisite shared life full of thoughtful beauty and quiet spoiling.",
+          "Intimacy cracks when your inner critic audits your partner like a luxury inspection. Spotting the one crooked detail in a heartfelt gesture—or delivering icy one-liners during arguments—makes loved ones feel chronically inadequate. Retire the magnifying glass at home; noticing effort before flaws keeps affection warm."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · The last proof",
+        "title": "4. Commanding premium margins without polishing past the deadline",
         "paragraphs": [
-          "Half an hour before the print deadline, have someone read out the date, venue and phone number. A missing street number is worth stopping the press for.",
-          "As for ivory or warm white, keep both samples to compare in daylight next time."
+          "Your exacting eye is a natural pricing moat. Fine jewelry, aesthetic medicine, boutique law, wealth advisory, industrial design, editorial direction, and high-end brand building pay generously for standards others are too lazy to maintain. Clients trust you because nothing sloppy leaves your desk.",
+          "Where money slips away is endless micro-polishing while hungrier competitors ship eighty-five-percent solutions and capture the market. Lock down firm ship dates, release strong work into real revenue first, and refine version two once cash is flowing."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Xin You and Yi You",
+        "title": "5. Xin You and Yi You: cut diamond versus sculpted garden bloom",
         "paragraphs": [
-          "Both are Rooster days. The branch keeps its Metal association. It’s the Day Master that changes from Yin Metal in Xin You to Yin Wood in Yi You.",
-          "The Potted Rooster follows the curve of the stem. The Diamond Rooster notices a bright sliver between two petals."
+          "Place The Diamond Rooster alongside Yi You, The Potted Rooster, and you see two connoisseurs of form with strikingly different textures. The Diamond Rooster gleams like pure cut crystal—cool, uncompromising, and committed to exact symmetry without apology. The Potted Rooster shapes living branches inside a curated garden, balancing crisp pruning with organic flexibility and social tact.",
+          "Where The Potted Rooster must guard against bending too far under outside pruning, The Diamond Rooster must guard against polishing edges so cold and sharp that living warmth struggles to stay close."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. A stopping point",
+        "title": "6. Name three strengths before one edit, and ship right on the bell",
         "paragraphs": [
-          "Give the nearly finished piece to someone who’ll use it. Before you point out what still bothers you, see where they pause as they read.",
-          "If they reach for a map, your invitation is already doing its job."
+          "Practice two habits this week whenever your inner editor flares up: before critiquing a partner's effort or a colleague's draft, state three specific details that genuinely work and limit your correction to the single highest-impact fix; and on one personal deliverable, hit send at the scheduled deadline without tinkering for another hour.",
+          "Protecting morale with earned praise gets far better work out of people, while shipping ninety-percent excellence on time beats hundred-percent perfection arriving late."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Rooster birth year does not automatically fix Xin You",
         "paragraphs": [
-          "To check for a Xin You day, use the year, month and day of your birth in the Gregorian calendar. The Rooster here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Diamond Rooster scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in a Rooster year does not mean your day pillar is Xin You; the sixty-day calendar clicks forward one pair every day. Check your exact card using your full birth year, month, and day, keeping an unknown birth hour blank rather than guessing.",
+          "Use this portrait as an honest reflection on taste, standards, and sharp edges rather than a badge of superiority. Birth season and broader time markers shape how this energy settles, and the Hong Kong Observatory link below explains the traditional sixty-day cycle."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Birthday portraits and relationship dynamics",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "辛酉日柱详解：璀璨神凰",
     "description": "辛酉日柱，阴金配酉（鸡）。璀璨神凰对细节很挑剔。再改一次会更好吗，还是已经可以让别人看看了？",
     "topic": "璀璨神凰",
-    "introduction": "你把两张请柬并排推过来，问大家喜欢哪一张。朋友们看了半天没看出区别。你伸手挡住下面那行字，他们才发现，一张看着确实更舒服。",
-    "takeaway": "璀璨神凰对细节很挑剔。再改一次会更好吗，还是已经可以让别人看看了？",
+    "introduction": "聚光灯下折射出冷艳火彩的多切面纯钻，配上一只羽翼一丝不苟的高傲神凰——这就是辛酉自带的高定滤镜。你天生长了一双自带十倍放大镜的毒辣眼睛，隔着三条街都能一眼揪出歪了半寸的线头和站不住脚的敷衍。外人羡慕你活得精致体面、干啥都无懈可击，其实你私底下对自己下手更狠，宁缺毋滥绝不肯半点凑合。你最值钱的是这套严苛标准，最扎人的也是不满时一句话刺穿别人软肋的毒舌。",
+    "takeaway": "高标准拿来做产品是金字招牌，拿来挑枕边人的刺就是感情杀手。多夸三分亮点少损半句软肋，出活卡死交卷钟点别死磕最后五分完美。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 辛酉的五行怎么看",
+        "title": "1. 璀璨切面配神凰，眼里揉不得沙子的纯粹质感",
         "paragraphs": [
-          "辛酉排在六十甲子的第58位。辛属阴金，叫作日主。酉对应鸡，本气属金。这两个位置都属金，画里借钻石的光泽打了个比方。",
-          "「璀璨神凰」是 DestinyPixel 给这张卡起的名字。光落在不同切面上，同一颗钻石也会换个神采。"
+          "辛酉排在六十甲子日历循环的第 58 位，画面里是切工凌厉的璀璨宝石与姿态讲究的神凰。两股讲究分寸、追求澄澈锋利的劲头叠在一起，半点粗糙糊弄的东西都在这张卡前藏不住。",
+          "抽到钻石神凰可不等于领了一张高人一等的贵族身份证。它真正照出来的是你对品质与秩序的执念：把这股劲放进专业手艺里能磨出顶级精品，可要是拿同一把尺子去量身边的活人，就会累死自己也冻伤别人。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "辛酉"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "58 / 60"
             ],
             [
-              "日主",
-              "辛 · 阴金"
+              "卡片称号",
+              "璀璨神凰"
             ],
             [
-              "日支",
+              "日支生肖",
               "酉 · 鸡"
             ],
             [
-              "地支本气",
-              "金"
+              "画面底色",
+              "璀璨钻光与高傲神凰"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期参考",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：东方传统自然意象哲学",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 差一点点也看得出来",
+        "title": "2. 自带高定气场的细节控，对自己下手比谁都狠",
         "paragraphs": [
-          "照片挂歪了一点，衣领两边不齐，你路过时顺手就能理好。小地方顺眼了，你也舒坦。",
-          "只是到了夜里，那行字已经挪了十几回。要是明天还有人等着地址，哪一次算改完了？"
+          "粗制滥造在你这儿简直算得上视觉折磨。小到穿衣搭配、排版措辞，大到项目交付，你总能一眼拎出最提气的那根线，没人在后面盯着你照样把活儿干得滴水不漏。你骨子里有股清高傲气，宁可不要也绝不拿次品糊弄自己。",
+          "可这双挑剔眼睛一旦发起威来也真要命。你太擅长一眼看穿别人的短板了，心情不好时冷冷甩出一句精准点评，不带一个脏字就能把对方的体面扎得千疮百孔；而且自己干活常卡在最后五分细节里反复推翻重来，活活把自己拖进精疲力竭的死循环。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 看见对方花过的心思",
+        "title": "3. 门槛极高的精致宠爱，千万收起挑刺的放大镜",
         "paragraphs": [
-          "收到一束花，你先伸手去摘一片发黄的叶子。送花的人还在等你认出中间那两支，是你旅行时拍过的花。",
-          "“你还记得那片山坡啊。”叶子可以等插瓶的时候再摘。"
+          "你在感情里绝对是宁缺毋滥的典型，既看眼缘品味又挑脑子谈吐，油腻俗气的人连你的门边都摸不着。可一旦有人过了你的严苛法眼，你宠起人来也是顶级水准，吃穿用度、纪念日仪式感全替对方安排得体面讲究。",
+          "但无数好姻缘都是被你一张毒舌嘴生生作凉的。伴侣满心欢喜挑了礼物或下厨做顿饭，你第一眼先盯住包装配色土、咸淡差半勺，冷冰冰一句挑剔直接把人家的热情浇灭，自尊心摔一地。家里不是高定秀场，收起放大镜，先张嘴夸出人家的三处用心，真爱才不会被你削跑。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 最后一次校样",
+        "title": "4. 靠无可挑剔赚精英高溢价，别为五分完美误了大风口",
         "paragraphs": [
-          "交印前还有半小时，日期、地点、电话各找一个人读出来。地址少了个门牌号，值得把文件退回去。",
-          "至于米白和暖白哪一个更耐看，可以留两张纸样，下次放在日光下慢慢挑。"
+          "拼低价走量的粗活儿根本不是你的赛道，你的严苛审美与死磕专业度天生就该卖高溢价。高级珠宝时尚、医美健康、精品律所、高端金融财富管理、工业与视觉设计，客户愿意掏最贵的价钱，买的就是你眼里揉不得沙子的金字招牌。",
+          "搞钱路上最大的绊脚石，是完美主义拖延症。为了把九十五分的方案磨到一百分，在细枝末节上死磕半个月，等你磨好出门，手快的对手早拿八十五分产品把市场吃干抹净了。给每个项目锁死出货死线，先上线把钱收回来，再在迭代里慢慢雕花。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 辛酉和乙酉放在一起看",
+        "title": "5. 辛酉与乙酉：凛冽纯钻，对上名园繁花",
         "paragraphs": [
-          "这两天的日支都是酉，生肖同为鸡，本气属金。再看前一个字，辛属阴金，乙属阴木。",
-          "繁花神凰眼里有花枝伸展的姿态，璀璨神凰留意的是两片花瓣之间那一道细细的光。"
+          "把璀璨神凰和乙酉日的繁花神凰放在一块儿看，两张卡都极重美感与精致规矩，气场冷暖却一眼可辨。璀璨神凰像切面冷冽的钻石，追求纯粹到底、棱角分明、绝不妥协的硬标准；繁花神凰则像名园里精心修剪过的盆景繁花，既有讲究的骨相分寸，又留着枝叶生长的柔韧生机，在人情往来里更懂顺势转弯。",
+          "繁花神凰要防的是顾虑太多被外头的剪刀修得束手束脚；璀璨神凰要防的则是切面磨得太冷太利，把身边热乎乎的烟火人气儿都挡在了玻璃柜外头。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 这次就改到这里",
+        "title": "6. 开口先夸三处亮点再提一处修改，到点立刻交卷封盘",
         "paragraphs": [
-          "把手头这份快做完的东西给一个真会用它的人看看。别先指出哪里还不满意，等他自己读一遍，看看在哪儿停下来。",
-          "他要是直接拿起手机查路线，你的请柬已经派上用场了。"
+          "这周给自己上两道实操紧箍咒：不管看伴侣做的家务还是下属交的初稿，开口挑毛病前必须先亲口说出三个具体做得好的地方，然后只挑最关键的一处硬伤提改进，其余细枝末节一律咽回去；自己手头打磨的工作一到预定交卷钟点，哪怕觉得还差最后一点火候也立刻点击发送。",
+          "嘴下留情换来的是身边人翻倍的干劲，而准时交出去的九十分成果，远比锁在抽屉里的一百分更能替你赚回真金白银。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是辛酉日柱",
+        "title": "7. 属鸡不等于辛酉日，输入完整生日再对号入座",
         "paragraphs": [
-          "用公历生日就能查当天是否为辛酉日。这里的鸡对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「璀璨神凰」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "鸡年出生不代表日柱就是辛酉，六十甲子日历按天轮转，每六十天走完一个周期。查准自己的日柱需要输入完整的出生年月日；要是拿不准具体出生在几点钟，直接留空不填最稳妥，别随便猜个时辰填进去。",
+          "这张卡片不是给谁颁发审美优越感勋章，而是帮你看清高标准怎么变成竞争力、又在哪一刻会变成伤人的刺，出生季节与其余时间刻度还会带来细微差异。下方附有香港天文台的历法周期资料供核对，留住好品味、收起冷刀锋，日子自然既漂亮又暖和。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const xinYouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "生日画像怎么看相处磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

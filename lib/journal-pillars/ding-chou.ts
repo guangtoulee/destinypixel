@@ -5,19 +5,19 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ding Chou Day Pillar (丁丑): The Starry Ox",
     "description": "Ding Chou Day Pillar · The Starry Ox. Some kinds of affection show up in the things around the house that quietly work better.",
     "topic": "The Starry Ox",
-    "introduction": "The drawer stopped rattling years ago. Only on moving day do you notice the squares of felt tucked into every corner. The Starry Ox has a way of leaving a room quieter than it found it.",
-    "takeaway": "Some kinds of affection show up in the things around the house that quietly work better.",
+    "introduction": "Picture dark, still marshland late at night, reflecting crisp starlight beside a patient ox that makes zero noise while moving heavy ground. People born on a Ding Chou (丁丑) day—The Starry Ox—never fight for the microphone at noisy tables, happily letting loudmouths think you are ordinary background scenery. Yet behind that understated calm burns fierce pride and razor-sharp insight; when you finally drop your finished work on the table, the room goes quiet because nobody else saw that level of craft coming.",
+    "takeaway": "Quiet mastery builds hidden wealth, provided you sign your name clearly on what you create and speak grievances out loud before silence freezes the house.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Stars underfoot",
+        "title": "1. Starlight mirrored on dark marsh water—quiet, deep, unshakable",
         "paragraphs": [
-          "Ding Chou (丁丑) is number 14 in the sixty-day cycle. The Day Master is Yin Fire (丁). The Ox branch (丑) has Earth as its main element. Fire gives rise to Earth in this pairing. The season and the rest of a BaZi chart can change how a reader interprets those two elements together.",
-          "On a still night in the marsh you can see a sky full of stars by looking down. An ox takes one step and ripples break the spell."
+          "Ding Chou sits at position fourteen in the sixty-day calendar cycle, pictured as The Starry Ox (湿地星牛): a composed ox standing in dark wetland water that catches pinpoint starlight across the night sky. Nothing about your style screams for quick applause. You dislike empty small talk, flashy self-promotion, and crowded stages, preferring to watch from half a step back until you understand every moving piece in the room.",
+          "Do not let anyone mistake that low volume for lack of fire. Inside that quiet frame lives stubborn pride and an almost obsessive standard for quality. Once you lock onto a problem worth solving, you can grind in solitude long after flashier talents have quit. The only real danger in this portrait is hiding in the shadows so well that louder talkers walk off with the credit while your unspoken frustrations ferment inside."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Ding Chou"
           ],
           "rows": [
@@ -26,68 +26,68 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "14 / 60"
             ],
             [
-              "Day Master",
-              "丁 · Yin Fire"
+              "Character card",
+              "The Starry Ox"
             ],
             [
-              "Day branch",
+              "Day animal",
               "丑 · Ox"
             ],
             [
-              "Principal branch element",
-              "Earth"
+              "Visual mood",
+              "Night wetland reflecting clear starlight"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural philosophy",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. A little smoother each night",
+        "title": "2. Underestimated on Monday, undeniable when the work lands",
         "paragraphs": [
-          "The scratch in a wooden table barely fades on the first evening. By the third you can run a finger over it and feel nothing.",
-          "“That was quick!” You smile. Part of you would love to show them the photo from the first night."
+          "At first meeting, people often misread you as reserved, slow to warm up, or hard to figure out. While everyone else trades big opinions in meetings, you sit quietly taking mental notes, spotting the three fatal flaws nobody bothered to check. You hate bragging before a job is done because cheap talk offends your sense of dignity—you want the finished result to hit the table and speak for itself.",
+          "That stoic self-containment gives you rare depth, yet it also locks you inside your own head. When something irritates or hurts you, your reflex is to clamp your jaw shut, brood over every detail in private, and assume anyone who truly cared would notice without being told. Spoiler from real life: most people are simply distracted, not cruel, and naming what you need saves your chest a ton of bruised pride."
         ]
       },
       {
         "id": "love",
-        "title": "3. The door works again",
+        "title": "3. Devotion in tiny remembered details—ruined by silent standoffs",
         "paragraphs": [
-          "After last night’s argument you get up early and oil the bedroom door. Your partner tests the silent hinge, then looks at you.",
-          "There may be something else to mend. “I walked out halfway through what you were saying yesterday. Would you like to finish?”"
+          "In romance, you are an old-school doer rather than a smooth poet. Sweet speeches feel awkward in your mouth, so you love through observant action: remembering a casual craving your partner mentioned four months ago, quietly fixing a broken latch, keeping hot soup ready after their brutal shift. People who stay with you long enough discover a tenderness far deeper than noisy honeymoon theatrics.",
+          "Your relationship Achilles' heel is the cold-war standoff. When you feel slighted or neglected, wild horses cannot pry a direct complaint out of your mouth; instead, the air in the apartment turns ten degrees colder while you wait for your partner to guess exact chapter and verse of what went wrong. When they guess wrong, you stew even harder. Drop the mind-reading exam—if something stung you today, say it plainly before midnight so resentment never calcifies."
         ]
       },
       {
         "id": "career",
-        "title": "4. A record of the repair",
+        "title": "4. Backstage mastery and quiet wealth built away from the circus",
         "paragraphs": [
-          "A beautifully repaired book can look almost untouched. Years later the next binder will want to know what thread is holding it together.",
-          "Take a photograph at each stage and jot down why you chose that repair. Those notes double as a record of your craft."
+          "Forcing yourself into glad-handing gladness or loud front-desk politics drains you dry. Your natural money lane sits behind the curtain where deep focus, specialized technique, and sharp pattern recognition rule: data analytics, quantitative research, engineering architecture, product strategy, archival or design craft, asset management, and niche side ventures nobody even knows you run.",
+          "Plenty of stealthy wealth builders share this exact wiring—modest clothes, zero social-media flexing, surprisingly solid savings tucked away through patient compounding. Your main career leak happens at promotion and deal-splitting time: because you despise chest-beating, slick presenters happily slap their slide deck over your midnight breakthroughs. Put your name on the document, price your expertise firmly, and stop expecting bosses to reward invisible sacrifice automatically."
         ]
       },
       {
         "id": "conversation",
-        "title": "5. How long is a little quiet?",
+        "title": "5. Make backstage effort visible and give silence an expiration hour",
         "paragraphs": [
-          "You go out to clear your head. You know you’ll only be gone a few minutes. The person at home has no way of knowing.",
-          "“I’m walking as far as the bridge and back.” Now they know when to put the kettle on."
+          "Two simple habits transform both your paycheck and your peace of mind. At work, separate bragging from clear documentation: sending a crisp three-line summary—what was broken, how you solved it, and what risk it eliminated—is not arrogance; it is basic professional hygiene that keeps opportunists off your harvest.",
+          "At home and in partnerships, distinguish a thoughtful pause from punitive silence. Needing an hour to sort your thoughts before answering a heated question is completely fair, provided you announce it: 'I am bothered by how that went and need until after dinner to put it into words.' Once the other person knows you are coming back to talk rather than shutting them out indefinitely, half the domestic tension evaporates on the spot."
         ]
       },
       {
         "id": "comparison",
-        "title": "6. What two oxen wait for",
+        "title": "6. Ding Chou beside Yi Chou: hidden starlight versus mud-rooted endurance",
         "paragraphs": [
-          "Ding Chou and Yi Chou share the Ox branch. The Lotus Ox waits for a leaf to break the surface.",
-          "The Starry Ox waits for the water to settle so the stars come back into view."
+          "Look at Ding Chou (丁丑, The Starry Ox) alongside Yi Chou (乙丑, The Lotus Ox) and you notice two distinct flavors of quiet resilience. The Lotus Ox bends gently under outside pressure to keep clean integrity intact in messy environments, absorbing friction patiently while stubbornly holding its moral boundary line.",
+          "The Starry Ox carries a hotter, prouder inner spark tucked inside that dark marsh: it cares deeply about precision, insight, and proving its hidden caliber through undeniable craft. Where The Lotus Ox risks tolerating bad deals for too long out of sheer endurance, The Starry Ox risks locking away brilliant ideas—and bruised feelings—behind a wall of proud silence."
         ],
         "sources": [
           {
@@ -98,18 +98,18 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. Find the old picture",
+        "title": "7. Speak one grievance within twenty-four hours and claim one win",
         "paragraphs": [
-          "Show someone at home what a recent repair looked like when you started. Were you missing a part? Show them where you found something else that would do the job.",
-          "Tell them about the trickiest part. They might like to learn."
+          "Run a two-part experiment this week: first, on a work project where you quietly fixed a thorny detail behind the scenes, write one plain, factual update attaching your name to the fix before handing it forward; second, the very next time a partner or close friend rubs you wrong, state the exact annoyance in one calm sentence before you go to sleep that night.",
+          "Notice how neither move turns you into a loud show-off or a petty complainer. Clear receipts protect your craft, and same-day honesty keeps quiet love warm instead of suffocating."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. How to check a Ding Chou birthday",
+        "title": "8. Check your exact birth date without turning quietness into fate",
         "paragraphs": [
-          "An Ox year alone can’t tell you whether you were born on a Ding Chou day. The free finder uses the Gregorian date you enter. If you were born close to midnight, a chart that takes your time and place of birth into account may give a different result. Leave the hour unknown if you’re unsure.",
-          "DestinyPixel created The Starry Ox and these scenes as a way to explore the calendar pair, with AI assistance in editing and translation. The dates can be checked against a calendar. How much you recognize in the story is up to you."
+          "Being born in an Ox year does not mean your day pillar is Ding Chou; the sixty-day cycle ticks forward daily across the Gregorian calendar independent of birth-year animals. Verify with your exact year, month, and day, leave unknown birth hours blank instead of guessing, and check documented birth time and city only when born right near the midnight handover.",
+          "Observatory tables and classical texts anchor the calendar mechanics behind the sixty-day cycle, while this portrait highlights everyday patterns around backstage craft, credit, and silent sulking. Use it as practical leverage to speak up sooner and price your skill fairly—never as a fixed box you cannot outgrow."
         ],
         "sources": [
           {
@@ -117,7 +117,7 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "How two people's rhythms click or clash in relationships",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -132,19 +132,19 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丁丑日柱：湿地星牛",
     "description": "丁丑日柱 · 湿地星牛。一种很安静的喜欢，藏在家里那些悄悄变好用的东西里。",
     "topic": "湿地星牛",
-    "introduction": "抽屉不响了，直到搬家那天你才发现，有人在每个拐角都贴了一小块毛毡。湿地星牛做的事常常这样，少了一声响，就过去了好几年。",
-    "takeaway": "一种很安静的喜欢，藏在家里那些悄悄变好用的东西里。",
+    "introduction": "想象夜深人静的旷野湿地上，墨黑的水面映着满天清亮星光，一头沉默的老牛稳稳站在水泽边，不叫唤也不张扬，脚下却一步一个深印子——这就是丁丑「湿地星牛」最骨子里的劲儿。平时在人群里你低调内敛甚至有点闷，从不跟人抢话筒，任由爱现眼的人把你当成透明背景板；可你心里比谁都亮堂，骨子里还憋着一股极傲的韧劲，闷头磨出来的大招一摆上桌，往往让全场瞬间闭嘴惊艳。",
+    "takeaway": "闷声干大事是你攒家底的看家本领，但活儿干漂亮了必须把署名摆上台面，心里有委屈也得当天张嘴说破，别拿冷脸闷坏了真心人。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 低头看星星",
+        "title": "1. 夜泽映星光：外头闷得没声响，里头亮得像明镜",
         "paragraphs": [
-          "丁丑在六十甲子中排第14。丁属阴火，是这一日的日主。丑对应牛，本气属土。单看这两项，火生土。传统八字还会结合季节和其余三柱来读。",
-          "夜里经过湿地，低头也能看见满天星星。牛往前挪了一步，水纹散开，才看出刚才它在这里站了多久。"
+          "丁丑排在六十甲子的第十四位，卡片画像是「湿地星牛」：幽暗静谧的水泽倒映着点点寒星，沉稳的牛立在岸边暗水里。你这人天生烦透了浮夸喧闹的场面，既不爱在饭局上吹牛拍马，也懒得四处吆喝自己有多厉害，习惯退后半步冷眼看着场子里的来龙去脉。",
+          "千万别把你这副温吞安静的样子当成没脾气、没野心。你胸口其实藏着一簇极倔、极挑剔的暗火，看问题的毒辣程度常把身边人吓一跳；只要认准了一门手艺或一个课题，别人早没耐性散伙了，你还能一个人关起门来死磕到底。这张画像唯一的暗礁，就是藏得太深——职场上便宜了光耍嘴皮子抢功的人，感情里又容易把自己憋成生闷气的闷葫芦。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "丁丑"
           ],
           "rows": [
@@ -153,68 +153,68 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "14 / 60"
             ],
             [
-              "日主",
-              "丁 · 阴火"
+              "卡片称号",
+              "湿地星牛"
             ],
             [
-              "日支",
+              "日支生肖",
               "丑 · 牛"
             ],
             [
-              "地支本气",
-              "土"
+              "画面底色",
+              "暗夜湿地与清亮倒影星光"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然哲学的背景脉络",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 一点一点磨出来",
+        "title": "2. 平时甘当隐形人，一出手全是别人啃不下的硬骨头",
         "paragraphs": [
-          "你喜欢做些能看着它慢慢变好的事。木桌上那道刮痕，第一晚只能磨浅一点，第三晚摸上去已经平了。",
-          "有人问「这么快就弄好了？」你笑一笑。其实很想拉着他看看第一晚拍的照片。"
+          "刚认识你的人，十有八九觉得你慢热、话少、摸不透深浅。开会时满屋子人唾沫横飞抢着表态，你坐在角落一声不吭，脑子里早就把方案里那三个致命漏洞盘得清清楚楚。你不屑在没做出成品前先吹大话，总觉得拿真本事砸在桌面上，比说一万句漂亮话都体面。",
+          "可这份傲气也容易把你困在自己的壳里。遇到不痛快或者被人冒犯了，你的第一反应不是拍桌子怼回去，而是把嘴闭得严严实实，在心里把前因后果翻来覆去嚼上八百遍，还暗暗赌气觉得「真正懂我的人不用我说也该看出来」。醒醒吧老友，大多数人只是粗心忙乱，真没长透视眼，直接挑明底线能让你少受九成窝囊气。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 门修好了，话还没说完",
+        "title": "3. 嘴笨心细的实干派，千万别毁在「等你自己猜」的冷战上",
         "paragraphs": [
-          "昨晚拌了嘴，今天你一早把卧室门修好，开合再也不吱呀响了。对方走过来摸摸门，又看看你。",
-          "他也许还在等你提起昨天的事。「我后来想了想，你说到一半我就走了。还想跟我说吗？」"
+          "谈恋爱你绝对不是花言巧语挂的，让你天天把甜言蜜语挂嘴边比登天还难，可你的真心全藏在细水长流的实事里。伴侣三个月前随口提过一句爱吃哪家小馆子、怕黑怕冷的小习惯，你一声不响全记在心里办得妥妥帖帖。跟你在日子里处久了的人都知道，你这份不张扬的体贴比烟花式的浪漫耐看太多。",
+          "但你在亲密关系里的头号杀手，就是大名鼎鼎的「冷战闷气压」。一旦觉得受了冷落或者心里不舒坦，拿撬棍都撬不开你的嘴；你就板着脸在屋里不咸不淡地耗着，非等伴侣自己猜出到底是哪句话得罪了你——对方要是猜偏了，你心里更是火上浇油。别把过日子搞成读心术考试！当天有火当天发出来，哪怕笨嘴拙舌直说一句「刚才那话我听着挺难受」，也比闷半个月憋出内伤强百倍。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 给修复留个记录",
+        "title": "4. 幕后深水区最能闷声发财，唯独别让嘴甜的人白捡功劳",
         "paragraphs": [
-          "修一本旧书，最后看起来像什么也没动过，手艺就到家了。可要是封皮下面换了线，几年后再拆的人会想知道。",
-          "随手拍下每一步，写清当时为什么这样做。给后来人留个线索，也给自己留份作品。"
+          "逼你天天去酒局应酬、站在台前吆喝卖货，简直是拿你的短板撞南墙。你最来钱的主场全在需要沉下心啃硬骨头的幕后深水区：数据分析、量化投研、技术架构、幕后策划、精密设计、专业审计或是独门资产打理。很多湿地星牛看着衣着朴素、从不在朋友圈炫耀，私底下靠硬手艺和副业攒下的家底厚得吓人。",
+          "你在职场上最吃亏的一幕，永远发生在分蛋糕和论功行赏的时候。脏活难活全是你熬夜啃下来的，可汇报那天你嫌邀功寒碜缩在后排，结果能说会道的人拿你的成果做成漂亮图表，转头把升职加薪揣进了兜里。记住：在交付物上清清楚楚署好名、谈合作时把报价和分成钉在台面上，这不叫张扬，这叫守住手艺人的尊严。"
         ]
       },
       {
         "id": "conversation",
-        "title": "5. 安静多久",
+        "title": "5. 干完漂亮活留个痕，想静一静先报个回话钟点",
         "paragraphs": [
-          "你说想先静静，去楼下走了一圈。你知道自己很快就会回来，留在家里的人却没底。",
-          "出门时加一句「我走到桥头就回来」，他也好把茶泡上。"
+          "想把日子过顺，只需改掉两个小习惯。工作上学会「平实留痕」：不用学别人吹得天花乱坠，每次解决完棘手问题，顺手发三行干净利落的总结——原来卡在哪、改了哪几处、省掉了什么风险。白纸黑字摆在邮件和群里，谁也抢不走你的硬筹码。",
+          "家里遇到分歧一时半会儿组织不好语言、怕张嘴说重话伤人时，暂停完全没问题，但必须给沉默加个「说明书」。直接告诉对方：「这事儿我心里有点堵，容我吃完晚饭理顺了晚上九点跟你说。」只要对方知道你是在整理思路而不是单方面拉下铁闸搞冷暴力，屋里的低气压当场就能散掉大半。"
         ]
       },
       {
         "id": "comparison",
-        "title": "6. 两头牛等的东西",
+        "title": "6. 丁丑对比乙丑：暗夜藏锋的星光牛，与泥里守净的清莲牛",
         "paragraphs": [
-          "丁丑和乙丑都配牛。泥沼清莲牛在水下扎根，等着第一片新叶冒头。",
-          "湿地星牛等水面静下来，好看清星星原来的位置。"
+          "同样是牛，把丁丑（湿地星牛）和乙丑（泥沼清莲牛）摆在一块儿对比，骨子里的脾性其实差着一层火候。泥沼清莲牛修的是柔韧与洁净，哪怕身处乌烟瘴气的烂环境，也能不争不抢守住自己的底线，靠超强耐力把苦日子慢慢磨出花来。",
+          "湿地星牛的暗水底下却揣着一团极傲的星火：你不光能忍，还非要在专业和眼界上憋出个让人服气的真章不可。泥沼清莲牛容易吃亏在心太软、对烂局忍得太久；你湿地星牛则容易吃亏在心气太傲、嘴太硬，好作品与真心话全锁在肚子里懒得替自己辩一句。"
         ],
         "sources": [
           {
@@ -225,18 +225,18 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "7. 翻出一张旧照",
+        "title": "7. 这周练两招：活儿干完亮出署名，有委屈不过夜直说",
         "paragraphs": [
-          "找一件最近被你修好的东西，给家里人看一眼它原来的样子。说说当时家里缺了什么零件，你又是去哪里找到能替上的那一个。",
-          "顺便讲讲最费劲的那一步。有人也许正想学。"
+          "这礼拜给自己定两条硬指标试试水：第一，在手头那个你默默补了不少窟窿的工作项目里，交活时大大方方附上一条两句话的修改记录，让关键决策人一眼看见是谁兜住了底；第二，下次伴侣或熟人哪句话戳到你痛处时，严禁摆冷脸生闷气超过二十四小时，睡觉前必须用一句大白话把不舒服的点摊开讲清。",
+          "试过一次你就会明白，亮出功劳不会让你变成油腻小人，当天把委屈讲透也不会把天聊塌，反而能让你那份深沉的好意真正落到实处。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "8. 怎样查自己是不是丁丑日",
+        "title": "8. 核准公历生日查日柱，别给慢热性格扣死帽子",
         "paragraphs": [
-          "牛年出生的人，日柱未必是丁丑。用公历出生年月日就可以查日柱，时辰不清楚也能查。出生在午夜前后，如果另一份排盘按出生地和太阳时换日，两边的结果可能不同。",
-          "「湿地星牛」和文中的生活片段由 DestinyPixel 创作，编辑与翻译有 AI 协助。历法能帮你核对日子。至于哪些地方像你，哪些地方不像，你自己最清楚。"
+          "属牛的人不代表日柱就是丁丑；六十甲子按公历日子一天天往下推算，跟出生年份的生肖压根不在一条轨道上。查询时直接填完整的公历年月日，拿不准出生时辰就空着别瞎编；只有出生在午夜换日临界点的朋友，才需要结合确切钟点与出生地点做进一步核验。",
+          "天文台历法表与传统哲学文献交代了这套六十日周期的来历，而这篇画像拆解的是幕后深耕、职场署名与亲密关系里生闷气的现实习惯。拿它当扳手去拧松自己嘴硬的毛病就好，任何日历符号都不是把你锁在角落里的判决书。"
         ],
         "sources": [
           {
@@ -244,7 +244,7 @@ export const dingChouDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与感情适配",
+            "label": "两个人在亲密关系里怎么看相处节奏",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

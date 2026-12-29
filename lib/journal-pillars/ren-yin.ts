@@ -5,19 +5,19 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ren Yin Day Pillar (壬寅): The River Tiger",
     "description": "Ren Yin (壬寅) pairs Yang Water with the Tiger branch. The River Tiger is willing to go first when a plan falls apart. Can you hear the person behind you asking for a minute?",
     "topic": "The River Tiger",
-    "introduction": "Rain has closed the mountain road. While everyone on the bus debates turning back, you’ve been to the corner store and learned there’s a path along the river to the ferry.",
-    "takeaway": "The River Tiger is willing to go first when a plan falls apart. Can you hear the person behind you asking for a minute?",
+    "introduction": "At position thirty-nine in the sixty-day calendar cycle, Ren Yin bursts onto the scene as The River Tiger: a powerful tiger cutting straight upstream through rushing river rapids toward wild green banks. You combine quick street smarts with fearless forward nerve—the messier the market and the looser the rulebook, the faster you carve out a winning trail. Your unmistakable hazard is sudden internal weather: warm, generous sunshine one hour, flipping to thunderclouds in three seconds flat the moment someone boxes you in.",
+    "takeaway": "Your frontier courage wins territory cautious people never reach—pair it with a steady camp-keeper and a twenty-minute cool-off walk so temper squalls never burn what you built.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Ren Yin and the five elements",
+        "title": "1. Charging upstream through living rapids at position thirty-nine",
         "paragraphs": [
-          "Ren Yin is number 39 in the sixty-day cycle. 壬 is Yang Water, the Day Master. 寅 is the Tiger branch. Its main element is Wood. Water feeds Wood, like a river nourishing a grove of trees.",
-          "The River Tiger is DestinyPixel’s illustrated card for Ren Yin. The river bends with the land and feeds the trees along its banks."
+          "Ren Yin occupies slot thirty-nine in the sixty-day calendar loop, pairing our official character card The River Tiger (江流猛虎) with the calendar Tiger. Keep calendar day distinct from birth year: you do not need to be born in a Tiger year to carry Ren Yin, only on a Gregorian calendar date where the sixty-day wheel lands on step thirty-nine.",
+          "Watch a muscular tiger plunge straight into fast-moving river current instead of pacing behind a cage—spray flying, eyes locked on the far bank, every muscle built for motion. That natural scene captures your everyday pulse: allergic to stagnant cages, hungry for open horizons, and wired to learn by jumping straight into moving waters."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Ren Yin"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "39 / 60"
             ],
             [
-              "Day Master",
-              "壬 · Yang Water"
+              "Character card",
+              "The River Tiger"
             ],
             [
-              "Day branch",
+              "Day animal",
               "寅 · Tiger"
             ],
             [
-              "Principal branch element",
-              "Wood"
+              "Visual mood",
+              "Fierce tiger cutting upstream through rushing river rapids"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical natural imagery background",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. Thinking on your feet",
+        "title": "2. Fearless chaos-breaker with a summer-storm temper",
         "paragraphs": [
-          "When you’ve been going round in circles, a walk and a conversation can shake a good idea loose. There’s a particular pleasure in seeing a way through.",
-          "A passenger asks about the last boat. You’re impatient to get going, but that question could save everyone a long wet walk."
+          "Put you inside a predictable nine-to-five cubicle and you wilt; drop you into an ambiguous crisis or an unmapped market and you come alive instantly. You read shifting currents fast, improvise boldly on your feet, and rally people around big moves with generous, big-hearted swagger when spirits are high.",
+          "Your blind spot is emotional whiplash. Your internal barometer swings without warning: expansive and forgiving at noon, snapping with sudden gale-force irritation at three o'clock because a bottleneck stalled your pace. Because your flashes blow over quickly for you, you often forget that the people standing nearby are still picking up shrapnel."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · A rough trip home",
+        "title": "3. Passionate chase and royal generosity—undermined by unpredictable mood squalls",
         "paragraphs": [
-          "An hour in traffic and the first thing you hear at home is “What took so long?” You snap back. Your partner was wondering whether to warm up the fish.",
-          "“Sorry I barked at you. I’m still mad about the traffic.” A splash of water on your face and dinner can begin again."
+          "Docile, overly compliant admirers rarely hold your gaze; the tougher and more spirited someone is, the harder your competitive heart lights up. Once captivated, you love with protective, open-handed intensity—defending your partner fiercely and sharing every victory without counting pennies.",
+          "The landmine at home is treating your partner's nervous system like a weather vane for your moods. Exploding over minor friction just because your day felt boxed in forces the person who loves you to walk on eggshells around your temper. Real strength means stepping outside into fresh air when frustration spikes instead of dumping raw thunderclouds on your own living room."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · See the place yourself",
+        "title": "4. Making serious money on the move—without betting the house on pure adrenaline",
         "paragraphs": [
-          "Nobody on the phone can explain the late deliveries. Ride along once and you see the problem. There are two entrances with the same name.",
-          "Sketch the turn on the back of a delivery slip so the next driver gets the benefit of your trip."
+          "Your money lives in motion, expansion, and cross-border flow rather than stationary desk duty. International trade, business development, logistics, live media production, field operations, and early-stage venture building amplify your mix of street agility and fearless deal-closing.",
+          "Two habits threaten your bankroll after a hot streak: throwing your entire stack onto one adrenaline-fueled gamble, and walking away from a profitable operation the moment daily upkeep stops feeling adventurous. Cap your downside before every bold bet, and keep a steady operations partner guarding the base camp while you scout the next river."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ren Yin and Geng Yin",
+        "title": "5. Compare Ren Yin with Geng Yin: riding shifting rapids versus head-on steel collision",
         "paragraphs": [
-          "Both are Tiger days. The branch keeps its Wood association. It’s the Day Master that changes from Yang Water in Ren Yin to Yang Metal in Geng Yin.",
-          "The Battle Tiger looks for a way over a fallen tree. The River Tiger follows the water to see where else it leads."
+          "Place Ren Yin (The River Tiger) beside fellow Tiger card Geng Yin (The Battle Tiger) and two very different styles of courage emerge. The Battle Tiger meets obstacles chest-first in direct confrontation—thriving on clear-cut contests, hard resistance, and decisive showdowns.",
+          "The River Tiger moves with fluid breadth: reading where the current opens, sweeping around deadlocks at high speed, and turning turbulence into momentum. Where The Battle Tiger must know when a fight is no longer worth fighting, The River Tiger must anchor its shifting moods so constant motion builds a lasting home port."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Before you set off",
+        "title": "6. Two concrete anchors: the twenty-minute wind walk and the written downside cap",
         "paragraphs": [
-          "Next time a group has to change plans, ask the person checking their watch what’s on their mind. A last bus? Someone who can’t walk that far?",
-          "You’ll know a little more about where to lead."
+          "Install an automatic twenty-minute exit rule whenever sudden anger heats your chest: put your phone face-down, walk briskly outdoors in open air without sending a single text or slamming a single door, and return to speak only after the storm cloud passes.",
+          "Before signing onto any exciting new venture or expansion bet, write your maximum tolerable loss and six-month maintenance owner on one sheet of paper—proving the move survives ordinary Tuesdays after the opening rush fades."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Checking your exact Gregorian date without excusing volatile moods",
         "paragraphs": [
-          "To check for a Ren Yin day, use the year, month and day of your birth in the Gregorian calendar. The Tiger here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the River Tiger scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "A Tiger birth year never automatically makes your day card Ren Yin; the sixty-day cycle rotates day by day across the Gregorian calendar independently of the year. Enter your full birth date accurately, and keep any unknown birth hour blank rather than guessing.",
+          "Observatory references verify the sixty-day calendar sequence, while The River Tiger portrait highlights real-world patterns around bold expansion, restlessness, and sudden temper shifts. Use it to steer your momentum wisely, never as a license to make loved ones tiptoe around your mood."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "壬寅日柱详解：江流猛虎",
     "description": "壬寅日柱，阳水配寅（虎）。江流猛虎在事情卡住时敢先走一步。走得快的人，怎样才能听见身后那一声“等一等”？",
     "topic": "江流猛虎",
-    "introduction": "大雨封了山路，一车人还在争该不该原路返回。你已经跑去问过小卖部的老板，沿河走，有条路能到渡口。",
-    "takeaway": "江流猛虎在事情卡住时敢先走一步。走得快的人，怎样才能听见身后那一声“等一等”？",
+    "introduction": "排在六十甲子第三十九位的壬寅，对应角色卡「江流猛虎」：奔涌大江里逆流破浪、直扑苍翠彼岸的威猛大虎。你骨子里是个一刻也闲不住的行动派，脑子活泛、胆子又肥，别人吓得缩手缩脚的乱局，恰恰是你杀出一条血路的好舞台。唯独让人招架不住的是你那六月天似的情绪：顺心时豪爽仗义得像太阳，一旦卡壳受阻，翻脸比翻书还快，一阵暴风骤雨砸下来常把身边人淋得措手不及。",
+    "takeaway": "你的大钱全在跑动开疆与破局快仗里，留住替你守大本营的稳当搭档、烦躁时先闭嘴出门吹风，猛虎才能走得又猛又远。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 壬寅的五行怎么看",
+        "title": "1. 六十甲子第三十九位：激流破浪猛虎与苍翠江岸的动感画面",
         "paragraphs": [
-          "壬寅排在六十甲子的第39位。壬属阳水，叫作日主。寅对应虎，本气属木。水生木，让人想起靠河生长的树林。",
-          "「江流猛虎」是 DestinyPixel 给这张卡起的名字。水沿着地势拐弯，一路滋养两岸的树。"
+          "壬寅排在六十甲子纪日循环的第三十九位，对应官方角色卡「江流猛虎」，日历生肖为虎。先把历法规则摆清楚：查出壬寅日跟属不属虎毫无绑定关系，六十日循环按公历一天一格往下转，不管你是哪一年出生的，只要生日那天落在第三十九格，拿到的就是这张卡。",
+          "一头猛虎不蹲在笼子里打盹，偏要纵身跃进滚滚江流、劈开浪头往对岸林子猛冲——这幅画面把你「坐不住、关不牢、越动越有劲」的脾性刻画得入木三分。日历本身不测量谁的体力，但这幅意象一眼就能点破你为什么最怕一成不变的死水日子。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "壬寅"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "39 / 60"
             ],
             [
-              "日主",
-              "壬 · 阳水"
+              "卡片称号",
+              "江流猛虎"
             ],
             [
-              "日支",
+              "日支生肖",
               "寅 · 虎"
             ],
             [
-              "地支本气",
-              "木"
+              "画面底色",
+              "激流破浪前冲的猛虎与苍翠江岸"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然意象背景参考",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 走动起来才有主意",
+        "title": "2. 乱局破冰一把好手，亏在情绪过山车说炸就炸",
         "paragraphs": [
-          "有些事坐着越想越烦，出去问个人、跑一趟，办法反倒来了。你也喜欢这种路又通了的痛快。",
-          "可同伴刚开口问最后一班船几点，你先嫌他磨蹭。万一赶不上呢？刚才找到的好办法还缺这一问。"
+          "把你按在每天重复盖章的办公桌前，不出半个月你就浑身长刺；可要是把你扔进规则还没定死的新市场或突发烂摊子里，你浑身细胞立刻就活了。你嗅觉灵、决断快，顺风顺水时大方豪爽、重情讲义气，带着团队冲锋时极具感染力。",
+          "你最吃亏的毛病是情绪稳压器太脆。心情好的时候什么都好商量，一旦事情推进被卡住、或者有人拿死规矩捆你的手脚，你连三秒缓冲都没有就会当场炸雷。你自己发完火十分钟就雨过天晴忘了，却没看见身边搭档和家人早被你忽晴忽雨的气压折腾得心惊肉跳。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 把那股急劲儿留在门外",
+        "title": "3. 越难追的硬骨头越上头，最忌拿枕边人当阴晴不定的出气筒",
         "paragraphs": [
-          "路上堵了一个钟头，进门听见“怎么这么晚”，你脱口就是“我能怎么办”。他只是想知道锅里的鱼还热不热。",
-          "“路上把我堵急了，刚才冲你嚷什么呢。”洗把脸，两个人坐下吃饭。"
+          "温顺听话、毫无主见的对象很难勾起你的征服欲，反倒是那些有个性、有锋芒、不容易拿下的硬骨头最让你着迷。一旦把人追到手，你爱得大方又护短，舍得花钱花心思带对方见世面，谁敢欺负你的人你第一个冲上去撑腰。",
+          "感情里最要命的雷点，是你发脾气全看当下心情、根本不讲道理。外头跑业务受了憋屈，回到家看见杯子没摆正也能借题发挥吼一嗓子，逼得伴侣跟你在块儿像排雷兵一样小心翼翼。记住，爱你的人不是你的情绪垃圾桶，胸口火气往上蹿的时候，先闭紧嘴巴下楼吹二十分钟冷风，散掉火药味再进家门。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 跑一趟现场",
+        "title": "4. 财路全在跑动开疆里，防住孤注一掷与新鲜劲过了撂挑子",
         "paragraphs": [
-          "送货总是迟到，电话里谁都说不清。跟车跑一次才知道，门牌旁边还有个同名的旧入口。",
-          "回来顺手画张图，下次换了司机也能照着走。这趟路才算没白跑。"
+          "你的钱天生都在「路上」和「新局」里，坐等客户上门的守株待兔活儿挣不到大钱。跨境商贸、商务拓展、物流航运、影视传媒、异地开荒与早期创投最能放大你敢闯敢拼的冲劲——跑动越勤、见的世面越广，撞上的肥肉机会就越多。",
+          "挣到大钱后最怕栽进两个坑：一是打顺手了脑子一热，把全部家当押上去孤注一掷；二是江山打下来进入日常守成期，你嫌无聊转身就撂挑子。每次出击前先画死亏得起的止损红线，再配一个坐得住的管家型合伙人替你守摊子收账，你的版图才能越滚越大。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 壬寅和庚寅放在一起看",
+        "title": "5. 与庚寅林中战虎对照：借水破局的活与硬桥硬马的刚",
         "paragraphs": [
-          "这两天的日支都是寅，生肖同为虎，本气属木。再看前一个字，壬属阳水，庚属阳金。",
-          "林中战虎在倒木前找能跨过去的地方，江流猛虎沿着水往下走，看看有没有别的路。"
+          "同样是虎虎生风的猛将卡，把壬寅「江流猛虎」和庚寅「林中战虎」放在一起对比，打法高下立见。林中战虎是硬桥硬马的正面硬刚派，遇到拦路虎非要亮出爪牙正面掰手腕分个胜负，骨子里带着股不服输的较劲感。",
+          "江流猛虎则多了江水的活络与宽广视野：正面石头太硬就顺着激流绕道包抄，身段灵活、眼界开阔得多。林中战虎要学的是别在没价值的死仗上硬耗；江流猛虎要学的则是给奔腾的江水修一道稳固堤坝，别让忽冷忽热的情绪冲毁了刚攒下的基业。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 出发前回个头",
+        "title": "6. 给暴脾气和冲动盘踩刹车：两条救命又保财的日常铁律",
         "paragraphs": [
-          "下次大伙儿临时要改路线，等那个一直在看表的人说完。他担心的是赶不上末班车，还是有人走不了那么远？",
-          "把答案问出来再领路，脚下会更有数。"
+          "立下一条「火起先走二十分钟」的硬规矩：只要胸口那股无名烦躁往上顶、想摔话呛人，立刻把手机扣在桌上，转身出门快步走满二十分钟吹透凉风，在火气彻底落下去之前严禁给伴侣或下属发任何一句话。",
+          "每次遇到让你热血上头想立刻砸钱开干的新项目，先拿张白纸写清「最多赔多少钱立刻撤退」和「半年后谁来盯日常琐事」两行字，写不出来就绝不掏本金。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是壬寅日柱",
+        "title": "7. 按公历生日查准日柱，别拿天生急性子替乱发火开脱",
         "paragraphs": [
-          "用公历生日就能查当天是否为壬寅日。这里的虎对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「江流猛虎」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "虎年出生不等于壬寅日，日柱只按公历完整出生年月日对应六十甲子的哪一格来算。查询时填准公历日期即可，不知道具体出生时辰就留空，完全不必瞎猜。",
+          "天文台历法资料用来核准纪日顺序，江流猛虎的画像则帮你照见破浪开疆的过人胆识与情绪起伏的隐患。驾驭好这股冲劲去开荒挣钱，别让身边最亲的人替你的坏脾气买单，才算真本事。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const renYinDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

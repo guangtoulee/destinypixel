@@ -5,19 +5,19 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Ding Si Day Pillar (丁巳): The Viper of Sparks",
     "description": "Ding Si (丁巳) pairs Yin Fire with the Snake branch. The Viper of Sparks catches small changes in tone. How do you ask what changed without leaving two people guessing?",
     "topic": "The Viper of Sparks",
-    "introduction": "Most nights the text says “Home at last!” Tonight it just says “Home.” You’ve read that one word four times.",
-    "takeaway": "The Viper of Sparks catches small changes in tone. How do you ask what changed without leaving two people guessing?",
+    "introduction": "Picture live electric sparks arcing across dark stone where a sleek viper watches every shadow move. Ding Si carries an unmistakable charge—captivating, quick-witted, and gifted with X-ray intuition that reads hidden motives before people finish their opening sentence. You know how to charm a room effortlessly, yet your inner vault stays triple-locked. Your superpower is locking onto a target with surgical focus; your trap is letting suspicion turn intimacy and business into a nonstop chess match.",
+    "takeaway": "Sharp instincts build fortunes when aimed at real markets, and wreck trust when aimed at the person who loves you. Ask straight questions instead of laying quiet traps.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Ding Si and the five elements",
+        "title": "1. Live sparks and a coiled night hunter",
         "paragraphs": [
-          "Ding Si is number 54 in the sixty-day cycle. 丁 is Yin Fire, the Day Master. 巳 is the Snake branch. Its main element is Fire. Fire appears twice, pictured as a sudden spark.",
-          "The Viper of Sparks is DestinyPixel’s illustrated card for Ding Si. A brief flash can bring tiny details into focus."
+          "Ding Si stands at position 54 in the sixty-day calendar cycle, fusing concentrated, flickering sparks with the poised alertness of the Snake. Unlike broad daylight that spills everywhere at once, this energy narrows into a high-voltage beam—observant, magnetic, and lethal on timing.",
+          "This card has nothing to do with melodramatic villainy or supernatural mind-reading. It sketches a mind wired for pattern detection: you spot opportunity and bluffing faster than nine people out of ten, yet you have to watch out for over-interpreting innocent noise as a hidden threat."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Snapshot",
             "Ding Si"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "54 / 60"
             ],
             [
-              "Day Master",
-              "丁 · Yin Fire"
+              "Character card",
+              "The Viper of Sparks"
             ],
             [
-              "Day branch",
+              "Day animal",
               "巳 · Snake"
             ],
             [
-              "Principal branch element",
-              "Fire"
+              "Visual mood",
+              "Crackling night sparks & coiled viper"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: sixty-day calendar cycle reference",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical Chinese natural imagery",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. What caught your eye?",
+        "title": "2. Disarming voltage paired with hair-trigger defenses",
         "paragraphs": [
-          "You’re the first to notice a friend’s tiny trim or a misplaced decimal on a board at the far end of a room.",
-          "A change in wording is easy to see. A change of heart is harder to read. He might have had a bag of groceries in his other hand."
+          "People remember meeting you because your attention feels unusually concentrated. You catch micro-expressions, connect scattered clues instantly, and know exactly how to dial up warmth when winning someone over. Once you decide a prize is worth having, you will circle patiently around ten obstacles until it lands in your hands.",
+          "Underneath that captivating warmth sits a sentry that rarely sleeps. Because you see through social theater so easily, you struggle to take simplicity at face value. One delayed reply or awkward pause can send your brain scripting three layers of hidden betrayal that never actually happened."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · A shorter question",
+        "title": "3. All-or-nothing chemistry versus detective mode",
         "paragraphs": [
-          "You wait an hour to reply to see if he’ll worry. He figures you’re busy and decides to call tomorrow. Neither of you sleeps well.",
-          "“We hung up in a hurry. Are you still upset?” That’s what you wanted to know all along."
+          "Polite, lukewarm dating leaves you cold; you want electric chemistry and an equal mind who can trade sharp banter without flinching. When someone genuinely wins your trust, your devotion runs deep, passionate, and fiercely exclusive.",
+          "What suffocates good relationships is possessive surveillance. The moment insecurity flickers, you feel tempted to audit phone habits, set verbal traps, or punish perceived slights with icy stings. Retire the detective badge at home—when something feels off, put the question plainly on the table face to face instead of testing your partner in the dark."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · The second it happens",
+        "title": "4. Winning on timing and keeping a safety reserve",
         "paragraphs": [
-          "There’s a tiny knock on a video track. Three replays later you hear someone brush the microphone just before a cut.",
-          "Mark the second and play the clip for a colleague. Once you can both hear it, you can decide if it belongs in the film."
+          "Fast-moving tech, venture investing, competitive strategy, high-stakes negotiation, investigative research, and sharp creative direction pay top dollar for your radar. You excel at asymmetric bets—reading subtle market shifts early, striking cleanly, and exiting while slower players are still reading yesterday's memo.",
+          "Your financial hazard is falling in love with clever shortcuts and high-wire gambles. Outsmarting the room feels intoxicating until one overleveraged bet swings the wrong way. Anchor every bold tactical play with boring downside reserves so a single miscalculation never wipes out your board."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Ding Si and Bing Wu",
+        "title": "5. Ding Si and Bing Wu: coiled arc versus open magma",
         "paragraphs": [
-          "Ding Si pairs Yin Fire with the Snake. Bing Wu pairs Yang Fire with the Horse. Both branches have Fire as their main element.",
-          "The Magma Horse draws your eye to a whole hillside. The Viper of Sparks catches a glint between two stones."
+          "Put The Viper of Sparks beside Bing Wu, The Magma Horse, and you see two high-heat personalities moving on opposite tracks. The Magma Horse runs wide open in plain view—blazing, impulsive, wearing every ambition and flash of temper right on its sleeve. The Viper of Sparks coils its voltage behind cool composure, mapping every exit and weakness in silence before making one decisive strike.",
+          "Where The Magma Horse must guard against scorching bridges in a thirty-second burst of heat, The Viper of Sparks must guard against coiling so tightly in calculation that simple human warmth gets locked out."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. Back to the message",
+        "title": "6. Replace one silent suspicion test with a direct question",
         "paragraphs": [
-          "Next time a reply worries you, put the phone away for a while. When you pick it up, which words did the other person write and which did you fill in?",
-          "If it’s still on your mind, ask about the part you most want to understand."
+          "The next time a partner's or colleague's brief reply triggers alarm bells and tempts you to dig for clues or drop a loaded hint, stop cold. Skip the covert detective work entirely and ask a plain, unaccusing question within twenty-four hours—telling them what caught your ear and asking what was actually on their mind.",
+          "Nine times out of ten you will uncover an ordinary distraction rather than a conspiracy. Redirecting that razor-sharp bandwidth from paranoia back into real craft makes your intuition twice as profitable and your home life ten times lighter."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. A Snake year on the calendar does not fix Ding Si",
         "paragraphs": [
-          "To check for a Ding Si day, use the year, month and day of your birth in the Gregorian calendar. The Snake here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Viper of Sparks scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in the year of the Snake does not automatically mean your day pillar is Ding Si; the sixty-day cycle advances one step per calendar day. Enter your full birth date to verify your card, and leave an unknown birth hour blank rather than guessing.",
+          "Read this portrait as a candid lens on focus, persuasion, and trust habits rather than a diagnosis of jealousy. Season of birth and wider time markers add important context, while the Hong Kong Observatory reference below details how the sixty-part calendar works."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Birthday portraits and relationship dynamics",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丁巳日柱详解：电火灵蛇",
     "description": "丁巳日柱，阴火配巳（蛇）。电火灵蛇对细微的变化很敏感。心里起了疑问，怎么问才不让两个人都跟着猜？",
     "topic": "电火灵蛇",
-    "introduction": "平常回家总有一句“我到啦”，今天只有“到了”。少了一个字，你把这条消息读了四遍。",
-    "takeaway": "电火灵蛇对细微的变化很敏感。心里起了疑问，怎么问才不让两个人都跟着猜？",
+    "introduction": "暗夜石缝间噼啪跳动的蓝紫电弧，映着一条蓄势待发的敏锐灵蛇——这就是丁巳让人看一眼就忘不掉的高压气场。你浑身透着危险又迷人的吸引力，脑子快、眼神毒，别人刚起个话头你就把他的底牌摸得八九不离十。你最狠的本事是盯准猎物一击必中；最折磨自己和身边人的，则是骨子里从未卸下的多疑防备，一点风吹草动就能在脑海里盘出十集谍战剧。",
+    "takeaway": "毒辣直觉拿去盯风口是印钞机，拿去盯枕边人就是碎钞机。戒掉拐弯抹角的试探，有疑虑当面直球摊开问。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 丁巳的五行怎么看",
+        "title": "1. 暗夜电弧配灵蛇，高度聚焦的高压敏锐感",
         "paragraphs": [
-          "丁巳排在六十甲子的第54位。丁属阴火，叫作日主。巳对应蛇，本气属火。两处都属火，画里用电光来表现一瞬间的明亮。",
-          "「电火灵蛇」是 DestinyPixel 给这张卡起的名字。一道电光很短，偏能把细处照得分明。"
+          "丁巳排在六十甲子日历循环的第 54 位，画面里是跳跃闪烁的高压电火花与盘踞暗处的灵蛇。和那种漫山遍野乱洒的大太阳不同，这股劲头是高度收束、带电带刺的，看准一个点就能瞬间烧穿。",
+          "别把这张卡神化成什么算无遗策的神秘反派。它抓准的是一种极度敏锐的观察者本能：你在复杂局势里嗅商机、识破假话的速度远超常人，但也最容易因为看得太细、想得太深，把别人无心的疏忽当成蓄谋已久的背叛。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "丁巳"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "54 / 60"
             ],
             [
-              "日主",
-              "丁 · 阴火"
+              "卡片称号",
+              "电火灵蛇"
             ],
             [
-              "日支",
+              "日支生肖",
               "巳 · 蛇"
             ],
             [
-              "地支本气",
-              "火"
+              "画面底色",
+              "暗夜电火与盘踞灵蛇"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法周期参考",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：东方传统自然意象哲学",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 先看见了什么",
+        "title": "2. 勾人魂魄的社交高手，心底却藏着三道防盗门",
         "paragraphs": [
-          "朋友新剪了头发，只有你看出发尾短了一点。老师在黑板上写错一个小数点，你坐在最后一排也能发现。",
-          "字变了好确认，心情变没变就难说了。也许发消息那一刻，他另一只手正拎着菜。"
+          "只要你愿意释放魅力，很少有人能扛得住你的专注眼神和机敏接梗。你极懂拿捏人心分寸，能在谈笑间把气氛烘得滚烫；一旦心里盯上某个非要不可的目标，你既有耐心潜伏等待，又有狠劲绕过十道弯把它稳稳攥进手心。",
+          "可你外表的热络底下，永远盘着一条警觉的哨兵蛇。因为平时看穿了太多场面戏，你很难百分之百相信纯粹的善意。别人一个停顿、一句没头没尾的客套，都能让你反复琢磨半宿，聪明劲儿一旦往内耗上拐，最先累垮的就是你自己。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 不妨把疑问问短一点",
+        "title": "3. 爱得滚烫带电，最忌把恋爱谈成查岗审讯",
         "paragraphs": [
-          "你故意隔了一个钟头才回，想看看他着不着急。他以为你在忙，决定明早再打来。两人都没睡好。",
-          "“刚才咱们挂得挺急，你还在生气吗？”这一句问的，才是你在等的答案。"
+          "平淡如白开水的相亲局根本激不起你的半点涟漪，你只迷那种聪明人对聪明人、眼神交锋就有火花的极致拉扯。真把心交出去的时候，你爱得浓烈滚烫、全情投入，护起短来连退路都不给自己留。",
+          "可一旦缺乏安全感，你爆表的占有欲就会瞬间变成让人窒息的控制狂。翻手机、查行踪、故意扔句半真半假的话试探对方反应，稍微不如意就冷笑扎刺，再深的感情也经不起这么折腾。把审犯人那套本事收起来，心里犯嘀咕就当面大大方方问清楚，直球摊牌远比暗中设套体面管用。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 反复出现的那一秒",
+        "title": "4. 靠毒辣嗅觉打时间差搞钱，绝别贪快走险棋",
         "paragraphs": [
-          "剪片时有一下响声很轻，别人都没听见，你把进度条来回拖了三次。原来是换镜头前有人碰了话筒。",
-          "记下秒数，把那一小段放给同事听。大家能在同一个地方听见它，再商量留不留。"
+          "死板熬资历的流水线困不住你，你天生吃的是洞察力、策略博弈与信息差的饭。前沿科技、风险投资、商业谈判、竞技对抗、市场操盘或者深度咨询，别人还没看清风往哪边吹，你早就嗅到苗头精准切入、收割离场了。",
+          "搞钱路上最要命的陷阱，是聪明过头迷恋走钢丝赚快钱。你总觉得凭自己的脑子能卡在崩盘前一秒全身而退，可常在河边走哪有不湿鞋，没留安全底仓的险棋只要踏空一次就会伤筋动骨。拿七分灵气去抓高赔率机会，留三分死规矩锁住保命底仓，你才能一直坐在牌桌上。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丁巳和丙午放在一起看",
+        "title": "5. 丁巳与丙午：暗夜电弧，对上喷涌熔岩",
         "paragraphs": [
-          "丁巳是阴火配蛇，丙午是阳火配马。虽然生肖不同，两个日支的本气都属火。",
-          "熔岩天马引人看整片山坡，电火灵蛇让人注意到石缝里闪过的那一点光。"
+          "把电火灵蛇和丙午日的熔岩天马摆在一起对比，两张卡都是热度惊人的高能选手，出招路数却一暗一明。熔岩天马把滚烫脾性与野心全写在明面上，风风火火直冲过去，半点藏不住心事；电火灵蛇则把高压电弧收在冷静眼皮底下，先不动声色摸清全场虚实，等猎物踏进圈子才闪电出击。",
+          "熔岩天马要防的是火气一上来不计后果烧穿全场；电火灵蛇要防的则是算盘打得太细太密，把原本坦荡的交情盘成了人人自危的心理战。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 从猜测里退一步",
+        "title": "6. 心里犯嘀咕想试探时，二十四小时内直接当面问",
         "paragraphs": [
-          "下次看着一句回复犯嘀咕，先把手机放一会儿。等再拿起来时，看看哪几个字是对方写的，哪一层意思是自己添的。",
-          "如果还惦记着，挑最想知道的那件事问问。"
+          "下次伴侣或合作伙伴的一句敷衍回复、一个微妙眼神让你心里警铃大作，手指已经蠢蠢欲动想去翻聊天记录或发一句阴阳怪气的试探时，立刻给自己踩死急刹车。憋住所有旁敲侧击的小动作，在二十四小时之内直接找对方当面或通个电话敞开问一句：刚才那句话我有点多想，你真实的盘算是什么？",
+          "十回里有九回你会发现，对方只是当时正忙着回邮件或者随口一说，压根没藏你脑补的八百个心眼。把抓内鬼的精力省下来放进正经生意和创作里，你的敏锐度才是无敌的。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是丁巳日柱",
+        "title": "7. 属蛇不等于丁巳日，看清历法规则与画像用途",
         "paragraphs": [
-          "用公历生日就能查当天是否为丁巳日。这里的蛇对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「电火灵蛇」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "蛇年出生的人不一定就是丁巳日柱，六十甲子按天轮流值班，每六十天循环一次。查询自己的准确卡片必须用完整的出生年月日；要是记不准具体出生在几点钟，直接留空别填，免得猜错时辰带偏了整盘参考。",
+          "单张日柱画像不是给谁贴多疑或善妒的诊断书，而是一面照见你敏锐天赋与防御习惯的透亮镜子，出生季节与其余时间坐标还会带来不同侧重。下方附有香港天文台的历法背景资料，看清自己的防备心从哪儿冒头，相处和搞钱都会顺畅太多。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const dingSiDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "生日画像怎么看相处磨合",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]

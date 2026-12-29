@@ -5,19 +5,19 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "Bing Shen Day Pillar (丙申): The Sunset Monkey",
     "description": "Bing Shen (丙申) pairs Yang Fire with the Monkey branch. The Sunset Monkey has an eye for a treat. What happens when two people have very different ideas of a good evening?",
     "topic": "The Sunset Monkey",
-    "introduction": "You know which little restaurant has a west-facing window and when to get there ahead of the line. Years later your friends have forgotten what they ordered. They remember the moment you told them to look up.",
-    "takeaway": "The Sunset Monkey has an eye for a treat. What happens when two people have very different ideas of a good evening?",
+    "introduction": "At position thirty-three in the sixty-day calendar cycle, Bing Shen introduces The Sunset Monkey: a quick-eyed, impeccably dressed monkey basking in warm golden evening light along a lively coast. You walk into a room knowing instinctively how to eat well, dress sharp, and make an ordinary gathering sparkle. Casual observers often mistake you for a carefree pleasure-seeker, completely missing the agile commercial radar underneath that spots what crowds crave long before spreadsheets catch up.",
+    "takeaway": "Your eye for beauty and human appetite is genuine productive capital—lock down automatic savings and domestic boundaries so flair builds lasting wealth instead of fleeting thrills.",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. Bing Shen and the five elements",
+        "title": "1. Golden evening light meets quick-witted agility at day thirty-three",
         "paragraphs": [
-          "Bing Shen is number 33 in the sixty-day cycle. 丙 is Yang Fire, the Day Master. 申 is the Monkey branch. Its main element is Metal. Fire controls Metal. A smith uses heat to shape a piece of metal.",
-          "The Sunset Monkey is DestinyPixel’s illustrated card for Bing Shen. Turn an object in the last light of the evening and even its edge looks gilded."
+          "Bing Shen occupies slot thirty-three in the sixty-day calendar cycle, pairing our character card The Sunset Monkey (金霞灵猴) with the calendar Monkey. As with every day pillar, your birth year animal does not decide this card: anyone born on a Gregorian calendar day marked Bing Shen carries The Sunset Monkey, regardless of which year they arrived.",
+          "Picture warm sunset rays glinting off polished gold while a clever monkey sizes up the whole shoreline at a glance. That scene captures your core tension and charm in plain sight: generous, radiant warmth on the outside paired with a discerning, street-smart eye that refuses to suffer dull, ugly, or joyless routines."
         ],
         "table": {
           "headings": [
-            "Component",
+            "Quick look",
             "Bing Shen"
           ],
           "rows": [
@@ -26,60 +26,60 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "33 / 60"
             ],
             [
-              "Day Master",
-              "丙 · Yang Fire"
+              "Character card",
+              "The Sunset Monkey"
             ],
             [
-              "Day branch",
+              "Day animal",
               "申 · Monkey"
             ],
             [
-              "Principal branch element",
-              "Metal"
+              "Visual mood",
+              "Golden sunset glow over polished surfaces & a stylish monkey"
             ]
           ]
         },
         "sources": [
           {
-            "label": "Hong Kong Observatory: calendar cycle and pillars",
+            "label": "Hong Kong Observatory: the sixty-day calendar cycle",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "Internet Encyclopedia of Philosophy: generating and controlling cycles",
+            "label": "Internet Encyclopedia of Philosophy: classical natural imagery background",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. The little things you pick out",
+        "title": "2. Looks like a bon vivant, quietly running a sharp commercial mind",
         "paragraphs": [
-          "Turn an old tablecloth over, put out a few white saucers and yesterday’s pastries look fresh from the shop. You have a knack for making an ordinary afternoon feel special.",
-          "The trouble comes when a missing cup keeps you hunting through cupboards while the first good story is going around the table."
+          "You carry an unmistakable air of relaxed polish wherever you go. Whether picking a hidden neighborhood bistro, curating the music in a room, or dressing with effortless flair, you know how to squeeze genuine pleasure out of everyday life. Even better, your wit is quick and light—you refuse to grind through problems with brute sweat when a clever shortcut can open the door twice as elegantly.",
+          "The catch is how allergic you are to boredom and plainness. When an experience stops feeling fresh or stops looking presentable, your attention slips out the side door fast. Worse, treating every ordinary week like a celebratory showcase makes it dangerously easy to spend energy and cash maintaining a dazzling lifestyle rather than enjoying quiet, unscripted contentment."
         ]
       },
       {
         "id": "love",
-        "title": "3. Love · A night off for two",
+        "title": "3. Cinema-grade romance on Tuesdays—tested the moment home life turns messy",
         "paragraphs": [
-          "You booked a table for your anniversary. All he wants after work is noodles in his pajamas. Both of you were looking forward to a treat.",
-          "“How about you make the noodles and I’ll go get that cake we like? We could have the window table on Sunday afternoon.”"
+          "Dating The Sunset Monkey feels like stepping into a well-shot romantic comedy. You bring ceremony, humor, and generous warmth without making it feel stiff—turning a Tuesday supper into a memorable date and knowing exactly which gift will light up your partner's eyes. Nobody complains about lack of charm when you are engaged.",
+          "Your danger zone arrives after the honeymoon sheen wears down into unwashed dishes, sweatpants, and predictable weekends. Domestic sloppiness and repetitive routine drain your excitement faster than almost anything, tempting your restless heart to chase flattering novelty outside. Real maturity for this card means keeping firm boundaries outside the house and turning your creative flair toward refreshing life with the partner already beside you."
         ]
       },
       {
         "id": "career",
-        "title": "4. Work · What makes it worth choosing?",
+        "title": "4. Packaging good taste into real profit—provided you lock away untouched principal",
         "paragraphs": [
-          "When you’re choosing lamps for a shop, “this one feels right” gives the buyer very little to go on. Move it next to the fitting room mirror and ask someone in a white shirt to step over.",
-          "Now everyone can see how the shirt changes color under each lamp. They can see what caught your eye."
+          "Grim, clock-punching back-office drudgery buries your best talent alive. You thrive where aesthetic judgment, social warmth, and agile deal-making command high margins: consumer brands, curatorial buying, cross-border trade, food and hospitality concepts, luxury retail, and lifestyle media. What feels like effortless play to you—spotting which flavor, look, or experience people are hungry to pay for—is hard-to-copy commercial instinct.",
+          "Your financial leak rarely sits on the earning side; it sits on the spending side. Because your philosophy leans toward earning money in order to live vividly right now, fast income has a habit of flowing straight back out through generous tabs, upgrades, and impulse treats. Skim an untouchable percentage into locked long-term assets the day revenue lands, before your inner host plans the celebration."
         ]
       },
       {
         "id": "comparison",
-        "title": "5. Bing Shen and Ren Shen",
+        "title": "5. Compare Bing Shen with Ren Shen: curating delight versus decoding mechanics",
         "paragraphs": [
-          "Both are Monkey days. The branch keeps its Metal association. It’s the Day Master that changes from Yang Fire in Bing Shen to Yang Water in Ren Shen.",
-          "Faced with an unfamiliar dessert, the Spring Monkey wonders how it’s made. The Sunset Monkey takes a bite and offers you a spoon."
+          "Place Bing Shen (The Sunset Monkey) beside fellow Monkey card Ren Shen (The Spring Monkey) and you see quick intelligence aimed at two very different targets. The Spring Monkey operates like clear mountain water cutting through rock—obsessed with how complex systems work, unpacking hard problems into crisp, logical answers.",
+          "The Sunset Monkey aims that same quick agility at human appetite, atmosphere, and sensory value. Where The Spring Monkey asks why an engine runs, The Sunset Monkey asks what makes people fall in love with driving it. Pairing your flair for presentation with solid structural discipline makes your projects both irresistible and durable."
         ],
         "sources": [
           {
@@ -90,18 +90,18 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. What would you go back for?",
+        "title": "6. Two grounded habits to keep your sparkle from burning through your reserves",
         "paragraphs": [
-          "Think of a recent outing you loved. If you spent a little less next time, what would you miss too much to give up? What could you happily skip?",
-          "Ask the person who went with you. They may be looking forward to the walk along the river after dinner."
+          "Set up an automatic transfer that moves twenty percent of every paycheck or deal payout into a separate, hard-to-touch reserve account the morning it clears, ensuring your sharp eye builds permanent capital before a single celebratory dinner or wardrobe upgrade gets charged.",
+          "Once a week, spend an entire evening offline enjoying something simple with zero audience—cooking a plain comfort meal at home with your partner or taking a familiar walk with no photos posted—training your senses to relish real closeness without needing a fresh stage."
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. How to check your Day Pillar",
+        "title": "7. Looking up your day card accurately without treating taste as destiny",
         "paragraphs": [
-          "To check for a Bing Shen day, use the year, month and day of your birth in the Gregorian calendar. The Monkey here belongs to the day. Your birth year has its own animal. The date alone is enough for this lookup.",
-          "For the calendar and five elements, see the sources in the first section. DestinyPixel created the Sunset Monkey scenes for reflection, with AI assistance in editing and translation. A date alone can’t predict how someone will act."
+          "Being born in a Monkey year does not make your day card Bing Shen; the sixty-day cycle turns independently day after day across every calendar year. Check your full Gregorian birth date to verify your exact pillar, and leave an unknown birth hour blank rather than guessing.",
+          "Observatory references anchor the calendar math, while The Sunset Monkey portrait reflects common strengths and blind spots around aesthetic sense, fast commerce, and restlessness. Use it to sharpen your financial guardrails and relationship loyalty, not as a forecast of automatic wealth."
         ],
         "sources": [
           {
@@ -109,7 +109,7 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar"
           },
           {
-            "label": "Five elements and relationships",
+            "label": "Character portraits and relationship compatibility",
             "href": "/journal/five-elements-relationship-compatibility"
           }
         ]
@@ -124,19 +124,19 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
     "title": "丙申日柱详解：金霞灵猴",
     "description": "丙申日柱，阳火配申（猴）。金霞灵猴会挑好东西，也懂得和人分享。两个人对“过得舒服”的想法差得很远时，怎么办？",
     "topic": "金霞灵猴",
-    "introduction": "你知道哪家小馆的窗边座位能看见晚霞，几点去还不用排队。这些年朋友们忘了那顿饭点了什么，倒一直记得你让大家抬头的那一刻。",
-    "takeaway": "金霞灵猴会挑好东西，也懂得和人分享。两个人对“过得舒服”的想法差得很远时，怎么办？",
+    "introduction": "排在六十甲子第三十三位的丙申，对应角色卡「金霞灵猴」：漫天晚霞的金晖洒在海岸上，映着一只衣着讲究、眼神活络的灵猴。你天生会吃、会玩、懂审美，走到哪儿都自带一股不紧绷的体面劲儿。外人常以为你只是个爱热闹的享乐派，却没看穿你骨子里的商业灵气——你绝不肯吃死气沉沉的苦，却总能一眼看准大家心甘情愿掏钱的好东西。",
+    "takeaway": "你的挑剔眼光和松弛感染力本身就是摇钱树，只要锁住一笔不动本金、耐住日常柴米油盐的平淡，好日子就能稳稳当当。",
     "sections": [
       {
         "id": "stem-branch",
-        "title": "1. 丙申的五行怎么看",
+        "title": "1. 六十甲子第三十三位：流金晚霞与机敏灵猴的碰撞",
         "paragraphs": [
-          "丙申排在六十甲子的第33位。丙属阳火，叫作日主。申对应猴，本气属金。火克金，可以借炉火里逐渐成形的一件器物来理解。",
-          "「金霞灵猴」是 DestinyPixel 给这张卡起的名字。猴子手里捧着的东西，换个角度看，夕阳就给它镶了道金边。"
+          "丙申位列六十甲子循环的第三十三组，对应原创卡片「金霞灵猴」，日历生肖为猴。照例先把日历常识讲透：出生在丙申日，跟属不属猴没有半点绑定关系，六十日循环天天往下滚，不管你哪一年出生，只要公历生日那天对上丙申，这张卡说的就是你。",
+          "落日余晖照在锃亮器物上的流光溢彩，加上灵猴眼观六路的机灵劲，正好拼出你的本色：既要有热气腾腾的生活兴致，又挑剔质感与场面。日历符号当然不会直接往谁兜里塞钱，但这幅画面一下就能点破你为什么宁可动脑子找巧劲，也绝不肯闷头熬苦力。"
         ],
         "table": {
           "headings": [
-            "组成",
+            "速查项",
             "丙申"
           ],
           "rows": [
@@ -145,60 +145,60 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
               "33 / 60"
             ],
             [
-              "日主",
-              "丙 · 阳火"
+              "卡片称号",
+              "金霞灵猴"
             ],
             [
-              "日支",
+              "日支生肖",
               "申 · 猴"
             ],
             [
-              "地支本气",
-              "金"
+              "画面底色",
+              "漫天金霞余晖与衣着讲究的机敏灵猴"
             ]
           ]
         },
         "sources": [
           {
-            "label": "香港天文台：干支循环与四柱",
+            "label": "香港天文台：六十甲子历法循环说明",
             "href": "https://www.hko.gov.hk/en/gts/time/stemsandbranches.htm"
           },
           {
-            "label": "哲学网络百科全书：五行相生与相克",
+            "label": "哲学网络百科全书：传统自然意象背景参考",
             "href": "https://iep.utm.edu/wuxing/"
           }
         ]
       },
       {
         "id": "personality",
-        "title": "2. 好眼光藏在小地方",
+        "title": "2. 走到哪儿都自带体面松弛感，绝不肯吃死气沉沉的闷苦",
         "paragraphs": [
-          "一条旧桌布翻过来用，搁几只白瓷碟，连昨晚剩的点心都像刚买的。你很会挑出平常日子里值得多看一眼的东西。",
-          "可要是杯子少一只都让你扫兴，客人来了，你还在厨房里翻柜子，就错过头一轮笑话了。"
+          "跟金霞灵猴做朋友是一件特别痛快的事。你鬼点子多、接梗又快，哪怕是普通聚餐，你也能挑出全城最对味的小馆子，三言两语把冷清场子烘得笑声不断。你干活也讲灵气，最擅长四两拨千斤，别人吭哧吭哧熬三天通宵的死活，你换个角度借把力就能漂亮交差。",
+          "你的软肋在于太怕无聊、太爱体面。只要一件事失掉了新鲜漂亮的外壳，进入灰头土脸的重复打磨，你的心思立刻就开始长草。而且你骨子里信奉赚钱就是为了痛快享受当下，有时为了撑住那份潇洒好看的场面，明明兜里该踩刹车了，手还是忍不住往外散。"
         ]
       },
       {
         "id": "love",
-        "title": "3. 感情 · 两个人的好日子",
+        "title": "3. 恋爱仪式感拉满像演电影，死穴是受不了邋遢无趣的日子",
         "paragraphs": [
-          "你精心订了座，他下班只想穿着旧睡衣吃面。谁都盼着好好过个纪念日，偏偏想的全是两样。",
-          "“那今晚你煮面，我去买块咱俩都爱吃的蛋糕。窗边那张桌子，咱们周日下午去坐？”"
+          "跟你谈恋爱，体验感绝对是一等一的好。你天生懂浪漫、有风度，不需要等到纪念日，普通周二下班你也能顺手带束花、找家微风舒服的露台餐厅，把平淡日子过得有滋有味。谁被你用心哄过，都很难忘掉那份明朗又松快的甜。",
+          "可你的感情翻车点也往往出在热恋期之后。你最受不了日子变得邋遢、沉闷、一眼望到头——一旦家里堆满没叠的衣服、伴侣不再收拾自己、每天对话只剩水电煤账单，你那颗爱热闹的心就容易躁动往外飘。别把外头的新鲜感当解药，守住跟异性的分寸边界，把你造浪漫的脑洞拿回自家屋里翻新日常，才配得上长久安稳。"
         ]
       },
       {
         "id": "career",
-        "title": "4. 工作 · 说清好在哪儿",
+        "title": "4. 死坐班熬工时最埋没你，把好眼光变成生意还得硬锁不动本金",
         "paragraphs": [
-          "帮店里挑灯，光说“这一盏有味道”，采购的人没法跟你一起选。把灯移到试衣镜边，再请人穿件白衬衫过来。",
-          "两盏灯下白衬衫的颜色差多少，谁都能看懂。你的眼光有了让人信服的理由。"
+          "千万别去那种按打卡时长算苦劳的枯燥岗位耗着，不出三个月你就想拍桌子走人。你天生该吃品味与活络生意的饭：新消费品牌、买手选品、跨境商贸、餐饮美食策展、时尚生活媒体或高端销售。大众还没察觉流行什么，你的鼻子早就闻到商机了，好审美在别人那儿是花钱，在你这儿就是硬核生产力。",
+          "你在钱上唯一的窟窿不是赚不到，而是留不住。来钱顺的时候请客买单、升级装备眼睛都不眨，左手进右手出，忙活一年回头看账面还是空荡荡。给自己设一道死命令：每笔进账先切出两成转进打死不动的大额存单或稳健资产里，剩下的再拿去潇洒。"
         ]
       },
       {
         "id": "comparison",
-        "title": "5. 丙申和壬申放在一起看",
+        "title": "5. 与壬申源泉灵猴对照：一个深挖底层逻辑，一个玩转人心审美",
         "paragraphs": [
-          "这两天的日支都是申，生肖同为猴，本气属金。再看前一个字，丙属阳火，壬属阳水。",
-          "源泉灵猴遇上新口味，想知道是怎么做的。金霞灵猴先尝一口，转头问你要不要也来一份。"
+          "同样是机敏过人的灵猴卡，把丙申「金霞灵猴」和壬申「源泉灵猴」摆在一块儿，聪明劲使在了完全不同的赛道上。源泉灵猴像山涧里奔涌不息的活水，最痴迷拆解事物底层的运转逻辑，非要把一道难题的来龙去脉琢磨透才痛快。",
+          "金霞灵猴则把这份灵气全投在了人的感受、审美与场面上：源泉灵猴研究机器为什么转得快，金霞灵猴一眼看穿什么样的外观和体验能让人抢着买单。做项目时要是能拉上一个爱抠底层逻辑的搭档互补，你的好品味就能站得又靓又稳。"
         ],
         "sources": [
           {
@@ -209,18 +209,18 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
       },
       {
         "id": "everyday-practice",
-        "title": "6. 哪一笔花得值",
+        "title": "6. 锁住本金、卸下舞台：让好日子越过越厚的两条日常铁律",
         "paragraphs": [
-          "想想最近一次玩得尽兴的出门经历。要是下回花销少一些，哪一件事你最舍不得省掉，哪一件可以免了？",
-          "也问问同行的人。他惦记的也许只是饭后那一段沿河的路。"
+          "发薪或回款当天立刻触发自动划转，先把两成收入锁进平时不绑快捷支付的独立账户里，逼自己先攒下压舱底本，再安排聚餐、旅行和心头好消费，彻底断掉赚快钱花更快的手癖。",
+          "每周挑一个晚上彻底关掉社交秀场，不拍照、不发动态、不凑局，在家跟伴侣切盘水果聊聊天，或者独自散步看晚霞。当你不需要观众也能把普通夜晚过出滋味，你的松弛感才真正扎下了根。"
         ]
       },
       {
         "id": "calculation-and-context",
-        "title": "7. 怎样查自己是不是丙申日柱",
+        "title": "7. 按公历生日查准卡片，好品味还要靠真自律兜底",
         "paragraphs": [
-          "用公历生日就能查当天是否为丙申日。这里的猴对应出生日，出生年的属相另算。记不清时辰，也可以按日期查。",
-          "历法和五行的参考资料在第一节。本站为「金霞灵猴」写的生活片段有 AI 协助编辑和翻译。一个人的性情，还得在相处中慢慢了解。"
+          "属猴不代表就是丙申日，日柱只看你公历出生那一天落在六十甲子的哪一格。查询时填准公历年月日，不知道具体出生几点钟就留空，绝不靠瞎猜凑数。",
+          "天文台历法表负责校准日期坐标，金霞灵猴的画像则帮你照见自己在审美变现、花钱手松与感情耐性上的真实习气。看清长板去挣体面钱，盯紧短板守住家底与身边人，这张卡才算用到了刀刃上。"
         ],
         "sources": [
           {
@@ -228,7 +228,7 @@ export const bingShenDepth: Record<"en" | "zh" | "ru", JournalTranslation> = {
             "href": "/journal/what-is-a-day-pillar?locale=zh"
           },
           {
-            "label": "五行与关系的解释边界",
+            "label": "性格画像与亲密关系相处边界",
             "href": "/journal/five-elements-relationship-compatibility?locale=zh"
           }
         ]
