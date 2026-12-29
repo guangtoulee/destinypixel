@@ -9,6 +9,7 @@ import { normalizeReportLocale } from "@/lib/report-i18n";
 import { journalLanguageTags, journalToolsHref } from "@/lib/journal-locales";
 import { sectionHref } from "@/lib/section-journeys";
 import { browseDirectory, type ToolGroup } from "@/lib/tool-directory";
+import { currentHomeReportOffer } from "@/lib/product-facts-server";
 import styles from "./tools.module.css";
 
 type PageProps = { searchParams?: Promise<{ locale?: string }> };
@@ -48,7 +49,7 @@ const groups: ToolGroup[] = ["question", "birth", "relationships", "observe", "g
 export default async function ToolsPage({ searchParams }: PageProps) {
   const locale = normalizeReportLocale((await searchParams)?.locale ?? "en");
   const text = copy[locale];
-  const items = browseDirectory(locale);
+  const items = browseDirectory(locale, currentHomeReportOffer());
   const catalogue = groups.map(group => items.filter(item => item.group === group));
   const schema = {
     "@context": "https://schema.org",

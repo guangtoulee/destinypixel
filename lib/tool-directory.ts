@@ -1,4 +1,5 @@
 import type { ReportLocale } from "./report-i18n";
+import type { HomeReportOffer } from "./home-offer";
 import { toTraditional } from "./journal-locales";
 import { studioEntry, studioPath } from "./tarot-studio/entry";
 
@@ -9,7 +10,6 @@ export type DirectoryTool = {
   key: string;
   path: string;
   group: ToolGroup;
-  bilingual?: boolean;
   en: Summary;
   zh: Summary;
   ru: Summary;
@@ -57,16 +57,16 @@ export const directoryTools: DirectoryTool[] = [
     ru: ["Натальная карта", "Дата, местное время и место рождения", "Узнайте знаки Солнца, Луны и асцендент. Выберите планету или аспект на карте."],
   },
   {
-    key: "day-pillar", path: "/day-pillar", group: "birth", bilingual: true,
+    key: "day-pillar", path: "/day-pillar", group: "birth",
     en: ["Quick Day Pillar card", "Birth date", "A birthday card using a civil midnight day boundary."],
     zh: ["生日卡速查", "公历生日", "按公历午夜换日，快速查日柱意象卡。"],
     ru: ["Карточка столпа дня", "Дата рождения", "Быстрый расчёт с началом суток в полночь."],
   },
   {
     key: "birth-map", path: "/", group: "birth",
-    en: ["BaZi and astrology report", "Name, date, time, city and gender option", "Compare the Four Pillars and your birth chart. Preview first, with an optional paid report."],
-    zh: ["八字与星盘报告", "姓名、生日、时间、城市和性别选项", "将八字四柱、五行与星盘放在一起看。可先预览，完整报告另付费。"],
-    ru: ["Ба-цзы и натальная карта", "Имя, дата, время, город и пол", "Сопоставьте четыре столпа с натальной картой. После бесплатного просмотра можно купить полный отчёт."],
+    en: ["BaZi and astrology report", "Name, date, time, city and gender option", "Preview your Four Pillars and birth chart together for free."],
+    zh: ["八字与星盘报告", "姓名、生日、时间、城市和性别选项", "免费预览八字四柱、五行和星盘。"],
+    ru: ["Ба-цзы и натальная карта", "Имя, дата, время, город и пол", "Бесплатно сравните четыре столпа с натальной картой."],
   },
   {
     key: "compatibility", path: "/compatibility", group: "relationships",
@@ -75,7 +75,7 @@ export const directoryTools: DirectoryTool[] = [
     ru: ["Совместимость пары", "Две даты и города, время по желанию", "Сравните животных дня и пять стихий. Если оба времени известны, добавятся аспекты планет."],
   },
   {
-    key: "year_2027", path: "/2027", group: "relationships", bilingual: true,
+    key: "year_2027", path: "/2027", group: "relationships",
     en: ["Your 2027 guide", "Birth date and place, time optional", "Explore all twelve months through BaZi and planetary transits."],
     zh: ["2027 丁未流年手册", "生日与出生地点，时辰可未知", "分开看八字流年与星盘行运，按月浏览一整年的提示。"],
     ru: ["Ваш 2027 год", "Дата и место рождения, время по желанию", "Изучите год по месяцам с точки зрения Ба-цзы и транзитов планет."],
@@ -130,9 +130,7 @@ const galleries: DirectoryTool[] = [
 ];
 
 export function toolLocale(tool: DirectoryTool, locale: DirectoryLocale) {
-  if (tool.key === "tarot-studio") return studioEntry(locale).lang;
-  if (!tool.bilingual) return locale;
-  return locale.startsWith("zh") ? "zh" : "en";
+  return tool.key === "tarot-studio" ? studioEntry(locale).lang : locale;
 }
 
 export function directoryToolHref(tool: DirectoryTool, locale: DirectoryLocale) {
@@ -141,18 +139,32 @@ export function directoryToolHref(tool: DirectoryTool, locale: DirectoryLocale) 
   return tool.key === "birth-map" ? `${path}#report` : path;
 }
 
-export function directoryCopy(tool: DirectoryTool, locale: DirectoryLocale) {
-  const [label, prepare, result] = tool[locale] ?? tool.zh.map(toTraditional);
-  const suffix = toolLocale(tool, locale) === locale ? "" : locale === "ru" ? " (EN)" : "（簡體）";
-  return { name: label + suffix, prepare, result };
+// Only the live directory receives an offer. Keep checkout terms out of the static search index.
+function reportNote(locale: DirectoryLocale, offer: HomeReportOffer) {
+  const gift = offer.firstFree;
+  const price = offer.available && offer.amount;
+  const notes = {
+    en: [gift && "Your first full report is free, one per account.", price && (gift ? `Additional reports cost US$${price} each.` : `Full reports cost US$${price} each.`)],
+    zh: [gift && "每个账号首份完整报告免费。", price && (gift ? `从第二份起，每份 ${price} 美元。` : `完整报告每份 ${price} 美元。`)],
+    "zh-TW": [gift && "每個帳號首份完整報告免費。", price && (gift ? `從第二份起，每份 ${price} 美元。` : `完整報告每份 ${price} 美元。`)],
+    ru: [gift && "Первый полный отчёт бесплатный, один на аккаунт.", price && (gift ? `Каждый следующий стоит US$${price}.` : `Полный отчёт стоит US$${price}.`)],
+  };
+  return notes[locale].filter(Boolean).join(locale.startsWith("zh") ? "" : " ");
 }
 
-export function browseDirectory(locale: DirectoryLocale) {
+export function directoryCopy(tool: DirectoryTool, locale: DirectoryLocale, offer?: HomeReportOffer) {
+  const [label, prepare, result] = tool[locale] ?? tool.zh.map(toTraditional);
+  const suffix = toolLocale(tool, locale) === locale ? "" : " (EN)";
+  const note = tool.key === "birth-map" && offer ? reportNote(locale, offer) : "";
+  return { name: label + suffix, prepare, result: [result, note].filter(Boolean).join(locale.startsWith("zh") ? "" : " ") };
+}
+
+export function browseDirectory(locale: DirectoryLocale, offer?: HomeReportOffer) {
   return [portrait, ...directoryTools, ...galleries].map(tool => ({
     key: tool.key,
     group: tool.group,
     lang: toolLocale(tool, locale),
     href: directoryToolHref(tool, locale),
-    ...directoryCopy(tool, locale),
+    ...directoryCopy(tool, locale, offer),
   }));
 }

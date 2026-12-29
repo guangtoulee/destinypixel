@@ -18,6 +18,14 @@ test("document language follows the actual report and article locale normalizers
   }
 });
 
+test("the 2026 review root language follows its three page editions, without report aliases", () => {
+  assert.equal(queryDocumentLanguage("/2026", "zh"), "zh-CN");
+  assert.equal(queryDocumentLanguage("/2026", "zh-TW"), "zh-TW");
+  for (const locale of ["en", "ru", "cn", "tw", "zh-Hant", "zh-Hans", "invalid", "", null, undefined]) {
+    assert.equal(queryDocumentLanguage("/2026", locale), "en");
+  }
+});
+
 test("the Tai Sui page stays bilingual", () => {
   for (const path of ["/taisui"]) {
     for (const locale of inputs) assert.equal(queryDocumentLanguage(path, locale), locale === "zh" ? "zh-CN" : "en", `${path}?locale=${locale}`);

@@ -4,6 +4,7 @@ import { privateJson } from "@/lib/commerce/http";
 import { limitCommerceAction } from "@/lib/commerce/rate-limit";
 import { MemberAuthError } from "@/lib/member-auth-security";
 import { generateCelestialReading, type CelestialReading } from "./ai";
+import { tarotFailureReason } from "./tarot-fallback";
 import { generateNatalReading, type NatalReadingPayload } from "./natal-reading-ai";
 import type { NatalReading } from "./natal-reading";
 import type { ReportLocale } from "@/lib/report-i18n";
@@ -56,12 +57,11 @@ export async function celestialInterpret(
       throw e;
     }
   } catch (error) {
+    const limited = error instanceof MemberAuthError && error.status === 429;
     return privateJson({
       reading: null,
-      status:
-        error instanceof MemberAuthError && error.status === 429
-          ? "limited"
-          : "unavailable",
+      status: limited ? "limited" : "unavailable",
+      ...(kind === "tarot" && { reason: limited ? "rate_limit" : tarotFailureReason(error) }),
     });
   }
 }

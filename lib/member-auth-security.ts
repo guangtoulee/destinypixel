@@ -97,7 +97,7 @@ export function assertSameOriginMemberMutation(request: Request) {
   }
 }
 
-export async function readMemberAuthBody(request: Request): Promise<Record<string, unknown>> {
+export async function readMemberAuthBody(request: Request, maxBytes = 8192): Promise<Record<string, unknown>> {
   if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
     throw new MemberAuthError("INVALID_REQUEST", "请求格式无效。", 415);
   }
@@ -109,7 +109,7 @@ export async function readMemberAuthBody(request: Request): Promise<Record<strin
     const next = await reader.read();
     if (next.done) break;
     size += next.value.byteLength;
-    if (size > 8192) {
+    if (size > maxBytes) {
       await reader.cancel();
       throw new MemberAuthError("REQUEST_TOO_LARGE", "请求内容过长。", 413);
     }

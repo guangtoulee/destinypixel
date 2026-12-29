@@ -14,7 +14,9 @@ export async function POST(request: Request) {
   try {
     assertMutation(request);
     const ip = celestialGuard(request),
-      raw = await readBody(request),
+      // 3,500 UTF-16 units of localized text plus up to 78 cards can
+      // exceed the default 8 KiB. Field and card limits still apply below.
+      raw = await readBody(request, 32 * 1024),
       draw = parseTarotInput(raw, true),
       locale = normalizeReportLocale(
         typeof raw.locale === "string" ? raw.locale : "en",

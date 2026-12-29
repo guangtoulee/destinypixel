@@ -20,6 +20,7 @@ import type { NatalReading } from "@/lib/celestial/natal-reading";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { AstrologyRequestError, requestChart, requestInterpretation } from "@/lib/celestial/astrology-request";
 import { astrologyFeedback } from "@/lib/celestial/astrology-feedback";
+import { readBirthFields } from "@/lib/celestial/astrology-fields";
 import { trackToolEvent } from "@/lib/analytics";
 import { ChartWheel, type ChartSelection } from "./chart-wheel";
 import { YearReviewLink } from "./year-review-link";
@@ -36,6 +37,49 @@ const chartGuideLabels: Record<ReportLocale, string> = {
   "zh-TW": "太陽、月亮和上升星座怎麼看？",
   ru: "Как читать Солнце, Луну и асцендент вместе",
 };
+
+const fieldCopy = {
+  en: { hour: "Hour", minute: "Minute", date: "Check the date. Use year-month-day, for example 2000-03-20.", time: "Enter hours and minutes, for example 08:30 or 20:30. Leave out the seconds." },
+  zh: { hour: "时", minute: "分", date: "请核对公历年月日，按 2000-03-20 这样的格式填写。", time: "请用 24 小时制，只填时和分。早上 8 点半填 08:30，晚上填 20:30。" },
+  "zh-TW": { hour: "時", minute: "分", date: "請核對西元年月日，按 2000-03-20 這樣的格式填寫。", time: "請用 24 小時制，只填時和分。早上 8 點半填 08:30，晚上填 20:30。" },
+  ru: { hour: "Часы", minute: "Минуты", date: "Проверьте дату. Укажите год, месяц и день, например 2000-03-20.", time: "Укажите часы и минуты без секунд, например 08:30 или 20:30." },
+};
+const clockOptions = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, "0"));
+
+function BirthClock({ locale, label, invalid }: { locale: ReportLocale; label: string; invalid: boolean }) {
+  const [split, setSplit] = useState(false);
+  const native = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    // Choose once so rotating a phone never clears an entered time.
+    if (!native.current?.value && window.matchMedia?.("(max-width: 700px), (pointer: coarse)").matches) {
+      setSplit(true);
+    }
+  }, []);
+  const copy = fieldCopy[locale];
+  if (!split) return (
+    <label>
+      {label}
+      <input ref={native} type="time" name="time" placeholder="08:30" required
+        aria-invalid={invalid || undefined} aria-describedby={invalid ? "cel-birth-error" : undefined} />
+    </label>
+  );
+  return (
+    <div className="cel-birth-clock" role="group" aria-label={label}>
+      <span>{label}</span>
+      <div>
+        <select name="hour" aria-label={copy.hour} defaultValue="" required>
+          <option value="" disabled>{copy.hour}</option>
+          {clockOptions.slice(0, 24).map(v => <option key={v} value={v}>{v}</option>)}
+        </select>
+        <span aria-hidden="true">:</span>
+        <select name="minute" aria-label={copy.minute} defaultValue="" required>
+          <option value="" disabled>{copy.minute}</option>
+          {clockOptions.map(v => <option key={v} value={v}>{v}</option>)}
+        </select>
+      </div>
+    </div>
+  );
+}
 
 export default function AstrologyExperience({
   locale,
@@ -66,6 +110,7 @@ export default function AstrologyExperience({
     [zone, setZone] = useState(""),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
+    [invalidField, setInvalidField] = useState<"date" | "time" | null>(null),
     [selected, setSelected] = useState("Sun"),
     [tab, setTab] = useState("planets"),
     [house, setHouse] = useState(0),
@@ -123,18 +168,35 @@ export default function AstrologyExperience({
     setAiStatus("");
     setBusy(false);
     setError("");
+    setInvalidField(null);
   }
   const city = place.manual ? "custom" : place.city?.id;
   function invalidateChart() {
     if (busy || !isDemo) resetResult();
-    else if (error) setError("");
+    else if (error) {
+      setError("");
+      setInvalidField(null);
+    }
   }
   async function calculate(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    resetResult();
+    trackToolEvent("tool_start", "astrology");
+    const fields = readBirthFields(data);
+    if (!fields.ok) {
+      setInvalidField(fields.field);
+      setError(fields.reason === "unsupported-year"
+        ? astrologyFeedback(fields.reason, locale)
+        : fieldCopy[locale][fields.field]);
+      trackToolEvent("tool_error", "astrology", fields.reason, fields.field);
+      const control = e.currentTarget.elements.namedItem(fields.field);
+      if (control instanceof HTMLElement) control.focus();
+      return;
+    }
     const payload = {
-      birthDate: data.get("date"),
-      birthTime: data.get("time"),
+      birthDate: fields.birthDate,
+      birthTime: fields.birthTime,
       cityId: city,
       ...(city === "custom" ? {
         latitude: Number(data.get("latitude")),
@@ -143,11 +205,9 @@ export default function AstrologyExperience({
       } : {}),
       locale,
     };
-    resetResult();
     const abort = new AbortController();
     formController.current = abort;
     setBusy(true);
-    trackToolEvent("tool_start", "astrology");
     let next: NatalChart;
     try {
       next = await requestChart(payload, abort.signal);
@@ -164,7 +224,7 @@ export default function AstrologyExperience({
     setChart(next);
     setDemo(false);
     input.current = payload;
-    trackToolEvent("tool_success", "astrology");
+    trackToolEvent("tool_success", "astrology", undefined, fields.kind);
     try {
       results.current?.scrollIntoView({ behavior: enterOrbit ? "instant" : "smooth", block: "start" });
     } catch { /* Scrolling is optional on older mobile browsers. */ }
@@ -220,23 +280,24 @@ export default function AstrologyExperience({
               <Orbit size={26} />
             </div>
             <h2>{c.formTitle}</h2>
-            <div className="cel-field-pair">
+            <div className="cel-field-pair cel-birth-fields">
               <label>
                 {c.date}
                 <input
                   type="date"
                   ref={birthDate}
                   name="date"
+                  placeholder="2000-03-20"
+                  aria-invalid={invalidField === "date" || undefined}
+                  aria-describedby={invalidField === "date" ? "cel-birth-error" : undefined}
                   required
                   min="1800-01-01"
                   max="2100-12-31"
                 />
               </label>
-              <label>
-                {c.time}
-                <input type="time" name="time" required />
-              </label>
+              <BirthClock label={c.time} locale={locale} invalid={invalidField === "time"} />
             </div>
+            {invalidField && <p className="cel-error cel-birth-error" role="alert" id="cel-birth-error">{error}</p>}
             <label>
               {c.city}
               <BirthCityInput
@@ -296,7 +357,7 @@ export default function AstrologyExperience({
               {busy ? c.loading : enterOrbit ? orbitText.create : c.calculate}
               <ArrowUpRight size={18} />
             </button>
-            {error && (
+            {error && !invalidField && (
               <p role="alert" className="cel-error">
                 {error}
               </p>

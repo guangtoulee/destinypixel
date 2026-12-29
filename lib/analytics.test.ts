@@ -224,3 +224,30 @@ test("only fixed astrology failure codes reach analytics, never arbitrary detail
     else Reflect.deleteProperty(globalThis, "window");
   }
 });
+
+test("tarot fallback reasons and astrology input categories stay fixed and scoped", () => {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "window");
+  const fakeWindow = {} as Window;
+  Object.defineProperty(globalThis, "window", { configurable: true, value: fakeWindow });
+  try {
+    trackToolEvent("tool_fallback", "tarot", "upstream_rate_limit");
+    trackToolEvent("tool_fallback", "tarot", "parse_error");
+    trackToolEvent("tool_fallback", "tarot", "invalid-date-time");
+    trackToolEvent("tool_fallback", "tarot", "private text" as never);
+    trackToolEvent("tool_success", "tarot", "timeout", "meridiem");
+    trackToolEvent("tool_error", "astrology", "invalid-date-time", "time");
+    trackToolEvent("tool_error", "astrology", "invalid-date-time", "09:30" as never);
+    trackToolEvent("tool_success", "astrology", undefined, "short_hour");
+    trackToolEvent("tool_success", "astrology", undefined, "2000-01-01" as never);
+    const tarot = { tool: "tarot", area: "main" };
+    const astro = { tool: "astrology", area: "main" };
+    assert.deepEqual(fakeWindow.vaq?.slice(1).map(([, event]) => (event as { data: unknown }).data), [
+      { ...tarot, reason: "upstream_rate_limit" }, { ...tarot, reason: "parse_error" }, tarot, tarot, tarot,
+      { ...astro, reason: "invalid-date-time", inputKind: "time" },
+      { ...astro, reason: "invalid-date-time" }, { ...astro, inputKind: "short_hour" }, astro,
+    ]);
+  } finally {
+    if (previous) Object.defineProperty(globalThis, "window", previous);
+    else Reflect.deleteProperty(globalThis, "window");
+  }
+});

@@ -1860,6 +1860,28 @@ body:has(.cel-page) {min-width:0;}
 .cel-astrology-page .cel-form :is(input, select) { border-color: #d8cfbf; background: #fffefc; color: var(--cel-ink); }
 .cel-astrology-page .cel-form :is(input, select):focus-visible { outline: 2px solid var(--cel-violet); outline-offset: 2px; }
 .cel-astrology-page .cel-form label { justify-content: end; min-width: 0; }
+.cel-birth-clock {
+  display: grid;
+  align-content: end;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cel-birth-clock > div {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.cel-astrology-page .cel-birth-clock select {
+  height: 48px;
+  padding-block: 0;
+  font-weight: 400;
+}
+.cel-astrology-page .cel-birth-clock select:invalid { color: #645e72; }
+.cel-astrology-page .cel-form [aria-invalid="true"] { border-color: #9c576a; }
+.cel-form .cel-birth-error { padding: 0; margin: -4px 0 0; }
 .cel-astrology-page .cel-chart-stage {
   border: 1px solid var(--cel-line);
   padding: 16px 12px 24px;
@@ -1917,6 +1939,9 @@ body:has(.cel-page) {min-width:0;}
 }
 @media (max-width: 380px) {
   .cel-astrology-page .cel-form .cel-field-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 540px), (pointer: coarse) and (min-width: 1001px) {
+  .cel-astrology-page .cel-form .cel-birth-fields { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   .cel-astrology-page .cel-button, .cel-astrology-page .cel-planet-disc, .cel-astrology-page .cel-aspect-line { transition: none; }

@@ -1,4 +1,5 @@
-import { isAstrologyErrorReason, type AstrologyErrorReason } from "./celestial/astrology-errors";
+import { isAstrologyErrorReason, isAstrologyInputKind, type AstrologyErrorReason, type AstrologyInputKind } from "./celestial/astrology-errors";
+import { isTarotFallbackReason, type TarotFallbackReason } from "./celestial/tarot-fallback";
 import { track } from "@vercel/analytics";
 
 export const analyticsTools = [
@@ -40,7 +41,11 @@ export function isAnalyticsTestVisit(): boolean {
 }
 
 /** Only fixed product identifiers and allowlisted failure codes are sent, never field values or generated content. */
-export function trackToolEvent(event: ToolEvent, tool: AnalyticsTool, reason?: AstrologyErrorReason) {
+export function trackToolEvent(
+  event: ToolEvent, tool: AnalyticsTool,
+  reason?: AstrologyErrorReason | TarotFallbackReason,
+  inputKind?: AstrologyInputKind,
+) {
   try {
     if (typeof window === "undefined" || isAnalyticsTestVisit() || !analyticsTools.includes(tool) || !toolEvents.includes(event)) return;
     if (!window.va) {
@@ -54,8 +59,13 @@ export function trackToolEvent(event: ToolEvent, tool: AnalyticsTool, reason?: A
       });
     }
     const data = { tool, area: tool.startsWith("prompt_") ? "prompt" : "main" };
-    if (event === "tool_error" && tool === "astrology" && isAstrologyErrorReason(reason)) {
+    if (event === "tool_fallback" && tool === "tarot" && isTarotFallbackReason(reason)) {
       track(event, { ...data, reason });
+    } else if (event === "tool_error" && tool === "astrology" && isAstrologyErrorReason(reason)) {
+      const field = reason === "invalid-date-time" && (inputKind === "date" || inputKind === "time") ? { inputKind } : {};
+      track(event, { ...data, reason, ...field });
+    } else if (event === "tool_success" && tool === "astrology" && isAstrologyInputKind(inputKind)) {
+      track(event, { ...data, inputKind });
     } else {
       track(event, data);
     }

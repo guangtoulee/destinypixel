@@ -14,3 +14,10 @@ export type AstrologyErrorReason = (typeof reasons)[number];
 export function isAstrologyErrorReason(value: unknown): value is AstrologyErrorReason {
   return typeof value === "string" && reasons.some(reason => reason === value);
 }
+
+// Coarse, fixed form categories only. No raw field or free-form mask.
+const inputKinds = ["date", "time", "short_hour", "fullwidth", "dot", "meridiem", "local_date"] as const;
+export type AstrologyInputKind = (typeof inputKinds)[number];
+export function isAstrologyInputKind(value: unknown): value is AstrologyInputKind {
+  return inputKinds.some(kind => kind === value);
+}

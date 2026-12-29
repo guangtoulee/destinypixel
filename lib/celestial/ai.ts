@@ -1,38 +1,8 @@
 import { languagePromptRules, type ReportLocale } from "@/lib/report-i18n";
-export type CelestialReading = {
-  summary: string;
-  sections: Array<{ title: string; body: string }>;
-  reflection: string;
-};
-export function parseCelestialReading(raw: string): CelestialReading {
-  if (raw.length > 16000) throw new Error("INVALID_AI_RESPONSE");
-  const value = JSON.parse(raw);
-  const text = (v: unknown, max: number) => {
-    if (
-      typeof v !== "string" ||
-      v.trim().length < 3 ||
-      v.length > max ||
-      /[<>]|https?:\/\//i.test(v)
-    )
-      throw new Error("INVALID_AI_RESPONSE");
-    return v.trim();
-  };
-  if (
-    !value ||
-    !Array.isArray(value.sections) ||
-    value.sections.length < 3 ||
-    value.sections.length > 6
-  )
-    throw new Error("INVALID_AI_RESPONSE");
-  return {
-    summary: text(value.summary, 1400),
-    sections: value.sections.map((s: { title: unknown; body: unknown }) => ({
-      title: text(s.title, 120),
-      body: text(s.body, 2200),
-    })),
-    reflection: text(value.reflection, 700),
-  };
-}
+import { parseCelestialReading, type CelestialReading } from "./tarot-reading";
+import { tarotHttpError, TarotReadingError } from "./tarot-fallback";
+export { parseCelestialReading, type CelestialReading } from "./tarot-reading";
+
 export async function generateCelestialReading(
   kind: "astrology" | "tarot",
   data: unknown,
@@ -76,11 +46,13 @@ export async function generateCelestialReading(
       }),
     },
   );
-  if (!response.ok) throw new Error("AI_UNAVAILABLE");
+  if (!response.ok) throw tarotHttpError(response.status, true);
   const body = (await response.json()) as {
     choices?: Array<{ finish_reason?: string; message?: { content?: string } }>;
   };
-  if (body.choices?.[0]?.finish_reason !== "stop")
-    throw new Error("AI_INCOMPLETE");
-  return parseCelestialReading(body.choices[0].message?.content || "");
+  const choice = body?.choices?.[0];
+  if (!choice?.finish_reason) throw new TarotReadingError("parse_error");
+  if (choice.finish_reason !== "stop") throw new TarotReadingError("incomplete");
+  if (typeof choice.message?.content !== "string") throw new TarotReadingError("parse_error");
+  return parseCelestialReading(choice.message.content);
 }

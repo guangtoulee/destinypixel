@@ -26,7 +26,8 @@ import {
 import type { ReportLocale } from "@/lib/report-i18n";
 import type { CelestialCopy } from "@/lib/celestial/copy";
 import type { CardInfo } from "@/lib/celestial/tarot-meanings";
-import type { CelestialReading } from "@/lib/celestial/ai";
+import { readTarotResponse, type CelestialReading } from "@/lib/celestial/tarot-reading";
+import { tarotFailureReason } from "@/lib/celestial/tarot-fallback";
 import {
   initialTable,
   shuffleDeck,
@@ -516,7 +517,7 @@ export default function TarotExperience({
   }, [ready, table.cards]);
 
   async function interpret() {
-    if (!ready || busy) return;
+    if (!ready || busy || reading || (controller.current && !controller.current.signal.aborted)) return;
     if (!question.trim()) {
       setQuestionError(true);
       questionInput.current?.focus();
@@ -526,7 +527,6 @@ export default function TarotExperience({
       });
       return;
     }
-    controller.current?.abort();
     const abort = new AbortController();
     controller.current = abort;
     const rev = revision.current;
@@ -551,18 +551,15 @@ export default function TarotExperience({
         }),
         signal: request.signal,
       });
-      const b = await r.json();
+      const next = await readTarotResponse(r);
+      if (!abort.signal.aborted && rev === revision.current) setReading(next);
+    } catch (error) {
+      // Editing the question, dealing again or leaving the page is not a failure.
       if (abort.signal.aborted || rev !== revision.current) return;
-      if (b.reading) setReading(b.reading);
-      else {
-        setStatus(b.status || "unavailable");
-        trackToolEvent("tool_fallback", "tarot");
-      }
-    } catch {
-      if (!abort.signal.aborted && rev === revision.current) {
-        setStatus("unavailable");
-        trackToolEvent("tool_fallback", "tarot");
-      }
+      const reason = tarotFailureReason(error, request.signal);
+      // Only the site's own limit means the visitor has used their free quota.
+      setStatus(reason === "rate_limit" ? "limited" : "unavailable");
+      trackToolEvent("tool_fallback", "tarot", reason);
     } finally {
       request.dispose();
       if (controller.current === abort) controller.current = null;
