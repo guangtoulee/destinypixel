@@ -26,6 +26,17 @@ async function main() {
       assert.ok(decode(page).includes(article.translations[locale].title), `${path}: translated title missing`);
       const renderedArticle = decode((page.match(/<article>[\s\S]*?<\/article>/)?.[0] ?? "").replace(/<[^>]+>/g, ""));
       const copy = article.translations[locale];
+      if (article.slug === "how-to-connect-three-tarot-cards") {
+        const practice = page.match(/<div id="three-card-practice">([\s\S]*?)<\/div>/)?.[1];
+        if (locale === "ru") {
+          assert.equal(practice, undefined, "the Russian edition retains its original exercise");
+        } else {
+          assert.ok(practice, `${path}: three-card exercise missing`);
+          assert.equal((practice.match(/<li>/g) ?? []).length, 3, `${path}: expected three positions`);
+          const table = locale === "en" ? "/tarot#table" : `/tarot?locale=${locale}#table`;
+          assert.ok(decode(practice).includes(`href="${table}"`), `${path}: localized table link missing`);
+        }
+      }
       for (const paragraph of [copy.introduction, ...(copy.openingParagraphs ?? []), ...(copy.takeaway ? [copy.takeaway] : []), ...copy.sections.flatMap(section => section.paragraphs)]) {
         assert.ok(renderedArticle.includes(paragraph), `${path}: rendered paragraph missing: ${paragraph.slice(0, 55)}`);
       }

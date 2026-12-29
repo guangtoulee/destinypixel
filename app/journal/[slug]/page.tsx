@@ -21,6 +21,7 @@ import Markdown from "react-markdown";
 import { DayPillarPractice, DayPillarStructure } from "@/components/day-pillar-context";
 import { pillarContext } from "@/lib/day-pillar-context";
 import DayPillarPeople from "@/components/day-pillar-people";
+import ThreeCardPractice from "@/components/three-card-practice";
 import TarotEditorialCards from "@/components/tarot-editorial-cards";
 import TarotEditorialLinks from "@/components/tarot-editorial-links";
 import TarotMethodLinks from "@/components/tarot-method-links";
@@ -167,6 +168,9 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
               {section.people && <DayPillarPeople people={section.people} locale={locale} additional={Boolean(section.table)} />}
               {!section.bodyMarkdown && section.sources && <div className={styles.sources}><span>{ui.sources}</span>{section.sources.map((source) => <a key={source.href} href={source.href} target="_blank" rel="noreferrer">{source.label}<ArrowUpRight size={14} aria-hidden="true" /></a>)}</div>}
             </section>)}
+            {article.slug === "how-to-connect-three-tarot-cards" && locale !== "ru" && (
+              <div className={styles.section}><ThreeCardPractice locale={locale} href={toolEntry(copy.action.href)} /></div>
+            )}
             {context && <DayPillarPractice data={context} />}
             <div className={styles.articleAction}><p>{article.pillar ? crossLink.note : ui.try}</p><a data-pillar-card-link={article.pillar || undefined} href={article.pillar ? pillarCardHref(article.pillar, locale) : toolEntry(copy.action.href)}>{article.pillar ? `${crossLink.card} · ${pillarName(article.pillar, locale)}` : copy.action.label}<ArrowRight size={17} aria-hidden="true" /></a></div>
             {article.pillar && <nav className={styles.pillarRelated} aria-label={library.related}><h2>{library.same}</h2>{dayPillarCycle.filter(p => p[0] === article.pillar![0] && p !== article.pillar).map(p => <a key={p} href={pillarArticleHref(p, locale)}>{p} · {pillarName(p, locale)}<ArrowRight size={14} aria-hidden="true" /></a>)}
