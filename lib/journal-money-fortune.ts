@@ -6,13 +6,13 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
     description: "What does a money fortune stick mean? Read the imagery and source, work through an everyday expense example, and separate a symbolic reading from facts to verify.",
     topic: "Money questions & fortune sticks",
     answer: "A money fortune stick offers a symbolic reading of a money-related question. Its meaning depends on the actual text and collection. A number or a ‘Good’ label cannot establish how much money will arrive, when it will arrive, or whether a purchase will work out.",
-    introduction: "An unexpected repair bill lands just as you were hoping to put some money aside. You draw a fortune stick and see an image of a guarded storehouse. Does that mean spend nothing, pay for the repair, or wait for a better offer? Start with the words on the result and the question you brought to it. This guide follows one everyday expense from an evocative image to a clearer question, without asking the image to supply a missing price or promise a result.",
+    introduction: "An unexpected repair bill lands just as you were hoping to put some money aside. You draw a fortune stick and see a boat waiting for wind. Does that mean spend nothing, pay for the repair, or wait for a better offer? Start with the words on the result and the question you brought to it. This guide follows one everyday expense from an evocative image to a clearer question, without asking the image to supply a missing price or promise a result.",
     takeaway: "Keep four things separate: your question, the displayed text, your interpretation, and the facts still to check. A useful reading can help you notice the last of these.",
     sections: [
       {
         id: "money-meaning", title: "What does a fortune stick say about money?",
         paragraphs: [
-          "‘Money’ is a broad topic. Waiting for a payment, deciding on an expense and wondering about a small business all involve money, but they need different information. A reading about patience may bring an overdue reply to mind; a storehouse image may make you think about what you already have. Those connections come from reading the text alongside your situation. They are not a universal code in which a boat means a transfer or a full granary means a particular amount.",
+          "‘Money’ is a broad topic. Waiting for a payment, deciding on an expense and wondering about a small business all involve money, but they need different information. A reading about patience may bring an overdue reply to mind; a line about tending to your own house may make you think about what you already have. Those connections come from reading the text alongside your situation. They are not a universal code in which a boat means a transfer or a full granary means a particular amount.",
           "Read the whole entry, including its explanation and source note, before relying on the short fortune label. On DestinyPixel, Money is a question category, not a calculation of your finances. Choosing it does not supply the tool with your income, costs or account records. The tool does not use a BaZi or Chinese astrology birth chart to select your stick."
         ]
       },
@@ -20,7 +20,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         id: "text-and-source", title: "Identify the text before interpreting the number",
         paragraphs: [
           "A Guanyin number and a Wealth Gods number do not identify the same entry. Even within a named tradition, check the actual wording. The Chinese Temples Committee describes its published versions as reference supplements, rather than a single text intended to replace all other versions. Its archive is a source for checking its own published text, not evidence that DestinyPixel reproduces it. Our guide to checking a fortune-stick number and edition walks through text matching.",
-          "For the exercise below, we deliberately choose DestinyPixel’s Wealth Gods No. 33, titled ‘Guard The Storehouse’ in English and ‘守库生财’ in Chinese. Its source note identifies it as an internal wealth-oracle text. We use its idea of tending existing resources as a modern reading prompt. This is not a traditional temple quotation, a real person’s draw, or a report of a prediction coming true. The language editions are adaptations; they should not be treated as literal translations of an ancient original."
+          "For this exercise, look up Wealth Gods No. 33, ‘Ji Si · Waiting for Wind at Home’. The boatman holds the helm, but the wind has yet to rise. The next line suggests tending to your own house. We’ll try reading those words with a repair bill in hand. The verse comes from the Sixty Jiazi collection. Titles and wording vary, and the English rendering is our own."
         ],
         sources: [{ label: "Chinese Temples Committee: edition and lookup notes (Chinese)", href: "https://www.ctc.org.hk/chim-search/" }],
         links: [{ text: "checking a fortune-stick number and edition", href: "/journal/fortune-stick-number-and-edition" }]
@@ -41,10 +41,10 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         links: [{ text: "question-writing guide", href: "/journal/how-to-ask-fortune-sticks" }]
       },
       {
-        id: "repair-example", title: "A worked example: the repair quote and the storehouse",
+        id: "repair-example", title: "A worked example: the repair quote and a boat waiting for wind",
         paragraphs: [
           "Imagine a broken washing machine. The repair estimate says 300; a replacement advertisement says 520, in the same currency. Neither figure has been confirmed as the total price. You are drawn to the lower number, but you are also tired of arranging repairs. This is an invented example, not a recommended budget or an actual customer’s situation.",
-          "The question is: ‘What am I overlooking while comparing these two options?’ Reading our chosen storehouse entry, you might write: ‘I want to look after what I have, and I may be confusing the first quoted price with the complete cost.’ That is your interpretation. Someone else might notice their fear of letting go of an old appliance. Neither interpretation establishes whether the machine can be repaired reliably.",
+          "The question is: ‘What am I overlooking while comparing these two options?’ Reading the line about tending to your own house, you might write: ‘I want to look after what I have, and I may be confusing the first quoted price with the complete cost.’ That is your interpretation. Someone else might notice their fear of letting go of an old appliance. Neither interpretation establishes whether the machine can be repaired reliably.",
           "Now give the reflection a practical destination. Ask the repairer what the estimate includes, whether inspection, parts and labour are included, and what happens if the identified repair does not resolve the fault. Ask the seller which delivery, installation or removal charges apply to the advertised replacement. These questions seek information from the people who can confirm it. The reading cannot answer them on their behalf.",
           "Suppose the repairer later clarifies the scope, or the seller confirms an extra charge. Record that new information beside the original question. It may change your comparison; it does not show that the stick predicted the charge. You still choose between the actual options in light of your circumstances. The completed exercise is a clearer comparison, not an instruction to buy or repair."
         ],
@@ -52,8 +52,8 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
           headings: ["Keep in your note", "In this example"],
           rows: [
             ["Question", "What have I overlooked in comparing repair and replacement?"],
-            ["Text and source", "DestinyPixel Wealth Gods No. 33; a modern internal text, deliberately selected for this exercise."],
-            ["My interpretation", "The storehouse makes me think about caring for existing resources and checking the whole cost."],
+            ["Text and source", "DestinyPixel Wealth Gods No. 33; a verse from the Sixty Jiazi collection selected for this exercise."],
+            ["My interpretation", "The line about tending to my house makes me think about caring for existing resources and checking the whole cost."],
             ["Still unknown", "The scope of each price, extra charges and the repairer’s assessment of the fault."]
           ]
         }
@@ -73,7 +73,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         ],
         steps: [
           "Open the Wealth Gods collection using the link below. Check that the selected topic is Money.",
-          "For this reading exercise, use ‘Already drew offline?’ / ‘Find this stick’ to look up 33. You are intentionally choosing the example, not taking a random draw.",
+          "For this reading exercise, use ‘I have a number’ / ‘Find this stick’ to look up 33. You are intentionally choosing the example, not taking a random draw.",
           "Read the entry, explanation and Source note. Keep their wording distinct from the thoughts they bring up for you.",
           "For a fresh question, use the draw button instead. If you already hold a temple slip, first match its collection and text with its own source; the same number here does not authenticate it."
         ],
@@ -95,13 +95,13 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
     description: "求财签里的吉凶、守财和等待该怎么理解？用一笔家电维修支出的完整例子，分清签文来源、自己的理解与仍需核实的信息。",
     topic: "财运签与日常用钱",
     answer: "财运签是围绕钱财问题的象征性解读，要结合实际签文和签系来读。单看签号或“吉”的标签，不能确定会收到多少钱、何时到账，或一笔支出是否合适。",
-    introduction: "刚想留下一点积蓄，家电却突然坏了。抽到一支签，读见“守库”的意象，你可能会想：是先别花钱、把旧的修好，还是等等更好的报价？先回到结果上的文字，以及自己带来的问题。下面用一笔日常支出，把触动你的意象整理成一个更清楚的问题，让缺少的报价和承诺仍然由现实中的人来确认。",
+    introduction: "刚想留下一点积蓄，家电却突然坏了。抽到一支签，读到船已在江边，风却还没来，你可能会想：是先别花钱、把旧的修好，还是等等更好的报价？先回到结果上的文字，以及自己带来的问题。下面用一笔日常支出，把触动你的意象整理成一个更清楚的问题，让缺少的报价和承诺仍然由现实中的人来确认。",
     takeaway: "把所问的事、显示的签文、自己的理解和待核实的事实分别记下来。读签可以帮助你看见最后一项，但不能代替核实。",
     sections: [
       {
         id: "money-meaning", title: "财运签到底在说钱的哪一面？",
         paragraphs: [
-          "“财运”包含很多不同的事：等一笔款、决定一项支出、考虑一个小生意。它们都和钱有关，需要的信息却不同。读到等待，你可能想到迟迟没回的消息；读到仓库，你可能想到手里已经有的东西。这些联系来自签文与你当下处境的相遇，并没有一套通用密码，规定看见船就是转账、看见满仓就等于某个金额。",
+          "“财运”包含很多不同的事：等一笔款、决定一项支出、考虑一个小生意。它们都和钱有关，需要的信息却不同。读到等待，你可能想到迟迟没回的消息；读到“户内用心”，你可能想到手里已经有的东西。这些联系来自签文与你当下处境的相遇，并没有一套通用密码，规定看见船就是转账、看见满仓就等于某个金额。",
           "先把整条签文、解意和来源说明读完，再看简短的吉凶标签。在 DestinyPixel，“财运”是提问的主题分类，不是对个人财务的计算。选了这个主题，工具也不会自动知道你的收入、成本或账户记录；抽哪一支签，也不通过八字或出生星盘决定。"
         ]
       },
@@ -109,7 +109,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         id: "text-and-source", title: "先认清这段文字，再解释这个号码",
         paragraphs: [
           "观音签和财神签的同一个号码，不代表同一条内容。即使签系同名，也要对照实际文字。华人庙宇委员会说明，其刊出的版本作为参考和补充，并不追求统一所有版本；该档案可以核对其公布的文本，不能由此推定本站用了相同版本。可以按核对签号与签文版本的步骤，先确认手里的文字。",
-          "下文主动选读本站五路财神第 33 签：中文题为“守库生财”，英文题为 Guard The Storehouse。它的来源说明明确写着是本站财运签库的内部文本。我们借其中照看已有资源的意思做一次现代阅读练习。这不是传统庙本引文，不是谁真实抽中的记录，也不是预测应验的故事。各语言版本含改编，不能当作某篇古籍的逐字译文。"
+          "这次练习选的是本站五路财神第 33 签“己巳签 · 守户待风”。船已把稳，江上却还没起风。接下来一句是“户内用心再作福”。手里正拿着维修报价单的人，读到这里，也许会想到家里那台旧洗衣机。这首诗选自民间流传的六十甲子签，各本的题名和字句略有出入。"
         ],
         sources: [{ label: "华人庙宇委员会：签文版本与查询说明", href: "https://www.ctc.org.hk/chim-search/" }],
         links: [{ text: "核对签号与签文版本", href: "/journal/fortune-stick-number-and-edition?locale=zh" }]
@@ -130,10 +130,10 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         links: [{ text: "求签怎么问问题", href: "/journal/how-to-ask-fortune-sticks?locale=zh" }]
       },
       {
-        id: "repair-example", title: "完整例子：一张维修报价，怎样读“守库”？",
+        id: "repair-example", title: "拿着维修报价单读“户内用心”",
         paragraphs: [
           "假设洗衣机坏了，维修初步报价 300 元，换新广告标价 520 元，但两边都还没有确认最终总价。你被较低的数字吸引，又不想总为维修跑来跑去。这是虚构练习，不是推荐预算，也不是某位用户的真实情况。",
-          "你问的是：“比较这两个方案时，我忽略了哪些信息？”读完主动选取的“守库生财”，可以记下：“我想照顾好已有的东西，也可能把第一眼的报价当成了全部费用。”这是你自己的理解。另一个读者也许先想到自己舍不得旧物；两种联想都不能证明这台机器一定能修好。",
+          "你问的是：“比较这两个方案时，我忽略了哪些信息？”读到“户内用心”，可以记下：“我想照顾好已有的东西，也可能把第一眼的报价当成了全部费用。”这是你自己的理解。另一个读者也许先想到自己舍不得旧物；两种联想都不能证明这台机器一定能修好。",
           "把反思落到一句能问出口的话：向维修人员确认报价包含哪些项目，上门检查、零件和人工是否包含在内；如果所判断的维修没有解决故障，接下来怎么处理。向卖家确认广告价格之外是否还有送货、安装或旧机处理费用。这些信息需要能作出确认的人回答，签文不能替他们承诺。",
           "假设后来维修人员补清了范围，或者卖家说明了额外费用，把新信息记在原问题旁边。它可能改变你的比较，却不能证明签预知了这笔费用。最后仍要结合自己的实际情况选择；这次练习完成的是一次更清楚的比较，不是替你下达修理或购买的指令。"
         ],
@@ -141,8 +141,8 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
           headings: ["分开记录", "这个例子里是什么"],
           rows: [
             ["所问的事", "比较维修与换新，我遗漏了什么？"],
-            ["文字与来源", "本站五路财神第 33 签，现代内部文本；本练习主动选读。"],
-            ["我的理解", "“守库”让我想到照看已有资源，以及核对全部费用。"],
+            ["文字与来源", "本站五路财神第 33 签，选自六十甲子签，供本次练习选读。"],
+            ["我的理解", "“户内用心”让我想到照看已有资源，以及核对全部费用。"],
             ["仍然未知", "两边报价的范围、额外费用，以及维修人员对故障的判断。"]
           ]
         }
@@ -162,7 +162,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         ],
         steps: [
           "从下方链接打开五路财神签，确认问题类型是“财运”。",
-          "做本文的选读练习时，在“线下已经抽到签？”的查号区输入 33，再点“查这支签”。这是主动选择例文，不是一次随机抽签。",
+          "做本文的选读练习时，选“已有签号”，输入 33，再点“查这支签”。这是主动选择例文，不是一次随机抽签。",
           "读签文、白话解意和“签文来源”，把显示的内容与自己联想到的事情分开。",
           "如果想为新问题抽签，再使用抽签按钮。若手里已有庙宇签纸，先向其原始来源核对签系和文字；本站同号条目不能鉴定那张签纸。"
         ],
@@ -184,13 +184,13 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
     description: "Как читать денежный жребий? Разберите образ и источник, пройдите пример с бытовой покупкой и отделите символическое толкование от сведений, которые нужно проверить.",
     topic: "Денежные вопросы и гадательные палочки",
     answer: "Денежный жребий предлагает символическое прочтение вопроса о деньгах. Смысл зависит от текста и коллекции. Номер или отметка «Хорошо» не устанавливают сумму будущего дохода, дату поступления денег или удачность покупки.",
-    introduction: "Вы собирались немного отложить, но внезапно потребовался ремонт. Вытянутая палочка напоминает о кладовой, которую нужно беречь. Значит ли это ничего не тратить, починить старую вещь или ждать другого предложения? Начните с текста и вопроса, который вы к нему принесли. На примере одного бытового расхода мы пройдём путь от запомнившегося образа к ясному вопросу, оставляя неизвестные цены и обещания для проверки в реальности.",
+    introduction: "Вы собирались немного отложить, но внезапно потребовался ремонт. В стихах на вытянутой палочке лодка ждёт попутного ветра. Значит ли это ничего не тратить, починить старую вещь или ждать другого предложения? Начните с текста и вопроса, который вы к нему принесли. На примере одного бытового расхода мы пройдём путь от запомнившегося образа к ясному вопросу, оставляя неизвестные цены и обещания для проверки в реальности.",
     takeaway: "Запишите отдельно вопрос, показанный текст, своё толкование и недостающие факты. Чтение может помочь заметить последние, но не заменяет их проверку.",
     sections: [
       {
         id: "money-meaning", title: "О какой стороне денежных дел говорит жребий?",
         paragraphs: [
-          "Деньги — широкая тема. Ожидание оплаты, выбор покупки и небольшой бизнес требуют разных сведений. Образ ожидания может напомнить о запоздавшем ответе, а кладовая — об уже имеющихся ресурсах. Эти связи возникают при чтении текста в контексте своей ситуации. Нет общего шифра, по которому лодка обязательно означает перевод, а полный амбар — определённую сумму.",
+          "Деньги — широкая тема. Ожидание оплаты, выбор покупки и небольшой бизнес требуют разных сведений. Образ ожидания может напомнить о запоздавшем ответе, а строчка о заботе о доме — об уже имеющихся ресурсах. Эти связи возникают при чтении текста в контексте своей ситуации. Нет общего шифра, по которому лодка обязательно означает перевод, а полный амбар — определённую сумму.",
           "Прочитайте запись целиком, включая пояснение и источник, прежде чем опираться на короткую оценку удачи. На DestinyPixel «Деньги» — категория вопроса, а не расчёт личных финансов. Её выбор не сообщает инструменту ваш доход, расходы или состояние счёта. Карта бацзы или китайской астрологии также не используется для выбора палочки."
         ]
       },
@@ -198,7 +198,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         id: "text-and-source", title: "Сначала определите текст, затем толкуйте номер",
         paragraphs: [
           "Одинаковый номер в коллекциях Гуаньинь и богов богатства не обозначает одну запись. Даже внутри одной традиции сверяйте слова. Комитет китайских храмов поясняет, что его издания дополняют другие версии и служат справочным материалом, не стремясь их унифицировать. Архив позволяет проверить опубликованный им текст, но не подтверждает, что DestinyPixel воспроизводит эту версию. В руководстве по проверке номера и версии текста объясняется, как сопоставить слова.",
-          "Для упражнения ниже мы намеренно выбираем № 33 из коллекции богов богатства DestinyPixel — «Охранять кладовую», по-китайски «守库生财». Примечание об источнике относит его к внутреннему тексту сайта. Мы используем мысль о внимании к имеющимся ресурсам как современную подсказку для размышления. Это не цитата из храмового сборника, не чей-то настоящий жребий и не рассказ о сбывшемся предсказании. Языковые версии содержат адаптации, а не дословный перевод древнего оригинала."
+          "Для упражнения откройте жребий № 33 из раздела «Пять богов богатства» — «Цзи-сы · В ожидании попутного ветра». Лодочник держит руль, а ветра всё нет. В следующей строке ему советуют позаботиться о своём доме. Попробуем прочитать её, держа в руках смету на ремонт. Стихи взяты из собрания «Шестьдесят цзя-цзы». В разных изданиях названия и текст могут отличаться. Здесь дан вольный перевод DestinyPixel."
         ],
         sources: [{ label: "Комитет китайских храмов: версии текстов и поиск (на китайском)", href: "https://www.ctc.org.hk/chim-search/" }],
         links: [{ text: "проверке номера и версии текста", href: "/journal/fortune-stick-number-and-edition?locale=ru" }]
@@ -219,7 +219,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         links: [{ text: "как сформулировать вопрос оракулу", href: "/journal/how-to-ask-fortune-sticks?locale=ru" }]
       },
       {
-        id: "repair-example", title: "Подробный пример: цена ремонта и образ кладовой",
+        id: "repair-example", title: "Подробный пример: цена ремонта и забота о доме",
         paragraphs: [
           "Представьте сломанную стиральную машину. Предварительная стоимость ремонта — 300, цена замены в объявлении — 520 в той же валюте. Ни одна сумма ещё не подтверждена как итоговая. Меньшее число привлекает, но заниматься ремонтом снова уже надоело. Это вымышленное упражнение, не рекомендуемый бюджет и не история клиента.",
           "Вопрос звучит так: «Что я упускаю при сравнении двух вариантов?» После чтения выбранной записи можно написать: «Мне хочется беречь то, что у меня есть, и, возможно, я принимаю первую названную цену за полную стоимость». Это ваше толкование. Другой читатель может заметить страх расстаться со старой вещью. Ни один вывод не устанавливает, удастся ли надёжно починить машину.",
@@ -230,8 +230,8 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
           headings: ["Отдельная запись", "В этом примере"],
           rows: [
             ["Вопрос", "Что я упускаю при сравнении ремонта и замены?"],
-            ["Текст и источник", "№ 33 богов богатства DestinyPixel; современный внутренний текст, намеренно выбранный для упражнения."],
-            ["Моё толкование", "Кладовая напоминает о заботе об имеющихся ресурсах и проверке полной стоимости."],
+            ["Текст и источник", "№ 33 богов богатства DestinyPixel; стихи из собрания «Шестьдесят цзя-цзы», выбранные для упражнения."],
+            ["Моё толкование", "Строка о доме напоминает о заботе об имеющихся ресурсах и проверке полной стоимости."],
             ["Неизвестные факты", "Состав обеих цен, дополнительные расходы и оценка неисправности мастером."]
           ]
         }
@@ -251,7 +251,7 @@ const editions: Record<"en" | "zh" | "ru", JournalTranslation> = {
         ],
         steps: [
           "Откройте коллекцию богов богатства по ссылке ниже. Проверьте выбранную тему «Деньги».",
-          "Для этого упражнения используйте поиск уже известного номера: введите 33 и нажмите «Найти жребий». Вы намеренно выбираете пример, а не получаете случайный жребий.",
+          "Для этого упражнения выберите «Знаю номер»: введите 33 и нажмите «Найти жребий». Вы намеренно выбираете пример, а не получаете случайный жребий.",
           "Прочитайте текст, пояснение и примечание «Источник». Отделите показанные слова от своих ассоциаций.",
           "Для нового вопроса можно воспользоваться кнопкой вытягивания. Если у вас есть храмовый листок, сначала сверьте коллекцию и текст с его собственным источником: тот же номер на сайте не удостоверяет листок."
         ],
