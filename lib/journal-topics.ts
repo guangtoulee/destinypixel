@@ -46,6 +46,7 @@ const guideTopics: Record<string, readonly JournalTopic[]> = {
   "what-is-a-day-pillar": ["day-pillars"],
   "ben-ming-nian-tai-sui": ["bazi"],
   "what-is-bazi-birth-chart": ["bazi", "birth-charts"],
+  "emperor-reversed-yu-to-jin": ["iching", "tarot-reading"],
   "i-ching-vs-tarot": ["iching", "tarot-reading"],
   "guanyin-fortune-sticks": ["fortune-sticks"],
   "bazi-love-compatibility": ["bazi", "relationships"],

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { destinyMemberSessionCookie } from "@/lib/member-store";
 import { dailyLimit } from "@/lib/iching/quota";
@@ -116,6 +117,13 @@ export default async function IChingPage({ searchParams }: Props) {
           <p>{c.learningIntro}</p>
         </div>
         <div className={pageStyles.learningCards}>
+          {locale === "zh" && (
+            <Link href="/journal/emperor-reversed-yu-to-jin?locale=zh">
+              <span aria-hidden>䷏</span>
+              起卦手记 · 卦刚发出去，他就回了消息
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          )}
           <a href={trigramLibraryHref(locale)}>
             <span>08</span>
             {c.trigrams}

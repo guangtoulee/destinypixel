@@ -34,7 +34,7 @@ export async function readingResponse(memberId: string, input: ReadingRequest, s
   // Count attempts separately so cancelling near the last frame cannot
   // buy unbounded provider calls. Lookups and cache hits never spend attempts.
   try {
-    await limitCommerceAction("liuyao-attempt", memberId, Math.max(10, limit), 3600);
+    await limitCommerceAction("liuyao-attempt", memberId, Math.min(1000, Math.max(10, limit)), 3600);
   } catch (error) {
     await finishReading(memberId, key, reservation.token, null).catch(() => {});
     throw error;

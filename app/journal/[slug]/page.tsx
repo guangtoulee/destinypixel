@@ -1,3 +1,5 @@
+import YuToJinSection from "@/components/journal-yu-to-jin";
+import { yuToJinArticle } from "@/lib/journal-yu-to-jin";
 import JournalTopicTags from "@/components/journal-topic-tags";
 import ReadingContents from "@/components/reading-contents";
 import { journalArticleTopics, journalTopicUi } from "@/lib/journal-topics";
@@ -160,7 +162,9 @@ export default async function JournalArticlePage({ params, searchParams }: PageP
             {context && <DayPillarStructure data={context} />}
             {copy.sections.map((section) => <section className={styles.section} id={section.id} key={section.id} aria-labelledby={`${section.id}-title`}>
               <h2 id={`${section.id}-title`}>{section.title}</h2>
-              {section.bodyMarkdown && <div className={styles.markdown} data-editorial-section={section.id}><Markdown skipHtml>{section.bodyMarkdown}</Markdown></div>}
+              {section.bodyMarkdown && <div className={styles.markdown} data-editorial-section={section.id}>{article.slug === yuToJinArticle.slug
+                ? <YuToJinSection id={section.id} markdown={section.bodyMarkdown} />
+                : <Markdown skipHtml>{section.bodyMarkdown}</Markdown>}</div>}
               {section.figures?.filter((figure) => figure.afterParagraph < 0).map((figure) => <ArticleFigure figure={figure} key={figure.src} />)}
               {section.paragraphs.map((paragraph, index) => <Fragment key={index}><p>{withLinks(paragraph, section.links)}</p>{section.figures?.filter((figure) => figure.afterParagraph === index).map((figure) => <ArticleFigure figure={figure} key={figure.src} />)}</Fragment>)}
               {section.steps && <ol>{section.steps.map((step, index) => <li key={index}>{step}</li>)}</ol>}

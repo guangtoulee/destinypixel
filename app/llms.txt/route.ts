@@ -1,5 +1,5 @@
 import { absoluteUrl } from "@/lib/seo";
-import { journalArticles } from "@/lib/journal";
+import { journalArticleLocales, journalArticles } from "@/lib/journal";
 import { currentProductCatalog } from "@/lib/product-facts-server";
 import { compatibilityTimeCopy } from "@/lib/compatibility/time-copy";
 export const dynamic = "force-dynamic";
@@ -64,7 +64,7 @@ DestinyPixel is for reflection, culture, and entertainment-informed self-guidanc
 export async function GET() {
   const catalog = currentProductCatalog();
   const guides = journalArticles
-    .filter((article) => !article.pillar || article.slug === "jia-zi-day-pillar")
+    .filter((article) => journalArticleLocales(article).includes("en") && (!article.pillar || article.slug === "jia-zi-day-pillar"))
     .map((article) => `- ${article.translations.en.title}: ${absoluteUrl(`/journal/${article.slug}`)}`)
     .join("\n");
   const methods = [

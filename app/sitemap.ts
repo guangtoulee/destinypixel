@@ -42,7 +42,7 @@ function safeJournalRoutes(): MetadataRoute.Sitemap {
         url: absoluteUrl(journalHref(locale, article?.slug)),
         lastModified:
           (article ? editorialModifiedAt(article.slug, locale, article.updatedAt) : undefined) ??
-          journalArticles.map((item) => item.updatedAt).sort().at(-1),
+          journalArticles.filter(item => journalArticleLocales(item).includes(locale)).map(item => item.updatedAt).sort().at(-1),
         changeFrequency: article ? ("monthly" as const) : ("weekly" as const),
         priority: article ? 0.7 : 0.75,
         ...(article && "pillar" in article && article.pillar ? { images: [absoluteUrl(getPillarImagePath(article.pillar))] } : {}),

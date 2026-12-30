@@ -1,3 +1,4 @@
+import { yuToJinArticle } from "./journal-yu-to-jin";
 import { withTarotSpreadChoice } from "@/lib/journal-tarot-spread-choice";
 import { birthInputArticle } from "@/lib/journal-birth-input";
 import type { Metadata } from "next";
@@ -348,12 +349,13 @@ export const journalArticles: JournalArticle[] = [{
     translations = { en: withTarotSpreadChoice(translations.en, "en"), zh: withTarotSpreadChoice(translations.zh, "zh"), "zh-TW": withTarotSpreadChoice(translations["zh-TW"], "zh-TW"), ru: withTarotSpreadChoice(translations.ru, "ru") };
   }
   return { ...article, updatedAt: article.updatedAt > "2026-09-14" ? article.updatedAt : "2026-09-14", translations: article.pillar ? { ...translations, en: withDayPillarPeople(translations.en, article.pillar, "en"), zh: withDayPillarPeople(translations.zh, article.pillar, "zh"), "zh-TW": withDayPillarPeople(translations["zh-TW"], article.pillar, "zh-TW"), ru: withDayPillarPeople(translations.ru, article.pillar, "ru") } : translations };
-})];
+}), yuToJinArticle];
 
 export function journalAlternates(slug?: string): Record<string, string> {
+  const article = getJournalArticle(slug ?? "");
   return Object.fromEntries([
-    ...journalArticleLocales(getJournalArticle(slug ?? "")).map((locale) => [journalLanguageTags[locale], journalHref(locale, slug)]),
-    ["x-default", journalHref("en", slug)],
+    ...journalArticleLocales(article).map((locale) => [journalLanguageTags[locale], journalHref(locale, slug)]),
+    ["x-default", journalHref(journalArticleLocale("en", article), slug)],
   ]);
 }
 
@@ -366,7 +368,8 @@ export function journalArticleLocales(article?: { availableLocales?: readonly Jo
 }
 
 export function journalArticleLocale(locale: JournalLocale, article?: JournalArticle): JournalLocale {
-  return journalArticleLocales(article).includes(locale) ? locale : "en";
+  const editions = journalArticleLocales(article);
+  return editions.includes(locale) ? locale : editions[0];
 }
 
 export function journalMetadata(locale: JournalLocale, article?: JournalArticle): Metadata {

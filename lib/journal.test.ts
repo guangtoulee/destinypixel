@@ -104,8 +104,13 @@ test("articles have translated sections, truthful free Article schema and useful
       assert.ok(article.translations[locale].sections.some((section) => section.sources?.length));
       assert.ok(!/\/(prompt|juben|daoyan|image|english|danci)(?:\?|\/|$)/.test(article.translations[locale].action.href));
     }
-    const copy = article.translations.en;
+    const english = journalArticleLocales(article).includes("en");
+    const copy = english ? article.translations.en : article.translations.zh;
     const body = [copy.introduction, ...(copy.openingParagraphs ?? []), copy.takeaway, ...copy.sections.flatMap((section) => [section.title, section.bodyMarkdown ?? "", ...section.paragraphs, ...(section.steps ?? []), ...(section.table ? [...section.table.headings, ...section.table.rows.flat()] : [])])].join(" ");
+    if (!english) {
+      assert.ok((body.match(/\p{Script=Han}/gu)?.length ?? 0) >= 900, article.slug);
+      continue;
+    }
     const words = body.trim().split(/\s+/).length;
     assert.ok(words >= (article.kind === "portrait" ? 280 : 600), `${article.slug}: ${words} words`);
   }
@@ -117,7 +122,7 @@ test("the Tai Sui guide exposes only English and Simplified Chinese without chan
   assert.deepEqual(Object.keys(journalAlternates(article.slug)), ["en", "zh-Hans", "x-default"]);
   assert.equal(journalMetadata("ru", article).alternates?.canonical, journalHref("en", article.slug));
   const bilingual = new Set([article.slug, "how-to-read-celtic-cross", "how-to-keep-tarot-journal", "when-one-tarot-suit-dominates"]);
-  assert.ok(journalArticles.filter(item => !bilingual.has(item.slug)).every(item => journalArticleLocales(item).length === 4));
+  assert.ok(journalArticles.filter(item => !bilingual.has(item.slug) && item.slug !== "emperor-reversed-yu-to-jin").every(item => journalArticleLocales(item).length === 4));
 });
 
 test("birth form feedback renders only known localized errors", () => {
@@ -136,4 +141,20 @@ test("English identifies the searchable calendar pair and current animal card", 
 
   const names = copy.sections.find(s => s.id === "famous-birthdays")!.table!.rows.map(row => row[0]);
   assert.deepEqual(names, ["Olivia Rodrigo", "Henry Dunant · Red Cross founder"]);
+});
+
+test("the Emperor and Yu case has a single Chinese edition and a question-free replay", () => {
+  const slug = "emperor-reversed-yu-to-jin";
+  const article = journalArticles.find(item => item.slug === slug)!;
+  const href = journalHref("zh", slug);
+  assert.deepEqual(journalArticleLocales(article), ["zh"]);
+  assert.deepEqual(journalAlternates(slug), { "zh-Hans": href, "x-default": href });
+  for (const locale of journalLocales) assert.equal(journalMetadata(locale, article).alternates?.canonical, href);
+  assert.deepEqual(sitemap().filter(entry => entry.url.includes(slug)).map(entry => entry.url), [absoluteUrl(href)]);
+  const { sections, action } = article.translations.zh;
+  assert.equal(action.href, "/iching?locale=zh&cast=8,8,8,7,8,6");
+  assert.match(sections[0].bodyMarkdown!, /塔罗牌\]\(\/tarot\?locale=zh\).*皇帝，逆位/);
+  assert.match(sections[1].bodyMarkdown!, /11:49[\s\S]*群里[\s\S]*11:50[\s\S]*后来跟朋友一对时间[\s\S]*11:48/);
+  assert.match(sections[2].bodyMarkdown!, /冥豫，成有渝，无咎/);
+  assert.match(sections[3].bodyMarkdown!, /群消息到达时，解读还没出来/);
 });

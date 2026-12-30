@@ -431,8 +431,10 @@ test("the original 75 journal date receipt stays intact while current editions u
     assert.equal(journalArticles.find(article => article.slug === slug)?.updatedAt, dates.current, `${slug}: current shared revision`);
   }
   for (const article of laterArticles) assert.ok(article.publishedAt > "2026-10-09", `${article.slug}: later article misclassified as historical`);
-  const currentDirectoryDate = journalArticles.map(article => article.updatedAt).sort().at(-1);
-  for (const locale of journalLocales) assert.equal(entries.get(absoluteUrl(journalHref(locale))), currentDirectoryDate, `${locale}: current journal directory date`);
+  for (const locale of journalLocales) {
+    const currentDirectoryDate = journalArticles.filter(article => journalArticleLocales(article).includes(locale)).map(article => article.updatedAt).sort().at(-1);
+    assert.equal(entries.get(absoluteUrl(journalHref(locale))), currentDirectoryDate, `${locale}: current journal directory date`);
+  }
   for (const article of journalArticles) {
     for (const locale of journalArticleLocales(article)) {
       const date = expectedDate(article.slug, locale, article.updatedAt);

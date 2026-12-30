@@ -130,6 +130,8 @@ test("I Ching endpoint with synthetic session, real SQL quota and local provider
       assert.deepEqual(call.thinking, { type: "enabled" });
       assert.equal(call.max_tokens, 3500);
       assert.deepEqual(call.messages[0], { role: "system", content: LIUYAO_SYSTEM_PROMPT });
+      assert.doesNotMatch(call.messages[0].content, /喝过酒|被抓|睡觉|印刷厂|皇帝逆位/);
+      assert.match(call.messages[0].content, /不预测时间/);
       assert.equal(call.messages[1].role, "user");
       assert.ok(!call.messages[1].content.includes(user));
       const prompt = JSON.parse(call.messages[1].content);
