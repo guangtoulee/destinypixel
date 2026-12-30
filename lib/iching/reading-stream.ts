@@ -2,6 +2,8 @@ import "server-only";
 import { limitCommerceAction } from "@/lib/commerce/rate-limit";
 import { privateJson } from "@/lib/commerce/http";
 import { prepareReading, interpretLiuyao } from "./interpretation";
+import { checkedReading, checkSafetyText } from "./safety";
+import { mayConcernSafety } from "./reading-copy";
 import { finishReading, reserveReading } from "./quota";
 import type { ReadingRequest } from "./reading-request";
 
@@ -24,6 +26,7 @@ export async function readingResponse(memberId: string, input: ReadingRequest, s
   const reservation = await reserveReading(memberId, key);
   const { limit, remaining, status } = reservation;
   if (status === "cached") {
+    if (mayConcernSafety(input.question)) checkSafetyText(reservation.text);
     return new Response(frame({ type: "delta", text: reservation.text }) +
       frame({ type: "done", cached: true, limit, remaining }), { headers });
   }
@@ -55,7 +58,7 @@ export async function readingResponse(memberId: string, input: ReadingRequest, s
         send(": reading\n\n");
         let text = "";
         deadline.throwIfAborted();
-        for await (const part of interpretLiuyao(prompt, deadline)) {
+        for await (const part of checkedReading(input.question, interpretLiuyao(prompt, deadline))) {
           deadline.throwIfAborted();
           text += part;
           send(frame({ type: "delta", text: part }));

@@ -187,6 +187,15 @@ test("I Ching endpoint with synthetic session, real SQL quota and local provider
       assert.equal(calls.length, initial + 5);
     });
 
+    await t.test("unsafe advice split across tokens never reaches the client or costs quota", async () => {
+      const next = { ...cast, question: "联系不上人，有什么线索？" };
+      respond = () => providerResponse([paragraphs[0], paragraphs[1], "## 怎样确认\n不能拿它当报", "案的依据。\n", paragraphs[3]]);
+      const events = await frames(await post(next));
+      assert.equal(events.at(-1).type, "error");
+      assert.doesNotMatch(JSON.stringify(events), /不能拿它|案的依据/);
+      assert.equal((await (await GET()).json()).remaining, 2);
+    });
+
     await t.test("a second in-flight call is busy, disconnect releases quota; a completed retry is idempotent", async () => {
       const next = { ...cast, question: "还需要校对几次？" };
       const initial = calls.length;

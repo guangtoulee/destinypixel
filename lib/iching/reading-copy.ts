@@ -59,5 +59,5 @@ const ru: Copy = {
 export const readingCopy = { zh, "zh-TW": tw, en, ru };
 
 export function mayConcernSafety(question: string) {
-  return /失[联聯踪蹤]|[联聯][系繫絡]不上|找不到人|找人[，,。]|出[了啥什麼么]*事|有危险|有危險|安危|遇[险險]|人不[见見]|\bmissing person|can't reach|cannot reach|lost contact|not answering|in danger|gone missing|не выходит на связь|пропал[аи]?(?![а-яё])|в опасности/iu.test(question);
+  return /失[联聯踪蹤]|[联聯][系繫絡]不上|找不到人|失去[联聯][系繫絡]|[联聯][络絡]不上|音[讯訊信]全[无無]|找人[，,。]|出[了啥什麼么]*事|有危险|有危險|安危|遇[险險]|人不[见見]|\bmissing person|can['’]t reach|cannot reach|unable to reach|lost contact|not answering|in danger|gone missing|не выходит на связь|пропал[аи]?(?![а-яё])|в опасности/iu.test(question);
 }
