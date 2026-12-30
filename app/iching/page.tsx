@@ -1,3 +1,7 @@
+import { cookies } from "next/headers";
+import { destinyMemberSessionCookie } from "@/lib/member-store";
+import { dailyLimit } from "@/lib/iching/quota";
+import { focusLibrary } from "@/lib/iching/focus-library";
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { IChingWorkbench } from "@/components/iching-workbench";
@@ -91,6 +95,9 @@ export default async function IChingPage({ searchParams }: Props) {
 
       <IChingWorkbench
         initialLines={initialLines}
+        library={focusLibrary(locale)}
+        dailyLimit={dailyLimit()}
+        hasSession={(await cookies()).has(destinyMemberSessionCookie)}
         locale={locale}
         copy={c}
         catalog={hexagramCatalog(locale).map(({ kingWenNumber, displayName, plainSummary }) => ({

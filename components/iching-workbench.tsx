@@ -37,22 +37,24 @@ import type { ReportLocale } from "@/lib/report-i18n";
 import { figureNumber } from "@/lib/hexagram-learning/names";
 import { hexagramHref } from "@/lib/hexagram-learning/paths";
 import styles from "./iching-workbench.module.css";
+import { IChingReading } from "./iching-reading";
+import type { FocusLibrary } from "@/lib/iching/focus";
+import { QUESTION_MAX } from "@/lib/iching/reading-request";
+import { nowBeijing, countClock, restoreReading, forgetReading, type ReadingCast } from "@/lib/iching/reading-session";
 
 type Method = "coins" | "manual" | "time" | "numbers";
 type Entry = "values" | "coins";
 type CatalogEntry = { kingWenNumber: number; displayName: string; plainSummary: string };
 type Props = {
   initialLines?: readonly number[];
+  library: FocusLibrary;
+  dailyLimit: number;
+  hasSession: boolean;
   locale: ReportLocale;
   copy: IChingCopy;
   catalog: CatalogEntry[];
   branches: string[];
   trigrams: Record<TrigramKey, string>;
-};
-type SavedCast = {
-  cast: CastResult;
-  method: Method;
-  counts?: { a: string; b: string; hour: number };
 };
 
 const hourTimes = [
@@ -281,7 +283,7 @@ function BronzeCoinSvg({ face, index }: { face?: CoinFace; index: number }) {
   );
 }
 
-export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branches, trigrams }: Props) {
+export function IChingWorkbench({ initialLines, library, dailyLimit, hasSession, locale, copy: c, catalog, branches, trigrams }: Props) {
   const [method, setMethod] = useState<Method>(initialLines ? "manual" : "coins");
   const [question, setQuestion] = useState("");
   const [questionExpanded, setQuestionExpanded] = useState(false);
@@ -295,8 +297,9 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
   const [a, setA] = useState("");
   const [b, setB] = useState("");
   const [hour, setHour] = useState(1);
-  const [saved, setSaved] = useState<SavedCast | undefined>(() =>
-    initialLines ? { cast: castManualLines(initialLines), method: "manual" } : undefined,
+  const hourChosen = useRef(false);
+  const [saved, setSaved] = useState<ReadingCast | undefined>(() =>
+    initialLines ? { cast: castManualLines(initialLines), method: "manual", beijingTime: "", shared: true } : undefined,
   );
   const [error, setError] = useState("");
   const [copiedLink, setCopiedLink] = useState(false);
@@ -316,6 +319,42 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
     },
     [],
   );
+
+  useEffect(() => {
+    // Shared links never contain a time or a question. Label the viewing time
+    // as provisional. Only an explicit login request has a recoverable draft.
+    const frame = requestAnimationFrame(() => {
+      const draft = restoreReading(initialLines, locale);
+      if (!draft) {
+        if (initialLines) {
+          const opened = nowBeijing();
+          setSaved(old => old?.shared && !old.beijingTime ? { ...old, beijingTime: opened } : old);
+        }
+        return;
+      }
+      const { saved: restored } = draft;
+      const coinRows = restored.cast.lines.map(line => line.coins).filter((row): row is CoinToss => !!row);
+      setQuestion(draft.question);
+      setMethod(restored.method);
+      setValues(restored.cast.lines.map(line => String(line.value)));
+      if (restored.method === "coins") {
+        setTosses(coinRows);
+        setLastCoins(coinRows[5]);
+      } else if (restored.method === "manual" && coinRows.length) {
+        setEntry("coins");
+        setCoinInputs(coinRows.map(row => row.map(String)));
+      } else if (restored.counts) {
+        setA(restored.counts.a);
+        setB(restored.counts.b);
+        hourChosen.current = true;
+        setHour(restored.counts.hour);
+      } else if (restored.method === "time") {
+        setDateTime(restored.beijingTime.slice(0,16));
+      }
+      setSaved(restored);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [initialLines, locale]);
 
   // Sync cast line values to ?cast=7,8,9,7,6,8 via replaceState without exposing private question
   useEffect(() => {
@@ -354,6 +393,7 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
   }
 
   function clearResult() {
+    forgetReading();
     setSaved(undefined);
     setError("");
     setCopiedLink(false);
@@ -379,6 +419,10 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
       setLastCoins(undefined);
     }
     setMethod(next);
+    if (next === "numbers" && !hourChosen.current) {
+      setHour(castBeijingTime(nowBeijing()).calendar.hourBranch);
+      hourChosen.current = true;
+    }
     if (next === "time" && !dateTime) setDateTime(currentBeijingTime());
   }
 
@@ -413,6 +457,7 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
       const next = all
         ? Array.from({ length: 6 }, () => tossThreeCoins())
         : [...tosses, tossThreeCoins()];
+      const beijingTime = nowBeijing();
       const finish = () => {
         if (token !== generation.current) return;
         setTosses(next);
@@ -425,7 +470,7 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
             timer.current = undefined;
           }
         }, 0);
-        if (next.length === 6) setSaved({ cast: castCoinTosses(next), method: "coins" });
+        if (next.length === 6) setSaved({ cast: castCoinTosses(next), method: "coins", beijingTime });
       };
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) finish();
       else timer.current = setTimeout(finish, 420);
@@ -468,7 +513,8 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
         }
         cast = castNumbers({ upperNumber: Number(a), lowerNumber: Number(b), hourBranch: hour });
       }
-      setSaved({ cast, method, ...(method === "numbers" ? { counts: { a, b, hour } } : {}) });
+      const beijingTime = cast.calendar?.solarDateTime ?? (method === "numbers" ? countClock(hour) : nowBeijing());
+      setSaved({ cast, method, beijingTime, ...(method === "numbers" ? { counts: { a, b, hour } } : {}) });
     } catch (cause) {
       reportError(cause);
     }
@@ -551,7 +597,7 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
           </div>
           <textarea
             id="iching-question"
-            maxLength={500}
+            maxLength={QUESTION_MAX}
             rows={isQuestionExpanded ? 4 : 1}
             value={question}
             onFocus={() => setQuestionExpanded(true)}
@@ -960,6 +1006,18 @@ export function IChingWorkbench({ initialLines, locale, copy: c, catalog, branch
               </button>
             </div>
           </div>
+
+          {saved.beijingTime && (
+            <IChingReading
+              key={saved.method + saved.beijingTime + saved.cast.lines.map(line => line.value).join("")}
+              saved={saved}
+              question={question}
+              setQuestion={setQuestion}
+              library={library}
+              hasSession={hasSession}
+              dailyLimit={dailyLimit}
+            />
+          )}
 
           <div className={styles.resultCards}>
             {(["base", "changed"] as const).map((key) => {
