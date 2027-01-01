@@ -1,9 +1,10 @@
 import { isAstrologyErrorReason, isAstrologyInputKind, type AstrologyErrorReason, type AstrologyInputKind } from "./celestial/astrology-errors";
 import { isTarotFallbackReason, type TarotFallbackReason } from "./celestial/tarot-fallback";
+import { dreamSlugs } from "./dreams/types";
 import { track } from "@vercel/analytics";
 
 export const analyticsTools = [
-  "birth_report", "birth_transits", "totem", "day_pillar", "compatibility", "temple_sticks", "astrology", "tarot", "year_2027", "prompt_expand", "prompt_image", "prompt_copy", "member_account", "report_checkout",
+  "dreams", "birth_report", "birth_transits", "totem", "day_pillar", "compatibility", "temple_sticks", "astrology", "tarot", "year_2027", "prompt_expand", "prompt_image", "prompt_copy", "member_account", "report_checkout",
 ] as const;
 export type AnalyticsTool = (typeof analyticsTools)[number];
 const toolEvents = [
@@ -14,17 +15,17 @@ export type ToolEvent = (typeof toolEvents)[number];
 
 const publicPaths = new Set([
   "/", "/2026", "/2027", "/taisui", "/tools", "/learn", "/tuteng", "/palm", "/face", "/oracle",
-  "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/prompt", "/prompt/articles", "/juben",
+  "/dreams", "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/prompt", "/prompt/articles", "/juben",
   "/daoyan", "/image", "/english", "/danci", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
 ]);
 
 const mainSitePaths = new Set([
   "/", "/2026", "/2027", "/taisui", "/white", "/tools", "/learn", "/tuteng", "/palm", "/face",
-  "/oracle", "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
+  "/oracle", "/dreams", "/sticks", "/sticks/guanyin", "/about", "/terms", "/contact", "/product-facts", "/astrology", "/tarot", "/compatibility", "/atelier", "/insights", "/xingpan", "/ultra", "/day-pillar", "/discover", "/journal",
 ]);
 
 export function isMainSitePath(pathname: string): boolean {
-  return /^\/sticks\/guanyin\/(?:[1-9]\d?|100)$/.test(pathname) || mainSitePaths.has(pathname) || ["/report/", "/journal/", "/learn/", "/insights/"].some((prefix) => pathname.startsWith(prefix));
+  return /^\/sticks\/guanyin\/(?:[1-9]\d?|100)$/.test(pathname) || mainSitePaths.has(pathname) || ["/dreams/", "/report/", "/journal/", "/learn/", "/insights/"].some((prefix) => pathname.startsWith(prefix));
 }
 
 /** Explicit QA opt-out, remembered only in this tab. No identity or fingerprint. */
@@ -78,6 +79,7 @@ export function analyticsPage(pathname: string): string {
   if (publicPaths.has(pathname)) return pathname;
   if (/^\/sticks\/guanyin\/(?:[1-9]\d?|100)$/.test(pathname)) return "/sticks/guanyin/[number]";
   if (["/account", "/service", "/privacy", "/checkout/paypal/return", "/checkout/paypal/cancel"].includes(pathname)) return pathname;
+  if (pathname.startsWith("/dreams/")) return "/dreams/[slug]";
   if (pathname.startsWith("/journal/")) return "/journal/[slug]";
   if (pathname.startsWith("/learn/")) return "/learn/[slug]";
   if (pathname.startsWith("/insights/")) return "/insights/[slug]";
@@ -122,6 +124,7 @@ export function sanitizeAnalyticsUrl(raw: string): string | null {
     if (url.searchParams.get("analytics_test") === "1" || isAnalyticsTestVisit()) return null;
     if (/^\/(api|work|admin)(\/|$)/.test(url.pathname) || url.pathname.startsWith("/account/readings/")) return null;
     if (url.pathname.startsWith("/report/")) url.pathname = "/report/[id]";
+    if (url.pathname.startsWith("/dreams/") && !dreamSlugs.some(slug => url.pathname === "/dreams/" + slug)) return null;
     url.hash = "";
     const allowed: Record<string, readonly string[]> = {
       locale: ["en", "zh", "zh-TW", "ru"],

@@ -1,6 +1,7 @@
+import { libraryLabel, dreamHref } from "@/lib/dreams/paths";
 import { homeCopy } from "./v2/home-copy";
 import OrbitEntry from "@/components/orbit/entry";
-import { ArrowUpRight, BookOpen, CircleDotDashed, Coins, GalleryHorizontalEnd, Waypoints } from "lucide-react";
+import { ArrowUpRight, BookOpen, CircleDotDashed, Coins, MoonStar, GalleryHorizontalEnd, Waypoints } from "lucide-react";
 import type { ReactNode } from "react";
 import ObservatoryPlate from "@/components/v2/observatory-plate";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
@@ -85,6 +86,9 @@ export default function HomeGateway({
           ))}
         </div>
         <nav className={styles.more} aria-label={c.more}>
+          {locale !== "ru" && <a href={dreamHref(locale)} data-home-path="dreams">
+            <MoonStar size={17} strokeWidth={1.6} aria-hidden />{libraryLabel[locale]}
+          </a>}
           {([
             ["iching", Coins], ["discover", GalleryHorizontalEnd],
             ["atelier", Waypoints], ["journal", BookOpen], ["year", CircleDotDashed],
