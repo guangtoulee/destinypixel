@@ -1,3 +1,4 @@
+import { dreamSitemap } from "@/lib/dreams/metadata";
 import { replayPaths, replayLocales, replayPath } from "@/lib/replay/paths";
 import { guanyinReadingModifiedAt, indexableGuanyin } from "@/lib/sticks/guanyin-publication";
 import { trustSitemap } from "@/lib/trust-pages";
@@ -104,7 +105,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(replayPath(locale)), lastModified: "2026-12-27", priority: 0.8, changeFrequency: "monthly",
       alternates: { languages: reviewLanguages },
     }));
-    return [...reviews, ...indexableGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: guanyinReadingModifiedAt(n) })), ...factsRoutes, ...celestialRoutes, ...studioRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
+    return [...dreamSitemap(), ...reviews, ...indexableGuanyin.map(n => ({ url: absoluteUrl("/sticks/guanyin/" + n), lastModified: guanyinReadingModifiedAt(n) })), ...factsRoutes, ...celestialRoutes, ...studioRoutes, ...compatibilityRoutes, ...primaryRoutes, ...peaceRoutes, ...safeJournalRoutes(), ...hexagramSitemap(), ...trigramSitemap(), ...ichingSitemap(), ...tarotLearningSitemap(), ...trustSitemap(), ...discoveryRoutes, ...guideRoutes];
   } catch {
     // Never 500 the sitemap — fall back to homepage only
     return [

@@ -1,4 +1,4 @@
-type QueryLocalePolicy = "studio" | "report" | "journal" | "english-chinese" | "replay";
+type QueryLocalePolicy = "studio" | "report" | "journal" | "english-chinese" | "exact-chinese";
 export type DocumentLanguageTag = "en" | "zh-CN" | "zh-TW" | "ru";
 
 // Only pages that already render from searchParams belong here. Static pages
@@ -16,7 +16,7 @@ export function resolvedDocumentPath(segments: readonly string[]): string {
 }
 
 export function queryDocumentLocalePolicy(pathname: string): QueryLocalePolicy | null {
-  if (pathname === "/2026") return "replay";
+  if (pathname === "/2026" || pathname === "/dreams" || pathname.startsWith("/dreams/")) return "exact-chinese";
   if (pathname === "/tarot-studio") return "studio";
   if (pathname === "/journal" || pathname.startsWith("/journal/")) return "journal";
   if (pathname === "/taisui") return "english-chinese";
@@ -26,8 +26,8 @@ export function queryDocumentLocalePolicy(pathname: string): QueryLocalePolicy |
 /** Match the page's locale rules without importing article or translation data. */
 export function queryDocumentLanguage(pathname: string, locale: string | null | undefined): DocumentLanguageTag {
   const policy = queryDocumentLocalePolicy(pathname);
-  // The review accepts only the two exact Chinese query values, not the report aliases.
-  if (policy === "replay") return locale === "zh" ? "zh-CN" : locale === "zh-TW" ? "zh-TW" : "en";
+  // These pages accept only the two exact Chinese query values, not the report aliases.
+  if (policy === "exact-chinese") return locale === "zh" ? "zh-CN" : locale === "zh-TW" ? "zh-TW" : "en";
   if (policy === "english-chinese") return locale === "zh" ? "zh-CN" : "en";
   if (!policy) return "en";
   if (locale === "zh" || locale === "cn" || (policy === "journal" && locale === "zh-Hans")) return "zh-CN";

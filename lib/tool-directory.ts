@@ -1,3 +1,4 @@
+import { dreamHref, libraryLabel } from "./dreams/paths";
 import type { ReportLocale } from "./report-i18n";
 import type { HomeReportOffer } from "./home-offer";
 import { toTraditional } from "./journal-locales";
@@ -160,11 +161,23 @@ export function directoryCopy(tool: DirectoryTool, locale: DirectoryLocale, offe
 }
 
 export function browseDirectory(locale: DirectoryLocale, offer?: HomeReportOffer) {
-  return [portrait, ...directoryTools, ...galleries].map(tool => ({
+  const cards = [portrait, ...directoryTools, ...galleries].map(tool => ({
     key: tool.key,
     group: tool.group,
     lang: toolLocale(tool, locale),
     href: directoryToolHref(tool, locale),
     ...directoryCopy(tool, locale, offer),
   }));
+  if (locale !== "ru") {
+    const [prepare, result] = {
+      en: ["A detail from a dream", "Compare scenes, read Chinese sources and explore a question of your own."],
+      zh: ["一个梦里的片段", "查找相似梦境，对照古籍和当下感受，也可以提出自己的问题。"],
+      "zh-TW": ["一個夢裡的片段", "查找相似夢境，對照古籍和當下感受，也可以提出自己的問題。"],
+    }[locale];
+    cards.splice(cards.findIndex(c => c.key === "sticks") + 1, 0, {
+      key: "dreams", group: "question", href: dreamHref(locale), lang: locale,
+      name: libraryLabel[locale], prepare, result,
+    });
+  }
+  return cards;
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, Compass, Diamond, Film } from "lucide-react";
+import { ArrowUpRight, BookOpen, Compass, Diamond, MoonStar, Film } from "lucide-react";
 import { AmbientAstrolabe, SiteFooterV2, SiteHeaderV2 } from "@/components/v2/site-chrome";
 import ObservatoryPlate from "@/components/v2/observatory-plate";
 import DirectoryFinder from "@/components/directory-finder";
@@ -86,7 +86,7 @@ export default async function ToolsPage({ searchParams }: PageProps) {
                   <a key={key} href={href} hrefLang={journalLanguageTags[lang]}
                      data-analytics-tool={key} data-analytics-location="tools" className={styles.row}>
                     <div className={styles.thumb} data-tool={key} aria-hidden>
-                      {key === "atelier" ? <Diamond /> : key === "motion" ? <Film />
+                      {key === "dreams" ? <MoonStar /> : key === "atelier" ? <Diamond /> : key === "motion" ? <Film />
                         : <ObservatoryPlate room={key === "xingpan" ? "birth-map" : key} />}
                     </div>
                     <div>
