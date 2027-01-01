@@ -123,13 +123,26 @@ try {
       }
       assert.deepEqual(errors, [], `${locale}/${width}: runtime errors`);
       await page.goto(new URL(href("/", locale), base).href);
-      await expect(page.locator("[data-home-path]")).toHaveCount(10);
+      const hasDreams = locale !== "ru";
+      await expect(page.locator("[data-home-path]")).toHaveCount(hasDreams ? 11 : 10);
       const studio = href("/tarot-studio", locale === "ru" ? "en" : locale);
       await expect(page.locator("[data-studio-entry]")).toHaveAttribute("href", studio);
       await expect(page.locator("[data-studio-entry]")).toBeInViewport();
       await expect(page.locator("[data-home-path=tarot-studio]")).toHaveAttribute("href", studio);
-      await expect(page.locator("[data-section-navigation] [data-directory] a")).toHaveCount(15);
-      await expect(page.locator(\`[data-directory] a[href="${studio}"]\`)).toHaveCount(1);
+      await expect(page.locator("[data-section-navigation] [data-directory] a")).toHaveCount(hasDreams ? 16 : 15);
+      const section = page.locator('section[aria-labelledby="dreams-heading"]');
+      const nav = page.locator("[data-section-navigation]");
+      await expect(section).toHaveCount(hasDreams ? 1 : 0);
+      await expect(nav.locator('a[href^="/dreams"]')).toHaveCount(hasDreams ? 2 : 0);
+      if (hasDreams) {
+        const dreams = href("/dreams", locale);
+        await expect(section.locator("[data-home-path=dreams]")).toHaveAttribute("href", dreams);
+        await expect(section.locator('a[href$="#interpret"]')).toHaveAttribute("href", dreams + "#interpret");
+        const toggle = nav.locator("[data-realm-toggle]");
+        if (width <= 980) await toggle.click();
+        await expect(nav.locator(`a[href="${dreams}"]:visible`)).toHaveCount(1);
+      }
+      await expect(page.locator(`[data-directory] a[href="${studio}"]`)).toHaveCount(1);
       await page.close();
     }
   }

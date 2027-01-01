@@ -252,7 +252,7 @@ test("home navigation, tool cards and directory search offer dreams only in supp
       });
     }
     visit(home({ locale, reportOffer: { available: false, amount: null, currency: "USD" }, children: null }));
-    assert.deepEqual(links, expected, locale);
+    assert.deepEqual(links, expected.flatMap((href) => [href, href + "#interpret"]), locale);
     const cards = tools.browseDirectory(locale).filter((tool) => tool.key === "dreams");
     assert.deepEqual(
       cards.map((card) => card.href),

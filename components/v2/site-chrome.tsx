@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import { Bookmark, BookOpen, ChevronDown, Compass, Globe2, LayoutGrid, Menu, Orbit, UserRound } from "lucide-react";
 import { journalLanguageTags, languageNames, sectionHref } from "@/lib/locale-links";
+import { dreamHref, libraryLabel } from "@/lib/dreams/paths";
 import type { ReportLocale } from "@/lib/report-i18n";
 import { studioEntry } from "@/lib/tarot-studio/entry";
 import DirectoryFinder from "../directory-finder";
@@ -12,6 +13,7 @@ export type V2RealmKey =
   | "discover"
   | "tarot"
   | "sticks"
+  | "dreams"
   | "astrology"
   | "iching"
   | "compatibility"
@@ -298,6 +300,7 @@ export function AmbientAstrolabe({
 }
 
 const localeShortLabels: Record<ReportLocale, string> = { en: "EN", zh: "简体", "zh-TW": "繁體", ru: "RU" };
+const dreamNavLabel = { en: "Dreams", zh: "解梦", "zh-TW": "解夢" };
 const navigation = {
   en: {
     account: "My account", self: "Birth & identity", ask: "Ask a question", read: "Explore", saved: "My collection",
@@ -347,7 +350,9 @@ export function SiteHeaderV2({
   const studio = studioEntry(locale);
   const primary = [
     ["tarot", n.tarot], ["sticks", n.sticks], ["astrology", n.chart],
-    ["compatibility", n.pair], ["journal", n.journal],
+    ["compatibility", n.pair],
+    ...(locale === "ru" ? [] : [["dreams", dreamNavLabel[locale]] as const]),
+    ["journal", n.journal],
   ] as const;
   const groups = [
     { title: n.self, icon: Orbit, entries: [
@@ -356,6 +361,7 @@ export function SiteHeaderV2({
     ] },
     { title: n.ask, icon: Compass, entries: [
       [go("/tarot"), copy.items.tarot], [studio.href, studio.title], [go("/sticks"), copy.items.sticks],
+      ...(locale === "ru" ? [] : [[dreamHref(locale), libraryLabel[locale]] as const]),
       [go("/iching"), copy.items.iching],
     ] },
     { title: n.read, icon: BookOpen, entries: [

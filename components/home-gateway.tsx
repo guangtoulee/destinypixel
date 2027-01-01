@@ -25,6 +25,21 @@ function shortenSnippet(text: string, maxChars: number): string {
   return `${clean.slice(0, maxChars).replace(/[.,;，。；、\s]+$/, "")}…`;
 }
 
+const dreamFeature = {
+  en: {
+    intro: "Dreamed of a snake or a loose tooth? Compare scenes from Chinese classics or describe your own dream for an AI reading.",
+    browse: "Browse dreams", ask: "Ask about my dream",
+  },
+  zh: {
+    intro: "梦见蛇、掉牙或飞翔？看看古籍里怎么写，比较不同情境，也可以写下自己的梦，让 AI 帮你解读。",
+    browse: "查梦境", ask: "解读我的梦",
+  },
+  "zh-TW": {
+    intro: "夢見蛇、掉牙或飛翔？看看古籍裡怎麼寫，比較不同情境，也可以寫下自己的夢，讓 AI 幫你解讀。",
+    browse: "查夢境", ask: "解讀我的夢",
+  },
+};
+
 export default function HomeGateway({
   locale,
   reportOffer,
@@ -85,10 +100,21 @@ export default function HomeGateway({
             </a>
           ))}
         </div>
+        {locale !== "ru" && (
+          <section className={styles.dreams} aria-labelledby="dreams-heading">
+            <h3 id="dreams-heading"><MoonStar size={26} strokeWidth={1.5} aria-hidden />{libraryLabel[locale]}</h3>
+            <p>{dreamFeature[locale].intro}</p>
+            <div>
+              <a href={dreamHref(locale)} data-home-path="dreams">
+                {dreamFeature[locale].browse}<ArrowUpRight size={17} aria-hidden />
+              </a>
+              <a href={dreamHref(locale) + "#interpret"}>
+                {dreamFeature[locale].ask}<ArrowUpRight size={17} aria-hidden />
+              </a>
+            </div>
+          </section>
+        )}
         <nav className={styles.more} aria-label={c.more}>
-          {locale !== "ru" && <a href={dreamHref(locale)} data-home-path="dreams">
-            <MoonStar size={17} strokeWidth={1.6} aria-hidden />{libraryLabel[locale]}
-          </a>}
           {([
             ["iching", Coins], ["discover", GalleryHorizontalEnd],
             ["atelier", Waypoints], ["journal", BookOpen], ["year", CircleDotDashed],

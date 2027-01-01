@@ -95,6 +95,60 @@
 .cards h3:lang(zh) { font-size: 21px; }
 .cards h3 svg, .more svg { flex: none; color: #896337; }
 .cards p, .report p { font-size: 14px; color: #5f5768; line-height: 1.7; margin-inline: 2px; }
+.dreams {
+  margin-top: clamp(24px, 3vw, 40px);
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: 16px;
+  background: linear-gradient(90deg, #0c1a2c 14%, #0c1a2cdb 41%, transparent 68%),
+    #0c1a2c url("/dreams/moon-koi.webp") right 17% / auto 136% no-repeat;
+  color: #fff8ea;
+  box-shadow: 0 6px 18px #31254714;
+}
+.dreams h3, .dreams div, .dreams a { display: flex; align-items: center; }
+.dreams h3 { font: 550 clamp(28px, 3vw, 36px)/1.25 var(--font-display); gap: 12px; }
+.dreams h3 svg { color: #f8d79a; }
+.dreams p {
+  max-width: min(52%, 480px);
+  color: #e2e9ee;
+  font-size: 15px;
+  line-height: 1.65;
+  text-wrap: pretty;
+  margin: 10px 0 20px;
+}
+.dreams div { flex-wrap: wrap; gap: 4px 22px; }
+.dreams a {
+  min-height: 44px;
+  gap: 6px;
+  color: #ffdfa0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.dreams a:first-child { padding: 8px 18px; border-radius: 24px; color: #172c41; background: #ffebc4; }
+.home .dreams a:focus-visible { outline-color: #ffdfa0; }
+@media (hover: hover) {
+  .dreams a:first-child:hover { background: #fff8e9; }
+  .dreams a:last-child:hover { color: #fff8e9; text-decoration: underline; text-underline-offset: 5px; }
+}
+@media (min-width: 701px) and (max-width: 980px) {
+  .dreams { background-size: auto, 100% auto; }
+}
+@media (max-width: 700px) {
+  .dreams {
+    padding: clamp(130px, 38vw, 192px) 20px 20px;
+    border-radius: 12px;
+    --art-height: clamp(192px, 57vw, 295px);
+    background-image: linear-gradient(180deg, transparent 23%, #0c1a2c 99%), url("/dreams/moon-koi.webp");
+    background-position: center top, 92% top;
+    background-size: 100% var(--art-height), auto var(--art-height);
+    background-repeat: no-repeat;
+  }
+  .dreams h3 { font-size: 26px; gap: 9px; }
+  .dreams h3 svg { width: 22px; }
+  .dreams p { max-width: none; font-size: 14px; margin: 8px 0 14px; }
+  .dreams div { column-gap: 16px; }
+  .dreams a { font-size: 13px; gap: 4px; }
+  .dreams a:first-child { padding-inline: 14px; }
+}
 .more {
   flex-wrap: wrap;
   margin-top: 32px;

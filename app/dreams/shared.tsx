@@ -48,6 +48,7 @@ export function DreamPage({
       <div className={styles.header}>
         <SiteHeaderV2
           tone="night"
+          current="dreams"
           locale={locale}
           locales={dreamLocales}
           basePath={entry ? "/dreams/" + entry.slug : "/dreams"}
